@@ -1,0 +1,139 @@
+meth_islands TIGER patch 03-dash-safe-redirects.patch
+Findings: CC-04
+
+Perl system() runs /bin/sh, which is dash on Debian/Ubuntu: 'cmd &> file' backgrounds cmd and truncates file.
+Rewrite every '&> file' in a command string to the POSIX '> file 2>&1'.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/ice.pl
++++ b/bin/ice.pl
+@@ -13,7 +13,7 @@
+ die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
+ 
+ mkdir 'protein';
+-system "$dir/hmmsearch --domtbl protein/${name}_ICE.domtbl $dir/../db/ICE.hmm $file &> /dev/null";
++system "$dir/hmmsearch --domtbl protein/${name}_ICE.domtbl $dir/../db/ICE.hmm $file > /dev/null 2>&1";
+ system "perl $dir/tater.pl -extraDoms protein/${name}_ICE.domtbl $file" unless -f "$nick.gff";
+ 
+ for (`cat $dir/../db/ICEhmm.txt`){chomp; my @g = split "\t"; push @ICE_list, $g[0];}
+--- a/bin/introns.pl
++++ b/bin/introns.pl
+@@ -20,7 +20,7 @@
+ chdir $dir; mkdir 'trna'; chdir 'trna';
+ open FINAL, ">introns.gff" or die "Can't open outfile $dir/introns.gff: $!\n";
+ mkdir 'introns'; chdir 'introns';
+-system "rm -r spliced* pre* ghost* &> /dev/null" if -f "spliced.fa"; # XXXXXXXXXX
++system "rm -r spliced* pre* ghost* > /dev/null 2>&1" if -f "spliced.fa"; # XXXXXXXXXX
+ warn "Examining gpI Introns in $file\n";
+ Introns();
+ unless (-s 'gpi.bed') {warn "No gpI Introns detected\n"; exit}
+@@ -199,7 +199,7 @@
+  }
+  close OUT;
+  my ($start, $cca, $cut, $stop, $score, %p);
+- my $call = "tRNAscan-SE -Q -q --thread 1 -f prespliced.struct $gencode -$tax --detail --brief prespliced.fa &> /dev/null" unless -f "prespliced.struct";
++ my $call = "tRNAscan-SE -Q -q --thread 1 -f prespliced.struct $gencode -$tax --detail --brief prespliced.fa > /dev/null 2>&1" unless -f "prespliced.struct";
+  RunCommand($call, "prespliced.struct");
+  for (`cat prespliced.struct`) {
+   next unless /^\S/;
+@@ -300,7 +300,7 @@
+ 
+ sub Scan {
+  my (%t, $splice, $ttc);
+- my $call = "tRNAscan-SE -Q -q --thread 1 -s spliced.iso -f spliced.struct -o spliced.out $gencode -$tax --detail --brief spliced.fa &> /dev/null";
++ my $call = "tRNAscan-SE -Q -q --thread 1 -s spliced.iso -f spliced.struct -o spliced.out $gencode -$tax --detail --brief spliced.fa > /dev/null 2>&1";
+  RunCommand($call, "spliced.iso");
+  for (`cat spliced.struct`) {
+   next unless /^\S/;
+@@ -373,8 +373,8 @@
+ }
+ 
+ sub Introns {
+- #my $cmd = "cmsearch --cpu 0 --tblout gpi.tbl $lib/cm/Intron_gpI.cm $file &> /dev/null";
+- my $cmd = "cmsearch --cpu 0 --tblout gpi.tbl $lib/cm/gpi_bact_trna.cm $file &> /dev/null";
++ #my $cmd = "cmsearch --cpu 0 --tblout gpi.tbl $lib/cm/Intron_gpI.cm $file > /dev/null 2>&1";
++ my $cmd = "cmsearch --cpu 0 --tblout gpi.tbl $lib/cm/gpi_bact_trna.cm $file > /dev/null 2>&1";
+  RunCommand($cmd, 'gpi.tbl');
+  warn "Can't find completed gpi.tbl\n" unless -s 'gpi.tbl';
+  my @gpi;
+--- a/bin/islander.pl
++++ b/bin/islander.pl
+@@ -27,7 +27,7 @@
+ $nickname = "-nickname " . $nickname if $nickname;
+ #die "'$nickname' '$taxonomy'\n";
+ my ($extra) = (' '); $extra = $nickname if $nickname; 
+-RunCommand("perl $dir/tater.pl -tax $tax -gencode $gencode $extra $verbose $force $prefix.fa &> tater.log", "$prefix.gff"); # Prepare gff with tRNAs, integrases
++RunCommand("perl $dir/tater.pl -tax $tax -gencode $gencode $extra $verbose $force $prefix.fa > tater.log 2>&1", "$prefix.gff"); # Prepare gff with tRNAs, integrases
+ exit if $tateronly;
+ if ($complete) {$extra = "-complete "} else {$extra = ' '}
+ if ($virus) {$extra .= "-virus $virus "}
+--- a/bin/islander2.pl
++++ b/bin/islander2.pl
+@@ -27,7 +27,7 @@
+ $nickname = "-nickname " . $nickname if $nickname;
+ #die "'$nickname' '$taxonomy'\n";
+ my ($extra) = (' '); $extra = $nickname if $nickname; 
+-RunCommand("perl $dir/tater.pl -tax $tax -gencode $gencode $extra $verbose $force $prefix.fa &> tater.log", "$prefix.gff"); # Prepare gff with tRNAs, integrases
++RunCommand("perl $dir/tater.pl -tax $tax -gencode $gencode $extra $verbose $force $prefix.fa > tater.log 2>&1", "$prefix.gff"); # Prepare gff with tRNAs, integrases
+ exit if $tateronly;
+ if ($complete) {$extra = "-complete "} else {$extra = ' '}
+ if ($virus) {$extra .= "-virus $virus "}
+--- a/bin/tater.pl
++++ b/bin/tater.pl
+@@ -45,7 +45,7 @@
+ sub FindGenes {
+  if (-f $circ) {open IN, $circ; $circ = 'C'; while (<IN>) {$circ = 'L', last if /^\S+\tlin/} close IN}
+  mkdir 'trna'; chdir 'trna';
+- RunCommand("perl $dir/tfind.pl $tax .. &> tfind.log", "ttm.fa"); 
++ RunCommand("perl $dir/tfind.pl $tax .. > tfind.log 2>&1", "ttm.fa"); 
+  mkdir '../protein'; chdir '../protein';
+  unless (-e "protein.gff") {
+   open OUT, ">../temp.fa"; my (%origs, $n);  # Awkward! Change contig names (later restoring) in case too long for prokka
+@@ -60,12 +60,12 @@
+   `mv ../temp.fa protein.gff`;
+  }
+  unlink qw/protein.err protein.ffn protein.fna protein.fsa protein.gbk protein.sqn protein.tbl protein.txt/; 
+- RunCommand("$dir/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc $hmm protein.faa &> /dev/null", "protein.domtbl");
++ RunCommand("$dir/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc $hmm protein.faa > /dev/null 2>&1", "protein.domtbl");
+  my $check = `tail -n 1 protein.domtbl`; unless ($check =~ /^# \[ok\]/) {die "ERROR: protein.domtbl incomplete\n"}
+  RunCommand("perl $dir/integrase_finder.pl -faa protein.faa -gff protein.gff -integron $dbpath/intI_Cterm.hmm -pfam $hmm -xer $dbpath/xers.prf -intDoms $dbpath/integrase_domain_pfams.txt -cpu $cpu $extraDoms $force $verbose", "protein.phage");
+- RunCommand("$dir/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 $dbpath/TnpPred_HMM_Profiles.hmm protein.faa &> /dev/null", "tnp.tbl");
++ RunCommand("$dir/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 $dbpath/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1", "tnp.tbl");
+  $check = `tail -n 1 tnp.tbl`; unless ($check =~ /^# \[ok\]/) {die "ERROR: tnp.tbl incomplete\n"}
+- RunCommand("$dir/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 $dbpath/is607.hmm protein.faa &> /dev/null", "is607.domtbl");
++ RunCommand("$dir/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 $dbpath/is607.hmm protein.faa > /dev/null 2>&1", "is607.domtbl");
+  $check = `tail -n 1 is607.domtbl`; unless ($check =~ /^# \[ok\]/) {die "ERROR: is607.domtbl incomplete\n"}
+ }
+ 
+--- a/bin/tfind.pl
++++ b/bin/tfind.pl
+@@ -9,11 +9,11 @@
+ #die "$dir $tax\n";
+ my (%bads, %badrfams, %seqs, $entry, %lens, $cmd, %struct);
+ mkdir $dir; chdir $dir; mkdir 'trna';
+-$cmd = "perl $binpath/rfind.pl tmrna genome.fa trna &> trna/rfind.log"; RunCommand($cmd, "trna/rfind.gff");
+-$cmd = "perl $binpath/rfam.pl genome.fa trna &> trna/rfam.log";         RunCommand($cmd, "trna/rfam.gff");
+-$cmd = "perl $binpath/introns.pl genome.fa $tax &> trna/introns.log";   RunCommand($cmd, "trna/introns.gff");
+-$cmd = "perl $binpath/tmrna.pl genome.fa trna $tax &> trna/tmrna.log";  RunCommand($cmd, "trna/tmrna.gff");
+-$cmd = "perl $binpath/trna.pl genome.fa trna $tax &> trna/trna.log";    RunCommand($cmd, "trna/trna.gff");
++$cmd = "perl $binpath/rfind.pl tmrna genome.fa trna > trna/rfind.log 2>&1"; RunCommand($cmd, "trna/rfind.gff");
++$cmd = "perl $binpath/rfam.pl genome.fa trna > trna/rfam.log 2>&1";         RunCommand($cmd, "trna/rfam.gff");
++$cmd = "perl $binpath/introns.pl genome.fa $tax > trna/introns.log 2>&1";   RunCommand($cmd, "trna/introns.gff");
++$cmd = "perl $binpath/tmrna.pl genome.fa trna $tax > trna/tmrna.log 2>&1";  RunCommand($cmd, "trna/tmrna.gff");
++$cmd = "perl $binpath/trna.pl genome.fa trna $tax > trna/trna.log 2>&1";    RunCommand($cmd, "trna/trna.gff");
+ #exit if -f "trna/ttm.gff";
+ chdir 'trna';
+ mkdir 'anal';
+--- a/bin/trna.pl
++++ b/bin/trna.pl
+@@ -34,7 +34,7 @@
+ 
+ # SUBROUTINES
+ sub Trna {
+- my $call = "tRNAscan-SE -Q -q --thread 1 -f trna.struct -o trna.out $gencode -$tax --detail --brief $infile &> /dev/null";  # Also want -s base.iso, but not strictly necessary
++ my $call = "tRNAscan-SE -Q -q --thread 1 -f trna.struct -o trna.out $gencode -$tax --detail --brief $infile > /dev/null 2>&1";  # Also want -s base.iso, but not strictly necessary
+  RunCommand($call, 'trna.out');
+  for (`cat trna.struct`) {
+   next unless /^\S/;
