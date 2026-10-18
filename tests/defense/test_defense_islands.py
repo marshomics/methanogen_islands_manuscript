@@ -417,3 +417,16 @@ def test_cli_contract_options_and_exit_codes(tmp_path):
     gt = T.genome_table(str(tmp_path / "gt0.tsv"), [(f"G{k}", "no_islands", 0, 20000) for k in range(6)])
     p = _run({**paths, "island_calls": empty, "genome_table": gt}, out, ["--domain", "A"], check=False)
     assert p.returncode == 3 and "NOT_APPLICABLE" in p.stderr
+
+
+def test_load_model_that_cannot_be_fitted_is_reported(tmp_path):
+    """DC-04: when no grouping factor has two levels the load table says 'not estimated' with the reason instead of
+    being left out."""
+    paths = T.defense_inputs(str(tmp_path))
+    paths["metadata"] = T.write_tsv(str(tmp_path / "meta1.tsv"), ["accession", "species", "location"],
+                                    [(f"G{k}", "smithii", "gabon") for k in range(6)])
+    out = str(tmp_path / "out")
+    _run(paths, out)
+    lt = T.read(os.path.join(out, "defense_island_load_tests.tsv"))
+    assert len(lt) == 1 and lt.iloc[0]["note"].startswith("not estimated: no grouping factor")
+    assert not os.path.exists(os.path.join(out, "defense_island_load_model.tsv"))

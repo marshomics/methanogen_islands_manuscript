@@ -537,6 +537,7 @@ def run(args):
     gt = mio.load_genome_table(args.genome_table)
     an = mio.analysed_genomes(gt)
     universe_g = set(an["accession"])
+    note(f"genome table: {len(gt)} genomes, {len(an)} analysed, {len(gt) - len(an)} excluded by status")
     islands = dfi.load_islands(args.island_calls, args.island_classification, universe_g)
     rep_ev = replication_evidence(islands, args.island_classification)
     families = None

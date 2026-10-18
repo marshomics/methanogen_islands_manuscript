@@ -112,7 +112,8 @@
    "tests": [
     "tests/defense/test_defense_islands.py::test_load_comparison_includes_zero_load_genomes",
     "tests/defense/test_defense_islands.py::test_load_model_uses_all_analysed_genomes",
-    "tests/defense/test_defense_islands.py::test_cli_contract_options_and_exit_codes"
+    "tests/defense/test_defense_islands.py::test_cli_contract_options_and_exit_codes",
+    "tests/defense/test_defense_islands.py::test_load_model_that_cannot_be_fitted_is_reported"
    ],
    "verification": "test_load_comparison_includes_zero_load_genomes fails on the baseline (4 of 6 genomes plotted) and passes (baseline_check.txt). June: n = 72 genomes in the load model (Poisson, dispersion 0.67); species RR 0.66 (0.33-1.30), p = 0.23; location p = 0.49.",
    "rationale": "Genome is the unit (contract section 5); zeros are informative.",

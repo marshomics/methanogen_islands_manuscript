@@ -1196,6 +1196,7 @@ def group_analyses(pg, placed, meta, cat_factors, covariates, args, families):
     out["small_levels"] = small
     # ---- load model
     terms = [f for f in use if gdt[f].nunique() >= 2] + covariates
+    out["terms"] = terms
     off = "genome_length_bp" if np.isfinite(gdt["genome_length_bp"]).all() and (gdt["genome_length_bp"] > 0).all() else None
     if off is None:
         status.warn("genome length unknown for some genomes: the load model has no length offset")
@@ -1728,6 +1729,13 @@ def run(args):
                 write_tsv(lrt, out, "defense_island_load_tests")
                 glm_p = dict(zip(lrt["term"], lrt["p"]))
                 glm_fam, glm_off = fit["family"], bool(fit["offset"])
+            else:                                         # say why instead of leaving the table out (contract 6)
+                why = ga.get("glm_error") or ("no grouping factor or covariate with >= 2 values" if not ga.get("terms")
+                                              else "too few genomes for the number of model terms")
+                write_tsv(pd.DataFrame([{"term": t, "df": math.nan, "lr_chi2": math.nan, "p": math.nan, "q_BH": math.nan,
+                                         "family": "", "n": len(ga["genomes"]), "offset": "",
+                                         "note": f"not estimated: {why}"} for t in (ga.get("terms") or ["(none)"])]),
+                          out, "defense_island_load_tests")
             gd = ga["genomes"]
             desc = []
             for f in cat:

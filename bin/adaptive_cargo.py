@@ -393,7 +393,7 @@ def run(args):
     gtab = mio.load_genome_table(args.genome_table)
     an = mio.analysed_genomes(gtab)
     universe = set(an["accession"])
-    note(f"genome table: {len(gtab)} genomes, {len(an)} analysed")
+    note(f"genome table: {len(gtab)} genomes, {len(an)} analysed, {len(gtab) - len(an)} excluded by status")
     genes = load_genes(args.genes, universe)
     islands, isl_source, n_isl_no_genes = load_island_universe(args.island_calls, genes, an, universe)
     gene_isl = set(genes["island_uid"]) - set(islands["island_uid"])

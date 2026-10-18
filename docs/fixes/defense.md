@@ -36,7 +36,10 @@ New outputs: `defense_system_enrichment.tsv`, `defense_contig_map.tsv`, `antidef
 `defense_island_load_{model,tests,by_group}.tsv`, `defense_composition_by_<factor>.tsv`, `metadata_join_report.tsv`.
 `defense_systems_annotated.tsv` now holds Defense systems only, with `island_uid`, `on_island` yes/no/NA,
 `on_island_any`, `placement`, `placement_status` and `df_*` columns. `defense_enrichment.tsv` has a `genomes` column
-(`with_islands`, `all_analysed`). Exit 3 when the analysed genomes have no islands or no defense systems.
+(`with_islands`, `all_analysed`). If the load model cannot be fitted, `defense_island_load_tests.tsv` gives the
+reason (`not estimated: ...`) rather than being left out. All four scripts report how many genomes of the genome table
+were analysed and how many were excluded by status (contract 2.2). Exit 3 when the analysed genomes have no islands
+or no defense systems.
 
 ## 2. island_replication_arcogs.py (DC-15 to DC-21)
 
