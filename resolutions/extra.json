@@ -51,23 +51,25 @@
     "bin/island_marker_sensitivity.py",
     "docs/fixes/extra.md"
    ],
-   "summary": "Hosts are joined on the pipeline genome id (exact, then GTDB RS_/GB_ prefix removed, then GCA/GCF accession twin) through the contract metadata join. Hosts without metadata stop the run unless --allow-missing-metadata is given, and are then reported as 'unmapped' in every table (is_source = NaN), never as 'other'. Fewer than --min-match-fraction matched, including zero coverage, is a clear error (exit 1). Per-island keys use keys.island_uid.",
+   "summary": "Hosts are joined on the pipeline genome id (exact, then GTDB RS_/GB_ prefix removed, then GCA/GCF accession twin) through the contract metadata join. Hosts without metadata stop the run unless --allow-missing-metadata is given, and are then reported as 'unmapped' in every table (is_source = NaN), never as 'other'. Fewer than --min-match-fraction matched, including zero coverage, is a clear error (exit 1). Islands are keyed by island_uid = accession__island_id (keys.island_uid; an island_uid column must agree); raw TIGER ids of tables written before the collect_islands fix ('|') are refused unless --legacy-island-ids converts them with collect_islands' safe_island_id rule, keeping the raw id in tiger_island_id.",
    "tests": [
     "tests/extra/test_marker_sensitivity.py::test_ea02_unmapped_hosts_are_reported_never_other",
     "tests/extra/test_marker_sensitivity.py::test_ea02_zero_coverage_is_a_clear_error",
     "tests/extra/test_shared_helpers.py::test_ea02_ea06_ea12_ea18_contract_options_in_help",
     "tests/extra/test_shared_helpers.py::test_ea02_island_uid_built_per_row_and_checked",
+    "tests/extra/test_shared_helpers.py::test_ea02_june_legacy_ids_need_the_explicit_flag",
+    "tests/extra/test_shared_helpers.py::test_ea02_safe_island_id_is_collect_islands_rule",
     "tests/extra/test_shared_helpers.py::test_ea06_ea02_meta_join_and_tree_helpers_identical",
     "tests/extra/test_marker_sensitivity.py::test_ea02_baseline_unmapped_counted_as_other_and_crash",
     "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
    ],
-   "verification": "test_ea02_baseline_unmapped_counted_as_other_and_crash reproduces both symptoms (unmapped hosts in 'other archaea', n = 25; AttributeError when no host maps). test_ea02_unmapped_hosts_are_reported_never_other and test_ea02_zero_coverage_is_a_clear_error show the fixed behaviour (exit 1 with 'only 0 of 60 host genome(s)', no traceback). The tests in test_shared_helpers.py check that the join and uid helpers are identical where duplicated and that the contract options exist. On the GTDB ar53 metadata (22,343 rows, CRLF) all 127 island hosts match (76 by GTDB prefix, 51 by assembly twin) and the join report lists the unused rows (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 5 of the 6 cited tests fail; passing: test_ea02_baseline_unmapped_counted_as_other_and_crash (run tests/extra/baseline_scripts and assert the audit's symptom); test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "verification": "test_ea02_baseline_unmapped_counted_as_other_and_crash reproduces both symptoms (unmapped hosts in 'other archaea', n = 25; AttributeError when no host maps). test_ea02_unmapped_hosts_are_reported_never_other and test_ea02_zero_coverage_is_a_clear_error show the fixed behaviour (exit 1 with 'only 0 of 60 host genome(s)', no traceback). The tests in test_shared_helpers.py check that the join and uid helpers are identical where duplicated and that the contract options exist; test_ea02_island_uid_built_per_row_and_checked and test_ea02_june_legacy_ids_need_the_explicit_flag show that the June table (28 of 76 ids with '|') stops the run without --legacy-island-ids and with it gets unique island_uids (e.g. NoNick.56.HYP|DUF11 -> NoNick.56.HYP_DUF11). test_ea02_safe_island_id_is_collect_islands_rule compares the rule with collect_islands.safe_island_id after the merge (skipped before it; run against the returned Aggregation bundle's collect_islands.py, it passes on edge cases and all 76 June ids). On the GTDB ar53 metadata (22,343 rows, CRLF) all 127 island hosts match (76 by GTDB prefix, 51 by assembly twin) and the join report lists the unused rows (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 8 cited tests fail; passing: test_ea02_baseline_unmapped_counted_as_other_and_crash (run tests/extra/baseline_scripts and assert the audit's symptom); test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
    "rationale": "The finding offered a join on the pipeline genome id with an optional accession column. The genome id is the primary key, with GTDB-prefix and assembly-accession fallbacks, so GTDB tables and GTDB/NCBI-named genomes join without a mapping file; ambiguous matches are errors.",
    "behaviour_change": true,
    "depends_on": [
     "L09"
    ],
-   "residual_risk": "28 of the 76 June island ids contain '|' and cannot form an island_uid (mi_common.keys rejects them); those islands keep an empty island_uid and are identified by (accession, island_id), with a warning (request to Foundation).",
+   "residual_risk": "safe_island_id duplicates the collect_islands.py rule until it moves into mi_common.keys (request to Foundation); the post-merge test guards the copy.",
    "evidence": [
     "tests/extra/evidence/gtdb_ar53_realistic.txt"
    ]
@@ -159,7 +161,7 @@
     "tests/extra/test_genome_ecology.py::test_ea06_baseline_metadata_collapses_onto_one_row",
     "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
    ],
-   "verification": "test_ea06_baseline_metadata_collapses_onto_one_row reproduces the symptom (57 rows with G0010_i1's genome size 1,859,729 and GC 31.1, then a crash). test_ea06_each_genome_gets_its_own_metadata_row, test_ea06_gtdb_and_assembly_accessions_resolve, test_ea06_ea11_unmatched_or_missing_metadata_fails_loudly and test_ea06_join_report_lists_unused_metadata_rows show the fixed join; the shared-helper tests keep the join code identical across scripts. On the GTDB ar53 metadata, all 300 genomes get their own GTDB traits (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 8 cited tests fail; passing: test_ea06_baseline_metadata_collapses_onto_one_row (run tests/extra/baseline_scripts and assert the audit's symptom); test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "verification": "test_ea06_baseline_metadata_collapses_onto_one_row reproduces the symptom (57 rows with G0010_i1's genome size 1,859,729 and GC 31.1, then a crash). test_ea06_each_genome_gets_its_own_metadata_row, test_ea06_gtdb_and_assembly_accessions_resolve, test_ea06_ea11_unmatched_or_missing_metadata_fails_loudly and test_ea06_join_report_lists_unused_metadata_rows show the fixed join (June: 72 genomes matched, G0315_i2 reported without metadata; extra metadata rows listed as unused); the shared-helper tests keep the join code identical across scripts. On the GTDB ar53 metadata, all 300 genomes get their own GTDB traits (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 8 cited tests fail; passing: test_ea06_baseline_metadata_collapses_onto_one_row (run tests/extra/baseline_scripts and assert the audit's symptom); test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
    "rationale": "The finding offered dropna on the key before de-duplication, or a join on the pipeline genome id. The genome-id join is implemented, with GTDB and assembly fallbacks, because a dropna fix would still leave every locally named genome without traits.",
    "behaviour_change": true,
    "depends_on": [
@@ -182,14 +184,14 @@
     "tests/extra/test_genome_ecology.py::test_ea07_all_analysed_genomes_including_zeros",
     "tests/extra/test_shared_helpers.py::test_ea07_ea19_baseline_genome_table_is_refused_cleanly"
    ],
-   "verification": "test_ea07_all_analysed_genomes_including_zeros (June: 60 = 57 carriers + 3 zero-island genomes; Poisson chosen, dispersion reported); test_ea07_ea19_baseline_genome_table_is_refused_cleanly (a pre-contract genome table is refused with a one-line error, exit 1; a missing --genome-table is exit 2). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 2 of the 2 cited tests fail.",
-   "rationale": "The finding offered all surveyed genomes with a Poisson/NB or hurdle model, or a zero-truncated model for carriers. All analysed genomes with the contract count model (C5.3) are used. Failed genomes (MISSING_islesFinal in the June table) are excluded per contract 2 because their island count is unknown, not zero.",
+   "verification": "test_ea07_all_analysed_genomes_including_zeros (June, statuses as the fixed collect_islands assigns them: 73 = 57 carriers + 16 zero-island genomes; model n = 72, G0315_i2 without metadata counted as excluded; Poisson chosen, dispersion reported); test_ea07_ea19_baseline_genome_table_is_refused_cleanly (a pre-contract genome table is refused with a one-line error, exit 1; a missing --genome-table is exit 2). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 2 of the 2 cited tests fail.",
+   "rationale": "The finding offered all surveyed genomes with a Poisson/NB or hurdle model, or a zero-truncated model for carriers. All analysed genomes (status ok/no_islands) with the contract count model (C5.3) are used; failed and not_run genomes are excluded per contract 2 because their island count is unknown, not zero. In the June run the 13 genomes recorded as MISSING_islesFinal completed without islands (no_islands in the regenerated table) and enter as zeros.",
    "behaviour_change": true,
    "depends_on": [
     "L01",
     "CC-14"
    ],
-   "residual_risk": "Needs the contract genome table (status ok/no_islands/failed); the June table must be regenerated with the Calling and Aggregation fixes."
+   "residual_risk": "Needs the contract genome table (status ok/no_islands/failed/not_run); legacy June values missing for the 13 former MISSING_islesFinal genomes (genome length, replicon count) are only available in the regenerated table."
   },
   {
    "id": "EA-08",
@@ -290,7 +292,7 @@
     "tests/extra/test_shared_helpers.py::test_ea12_ea17_class_columns_skip_ids_and_totals",
     "tests/extra/test_cooccurrence.py::test_ea12_baseline_null_never_permuted"
    ],
-   "verification": "test_ea12_baseline_null_never_permuted reproduces the symptom (every genome inherits one genome size, NaN strata, observed == expected for all pairs, exit 0). test_ea12_june_ids_join_on_genome_table_and_null_varies (June ids joined, strata cover every tested genome, null permuted); test_ea12_meta_is_ignored_with_deprecation_warning; test_ea12_missing_design_rows_stop_the_run_unless_allowed; test_ea12_ea16_not_applicable_exit_code. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 8 cited tests fail; passing: test_ea12_baseline_null_never_permuted (run tests/extra/baseline_scripts and assert the audit's symptom).",
+   "verification": "test_ea12_baseline_null_never_permuted reproduces the symptom (every genome inherits one genome size, NaN strata, observed == expected for all pairs, exit 0). test_ea12_june_ids_join_on_genome_table_and_null_varies (June ids joined, strata cover every tested genome, null permuted); test_ea12_meta_is_ignored_with_deprecation_warning; test_ea12_missing_design_rows_stop_the_run_unless_allowed (also the real June case: nanopore_metadata_cds.txt has no row for G0315_i2, so the run stops unless --allow-missing-metadata); test_ea12_ea16_not_applicable_exit_code. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 8 cited tests fail; passing: test_ea12_baseline_null_never_permuted (run tests/extra/baseline_scripts and assert the audit's symptom).",
    "rationale": "The finding offered dropna on the key or a genome-id join, a minimum match fraction and a strata-coverage check. The genome-id join is implemented and the size strata are replaced by design strata (EA-13, EA-16), so no genome-size join remains.",
    "behaviour_change": true,
    "depends_on": [
@@ -377,7 +379,7 @@
     "tests/extra/test_cooccurrence.py::test_ea16_june_strata_reported",
     "tests/extra/test_cooccurrence.py::test_ea16_population_structure_is_not_called_exclusion"
    ],
-   "verification": "test_ea16_population_structure_is_not_called_exclusion (two populations with different class mixes: exclusion without strata, none within strata); test_ea16_june_strata_reported (the six June cells, e.g. intestini/Gabon 19 analysed genomes); test_ea13_shuffle_keeps_island_counts_and_stratum_composition; test_ea12_ea16_not_applicable_exit_code; test_ea13_selftest_passes. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 5 of the 5 cited tests fail.",
+   "verification": "test_ea16_population_structure_is_not_called_exclusion (two populations with different class mixes: exclusion without strata, none within strata); test_ea16_june_strata_reported (the six June cells, e.g. intestini/Gabon 20 analysed genomes); test_ea13_shuffle_keeps_island_counts_and_stratum_composition; test_ea12_ea16_not_applicable_exit_code; test_ea13_selftest_passes. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 5 of the 5 cited tests fail.",
    "rationale": "The finding offered species x location strata, clade bins from the host tree, or a phylogenetically structured null. Species x location strata are implemented because the design table is a contract input (--design), whereas a host tree is optional.",
    "behaviour_change": true,
    "depends_on": [
@@ -424,7 +426,7 @@
     "tests/extra/test_phylo_signal.py::test_ea18_baseline_matches_no_tip",
     "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
    ],
-   "verification": "test_ea18_baseline_matches_no_tip reproduces the symptom (0 matches, 'no traits with variance', empty table, exit 0). test_ea18_tips_matched_by_genome_id (June-id tree: 60 of 60 analysed genomes matched exactly, statistics computed); test_ea18_gtdb_and_assembly_accession_tips; test_ea18_too_few_matches_is_an_error; test_ea18_not_applicable_below_min_tips. On the GTDB ar53 tree, 300 of 300 genomes match (200 by GTDB prefix, 100 by assembly twin; evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 8 cited tests fail; passing: test_ea18_baseline_matches_no_tip (run tests/extra/baseline_scripts and assert the audit's symptom); test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "verification": "test_ea18_baseline_matches_no_tip reproduces the symptom (0 matches, 'no traits with variance', empty table, exit 0). test_ea18_tips_matched_by_genome_id (June-id tree: 73 of 73 analysed genomes matched exactly, statistics computed); test_ea18_gtdb_and_assembly_accession_tips; test_ea18_too_few_matches_is_an_error; test_ea18_not_applicable_below_min_tips. On the GTDB ar53 tree, 300 of 300 genomes match (200 by GTDB prefix, 100 by assembly twin; evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 8 cited tests fail; passing: test_ea18_baseline_matches_no_tip (run tests/extra/baseline_scripts and assert the audit's symptom); test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
    "rationale": "",
    "behaviour_change": true,
    "depends_on": [],
@@ -449,7 +451,7 @@
     "tests/extra/test_shared_helpers.py::test_ea12_ea17_class_columns_skip_ids_and_totals",
     "tests/extra/test_shared_helpers.py::test_ea07_ea19_baseline_genome_table_is_refused_cleanly"
    ],
-   "verification": "test_ea19_zero_island_genomes_and_binary_traits; test_ea19_d_separates_clade_and_random_traits; test_ea19_fritz_purvis_d_matches_caper (observed sums equal caper::phylo.d on trees 1-3, including polytomies); test_ea19_selftest_passes (zero-island genomes and D for the binary traits in the self-test output); test_ea07_ea19_baseline_genome_table_is_refused_cleanly; test_ea12_ea17_class_columns_skip_ids_and_totals. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 6 of the 6 cited tests fail.",
+   "verification": "test_ea19_zero_island_genomes_and_binary_traits (June: 73 genomes, 16 without islands); test_ea19_d_separates_clade_and_random_traits; test_ea19_fritz_purvis_d_matches_caper (observed sums equal caper::phylo.d on trees 1-3, including polytomies); test_ea19_selftest_passes (zero-island genomes and D for the binary traits in the self-test output); test_ea07_ea19_baseline_genome_table_is_refused_cleanly; test_ea12_ea17_class_columns_skip_ids_and_totals. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 6 of the 6 cited tests fail.",
    "rationale": "The finding offered D, a threshold model or an Mk-model LRT for binary traits, and a phylogenetic GLMM for counts. D is implemented and validated against caper. No phylogenetic GLMM is available in the pinned environment, so counts use Brownian K and lambda on log1p counts as an approximation, stated in the output.",
    "behaviour_change": true,
    "depends_on": [
@@ -547,6 +549,22 @@
   {
    "to": "calling",
    "related": [
+    "EA-02"
+   ],
+   "request": "Never pass --legacy-island-ids from run_pipeline.sh: the driver's tables come from the fixed collect_islands.py and MGE classifier. The option is for tables written before those fixes (e.g. re-analysing the June outputs without regenerating them)."
+  },
+  {
+   "to": "calling",
+   "related": [
+    "EA-08",
+    "EA-12",
+    "EA-16"
+   ],
+   "request": "June design: nanopore_metadata_cds.txt has no row for G0315_i2 (status no_islands after regeneration). Add the row, or pass --allow-missing-metadata; otherwise every extra analysis that joins --design stops with exit 1 naming G0315_i2 (contract 3)."
+  },
+  {
+   "to": "calling",
+   "related": [
     "EA-03",
     "EA-18"
    ],
@@ -555,9 +573,10 @@
   {
    "to": "foundation",
    "related": [
-    "CS-00"
+    "CS-00",
+    "EA-02"
    ],
-   "request": "mi_common.keys.island_uid/add_uid reject island ids containing '|' (28 of the 76 June ids, e.g. 'NoNick.56.HYP|DUF11'). Either escape the separator or have the calling/aggregation fixes sanitise TIGER ids; until then island_marker_sensitivity.py leaves island_uid empty for such ids, with a warning."
+   "request": "Move safe_island_id (bin/collect_islands.py: strip, '|' -> '_', whitespace runs -> '_', runs of '_' -> '_') into mi_common.keys, so that collect_islands.py and island_marker_sensitivity.py (--legacy-island-ids) share one implementation; test_ea02_safe_island_id_is_collect_islands_rule guards the copy until then."
   },
   {
    "to": "foundation",
@@ -574,7 +593,7 @@
     "MC-00",
     "MC-06"
    ],
-   "request": "Keep the island_mge_classification.tsv columns used by island_marker_sensitivity.py (accession, island_id, mge_class, decision_rule, genomad_plasmid_score, rep_gene, par_gene, plasmid_hallmark, relaxase, length_bp), and numeric per-class count columns in per_genome_class_counts.tsv (ids and totals are recognised and skipped)."
+   "request": "Keep the island_mge_classification.tsv columns used by island_marker_sensitivity.py (accession, island_id in collect_islands' safe form, island_uid = accession__island_id, mge_class, decision_rule, genomad_plasmid_score, rep_gene, par_gene, plasmid_hallmark, relaxase, length_bp), and numeric per-class count columns in per_genome_class_counts.tsv (ids and totals are recognised and skipped). An island_uid that disagrees with accession/island_id is an error."
   },
   {
    "to": "aggregation",
@@ -582,7 +601,7 @@
     "CC-14",
     "L01"
    ],
-   "request": "The extra analyses read accession, status, n_islands, genome_length_bp, n_contigs (fallback n_replicons) and n50_bp from results/island_summary_per_genome.tsv (contract 2.2)."
+   "request": "The extra analyses read accession, status (ok/no_islands analysed; failed/not_run excluded), n_islands, genome_length_bp, n_contigs (fallback n_replicons) and n50_bp from results/island_summary_per_genome.tsv (contract 2.2); genome_length_bp and n_contigs are needed for every analysed genome, including no_islands genomes."
   }
  ]
 }

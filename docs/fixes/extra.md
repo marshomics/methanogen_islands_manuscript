@@ -12,7 +12,8 @@ to test, and refuse (exit 3, with a reason) when the data cannot answer the ques
 
 | change | findings |
 |---|---|
-| `--genome-table results/island_summary_per_genome.tsv` is required (contract 2.2). The analysed universe is the genomes with status `ok` or `no_islands`; `failed` genomes are excluded and counted on stderr. Zero-island genomes take part in every analysis. A pre-contract table (statuses `completed` / `MISSING_islesFinal`) is refused with `ERROR: --genome-table ...` (exit 1). | EA-07, EA-19 |
+| `--genome-table results/island_summary_per_genome.tsv` is required (contract 2.2). The analysed universe is the genomes with status `ok` or `no_islands` (`mi_common.io.analysed_genomes`); `failed` and `not_run` genomes are excluded and counted on stderr. Zero-island genomes take part in every analysis. A pre-contract table (statuses `completed` / `MISSING_islesFinal`) is refused with `ERROR: --genome-table ...` (exit 1); regenerate it with the fixed `collect_islands.py`. | EA-07, EA-19 |
+| Islands are keyed by `island_uid = accession__island_id` (contract 1), never by `island_id` alone; only marker sensitivity reads island-level tables. Raw TIGER ids from tables written before the `collect_islands.py` fix (28 of the 76 June ids contain `\|`) are refused unless `--legacy-island-ids` converts them with collect_islands' `safe_island_id` rule (same code); the raw id is kept in `tiger_island_id`. | EA-02 |
 | Metadata joins are on the pipeline genome id: exact id, then the GTDB `RS_`/`GB_` prefix removed, then GCA/GCF accession with version (GenBank/RefSeq twins match). A key matching two genomes is an error. `meta_id_matches.tsv` records the method per genome. | EA-02, EA-06, EA-12, EA-18 |
 | An analysed genome without metadata stops the run (exit 1, listed) unless `--allow-missing-metadata` is given (then it is listed and left out). Fewer than `--min-match-fraction` (default 0.5) matched is an error in all cases. Every join writes `metadata_join_report*.tsv` (accession, in_universe, in_metadata, used), unused metadata rows included. | EA-02, EA-06 |
 | `--domain A\|B\|M\|G`, `--design FILE` (the `--compare` table), `--group-cols` (default `species,location`) and `--allow-missing-metadata` are accepted by all four (contract 7). | EA-08, EA-16 |
@@ -50,8 +51,11 @@ against the null interval) and `fig_co_03_prevalence` (by island count and by st
 `fig_co_03_prevalence_by_size`. `--meta` is deprecated: it is accepted and ignored with a warning.
 Exit 3: fewer than 3 tested genomes, fewer than 2 testable classes, or no stratum in which labels can be exchanged.
 
-**June data** (genome table, `nanopore_metadata_cds.txt` as design, defaults): 60 analysed genomes, of which 14 have
-at least 2 islands. Those 14 fall in 4 species x location strata, 3 of which hold at least 2 tested genomes. All four
+**June data.** The June genome table is used in the form the fixed `collect_islands.py` gives the June run: 73
+analysed genomes, 57 `ok` and 16 `no_islands` (the 13 former `MISSING_islesFinal` genomes completed without islands).
+`nanopore_metadata_cds.txt` has no row for G0315_i2, so with it as `--design` the run stops (exit 1, G0315_i2 listed)
+unless `--allow-missing-metadata` is given. With that option, 72 genomes enter the strata and 14 have at least 2
+islands. Those 14 fall in 4 species x location strata, 3 of which hold at least 2 tested genomes. All four
 classes are tested, giving 6 pairs. Every pair has observed >= expected and none has q < 0.05; the smallest is
 other-virus (6 vs 3.06, two-sided P = 0.035, q = 0.21). With metadata keyed by these ids, the baseline gave every
 genome one genome size; its null then never permuted and every pair came out as observed = expected (EA-12). On data
@@ -96,11 +100,13 @@ replace `nb_glm_*.tsv`), `metadata_join_report.tsv`, `metadata_join_report_meta.
 `fig_ge_02_load_vs_GC_coding`), `fig_ge_03_count_glm` (trait rate ratios with CIs; was `fig_ge_03_nb_coefficients`),
 `fig_ge_04_fragmentation` (was `fig_ge_04_assembly_confound`).
 
-**June data** (genome table + design, no GTDB metadata for these local genomes): n = 60, including 3 without islands.
-Genome size (R = 0.90) and GC (R = 0.96 with species) are species markers in this design and are not fitted. Coding
-density and completeness are not available. Contig count is fitted: Poisson model (Pearson dispersion 0.41,
-NB-vs-Poisson P = 1), contig count LR P = 0.68. Per class, plasmid carriage differs by species (LR P = 0.0014,
-q = 0.020); no other term has q < 0.05. The baseline gave all 57 genomes G0010_i1's genome size and GC (EA-06), modelled
+**June data** (genome table + design with `--allow-missing-metadata`, no GTDB metadata for these local genomes): 73
+analysed genomes, 16 without islands. Genome size (R = 0.90) and GC (R = 0.96 with species) are species markers in
+this design and are not fitted. Coding density and completeness are not available. Contig count is fitted; the
+legacy June table has no replicon count for the 13 former `MISSING_islesFinal` genomes, so the model uses 60 genomes
+and counts 13 as excluded for missing values (the regenerated table carries `n_contigs` for every genome). Poisson
+model (Pearson dispersion 0.41, NB-vs-Poisson P = 1), contig count LR P = 0.68. Per class, plasmid carriage differs
+by species (LR P = 0.0014, q = 0.020); no other term has q < 0.05. The baseline gave all 57 genomes G0010_i1's genome size and GC (EA-06), modelled
 carriers only (EA-07), and crashed on a constant predictor (EA-10).
 
 ## 4. `island_phylo_signal.py` (EA-18 to EA-22)
@@ -134,8 +140,8 @@ pruned tree, with zero-length branches handled as the limit of caper's weights.
 `per_tip_traits.tsv` (was `per_tip_load.tsv`), `tip_match_report.tsv`, `analysis_status.tsv`,
 `fig_ps_01_signal_by_trait` (was `fig_ps_01_signal_by_class`).
 
-**June data.** There is no host tree in the June bundle. On a 73-tip tree labelled with the June ids, all 60 analysed
-genomes match, against 0 for the baseline, which then wrote an empty table with exit 0.
+**June data.** There is no host tree in the June bundle. On a 73-tip tree labelled with the June ids, all 73 analysed
+genomes match (16 without islands), against 0 for the baseline, which then wrote an empty table with exit 0.
 
 ## 5. `island_marker_sensitivity.py` (EA-00 to EA-05)
 
@@ -175,7 +181,8 @@ coverage is a clear error (exit 1), not an AttributeError. `detection_by_phylum.
 source status, so a mixed phylum such as Halobacteriota is split, not labelled by its first row (EA-05). The hard-coded
 console FINDING is removed (EA-01). Figure titles give estimates, CIs and P, or the reason a contrast was not tested.
 
-**Outputs.** `reference_islands.tsv` (new: every analysed island with its score, markers and `in_reference_set`),
+**Outputs.** `reference_islands.tsv` (new: every analysed island with `island_uid`, its score, markers and
+`in_reference_set`; `tiger_island_id` with `--legacy-island-ids`),
 `plasmid_call_composition.tsv` (new), `detection_by_phylum.tsv`,
 `detection_source_vs_divergent.tsv`, `logistic_fit.tsv` (now the divergence model), `genomad_score_by_gene_detection.tsv`,
 `metadata_join_report_meta.tsv`, `meta_id_matches.tsv`, `analysis_status.tsv`, `fig_ms_01_detection_by_phylum`,
@@ -183,17 +190,20 @@ console FINDING is removed (EA-01). Figure titles give estimates, CIs and P, or 
 `fig_ms_04_genomad_score_vs_gene`. When the contrasts are not testable, the descriptive tables and figures are still
 written before the exit 3.
 
-**June data.** The reference set is 23 islands in 23 genomes, all R6 calls. Rep/Par was detected on 0 of 23 (island-level
+**June data** (the June classification table predates the `collect_islands.py` fix, so it needs
+`--legacy-island-ids`; its 28 raw ids are converted, e.g. `NoNick.56.HYP|DUF11` -> `NoNick.56.HYP_DUF11`). The
+reference set is 23 islands in 23 genomes, all R6 calls. Rep/Par was detected on 0 of 23 (island-level
 Wilson 95% CI 0-14.3%). There is no source-clade host (all hosts are c__Methanobacteria) and no tree containing source
 clades, so neither contrast is testable: exit 3, `NOT_APPLICABLE`. The baseline's rate was the R3 share of plasmid calls
 (EA-00), and it printed the same FINDING for any data (EA-01).
 
 ## 6. Validation
 
-- **Tests.** `tests/extra/` contains 96 tests, plus one GTDB test marked `morty`; all pass with `tests/common/`. With
-  the four baseline scripts copied into `bin/`, 83 of the 96 fail, and every finding has at least one cited test that
-  fails. The 13 that still pass are the 12 `*_baseline_*` tests, which run `tests/extra/baseline_scripts/` and assert
-  the audit's symptom, and one method test of the rejected logistic alternative.
+- **Tests.** `tests/extra/` contains 98 tests, plus one GTDB test marked `morty`; all pass with `tests/common/`, except
+  that `test_ea02_safe_island_id_is_collect_islands_rule` is skipped until the Aggregation fix is merged. With the four
+  baseline scripts copied into `bin/`, 85 of the 98 fail, and every finding has at least one cited test that fails. The
+  13 that still pass are the 12 `*_baseline_*` tests, which run `tests/extra/baseline_scripts/` and assert the
+  audit's symptom, and one method test of the rejected logistic alternative.
 - **R references.** `tests/extra/fixtures/r_reference/` was generated by `tests/extra/r/make_reference.R` (ape 5.8.1,
   phytools 2.5.2, caper 1.0.4, sandwich). The tests compare:
 
@@ -238,6 +248,11 @@ clades, so neither contrast is testable: exit 3, `NOT_APPLICABLE`. The baseline'
    GTDB) when the user provides one.
 4. Record exit 3 as `NOT_APPLICABLE` in `logs/steps.tsv` (reason = the `NOT_APPLICABLE:` line), not `FAILED`, and drop
    the `|| true` (contract 6). For the June data, marker sensitivity is expected to give 3.
+5. Never pass `--legacy-island-ids` from the driver: its tables come from the fixed `collect_islands.py` and MGE
+   classifier. The option exists for tables written before those fixes.
+6. June design: `nanopore_metadata_cds.txt` has no row for G0315_i2 (`no_islands` after regeneration). Add the row,
+   or run with `--allow-missing-metadata`; otherwise the extra analyses that join the design stop with exit 1 and
+   name it.
 
 ## 8. Limitations and residual risk
 
@@ -251,9 +266,13 @@ clades, so neither contrast is testable: exit 3, `NOT_APPLICABLE`. The baseline'
   descent. A tree-structured null is not implemented.
 - **Reference set definition.** The reference set depends on geNomad's calibration. The Rep/Par outcome depends on the
   MGE classifier's annotation columns, so MC-00 (Rad3 is not Rep) matters.
-- **Island uids.** 28 of the 76 June island ids contain `|` (e.g. `NoNick.56.HYP|DUF11`) and cannot form an
-  `island_uid` with `mi_common.keys`. Those islands get an empty `island_uid` and are identified by (accession,
-  island_id); a warning is printed (request to Foundation).
+- **Legacy island ids.** `safe_island_id` is a copy of the `collect_islands.py` rule. After the merge,
+  `test_ea02_safe_island_id_is_collect_islands_rule` compares the two on edge cases and on all 76 June ids (verified
+  against the returned Aggregation bundle); before the merge it is skipped. Moving the rule into `mi_common.keys` is
+  requested from Foundation.
+- **June legacy fixture.** The June tests convert the legacy genome table as the fixed `collect_islands.py` does (57
+  `ok`, 16 `no_islands`). Values that the legacy table lacks for the 13 former `MISSING_islesFinal` genomes (genome
+  length, replicon count) stay missing; the regenerated table will have them.
 - **Duplicated helpers.** The join, tree and class-column helpers are identical copies in the scripts, kept identical
   by `tests/extra/test_shared_helpers.py`, pending a move into `mi_common` (request to Foundation).
 - **Where the GTDB evidence ran.** The realistic evidence was generated locally on byte copies of the morty GTDB files
