@@ -103,7 +103,7 @@
     "tests/calling/evidence/S09_contig_split_island.tsv"
    ],
    "verification": "Stub tests check the -cross/-circle/-complete arguments per case. Morty: NRC-1 rotated inside its reference island (S08) and split inside it (S09): intact misses the island, auto (circleOrigin/cross) recovers it; NRC-1 and MG1655 reference islands are still called (S01, S02).",
-   "rationale": "Mode from assembly evidence (TIGER2 modes) rather than rotating chromosomes; contig count and N50 are exposed for the load models (Stats leaf).",
+   "rationale": "Mode from assembly evidence rather than rotating chromosomes, as the TIGER2 README prescribes (CircleOrigin for complete assemblies, Cross for fragmented ones); a single sequence without --assembly-info is not assumed complete and stays intact. S08/S09 reproduce panels B and C of the README mode figure. Contig count and N50 are exposed for the load models (Stats leaf).",
    "behaviour_change": true,
    "depends_on": [
     "aggregation: n_contigs, n50_bp, tiger_mode in the genome table (contract 2.2)"
@@ -116,13 +116,13 @@
    "files": [
     "run_pipeline.sh"
    ],
-   "summary": "-m is split into --ref-meta (per-taxon reference DBs) and --gtdb-meta (extra analyses); -m keeps working as --ref-meta with a deprecation warning, and --extra-analyses without --gtdb-meta is a usage error.",
+   "summary": "-m is split into --ref-meta (per-taxon reference DBs) and --gtdb-meta (extra analyses); -m keeps working as --ref-meta with a deprecation warning and no longer reaches the extra analyses; without --gtdb-meta the marker-sensitivity survey (the analysis that needs GTDB metadata) is SKIPPED with a reason naming --gtdb-meta.",
    "tests": [
     "tests/calling/test_calling_driver.py::test_m_is_a_deprecated_alias_of_ref_meta",
     "tests/calling/test_calling_driver.py::test_usage_errors_exit_2"
    ],
-   "verification": "Driver test: -m builds per-taxon DBs with a warning on stderr; --extra-analyses with -m but no --gtdb-meta exits 2.",
-   "rationale": "",
+   "verification": "Driver test: -m builds per-taxon DBs with a deprecation warning; with --extra-analyses and -m but no --gtdb-meta no extra analysis receives the -m table and marker_sensitivity is SKIPPED naming --gtdb-meta.",
+   "rationale": "The Extra leaf's interface notice made GTDB metadata optional for all but the marker-sensitivity survey, so the combination is a recorded skip rather than a usage error.",
    "behaviour_change": true,
    "depends_on": [],
    "residual_risk": ""
@@ -196,12 +196,12 @@
     "tests/calling/evidence/S12_reblast_threads.tsv"
    ],
    "verification": "Driver test: -j 3 gives --threads 1 (and --reblast-threads 2 gives 2). Morty S12: --reblast with -j 3 completes (reblast_rc 0, seconds recorded).",
-   "rationale": "Single-threaded blastn plus parallelism across genomes (finding's option); the per-call timeout belongs to island_reblast.py (Aggregation) and is requested.",
+   "rationale": "Single-threaded blastn plus parallelism across genomes (finding's option); the per-call timeout belongs to island_reblast.py (Aggregation leaf: --blast-timeout, default 3600 s, present in the returned leaf).",
    "behaviour_change": true,
    "depends_on": [
-    "aggregation: island_reblast.py blastn timeout and --jobs"
+    "aggregation: island_reblast.py --threads, --jobs and its blastn timeout"
    ],
-   "residual_risk": "No timeout around blastn until the Aggregation request is done."
+   "residual_risk": "The BLAST+ 2.16 multi-thread hang is avoided (one thread per call), not fixed."
   },
   {
    "id": "CC-00",
@@ -239,7 +239,7 @@
     "tests/calling/test_calling_driver.py::test_stats_interfaces_and_not_applicable_clustering",
     "tests/calling/test_calling_driver.py::test_defense_interfaces_are_wired"
    ],
-   "verification": "Driver tests with stub scripts: a failing cluster step is FAILED, its consumers SKIPPED with 'input missing', the run exits 1; exit 3 becomes NOT_APPLICABLE with the script's reason.",
+   "verification": "Driver tests with stub scripts: a failing cluster step is FAILED, its consumers SKIPPED with 'input missing', the run exits 1; exit 3 becomes NOT_APPLICABLE with the script's reason. tools/check_interfaces.py prints INTERFACES_OK on a merge of this branch with the five other returned leaf branches.",
    "rationale": "",
    "behaviour_change": true,
    "depends_on": [],
@@ -612,15 +612,15 @@
    "files": [
     "run_pipeline.sh"
    ],
-   "summary": "The extra analyses get the --compare design as --design (plus --gtdb-meta as --meta, the genome table and the domain); exit 3 from a script is recorded as NOT_APPLICABLE with its reason.",
+   "summary": "All four extra analyses get the genome table, --domain, the --compare design as --design, --group-cols and --allow-missing-metadata; --gtdb-meta goes as --meta only to the marker-sensitivity survey and genome ecology; exit 3 from a script is recorded as NOT_APPLICABLE with its reason.",
    "tests": [
     "tests/calling/test_calling_driver.py::test_extra_analyses_get_design_metadata_and_status"
    ],
-   "verification": "Driver test: island_marker_sensitivity/genome_ecology/mge_cooccurrence receive --design <compare file> and --meta <gtdb file>.",
+   "verification": "Driver test: the four scripts receive --genome-table, --domain, --design <compare file> and --group-cols; only island_marker_sensitivity.py and island_genome_ecology.py receive --meta <gtdb file>. tools/check_interfaces.py prints INTERFACES_OK against the merged Extra scripts.",
    "rationale": "Stratification and applicability gating inside the scripts are the Extra leaf's (contract section 7 --design, exit 3).",
    "behaviour_change": true,
    "depends_on": [
-    "extra: scripts use --design and exit 3 when not applicable"
+    "extra: scripts accept --genome-table, --domain, --design, --group-cols, --allow-missing-metadata and exit 3 when not applicable (present in the returned leaf)"
    ],
    "residual_risk": ""
   },
@@ -648,55 +648,9 @@
     "bin/collect_islands.py"
    ],
    "findings": [
-    "L01",
-    "L05",
-    "L06"
-   ],
-   "request": "Read per_genome/<gid>/status.tsv (contract 2.1) for status ok/no_islands/failed/not_run with n_islands 0 for no_islands; take the universe from --genome-list; add n_contigs, n50_bp (logs/genome_check.tsv from run_pipeline.sh or genome.fa) and tiger_mode (status.tsv) to the genome table; accept --assembly-info and map replicon_type exactly as run_one_genome.sh (chromosome/chr->Chr, plasmid/plm->Plm, virus/phage/vir->Vir, else Scf), genome.stats remaining the primary source."
-  },
-  {
-   "to": "aggregation",
-   "files": [
-    "bin/collect_islands.py"
-   ],
-   "findings": [
     "CC-24"
    ],
    "request": "Add db_level, db_taxon and n_ref_genomes from per_genome/<gid>/reference_db.tsv to island_calls.tsv (and the genome table) so calls from genus-level or sparse references can be flagged."
-  },
-  {
-   "to": "aggregation",
-   "files": [
-    "bin/island_reblast.py"
-   ],
-   "findings": [
-    "L13"
-   ],
-   "request": "Add a timeout around each blastn call so a stalled call fails loudly; run_pipeline.sh passes --threads $REBLAST_THREADS (default 1) and --jobs $JOBS."
-  },
-  {
-   "to": "extra",
-   "files": [
-    "bin/island_marker_sensitivity.py",
-    "bin/island_genome_ecology.py",
-    "bin/island_mge_cooccurrence.py",
-    "bin/island_phylo_signal.py"
-   ],
-   "findings": [
-    "EA-24"
-   ],
-   "request": "Accept --design FILE (the --compare species/location table) and exit 3 with a 'NOT_APPLICABLE: reason' line when an analysis is not applicable; run_pipeline.sh records it."
-  },
-  {
-   "to": "mge,defense",
-   "files": [
-    "bin/run_mge_screen.sh",
-    "bin/annotate_cargo.sh"
-   ],
-   "findings": [
-    "CC-01"
-   ],
-   "request": "Exit non-zero (or 3 with NOT_APPLICABLE) when a required tool or database is missing instead of exiting 0 without outputs; run_pipeline.sh records the step status."
   },
   {
    "to": "lead",
@@ -704,7 +658,7 @@
     "TIGER/bin/ice.pl"
    ],
    "findings": [],
-   "request": "New issue outside the audit: ice.pl runs hmmsearch with the protein profiles db/ICE.hmm against the nucleotide genome.fa (exit 0, no hits), so ICE markers are never found (0 ICE calls in the June and October runs). Needs a decision and a patch 12 (search protein.faa) with its own validation."
+   "request": "New issue outside the audit: ice.pl runs hmmsearch with the protein profiles db/ICE.hmm against the nucleotide genome.fa (exit 0, no hits), so ICE markers are never found (0 ICE calls in the June and October runs). Needs a decision and a further patch (13: search the predicted proteins) with its own validation."
   },
   {
    "to": "lead",
@@ -717,7 +671,7 @@
     "L13",
     "L06"
    ],
-   "request": "After merging all leaves, re-run the morty scenarios that go through run_pipeline.sh (S01, S02, S03, S05, S07, S11, S12) without MI_ALLOW_SCRIPT_SKEW=1; the pre-merge evidence needed it because collect_islands.py does not yet accept --genome-list/--assembly-info."
+   "request": "After merging all leaves, re-run the morty scenarios without MI_ALLOW_SCRIPT_SKEW=1 (python3 tests/calling/morty/scenarios.py all --work DIR --repo MERGED --no-skew, then copy tests/calling/evidence/ and re-run tools/check_calling_evidence.py); the pre-merge evidence needed the skew allowance because the downstream scripts on this branch are the pre-contract versions. The supplementary merged check (scenarios.py merged) covered A1/B1 restarts only."
   },
   {
    "to": "lead",

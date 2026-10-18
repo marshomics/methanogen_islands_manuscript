@@ -12,7 +12,13 @@ Inputs (override with the environment variables of the same name):
   MI_ENV       the tiger_islander conda environment
   MI_OCT_JOB   the October 2026 test job (genomes_arch/, genomes_bact/: H. salinarum and E. coli assemblies)
   MI_JUNE_IN   the June assemblies (fna_combined/), MI_JUNE_OUT the June run (per_genome/, refdb/)
-Downstream scripts that predate contract rev 1 are run with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence only).
+Downstream scripts that predate contract rev 1 are run with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence only);
+after the merge, 'all --no-skew' runs every scenario with the merged scripts and no skew allowance.
+
+    python3 tests/calling/morty/scenarios.py merged --work DIR2 --repo MERGED_REPO --from DIR
+
+'merged' (supplementary) restarts copies of DIR's A1 and B1 output directories with MERGED_REPO's run_pipeline.sh
+(no skew): the genomes must be reused and collect/reblast must run with the merged scripts (DIR2/merged_check.tsv).
 """
 import argparse
 import glob
@@ -187,6 +193,22 @@ def prepare(work, repo):
 
 
 # ----------------------------------------------------------------------------- runs (inside SGE jobs)
+SKEW = True  # pre-merge: downstream scripts predate contract rev 1 (MI_ALLOW_SCRIPT_SKEW=1); 'all --no-skew' after merge
+
+
+def set_mode(work, no_skew=None):
+    """Record (all/prepare) or read (run/evaluate/schedule) the skew mode in WORK/mode.json."""
+    global SKEW
+    p = os.path.join(work, "mode.json")
+    if no_skew is not None:
+        os.makedirs(work, exist_ok=True)
+        with open(p, "w") as fh:
+            json.dump({"skew": not no_skew}, fh)
+    if os.path.exists(p):
+        with open(p) as fh:
+            SKEW = bool(json.load(fh).get("skew", True))
+
+
 def base_env(work, skew=False, extra=None):
     e = dict(os.environ)
     e["PATH"] = os.path.join(ENV, "bin") + os.pathsep + e.get("PATH", "/usr/bin:/bin")
@@ -195,7 +217,7 @@ def base_env(work, skew=False, extra=None):
     for k in ("OUTBASE", "TIGER_DB", "GENOME_TO_DB", "ASSEMBLY_INFO", "TIGER_MODE", "LEAVE_ONE_OUT", "PERL5LIB",
               "MI_ALLOW_SCRIPT_SKEW", "MI_PIPELINE_COMMIT"):
         e.pop(k, None)
-    if skew:
+    if skew and SKEW:
         e["MI_ALLOW_SCRIPT_SKEW"] = "1"
     e.update(extra or {})
     return e
@@ -466,7 +488,8 @@ def evaluate(work, repo):
     sha = commit(R)
     evdir = os.path.join(R, "tests", "calling", "evidence")
     os.makedirs(evdir, exist_ok=True)
-    skew = "downstream scripts that predate contract rev 1 ran with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence)"
+    skew = ("downstream scripts that predate contract rev 1 ran with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence)" if SKEW
+            else "run_pipeline.sh ran without MI_ALLOW_SCRIPT_SKEW (merged scripts, --no-skew)")
     snap = os.path.join(W, "A3_snapshot")
     # S01 -------------------------------------------------------------------
     try:
@@ -774,17 +797,99 @@ def cc35(work, repo):
     return 0 if tot["rc_fail"] == 0 else 1
 
 
+# ----------------------------------------------------------------------------- merged tree (supplementary)
+MERGED_RUNS = (("A1", "arch", "arch_info.tsv", "A", ["--reblast"]), ("B1", "bact", "bact_info.tsv", "B", []))
+
+
+def same(a, b):
+    try:
+        return float(a) == float(b)
+    except (TypeError, ValueError):
+        return str(a) == str(b)
+
+
+def merged(work, repo, src):
+    """Supplementary check of run_pipeline.sh against the merged scripts of all leaves: copies of the leaf run's A1
+    and B1 output directories (SRC = WORK of 'all') are restarted with REPO's run_pipeline.sh without
+    MI_ALLOW_SCRIPT_SKEW. Every genome must be reused ('[skip]': identical params.tsv), no step may fail, and the
+    genome table and island_calls.tsv must agree with per_genome/<gid>/status.tsv. Writes WORK/merged_check.tsv."""
+    os.makedirs(os.path.join(work, "runs"), exist_ok=True)
+    sha, out, all_ok = commit(repo), [], True
+    for name, ind, info, tax, extra in MERGED_RUNS:
+        dst = os.path.join(work, name)
+        keys, ok = {}, False
+        try:
+            shutil.rmtree(dst, ignore_errors=True)
+            shutil.copytree(os.path.join(src, name), dst, symlinks=True)
+            cmd = ["nice", "bash", os.path.join(repo, "run_pipeline.sh"), "-i", os.path.join(src, ind), "-o", dst,
+                   "-j", "1", "-c", "1", "-t", tax, "--assembly-info", os.path.join(src, info), "--no-plots"] + extra
+            rc = logged(work, "merged_" + name, cmd, base_env(work))
+            pg = os.path.join(dst, "per_genome")
+            st = {g: kv_file(os.path.join(pg, g, "status.tsv")) for g in sorted(os.listdir(pg))
+                  if os.path.isfile(os.path.join(pg, g, "status.tsv"))}
+            calling = open(os.path.join(dst, "logs", "steps", "calling.log")).read()
+            reused = [g for g in st if "[skip] %s:" % g in calling]
+            steps = tsv(os.path.join(dst, "logs", "steps.tsv"))
+            bad = [r.get("step", "?") for r in steps if r.get("status") not in ("OK", "SKIPPED", "NOT_APPLICABLE")]
+            gtab = tsv(os.path.join(dst, "results", "island_summary_per_genome.tsv"))
+            gt = {r.get("genome") or r.get("accession", ""): r for r in gtab}
+            per = {}
+            for r in tsv(os.path.join(dst, "results", "island_calls.tsv")):
+                g = r.get("genome") or r.get("island_uid", "").split("__")[0]
+                per[g] = per.get(g, 0) + 1
+            mism = []
+            for g, s in st.items():
+                row = gt.get(g)
+                if row is None:
+                    mism.append("%s missing from the genome table" % g)
+                    continue
+                for k, sk in (("status", "outcome"), ("n_islands", "n_islands"), ("tiger_mode", "tiger_mode")):
+                    if not same(row.get(k, ""), s.get(sk, "")):
+                        mism.append("%s %s=%s (status.tsv %s)" % (g, k, row.get(k, ""), s.get(sk, "")))
+                if not same(per.get(g, 0), s.get("n_islands") or 0):
+                    mism.append("%s island_calls rows %d (status.tsv n_islands %s)" % (g, per.get(g, 0),
+                                                                                      s.get("n_islands")))
+            cols = [c for c in ("n_contigs", "n50_bp", "tiger_mode") if gtab and c in gtab[0]]
+            keys = {"rc": rc, "genomes": len(st), "reused": len(reused), "failed_steps": ",".join(bad) or "none",
+                    "steps": ",".join("%s:%s" % (r.get("step", "?"), r.get("status", "?")) for r in steps),
+                    "island_calls": sum(per.values()), "genome_table_rows": len(gt),
+                    "genome_table_new_columns": ",".join(cols), "mismatches": "; ".join(mism) or "none"}
+            ok = rc == 0 and len(st) > 0 and len(reused) == len(st) and not bad and not mism and len(gt) == len(st) \
+                and len(cols) == 3
+        except Exception as e:  # noqa: BLE001 - report, do not hide the other run
+            keys["error"] = repr(e)[:300]
+        all_ok = all_ok and ok
+        out.append((name, ok, keys))
+    with open(os.path.join(work, "merged_check.tsv"), "w") as fh:
+        fh.write("run\tkey\tvalue\n")
+        fh.write("all\tmerged_commit\t%s\nall\tleaf_runs\t%s\nall\tresult\t%s\n" % (sha, src, "PASS" if all_ok else "FAIL"))
+        for name, ok, keys in out:
+            fh.write("%s\tresult\t%s\n" % (name, "PASS" if ok else "FAIL"))
+            for k, v in keys.items():
+                fh.write("%s\t%s\t%s\n" % (name, k, str(v).replace("\t", " ").replace("\n", " ")))
+    print("merged check", "PASS" if all_ok else "FAIL", json.dumps([(n, o, k) for n, o, k in out])[:2000])
+    return 0 if all_ok else 1
+
+
 # ----------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["all", "prepare", "run", "evaluate", "cc35", "schedule"])
+    ap.add_argument("cmd", choices=["all", "prepare", "run", "evaluate", "cc35", "schedule", "merged"])
     ap.add_argument("name", nargs="?")
     ap.add_argument("--work", required=True)
     ap.add_argument("--repo", default=REPO_DEFAULT)
     ap.add_argument("--slots", type=int, default=4)
     ap.add_argument("--only", default="", help="comma-separated runs for 'schedule'")
+    ap.add_argument("--no-skew", action="store_true",
+                    help="all/prepare: run_pipeline.sh without MI_ALLOW_SCRIPT_SKEW (scripts of the merged leaves)")
+    ap.add_argument("--from", dest="src", default="", help="merged: WORK of an earlier 'all' run of the leaf commit")
     a = ap.parse_args()
     W, R = os.path.abspath(a.work), os.path.abspath(a.repo)
+    set_mode(W, a.no_skew if a.cmd in ("all", "prepare") else None)
+    if a.cmd == "merged":
+        if not a.src:
+            ap.error("merged needs --from WORK_OF_THE_LEAF_RUN")
+        sys.exit(merged(W, R, os.path.abspath(a.src)))
     if a.cmd == "prepare":
         prepare(W, R)
     elif a.cmd == "run":

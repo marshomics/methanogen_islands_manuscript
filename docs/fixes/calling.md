@@ -25,7 +25,13 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
   `--assembly-info`, `cross` for multi-contig drafts, `intact` otherwise. Both callers get the same circularity
   (`-circle`): the per-contig file when it is known, `L` for a multi-contig assembly without evidence (upstream
   Islander declared every draft contig circular, so island_finder.pl could join the two ends of any contig), `C`
-  for a single sequence. `status.tsv` records the mode used; `run_one_genome.sh --check` and
+  for a single sequence. This follows the TIGER2 README: CircleOrigin is for complete assemblies (GIs that wrap
+  around the origin of a circular replicon), Cross for fragmented ones (GIs with termini on separate contigs).
+  A single sequence without `--assembly-info` is therefore not assumed complete and stays in `intact` mode
+  (`circular=Y` in `--assembly-info` enables circleOrigin), while Islander keeps its upstream circular default
+  for it. On morty, S08 (origin inside the reference island) and S09 (contig break inside it) require intact
+  mode to miss the island and auto mode to choose circleOrigin and cross respectively and recover it, as in
+  the README's mode figure. `status.tsv` records the mode used; `run_one_genome.sh --check` and
   `logs/genome_check.tsv` give contigs, N50, mode and reason per genome (covariates for the load models).
 * **Replicon types (L05, CC-34).** `--assembly-info` (`accession, contig, circular[, replicon_type]`;
   chromosome/plasmid/virus/contig) is written per genome as `genome.replicons`, read by the patched `dnaStats.pl`;
@@ -51,9 +57,9 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
   newline, gzip), `refdb/refdb_genomes.tsv` (accession, source_file, sha256, n_contigs) written last; the DB is
   reused only when that manifest is identical and the DB opens, rebuilt otherwise.
 * **Options (L09, EA-24, L13).** `--ref-meta` (per-taxon DBs) and `--gtdb-meta` (extra analyses) replace the
-  double-duty `-m`, which still works as `--ref-meta` with a deprecation warning. The extra analyses get
-  `--design <--compare file>` plus the genome table and domain. `--reblast-threads N` (default 1) is separate
-  from `-j`. Also `--assembly-info`, `--tiger-mode`, `--resolve-logic`, `--group-cols`,
+  double-duty `-m`, which still works as `--ref-meta` with a deprecation warning. `--extra-analyses` does not
+  require `--gtdb-meta`: the marker-sensitivity survey, which needs it, is SKIPPED with a reason naming
+  `--gtdb-meta`, and genome ecology uses it when given. `--reblast-threads N` (default 1) is separate from `-j`. Also `--assembly-info`, `--tiger-mode`, `--resolve-logic`, `--group-cols`,
   `--allow-missing-metadata`, `--rda-env-cols`. Impossible combinations are usage errors.
 * **Preflight (L12, CC-03).** Every tool the requested steps need, every compulsory dependency prokka declares
   (`prokka --depends`), the binaries TIGER calls by path (`TIGER/bin/hmmsearch`, ARAGORN), the Perl modules
@@ -77,9 +83,15 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
   --domain [--defense-islands-dir] [--defensefinder-models DIR] [--amrfinder-db DIR]` (new driver options
   `--defensefinder-models`, `--amrfinder-db`; DefenseFinder refuses to start where `~/.macsyfinder` holds two Cas
   model packages); `adaptive_cargo.py --island-calls [--curated-cargo] [--defense-islands-dir] [--families]`;
+  extra analyses: `island_marker_sensitivity.py --class-tsv --meta`, `island_genome_ecology.py --counts [--meta]`,
+  `island_mge_cooccurrence.py --counts`, `island_phylo_signal.py --tree --counts` (with `--phylo` only), each with
+  the genome table, `--domain`, `[--design <--compare file>]`, `--group-cols` and never `--legacy-island-ids`;
   `--allow-missing-metadata` wherever metadata is joined. Exit 3 from any script is NOT_APPLICABLE, any other
   non-zero exit FAILED; a NOT_APPLICABLE MGE screen or clustering makes the steps that need its output
-  NOT_APPLICABLE, a failed one makes them SKIPPED (input missing).
+  NOT_APPLICABLE, a failed one makes them SKIPPED (input missing). `tools/check_interfaces.py` prints
+  INTERFACES_OK on a merge of this branch with the five other leaf branches as returned on 18 October
+  (aggregation 7bf9035, mge 7e0882c, stats 53684f3, defense 3285c5e, extra 4e09771). Option arrays are expanded
+  at each call rather than nested, because the checker resolves one level of `"${ARRAY[@]}"`.
 * **EA-25.** The note names the actual missing input (`besthits_with_confidence.tsv`).
 * `MI_ALLOW_SCRIPT_SKEW=1` (pre-merge testing only) drops contract options a script does not yet accept and says
   so in the step reason; without it such a script stops the preflight.
@@ -143,14 +155,22 @@ of calls, calls passing the typing rules and boundary agreement are in
 `python3 tests/calling/morty/scenarios.py all --work DIR` runs scenarios S01-S14 (H. salinarum NRC-1, R1, 91-R6;
 E. coli MG1655, CFT073, Sakai, 536; June genome G0010_i1) under SGE with at most 4 slots and writes
 `tests/calling/evidence/S*.tsv`, checked by `tools/check_calling_evidence.py`. `tests/calling/morty/run_tests.sh`
-runs the test suite on morty, including the tests marked `morty`.
+runs the test suite on morty, including the tests marked `morty`. After the merge, `scenarios.py all --no-skew`
+runs every scenario with the merged scripts and without `MI_ALLOW_SCRIPT_SKEW`. Before it,
+`scenarios.py merged --work DIR2 --repo MERGED_REPO --from DIR` restarts copies of the A1 and B1 output
+directories with a merged tree's `run_pipeline.sh` (no skew): every genome must be reused from its done marker
+and `collect_islands.py`/`island_reblast.py` of the merged leaves must run without a failed step, with the genome
+table and `island_calls.tsv` agreeing with each `status.tsv` (`DIR2/merged_check.tsv`, not part of the evidence).
 
 ## Deviations and limits
 
 * L12 asked for `perl -MBio::Perl -e1`; `Bio/Perl.pm` is absent from the validated environment although prokka
   works, so the preflight checks the BioPerl modules the installed prokka actually loads.
-* The pre-merge evidence runs use `MI_ALLOW_SCRIPT_SKEW=1`, because `collect_islands.py` (Aggregation leaf) does not
-  yet accept `--genome-list`/`--assembly-info`; they must be re-run without it after the merge.
+* The pre-merge evidence runs use `MI_ALLOW_SCRIPT_SKEW=1`, because the downstream scripts on this branch are the
+  pre-contract versions (e.g. `collect_islands.py` without `--genome-list`/`--assembly-info`). The supplementary
+  `merged` check runs without it; the full set should be re-run with `all --no-skew` after the merge.
+* Following the Extra leaf's interface notice, `--extra-analyses` no longer requires `--gtdb-meta` (L09's
+  original fix made that combination a usage error); only the marker-sensitivity survey needs it.
 * With `--tiger-mode auto` complete and draft genomes are no longer run in intact mode only, so a re-run of the 73
   June genomes will change island sets (by design: islands across contig breaks and the origin become visible).
 * TIGER's `ice.pl` searches the protein HMMs in `db/ICE.hmm` against the nucleotide genome, so ICE markers are
