@@ -1,0 +1,43 @@
+# Conda environment for the TIGER2/Islander island pipeline.
+# Create with:  mamba env create -f environment.yml   (or conda)
+# setup.sh does this for you and then clones + patches TIGER.
+name: tiger_islander
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # --- core island callers' dependencies ---
+  - prokka=1.14.6          # gene annotation (TIGER's tater.pl); 1.14.x is robust (uses barrnap for rRNA)
+  - trnascan-se=2.0.12     # tRNA/tmRNA detection (Islander anchors); pulls Infernal
+  - infernal>=1.1.4        # cmscan/cmsearch (tmRNA + gpI covariance models)
+  - pftools>=3             # profile tools used by TIGER
+  - bedtools>=2.30         # interval ops in tfind.pl (REQUIRED; undocumented upstream)
+  - blast>=2.13            # blastn, makeblastdb, blastdbcmd, blastdb_aliastool
+  - hmmer>=3.3             # hmmsearch (Pfam / integrase / Tnp HMMs)
+  - perl-bioperl           # prokka
+  - perl-ipc-run3          # TIGER perl scripts
+  # --- aggregation + plotting ---
+  - python>=3.9
+  - pandas>=1.3
+  - numpy>=1.21
+  - matplotlib>=3.5
+  - scipy>=1.7            # statistics (Kruskal-Wallis, Fisher, Mann-Whitney, etc.)
+  - statsmodels>=0.13     # negative-binomial GLM for island-count models (optional path)
+  - scikit-learn>=1.0     # NMDS ordination (PCoA/PERMANOVA/Mantel are hand-rolled in numpy)
+  - networkx>=2.6         # island-family similarity network + backbone-sharing network (rep_backbone_phylo.py)
+  - dendropy>=4.5         # phylogenetic signal (Blomberg K / Pagel lambda) + Rep-tree assortativity
+  - pyhmmer>=0.10         # in-process hmmsearch of replication-arCOG HMMs (island_replication_arcogs.py)
+  # --- comparative-genomics tools (optional steps; pipeline skips gracefully if absent) ---
+  - skani>=0.2            # all-vs-all ANI -> island families (cluster_islands.py)
+  - mash>=2.3             # genome distances for partial Mantel / dendrogram (genome_distance.py)
+  # --- setup utilities ---
+  - git
+  - wget
+  - gzip
+# Notes:
+#  * ARAGORN and hmmsearch are also bundled inside TIGER/bin and called by absolute
+#    path, so the env versions are belt-and-braces.
+#  * rnammer is NOT required: setup.sh removes prokka's --rnammer flag so rRNA is
+#    annotated by the bundled barrnap (rnammer is not conda-redistributable).
+#  * If the prokka=1.14.6 solve is slow, mamba is much faster than conda.

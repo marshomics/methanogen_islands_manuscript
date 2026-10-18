@@ -1,0 +1,13 @@
+# run outputs
+/output/
+/output_*/
+# python caches
+__pycache__/
+*.pyc
+# large reference data: identical copies of the original, verified by checksum manifest, not tracked
+/TIGER/db/
+/hmms/hmm/
+# upstream TIGER clone metadata, kept for patch provenance
+/TIGER/.git_upstream/
+# unlazy coordination state
+/.unlazy/

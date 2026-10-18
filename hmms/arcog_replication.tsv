@@ -1,0 +1,66 @@
+subsystem	tier	arCOG	category	gene	annotation	COG
+ATP-dependent DNA ligase I (CDC9)	core	arCOG01347	L	CDC9	ATP-dependent DNA ligase	COG01793
+Clamp loader large (RFCL)	core	arCOG00470	L	RFCL	Clamp loader ATPase, large subunit	COG00470
+Clamp loader small (RFCS)	core	arCOG00469	L	RFCS	Clamp loader ATPase, small subunit	COG00470
+Flap endonuclease (FEN1)	core	arCOG04050	L	FEN1	5'-3' exonuclease	COG00258
+Fork progression (Cdc45/GAN)	core	arCOG00428	L	Cdc45	Protein similar to exonuclease RecJ central domain predicted to be involved in DNA replication intiation	COG00608
+Helicase loading (GINS15)	core	arCOG00551	L	-	DNA replication initiation complex subunit, GINS15 family	COG01711
+Helicase loading (GINS23)	core	arCOG00552	L	-	DNA replication initiation complex subunit, GINS23 family	COG01711
+Initiation (Cdt1/WhiP)	core	arCOG04268	L	Cdt1	Replication initiator protein WhiP, Cdt1-like protein, contains HTH domain	
+Initiation (Orc1/Cdc6)	core	arCOG00467	L	CDC6	Cdc6-related protein, AAA superfamily ATPase	COG01474
+Initiation (Orc1/Cdc6)	core	arCOG00468	L	-	Orc1/cdc6 family replication initiation protein	COG01474
+Initiation (Orc1/Cdc6)	core	arCOG00471	L	CDC6	Orc1/Cdc6-related protein, AAA superfamily ATPase	COG01474
+Initiation (Orc1/Cdc6)	core	arCOG00472	L	-	Orc1/cdc6 family replication initiation protein fused to HTH domain	COG01474
+Polymerase B elongation (PolB)	core	arCOG04926	L	PolB	DNA polymerase elongation subunit (family B)	COG00417
+Polymerase B1 (PolB1)	core	arCOG15272	L	PolB1	DNA polymerase PolB1	COG00417
+Polymerase D large (PolD)	core	arCOG04447	L	-	Archaeal DNA polymerase II, large subunit	COG01933
+Polymerase D small (PolD/HYS2)	core	arCOG04455	L	HYS2	Archaeal DNA polymerase II, small subunit/DNA polymerase delta, subunit B	COG01311
+Primase large (PriL/PRI2)	core	arCOG03013	L	PRI2	Eukaryotic-type DNA primase, large subunit	COG02219
+Primase small/catalytic (PriS)	core	arCOG04110	L	PRI1	Eukaryotic-type DNA primase, catalytic (small) subunit	COG01467
+RPA complex subunit	core	arCOG02257	L	-	RPA family protein, a subunit of RPA complex in P.furiosus	COG03390
+RPA complex subunit	core	arCOG02258	L	-	RPA family protein, a subunit of RPA complex in P.furiosus	COG03390
+Replicative helicase (MCM)	core	arCOG00439	L	MCM2	ATPase involved in replication control, Cdc46/Mcm family	COG01241
+Ribonuclease HII (RnhB)	core	arCOG04121	L	RnhB	Ribonuclease HII	COG00164
+Sliding clamp (PCNA)	core	arCOG00488	L	DnaN	DNA polymerase sliding clamp subunit (PCNA homolog)	COG00592
+ssDNA-binding RPA large (RPA1)	core	arCOG01510	L	RPA1	Single-stranded DNA-binding replication protein A (RPA), large (70 kD) subunit or related ssDNA-binding protein	COG01599
+ATP-dependent DNA ligase (CDC9)	associated	arCOG05256	L	CDC9	ATP-dependent DNA ligase, 3'-phosphoesterase domain	COG01793
+DNA gyrase A (GyrA)	associated	arCOG04367	L	GyrA	Type IIA topoisomerase (DNA gyrase/topo II, topoisomerase IV), A subunit	COG00188
+DNA gyrase B (GyrB)	associated	arCOG04371	L	GyrB	Type IIA topoisomerase (DNA gyrase/topo II, topoisomerase IV), B subunit	COG00187
+Flap-endonuclease-like 5' nuclease	associated	arCOG06234	L	H3TH	Predicted 5' DNA nuclease, flap endonuclease-1-like, helix-3-turn-helix (H3TH) domain	COG03743
+Fork processing (HAN nuclease)	associated	arCOG00429	L	HAN	Archaea-specific RecJ-like exonuclease, involved in stalled replication fork repair	COG01107
+Fork processing (RecJ/Cdc45)	associated	arCOG00427	L	RecJ/Cdc45	Single-stranded DNA-specific exonuclease RecJ	COG00608
+Fork progression (Cdc45)	associated	arCOG00433	L	Cdc45	Diverged inactivated RecJ homolog predicted to be involved in DNA replication intiation	COG00608
+Fork progression (Cdc45)	associated	arCOG05692	L	Cdc45	Diverged inactivated RecJ homolog predicted to be involved in DNA replication intiation	COG00608
+NAD-dependent DNA ligase (Lig)	associated	arCOG04754	L	Lig	NAD-dependent DNA ligase	COG00272
+PCNA inhibitor (TIP)	associated	arCOG05824	L	TIP	Protein TIP, PCNA inhibitor	
+PolB-associated, uncharacterized	associated	arCOG07300	L	-	Uncharacterized protein associated with inactivated PolB-like polymerase	
+PolB-family polymerase	associated	arCOG15270	L	-	PolB family polymerase	COG00417
+PolB1-binding protein (PBP1)	associated	arCOG05934	L	PBP1	PolB1-binding proteins PBP1, C2H2-type zinc finger	
+PolB1-binding protein (PBP2)	associated	arCOG08842	L	PBP2	PolB1-binding proteins PBP2, HTH domain containing protein	
+Polymerase B2, inactivated	associated	arCOG00329	L	PolB2	DNA polymerase PolB2, inactivated	COG00417
+Polymerase B3 (PolB3)	associated	arCOG00328	L	PolB3	DNA polymerase PolB3	COG00417
+Primase bacterial-type (DnaG)	associated	arCOG04281	L	DnaG	DNA primase (bacterial type)	COG00358
+Primase large homolog (PriX)	associated	arCOG05924	L	PriX	Eukaryotic-type DNA primase, large subunit homolog	
+Primase large-subunit-like	associated	arCOG07894	L	-	Distinct protein family containing C-terminal domain similar to primase large subunit	
+Primase small homolog	associated	arCOG04032	L	-	Eukaryotic-type DNA primase, catalytic (small) subunit homolog, fused to HTH domain and deviated primase large subunit	
+Primase small homolog	associated	arCOG10485	L	LigD	Eukaryotic-type DNA primase,small subunit homolog	COG03285
+Primase small homolog	associated	arCOG12542	L	-	Primase small subunit homolog	
+Proofreading 3'-5' exonuclease (DnaQ)	associated	arCOG05109	L	DnaQ	DNA polymerase III, epsilon subunit or related 3'-5' exonuclease	COG00847
+Replicative SF2 helicase (Hjm/Hel308)	associated	arCOG00553	L	Hjm/BRR2	Replicative superfamily II helicase	COG01204
+Replicative helicase (MCM, inactivated)	associated	arCOG03155	L	MCM2	Cdc46/Mcm family protein, inactivated	COG01241
+Reverse gyrase (TopG2)	associated	arCOG01526	L	TopG2	Reverse gyrase	COG01110
+Ribonuclease H	associated	arCOG05155	L	-	RNase H	COG00328
+Ribonuclease HI (RnhA)	associated	arCOG02941	L	RnhA	Ribonuclease HI	COG00328
+Ribonuclease HI (RnhA)	associated	arCOG02942	L	RnhA	Ribonuclease HI	COG00328
+Topoisomerase I ssDNA-binding (YrdD)	associated	arCOG05045	L	YrdD	ssDNA-binding Zn-finger and Zn-ribbon domains of topoisomerase 1	COG00551
+Topoisomerase I ssDNA-binding (YrdD)	associated	arCOG10412	L	YrdD	ssDNA-binding Zn-finger and Zn-ribbon domains of topoisomerase 1	COG00551
+Topoisomerase IA (TopA)	associated	arCOG01527	L	TopA	Topoisomerase IA	COG00550
+Topoisomerase IB	associated	arCOG08649	L	-	Topoisomerase IB	COG03569
+Topoisomerase VI-A	associated	arCOG04143	L	-	DNA topoisomerase VI, subunit A	COG01697
+Topoisomerase VI-B	associated	arCOG01165	L	-	DNA topoisomerase VI, subunit B	COG01389
+Casposon protein-primed PolB	plasmid/viral	arCOG15271	X	-	Casposon associated protein-primed PolB family polymerase	COG00417
+Phage/plasmid DNA primase (PrimPol)	plasmid/viral	arCOG06914	X	-	Phage or plasmid associated DNA primase, primpol domain	COG03378
+Plasmid RepA-like helicase+primase	plasmid/viral	arCOG07629	X	-	RepA-like protein, contains, DEAD-box helicase and primase domains	COG01061
+Plasmid/viral primase-polymerase (PrimPol)	plasmid/viral	arCOG06276	X	-	Primase-polymerase (primpol) domain containing protein	COG04983
+Plasmid/viral primase-polymerase (PrimPol)	plasmid/viral	arCOG06915	X	-	Primase-polymerase (primpol) domain containing protein	
+Viral primase + DnaA-like ATPase	plasmid/viral	arCOG07809	X	-	Viral primase fused to AAA DnaA like ATPAse and Zn finger domain	COG04983

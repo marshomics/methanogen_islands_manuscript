@@ -1,0 +1,25 @@
+# OPTIONAL environment for curated cargo annotation of island sequences.
+# These tools are heavy and download their own databases, so they are kept out of
+# the core env. Install only if you want curated defense-system / resistance / IS
+# annotation (annotate_cargo.sh auto-detects whichever of these are on PATH).
+#
+#   mamba env create -f environment-annotation.yml
+#   conda activate tiger_islander_annot
+#   # then run the relevant DB setup, e.g.:  defense-finder update ; amrfinder -u
+#
+name: tiger_islander_annot
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python>=3.9
+  - defense-finder        # MacSyFinder-based defense-system detection (PADLOC alt.)
+  - ncbi-amrfinderplus     # acquired resistance / virulence genes
+  - isescan                # insertion sequence (IS) elements
+  - hmmer
+  - blast
+# Notes:
+#  * After install: `defense-finder update` and `amrfinder -u` fetch their databases.
+#  * annotate_cargo.sh maps each tool's hits back onto islands via island_genes.tsv
+#    coordinates; missing tools are skipped with a logged note.

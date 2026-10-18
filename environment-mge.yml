@@ -1,0 +1,29 @@
+# Optional environment for island MGE classification (classify_islands.py via
+# run_mge_screen.sh). These tools are heavy and need separate database downloads, so
+# they are kept out of the core 'tiger_islander' env. Install when you want islands
+# classified as plasmid / virus / ICE / phage-plasmid / other.
+#
+#   mamba env create -f environment-mge.yml
+#   conda activate tiger_islander_mge
+#   genomad download-database  <DBDIR>     &&  export GENOMAD_DB=<DBDIR>/genomad_db
+#   checkv  download_database   <CVDIR>    &&  export CHECKVDB=<CVDIR>/checkv-db-*
+#   virsorter setup -d <VSDIR> -j 4                       # one-time VirSorter2 DB setup
+#
+# geNomad is the primary classifier (required for a call); CheckV and VirSorter2 are
+# optional corroboration. Run the screen with:
+#   bash bin/run_mge_screen.sh -f results/island_sequences.fna -o results/mge -t 8
+# or via the pipeline flag --classify-mge.
+name: tiger_islander_mge
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python>=3.9
+  - genomad>=1.7
+  - checkv>=1.0.1
+  - virsorter=2
+  - minced            # CRISPR array / spacer detection (for --crispr)
+  - blast             # blastn for spacer-island matching
+  - pandas
+  - numpy
