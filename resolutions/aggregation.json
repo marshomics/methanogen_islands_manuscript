@@ -1,0 +1,521 @@
+{
+ "leaf": "aggregation",
+ "contract_revision": 1,
+ "records": [
+  {
+   "id": "CC-11",
+   "status": "fixed",
+   "files": [
+    "bin/collect_islands.py",
+    "bin/plot_islands.py"
+   ],
+   "summary": "islesFinal column 8 (100*supp / the largest supp among the genome's own calls) is exported as supp_pct_of_genome_max instead of 'pct_support'; raw supp is kept, and diag_03_confidence plots raw supp.",
+   "tests": [
+    "tests/aggregation/test_agg_collect.py::test_support_column_renamed",
+    "tests/aggregation/test_agg_plots.py::test_confidence_panel_plots_raw_support"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. On the four bundled June genomes the best island of every genome has supp_pct_of_genome_max = 100, which is why it is not a support measure. The baseline confidence panel histogrammed 100 for islands whose raw supp is 2, 9 and 4; the fix plots raw supp. On the full June output (morty) the column is renamed and all 76 supp values equal June's.",
+   "rationale": "The finding asks for a cross-genome support measure. TIGER's raw supp (number of supporting reference genomes) is one, while column 8 has no cross-genome denominator. So the column is renamed to say what it is, and raw supp is the plotted measure.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Readers of 'pct_support' (none in bin/ besides plot_islands.py) must use supp or supp_pct_of_genome_max.",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-12",
+   "status": "fixed",
+   "files": [
+    "bin/collect_islands.py"
+   ],
+   "summary": "Cargo categories come from TIGER's annot= call, then a curated panel of 236 Pfam families of the Pfam release TIGER searches (Pfam 25.0), checked over every pfam1..pfamN domain, then whole-word product rules (mi_common.match). Output codes are RM/TA/CAS/CONJ/MOB/REP/PAR (plus integrase, integron-integrase, transposase, recombinase), each with category_evidence. SpoVT_AbrB counts as TA only next to a toxin, and products are URL-unescaped.",
+   "tests": [
+    "tests/aggregation/test_agg_cargo.py::test_substring_false_positives_are_not_tagged",
+    "tests/aggregation/test_agg_cargo.py::test_curated_families_and_whole_word_terms",
+    "tests/aggregation/test_agg_cargo.py::test_tiger_annotation_has_priority",
+    "tests/aggregation/test_agg_cargo.py::test_ta_pairing_rule",
+    "tests/aggregation/test_agg_cargo.py::test_june_gene_table_reclassified",
+    "tests/aggregation/test_agg_cargo.py::test_products_are_unescaped",
+    "tests/aggregation/test_agg_cargo.py::test_category_names_cannot_be_rematched_downstream",
+    "tests/aggregation/test_agg_cargo.py::test_pfam_panel_matches_tiger_release"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. Substring false positives of the baseline are gone: 'repa' matched 'DNA repair', generic methyltransferases (tRNA/rRNA/MtrA) were R-M, 'conjugated' and 'chromosome partition' were tagged. VapC/PIN toxins, Type I R-M subunits (HsdR/HsdS/EcoR124_C), DUF772 transposases and Cas6 are now found. The panel names and accessions were verified against TIGER's Pfam-A.hmm (12,273 families, md5 3aa7a68c...): 237 names OK (236 families + SpoVT_AbrB) and 11 look-alikes excluded (tests/aggregation/data/pfam25_panel_names.tsv). On the full June output, 74 'hypothetical protein' genes gain Pfam evidence (RM 49, TA 17, transposase 6, CAS 2), and no gene becomes newly hypothetical.",
+   "rationale": "Families from the Pfam release TIGER actually runs, rather than keyword lists: a domain hit is evidence about the protein, a keyword is evidence about a product string. Look-alike folds that are not specific in archaea (ResIII, Methyltransf_11, SpoU_methylase, UPF0020, Fic, CbiA, Cas1p, CAS_CSE1, RAMP, PIN_2, MutH) are excluded. Short codes cannot be re-matched by downstream substring scans (test_category_names_cannot_be_rematched_downstream).",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Panel membership is curated judgement; families absent from Pfam 25.0 are not detected. Consumers that keyword-scan the old category strings or functional_tags need the changes listed in 'requests'.",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-13",
+   "status": "fixed",
+   "files": [
+    "bin/collect_islands.py"
+   ],
+   "summary": "genome.fa is read once per analysed genome before the island loop, so reject-only and zero-island genomes get replicon rows with length and GC; replicon_summary has a row for every replicon of every analysed genome.",
+   "tests": [
+    "tests/aggregation/test_agg_collect.py::test_replicon_rows_for_reject_only_and_zero_island_genomes",
+    "tests/aggregation/test_agg_collect.py::test_june_islands_reproduced"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. June G0075_i4 (only island a Reject; June GC blank) now has its GC, and G0010_i1 (no islesFinal.gff; no June replicon row) has a row. On the full June output, replicon rows go from 200 to 382 and blank-GC rows from 3 to 0.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-14",
+   "status": "fixed",
+   "files": [
+    "bin/collect_islands.py"
+   ],
+   "summary": "The genome table has one row per --genome-list entry (default <outbase>/../logs/genomes.list; unlisted directories are warned and ignored). Status follows contract 2.2 (ok/no_islands/failed/not_run) from the per-genome done marker (status.tsv, validated), else the run.log completion record (rc line, 'no islands' note, Islander 'failed with error message' and driver ERROR lines). status_source, status_reason, rc_* columns are added, plus n_contigs, n50_bp, tiger_mode and n_mixed_site. The resubmit list holds failed/not_run genomes only.",
+   "tests": [
+    "tests/aggregation/test_agg_collect.py::test_genome_table_has_one_row_per_listed_genome",
+    "tests/aggregation/test_agg_collect.py::test_genome_list_is_found_next_to_outbase",
+    "tests/aggregation/test_agg_collect.py::test_marker_status_mapping",
+    "tests/aggregation/test_agg_collect.py::test_runlog_fallback_june_zero_island_genome",
+    "tests/aggregation/test_agg_collect.py::test_runlog_fallback_never_guesses_completion",
+    "tests/aggregation/test_agg_collect.py::test_genome_table_assembly_columns_and_load_genome_table"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. The baseline aggregated every directory on disk (73 for a 1-genome list) and called zero-island genomes MISSING_islesFinal. On the full June output: 73 rows, the 13 MISSING_islesFinal genomes are no_islands from their run.log records, the 3 reject-only genomes are no_islands, the resubmit list goes from 13 to 0, and n_islands is equal for 73/73 genomes.",
+   "rationale": "Old runs have no marker, and inferring completion from islesFinal.gff alone is what produced MISSING_islesFinal. The run.log 'done ... rc ...' line is the only completion record such runs have, so it is used (status_source=run.log). Anything short of a done line with all exit codes 0 is not_run or failed, never no_islands.",
+   "behaviour_change": true,
+   "depends_on": [
+    "L01"
+   ],
+   "residual_risk": "New runs depend on run_one_genome.sh writing status.tsv (L01, Calling). The run.log fallback understands this pipeline's log format only; other formats give not_run (the conservative direction).",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-15",
+   "status": "fixed",
+   "files": [
+    "bin/collect_islands.py",
+    "bin/plot_islands.py"
+   ],
+   "summary": "Per-island counts are n_features, n_genes (CDS + RNA genes, not repeat regions), n_cds, n_rna_genes, n_trna_genes (tRNA/tmRNA only), n_rrna_genes and n_hypothetical (CDS only). Rejected islands never enter tallies. The bio_12 unknown-gene fraction is n_hypothetical / n_cds.",
+   "tests": [
+    "tests/aggregation/test_agg_collect.py::test_rna_counts_and_reject_tallies",
+    "tests/aggregation/test_agg_plots.py::test_hypothetical_fraction_uses_cds_denominator"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. With one tRNA and one rRNA in an island the baseline reported n_trna_genes = 2; the fix reports 1 + 1. The baseline bio_12 fraction for 5 hypothetical of 10 CDS (12 genes) was 0.417; the fix gives 0.5. On the full June output n_cds equals June for 76/76 islands, and every n_hypothetical change (39 islands, 74 genes) is a gene that gained CC-12 Pfam evidence.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-16",
+   "status": "fixed",
+   "files": [
+    "bin/collect_islands.py"
+   ],
+   "summary": "The integration site is parsed from TIGER's gnmok/idok attributes, and site_class knows every aa code of TIGER's lookup including O (Pyl) and ? (undetermined), comma lists, and 'mixed'. Island sequences use a full IUPAC reverse complement. island_id is TIGER's ID with '|' replaced by '_' (TIGER's own idok convention), with the original in tiger_island_id; FASTA headers are island_uid.",
+   "tests": [
+    "tests/aggregation/test_agg_collect.py::test_island_uid_fasta_headers_and_pipe_free_ids",
+    "tests/aggregation/test_agg_collect.py::test_site_parse_does_not_depend_on_nickname_shape",
+    "tests/aggregation/test_agg_collect.py::test_site_class_codes",
+    "tests/aggregation/test_agg_collect.py::test_revcomp_full_iupac"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. The baseline classed O, ? and comma lists as protein/other, and complemented only ACGTN. On the full June output, site_class equals June for 76/76 islands, and the 28 June ids containing '|' are '_' in island_id.",
+   "rationale": "'_' is the replacement TIGER itself uses (idok), so ids stay readable and BLAST-safe. island_uid uniqueness is asserted, so a collision would stop the run instead of merging islands.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-17",
+   "status": "fixed",
+   "files": [
+    "bin/island_reblast.py"
+   ],
+   "summary": "Flanks are extracted in island orientation, with wrap-around on circular query contigs. For each (island, reference genome) the L/R pair is chosen jointly among HSP pairs on the same contig: co-oriented, in the order an uninterrupted locus implies, smallest gap, across the origin when the subject is known to be circular (--assembly-info, or genome-table tiger_mode circleOrigin). Wrong order or opposite strands are rearranged or inverted, never a positive gap.",
+   "tests": [
+    "tests/aggregation/test_agg_reblast.py::test_origin_spanning_pair_on_circular_subject",
+    "tests/aggregation/test_agg_reblast.py::test_joint_pair_selection_ignores_paralogous_flank_copy",
+    "tests/aggregation/test_agg_reblast.py::test_flank_order_is_checked",
+    "tests/aggregation/test_agg_reblast.py::test_june_hits_reaggregated_per_reference_genome",
+    "tests/aggregation/test_agg_reblast.py::test_real_blast_end_to_end"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. June case NoNick.57.HYP of G0065_i2/G0363_i4 vs the 2,061,349-bp G0174_i2_c1: the baseline reported 'interrupted' with a 2,047,605-bp gap. With the subject circular the gap is 10,403 bp across the origin (other_insertion), and without circularity evidence the pair is 'rearranged' with that gap in the notes. A paralogous flank copy with a higher bitscore no longer replaces the adjacent copy (baseline: 486-kb 'interrupted'). With real BLAST+ on the full June output, island_absent is unchanged for 76/76 islands (2,330 in total), and both origin pairs are 'rearranged' with the 10,403-bp note.",
+   "rationale": "Circularity is taken only from evidence (assembly table or TIGER circleOrigin mode). Treating every single-contig subject as circular would turn wrong-order pairs on linear replicons into small gaps.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "The June run has no circularity information, so origin-spanning pairs stay 'rearranged' until --assembly-info is passed (request to Calling).",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-18",
+   "status": "fixed",
+   "files": [
+    "bin/island_reblast.py"
+   ],
+   "summary": "A flank gap is classified by size relative to the island: gap/island length within --same-size (0.8-1.25) is interrupted_same_size (the only carriage-like class), other gaps up to --max-isle (200 kb) are other_insertion, larger ones rearranged. gap_over_island_len, site_state and the reference gap coordinates are reported, and 'interrupted' is gone.",
+   "tests": [
+    "tests/aggregation/test_agg_reblast.py::test_insertions_split_by_size",
+    "tests/aggregation/test_agg_reblast.py::test_june_hits_reaggregated_per_reference_genome",
+    "tests/aggregation/test_agg_reblast.py::test_real_blast_end_to_end"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. The baseline called every gap above 1 kb 'interrupted', including a 300-kb gap. On the full June output (real BLAST+) the 845 June 'interrupted' calls become 505 interrupted_same_size, 335 other_insertion and 6 rearranged.",
+   "rationale": "A size window, not identity of the insert, is what can be checked from flank hits alone. The window allows att-site and assembly-edge slack, and the ratio column lets users apply another window.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "The insert is not BLASTed against the island, so a different element of similar size is still interrupted_same_size. Consumers (family_occupancy.py, CS-11) must treat it as 'occupied by an insertion of the island's size', not proven carriage.",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-19",
+   "status": "fixed",
+   "files": [
+    "bin/island_reblast.py"
+   ],
+   "summary": "Every island is re-classified over a threshold grid (--grid; default pident 85/90/95, coverage 0.3/0.5/0.8, gap 250/1000/2000, min flank 200/1000), with per-stratum agreement with the default call in --out-sensitivity. With --metadata/--species-col, counts are split into same- and cross-species references, the flank identity distribution per stratum goes to --out-identity, and --conspecific-only restricts references to conspecifics.",
+   "tests": [
+    "tests/aggregation/test_agg_reblast.py::test_threshold_grid_and_species_strata"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. The baseline had no sensitivity, strata or identity output. In the test, a cross-species reference at 91% identity is island_absent at the 90% default and drops out at 95%, while the conspecific one is stable, and --conspecific-only keeps only it. On the full June output (pooled, no metadata): 54 grid points, island_absent 1,138-2,727 across the grid, median flank identity 98.0%, and 5.4% of flank hits below the 90% cut-off.",
+   "rationale": "The finding is that no single threshold is justified; replacing one constant with another would repeat the problem. The fix makes the dependence of every count on the thresholds explicit and separates the species strata in which the identity cut-off matters. Choosing a threshold for the paper remains an analysis decision.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Species strata need a metadata table with an accession column; the June validation ran pooled.",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-20",
+   "status": "fixed",
+   "files": [
+    "bin/island_reblast.py"
+   ],
+   "summary": "BLAST subjects are mapped to reference genomes (<accession>__<contig> per contract 1, or --subject-map / --subject-map-from-outbase for older DBs). Unresolvable subjects are an error (subject_unresolved), and self hits are dropped and reported. Classification and counts are per (island, reference genome), so flanks on two contigs of one reference are one split_by_contig_break, and DB members without hits are no_hit.",
+   "tests": [
+    "tests/aggregation/test_agg_reblast.py::test_counts_are_per_reference_genome",
+    "tests/aggregation/test_agg_reblast.py::test_unresolvable_subject_is_an_error",
+    "tests/aggregation/test_agg_reblast.py::test_self_hits_are_dropped_and_reported",
+    "tests/aggregation/test_agg_reblast.py::test_june_hits_reaggregated_per_reference_genome",
+    "tests/aggregation/test_agg_reblast.py::test_db_members_without_hits_are_listed",
+    "tests/aggregation/test_agg_reblast.py::test_real_blast_end_to_end"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. Re-aggregating the June status table per reference genome gives 75 split_by_contig_break cases, and no island has more one_flank_only references than reference genomes (June: 60 islands with 97 surplus contigs). With real BLAST+ on the full June output: 5,472 unique (island, reference genome) rows, 72 reference genomes per DB, 0 self hits, and the 2,081 June contig-level one-flank calls become 1,908 one_flank_only plus 75 split_by_contig_break.",
+   "rationale": "Mapping contigs to genomes needs the contract-1 subject ids; the explicit maps exist only so that DBs built before contigs were renamed (the June DBs) remain usable.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "DBs with neither naming nor a map fail (exit 1) by design.",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-21",
+   "status": "fixed",
+   "files": [
+    "bin/island_reblast.py"
+   ],
+   "summary": "A blastn failure or timeout, a missing database and an unresolvable subject are statuses (blast_failed / db_missing / subject_unresolved) with blank counts and the error in status_reason. The script finishes all genomes and exits 1. Skip reasons go in 'status', never in the reference-list column. A recorded ref_db that no longer exists is resolved under --outbase.",
+   "tests": [
+    "tests/aggregation/test_agg_reblast.py::test_blast_failure_is_an_error_not_zero_hits",
+    "tests/aggregation/test_agg_reblast.py::test_blast_timeout_is_a_failure_and_threads_default_to_one",
+    "tests/aggregation/test_agg_reblast.py::test_moved_reference_db_is_resolved_under_outbase",
+    "tests/aggregation/test_agg_reblast.py::test_skip_reasons_have_their_own_column"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. The baseline turned a blastn error into n_island_absent = 0 with exit 0, gave zero hits for a moved DB, and wrote 'replicon_not_found' into island_absent_refs. On the full June output all 76 islands have status ok.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-22",
+   "status": "fixed",
+   "files": [
+    "bin/island_reblast.py"
+   ],
+   "summary": "island_absent_refs and same_size_insertion_refs list every reference genome (no cap); --max-list is deprecated and ignored with a warning.",
+   "tests": [
+    "tests/aggregation/test_agg_reblast.py::test_reference_lists_are_complete",
+    "tests/aggregation/test_agg_reblast.py::test_db_members_without_hits_are_listed"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. With 30 island-absent references the baseline listed 25 and '...'; the fix lists all 30. On the full June output the longest list has 71 entries and none contains '...'.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-28",
+   "status": "fixed",
+   "files": [
+    "bin/plot_islands.py"
+   ],
+   "summary": "bio_10 no longer regresses islands-per-Mb on genome size. It shows island counts with a count GLM (n_islands ~ log2 genome Mb + offset(log genome length), mi_common.stats.count_glm, Poisson unless NB is supported) over every analysed genome, zeros included. Coefficients, rate ratio per doubling and LR test go to bio_10_load_vs_genome_size_glm.tsv.",
+   "tests": [
+    "tests/aggregation/test_agg_plots.py::test_load_vs_size_is_a_count_model_including_zeros",
+    "tests/aggregation/test_agg_plots.py::test_june_load_vs_size_is_a_count_model"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. On the June tables the baseline drew the ratio panel ('Size-normalised load vs genome size'). The fix fits the GLM on the 60 analysed June genomes (3 with zero islands), with the coefficient and SE equal to an independent statsmodels Poisson fit; the synthetic test checks the same with 14 genomes, 3 zeros and a failed genome excluded. On the full June output with the fixed genome table: Poisson, n = 73 (16 zero-island genomes), rate ratio per doubling 11 (95% CI 0.91-132), LR p = 0.057.",
+   "rationale": "This is the model the finding and contract 5 prescribe: a count GLM with a log-length offset, so the coefficient is the change in density per doubling and 1 means islands scale in proportion to size. The figure states n, zeros, dispersion and the observed size range.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "The June genome sizes span a narrow range, so the interval is wide; the figure states the range.",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-29",
+   "status": "fixed",
+   "files": [
+    "bin/plot_islands.py"
+   ],
+   "summary": "Without island families bio_09 shows no p-value, only n and the non-independence. With --families the phage-vs-other KS test uses one value (median length) per island family; mixed-type families are excluded, and islands without a family are singletons.",
+   "tests": [
+    "tests/aggregation/test_agg_plots.py::test_size_test_is_not_run_on_islands",
+    "tests/aggregation/test_agg_plots.py::test_size_test_uses_one_value_per_family",
+    "tests/aggregation/test_agg_plots.py::test_june_size_ecdf_has_no_island_level_test"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. On the June tables the baseline printed 'phage vs other KS p=...' over all islands. The fix states n and the non-independence. With families, the printed p equals scipy ks_2samp on the family medians.",
+   "rationale": "Of the finding's options (family-level test, or a mixed model with family and genome random effects) the family-level test is implemented. It removes the dominant dependence (copies of one element), needs no model fit inside a plotting script, and is testable here.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Genome-level clustering of distinct families remains; the figure says the test is descriptive.",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv"
+   ]
+  },
+  {
+   "id": "CC-30",
+   "status": "fixed",
+   "files": [
+    "bin/plot_islands.py"
+   ],
+   "summary": "The former bio_11_amelioration is bio_11_gc_vs_pfam_foreign, with axes 'ΔGC, island − genome (fraction)' and 'Pfam foreign-enrichment, island − genome (TIGER resolve3 Foreign() score)', and no amelioration or residence-time wording.",
+   "tests": [
+    "tests/aggregation/test_agg_plots.py::test_gc_vs_foreign_panel_is_relabelled",
+    "tests/aggregation/test_agg_plots.py::test_june_figures_make_no_amelioration_claim"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. On the June tables the baseline wrote bio_11_amelioration with '≈0 = host-like / ameliorated'. No fixed figure contains 'amelior' or 'residence', and the units are stated.",
+   "rationale": "The finding allows dropping the residence-time claim or supporting it with codon/dinucleotide analyses against a donor reference. No donor reference exists in this pipeline, so the claim is dropped.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv"
+   ]
+  },
+  {
+   "id": "CC-31",
+   "status": "fixed",
+   "files": [
+    "bin/plot_islands.py"
+   ],
+   "summary": "Every figure is attempted, and skips (missing inputs) and failures (exceptions) are listed separately with 'figures: N attempted, M made, S skipped, F failed'. Exit is 1 if any figure failed (--allow-figure-errors: 0), and with --strict also on skips. Integration-site colours map by class name, and each figure's files from a previous run are removed before it is drawn.",
+   "tests": [
+    "tests/aggregation/test_agg_plots.py::test_figure_failures_are_counted_and_set_the_exit_code",
+    "tests/aggregation/test_agg_plots.py::test_failed_figure_leaves_no_stale_file",
+    "tests/aggregation/test_agg_plots.py::test_skipped_figures_are_reported_and_strict_fails",
+    "tests/aggregation/test_agg_plots.py::test_site_colours_follow_class_names"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. With a figure that raises, the baseline printed a stderr note, counted only successful figures as 'attempted' and exited 0. The fix reports '17 attempted, 15 made, 1 skipped, 1 failed' and exits 1. The baseline coloured the most frequent site class green whatever it was, and stale figures survived a failure. On the full June output: 17 attempted, 16 made, 1 skipped (no --taxonomy), 0 failed.",
+   "rationale": "Contract 6: a step that raised is a failure, not a smaller success. --allow-figure-errors keeps exploratory runs going without hiding the failure.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv",
+    "tests/aggregation/evidence/june_validation_morty.tsv"
+   ]
+  },
+  {
+   "id": "CC-32",
+   "status": "fixed",
+   "files": [
+    "bin/plot_extras.py"
+   ],
+   "summary": "wilson(k, n) returns (nan, nan, nan) for n <= 0, and dot_ci draws such rows in grey as 'no data (n = 0)' instead of a 0% estimate with a zero-width CI.",
+   "tests": [
+    "tests/aggregation/test_agg_plots.py::test_wilson_interval_is_nan_for_empty_groups",
+    "tests/aggregation/test_agg_plots.py::test_dot_ci_marks_empty_rows"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. The baseline returned (0, 0, 0) for n = 0. The fix returns NaN and keeps 3/10 -> 0.108-0.603. plot_extras now uses mi_common.stats.wilson.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv"
+   ]
+  },
+  {
+   "id": "CC-33",
+   "status": "fixed",
+   "files": [
+    "bin/plot_extras.py"
+   ],
+   "summary": "The no-SciPy Spearman fallback uses average ranks for ties (as scipy.stats.rankdata does) and returns p = NaN, and scatter_fit annotates 'no p-value (SciPy unavailable)'.",
+   "tests": [
+    "tests/aggregation/test_agg_plots.py::test_spearman_fallback_uses_average_ranks",
+    "tests/aggregation/test_agg_plots.py::test_scatter_fit_says_when_no_p_value"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. With SciPy masked, the baseline's ordinal ranks gave rho = 0.952 on tied data where spearmanr gives 0.901. The fix equals spearmanr and is invariant to the order of tied values.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv"
+   ]
+  },
+  {
+   "id": "L11",
+   "status": "fixed",
+   "files": [
+    "bin/island_reblast.py"
+   ],
+   "summary": "An island table without islands gives header-only status, summary, sensitivity and identity tables and exit 3 (NOT_APPLICABLE on stderr, contract 6) instead of exit 1.",
+   "tests": [
+    "tests/aggregation/test_agg_reblast.py::test_empty_island_table_is_not_an_error"
+   ],
+   "verification": "Each listed test fails on the base-commit script (7e09a8f, run by tests/aggregation/baseline_check.py through MI_AGG_IMPL_DIR) and passes on the fix; per-test outcomes and baseline messages are in tests/aggregation/evidence/baseline_vs_fixed.tsv. The baseline exited 1 on an empty island table, which aborted --reblast for datasets without islands.",
+   "rationale": "The finding suggests exit 0. Contract 6 defines 3 as 'not applicable for this input (nothing to analyse)', which the driver records as NOT_APPLICABLE and continues past. Header-only tables mean downstream steps see an empty result, not a missing one.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Until run_pipeline.sh treats rc 3 as NOT_APPLICABLE (Calling; requested), a strict driver would count it as a failure.",
+   "evidence": [
+    "tests/aggregation/evidence/baseline_vs_fixed.tsv",
+    "tests/aggregation/evidence/baseline_vs_fixed_by_finding.tsv"
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "to": "calling",
+   "paths": [
+    "run_pipeline.sh"
+   ],
+   "findings": [
+    "CC-14",
+    "CC-13",
+    "CC-17",
+    "CC-20",
+    "L11",
+    "L13",
+    "CC-28"
+   ],
+   "request": "collect_islands.py: pass --genome-list \"$GENOME_LIST\" and, when given, --assembly-info (contract 7). island_reblast.py: replace --threads \"$JOBS\" by --threads \"$REBLAST_THREADS\" (default 1, L13), add --jobs \"$JOBS\", --genome-table results/island_summary_per_genome.tsv, --assembly-info (when given), --subject-map-from-outbase when the reference DBs predate <accession>__<contig> subject ids, and --metadata/--species-col with --allow-missing-metadata when a species table is given. Record rc 3 as NOT_APPLICABLE and rc 1 as FAILED (contract 6). plot_islands.py: pass --genome-table, --domain, --allow-missing-metadata (when given) and --families results/families/island_families.tsv when clustering ran."
+  },
+  {
+   "to": "stats",
+   "paths": [
+    "bin/family_occupancy.py",
+    "bin/compare_groups.py"
+   ],
+   "findings": [
+    "CC-18",
+    "CC-20",
+    "CC-14"
+   ],
+   "request": "family_occupancy.py (lines ~145-153 and the self-test at ~327-342) reads status == 'interrupted' and maps ref_subject through a contig->accession map. island_reference_status.tsv now has one row per (island, reference genome) with ref_accession (use it; CS-13) and statuses island_absent / interrupted_same_size / other_insertion / rearranged / inverted / overlap / split_by_contig_break / one_flank_only(L|R) / no_hit plus site_state empty|occupied_same_size|occupied_other|uninformative. 'occupied' should come from site_state and treat interrupted_same_size as 'insertion of the island's size' (CS-11). compare_groups.py (lines ~253, ~647) filters status == 'completed'; use mi_common.io.analysed_genomes (status ok/no_islands; contract 2.2)."
+  },
+  {
+   "to": "lead",
+   "paths": [
+    "bin/aggregate_island_presence_absence.py",
+    "bin/plot_presence_absence_evolution.py",
+    "bin/make_main_figures.py"
+   ],
+   "findings": [
+    "CC-12",
+    "CC-18",
+    "CC-20"
+   ],
+   "request": "Unowned consumers still use the old vocabulary. aggregate_island_presence_absence.py (~132, ~300) uses ref_subject lists and 'interrupted' (use ref_accession and the new statuses). plot_presence_absence_evolution.py (~14, 45, 191) and make_main_figures.py (~167, 273) use the category names 'restriction-modification', 'toxin-antitoxin', 'CRISPR-Cas', 'replication/partition' (now RM, TA, CAS, REP/PAR; labels in collect_islands.CATEGORY_LABELS), and n_subjects_both_flanks is now n_ref_genomes_both_flanks."
+  },
+  {
+   "to": "defense",
+   "paths": [
+    "bin/adaptive_cargo.py"
+   ],
+   "findings": [
+    "CC-12"
+   ],
+   "request": "adaptive_cargo.py PANEL (~lines 43-49) keyword-scans text columns including functional_tags (~line 94). functional_tags now holds codes (RM, TA, CAS, ...) chosen not to contain those keywords. Use island_genes.tsv category/category_evidence (Pfam-backed), or scan product (now URL-unescaped) with word-boundary rules (mi_common.match)."
+  },
+  {
+   "to": "mge",
+   "paths": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "findings": [
+    "CC-12"
+   ],
+   "request": "classify_annotation() (~lines 465-522) appends functional_tags to the keyword text of the annotation fallback. Tags are now codes (CONJ, MOB, REP, PAR, RM, TA, CAS, integrase, integron-integrase, transposase, recombinase); map them explicitly instead of text-matching, and note that REP/PAR are gene-family calls, not plasmid evidence by themselves."
+  },
+  {
+   "to": "foundation",
+   "paths": [
+    "bin/mi_common/keys.py"
+   ],
+   "findings": [
+    "CC-16"
+   ],
+   "request": "Optional: a shared helper for keying legacy (June) tables whose island_id contains '|' (replace with '_', as collect_islands.safe_island_id does), so every consumer upgrades old tables identically. plot_islands.py and island_reblast.py use collect_islands.safe_island_id today."
+  }
+ ]
+}

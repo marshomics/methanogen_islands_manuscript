@@ -12,7 +12,11 @@ naked counts.
 Design notes
 ------------
 - numpy + matplotlib only are required; scipy is used when present (t/Spearman/KS)
-  and there is a numpy fallback otherwise, so the module never hard-fails.
+  and there is a numpy fallback otherwise, so the module never hard-fails. The
+  fallback Spearman uses average ranks for ties and reports no p-value (CC-33).
+- Proportions use mi_common.stats.wilson (validated against R prop.test): an empty
+  group (n = 0) has no estimate (NaN), and dot_ci draws such rows as 'no data'
+  instead of a 0% point with a zero-width interval (CC-32).
 - Every figure is written as PNG (300 dpi) + editable-text SVG, matching the rest
   of the pipeline (svg.fonttype='none').
 - Callers should wrap use in try/except so a single extra panel can never break a
@@ -24,6 +28,9 @@ import os
 import sys
 
 import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mi_common import stats as _mstats  # noqa: E402
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -151,11 +158,31 @@ def _ols_ci(x, y, xs, alpha=0.05):
     return yfit, yfit - tval * se, yfit + tval * se, (b0, b1)
 
 
+def _rankdata_average(a):
+    """Average ranks (1-based) with ties sharing the mean rank, as scipy.stats.rankdata(method='average')."""
+    a = np.asarray(a, dtype=float)
+    order = np.argsort(a, kind="mergesort")
+    ranks = np.empty(len(a), dtype=float)
+    sa = a[order]
+    i = 0
+    while i < len(sa):
+        j = i
+        while j + 1 < len(sa) and sa[j + 1] == sa[i]:
+            j += 1
+        ranks[order[i:j + 1]] = (i + j) / 2.0 + 1.0
+        i = j + 1
+    return ranks
+
+
 def _spearman(x, y):
+    """Spearman rho and p. Without SciPy: rho from average ranks (ties handled, order-independent) and
+    p = NaN, which scatter_fit labels 'no p-value' (CC-33)."""
     if _ss is not None:
         rho, p = _ss.spearmanr(x, y)
         return float(rho), float(p)
-    rx = np.argsort(np.argsort(x)); ry = np.argsort(np.argsort(y))
+    rx, ry = _rankdata_average(x), _rankdata_average(y)
+    if np.ptp(rx) == 0 or np.ptp(ry) == 0:
+        return float("nan"), float("nan")
     rho = float(np.corrcoef(rx, ry)[0, 1])
     return rho, float("nan")
 
@@ -177,22 +204,17 @@ def scatter_fit(ax, x, y, color=None, point_color=None, annotate=True, label=Non
         if annotate:
             rho, p = _spearman(x, y)
             txt = ("Spearman ρ=%.2f, p=%.2g\n(n=%d)" % (rho, p, len(x))) if p == p \
-                else ("Spearman ρ=%.2f (n=%d)" % (rho, len(x)))
+                else ("Spearman ρ=%.2f (n=%d)\nno p-value (SciPy unavailable)" % (rho, len(x)))
             ax.text(0.03, 0.97, txt, transform=ax.transAxes, va="top", ha="left", fontsize=8,
                     bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cccccc", alpha=0.85))
     return ax
 
 
 # ---------------------------------------------------------------- effect sizes
-def wilson(k, n, z=1.96):
-    """Wilson score interval for a proportion k/n (sane at small n / extremes)."""
-    if n <= 0:
-        return 0.0, 0.0, 0.0
-    p = k / n
-    d = 1 + z * z / n
-    centre = (p + z * z / (2 * n)) / d
-    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return p, max(0.0, centre - half), min(1.0, centre + half)
+def wilson(k, n, z=1.959963984540054):
+    """Wilson score interval for k/n: (estimate, low, high), from mi_common.stats.wilson (R prop.test,
+    correct=FALSE). n <= 0 gives (nan, nan, nan): an empty group has no estimate (CC-32)."""
+    return _mstats.wilson(k, n, z)
 
 
 def dot_ci(ax, labels, est, lo, hi, color=None, ref=None, logx=False, sort=True):
@@ -201,18 +223,26 @@ def dot_ci(ax, labels, est, lo, hi, color=None, ref=None, logx=False, sort=True)
     est = np.asarray(est, float); lo = np.asarray(lo, float); hi = np.asarray(hi, float)
     labels = list(labels)
     if sort:
-        order = np.argsort(est)
+        order = np.argsort(est, kind="mergesort")      # rows without an estimate (NaN) sort last
         est, lo, hi = est[order], lo[order], hi[order]
         labels = [labels[i] for i in order]
     y = np.arange(len(labels))
-    ax.errorbar(est, y, xerr=[np.clip(est - lo, 0, None), np.clip(hi - est, 0, None)],
-                fmt="o", color=(color or COL["blue"]), ecolor="#999999", capsize=2, ms=5,
-                lw=1.1, elinewidth=1.1)
+    ok = np.isfinite(est) & np.isfinite(lo) & np.isfinite(hi)
+    if ok.any():
+        ax.errorbar(est[ok], y[ok], xerr=[np.clip(est[ok] - lo[ok], 0, None), np.clip(hi[ok] - est[ok], 0, None)],
+                    fmt="o", color=(color or COL["blue"]), ecolor="#999999", capsize=2, ms=5,
+                    lw=1.1, elinewidth=1.1)
+    for yi in y[~ok]:                                  # no estimate: say so, never draw a point (CC-32)
+        ax.text(0.01, yi, "no data (n = 0)", transform=ax.get_yaxis_transform(), ha="left",
+                va="center", fontsize=7, color="#999999", style="italic")
     if ref is not None:
         ax.axvline(ref, color=COL["red"], ls="--", lw=1)
     if logx:
         ax.set_xscale("log")
     ax.set_yticks(y); ax.set_yticklabels(labels, fontsize=8)
+    for yi, tl in zip(y, ax.get_yticklabels()):
+        if not ok[yi]:
+            tl.set_color("#999999")
     ax.margins(y=0.05)
     return ax
 
@@ -273,9 +303,10 @@ def _selftest():
     x = rng.normal(0, 1, 40); y = 2 * x + rng.normal(0, 1, 40)
     fig, ax = plt.subplots(); scatter_fit(ax, x, y); savefig(fig, d, "t_scatter")
     # dot ci with wilson
-    ks = [3, 10, 30]; ns = [10, 20, 40]
+    ks = [3, 10, 30, 0]; ns = [10, 20, 40, 0]
     est, lo, hi = zip(*[wilson(k, n) for k, n in zip(ks, ns)])
-    fig, ax = plt.subplots(); dot_ci(ax, ["s1", "s2", "s3"], est, lo, hi, ref=0.5); savefig(fig, d, "t_dotci")
+    assert all(v != v for v in wilson(0, 0)), "n = 0 must give NaN"
+    fig, ax = plt.subplots(); dot_ci(ax, ["s1", "s2", "s3", "empty"], est, lo, hi, ref=0.5); savefig(fig, d, "t_dotci")
     # bubble
     fig, ax = plt.subplots(); bubble(ax, [1, 2, 3], [3, 2, 1], [10, 50, 200], labels=["a", "b", "c"])
     savefig(fig, d, "t_bubble")
