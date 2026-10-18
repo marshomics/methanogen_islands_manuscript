@@ -13,8 +13,10 @@ $file = File::Spec->rel2abs($file);
 die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
 
 mkdir 'protein';
-system "$dir/hmmsearch --domtbl protein/${name}_ICE.domtbl $dir/../db/ICE.hmm $file > /dev/null 2>&1";
-system "perl $dir/tater.pl -extraDoms protein/${name}_ICE.domtbl $file" unless -f "$nick.gff";
+# meth_islands patch 10 (CC-37): both steps are checked
+system("$dir/hmmsearch --domtbl protein/${name}_ICE.domtbl $dir/../db/ICE.hmm $file > /dev/null 2>&1") == 0 or die "ERROR: ice.pl: hmmsearch failed on $file (status $?)\n";
+unless (-f "$nick.gff") {system("perl $dir/tater.pl -extraDoms protein/${name}_ICE.domtbl $file") == 0 or die "ERROR: ice.pl: tater.pl failed on $file (status $?)\n"}
+die "ERROR: ice.pl: $nick.gff missing after annotating $file\n" unless -f "$nick.gff";
 
 for (`cat $dir/../db/ICEhmm.txt`){chomp; my @g = split "\t"; push @ICE_list, $g[0];}
 
@@ -35,6 +37,7 @@ for (`cat $nick.gff`){
 
 my $len = 0; for (`cat $file`) {next if /^>/; chomp; $len += length $_}
 $tot = $ICEtot + $HYPtot + $otherTot;
+$tot ||= 1;  # meth_islands patch 10 (CC-37): an island without annotated features is 0 % ICE, not a division by zero
 $perICE = sprintf'%.0f',100 * $ICEtot/$tot;
 $perother = sprintf'%.0f',100 * $otherTot/$tot;
 $perHYP	= sprintf'%.0f',100 * $HYPtot/$tot;
