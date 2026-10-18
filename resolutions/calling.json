@@ -236,7 +236,8 @@
     "tests/calling/test_calling_driver.py::test_script_interface_skew_is_refused_by_default",
     "tests/calling/test_calling_driver.py::test_aggregation_and_plot_interfaces_are_wired",
     "tests/calling/test_calling_driver.py::test_mge_interfaces_and_not_applicable_propagation",
-    "tests/calling/test_calling_driver.py::test_stats_interfaces_and_not_applicable_clustering"
+    "tests/calling/test_calling_driver.py::test_stats_interfaces_and_not_applicable_clustering",
+    "tests/calling/test_calling_driver.py::test_defense_interfaces_are_wired"
    ],
    "verification": "Driver tests with stub scripts: a failing cluster step is FAILED, its consumers SKIPPED with 'input missing', the run exits 1; exit 3 becomes NOT_APPLICABLE with the script's reason.",
    "rationale": "",

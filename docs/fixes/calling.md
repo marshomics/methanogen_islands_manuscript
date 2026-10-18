@@ -72,6 +72,11 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
   [--metadata [--allow-missing-metadata]]`; `cluster_islands.py` and `family_occupancy.py --island-calls` (no
   `--genome-dir`); `compare_groups.py --families`; `island_phylo.py`, `island_rda.py`, `island_betadiv.py` the
   genome table; `run_crispr.sh --families` (Java for minced is checked; `environment-mge.yml` carries openjdk);
+  `defense_islands.py --genome-table --genome-list [--families] --group-cols`; `island_replication_arcogs.py
+  --genome-table --domain [--families] [--island-classification]`; `annotate_cargo.sh --island-genes --outbase
+  --domain [--defense-islands-dir] [--defensefinder-models DIR] [--amrfinder-db DIR]` (new driver options
+  `--defensefinder-models`, `--amrfinder-db`; DefenseFinder refuses to start where `~/.macsyfinder` holds two Cas
+  model packages); `adaptive_cargo.py --island-calls [--curated-cargo] [--defense-islands-dir] [--families]`;
   `--allow-missing-metadata` wherever metadata is joined. Exit 3 from any script is NOT_APPLICABLE, any other
   non-zero exit FAILED; a NOT_APPLICABLE MGE screen or clustering makes the steps that need its output
   NOT_APPLICABLE, a failed one makes them SKIPPED (input missing).
@@ -119,7 +124,9 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
 `environment.yml` pins every tool to the versions validated on morty (BLAST+ 2.16.0, prokka 1.14.6, tRNAscan-SE
 2.0.12, Infernal 1.1.5, HMMER 3.4, pftools 3.2.12, BioPerl 1.7.8, IPC::Run3 0.049, ... plus patch and git for
 setup). That BLAST+ build hangs with `-num_threads > 1`, hence `--reblast-threads 1`. `environment-mge.yml` is
-pinned (geNomad 1.13.0, CheckV 1.1.1, VirSorter 2.2.4); all three use conda-forge + bioconda with `nodefaults`.
+pinned (geNomad 1.13.0, CheckV 1.1.1, VirSorter 2.2.4, plus the Java runtime minced needs);
+`environment-annotation.yml` sets the lower bounds the Defense leaf tested (DefenseFinder >= 2, AMRFinderPlus >= 4);
+all three use conda-forge + bioconda with `nodefaults`.
 
 ## CC-35: lenient vs strict resolve logic
 
