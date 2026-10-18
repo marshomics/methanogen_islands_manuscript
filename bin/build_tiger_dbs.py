@@ -22,7 +22,8 @@ combined database of all inputs.
      normalised (CRLF, missing final newline, gzip), with a members manifest <db>.members.tsv (accession,
      source_file, sha256, n_contigs); an existing DB is reused only when its manifest is identical.
   6. genome_to_db.tsv (accession = genome id, gtdb_species, db_level, db_taxon, db_prefix, genome_file, n_refs,
-     below_min_refs, metadata_accession) and db_summary.tsv are written only after every DB was built.
+     below_min_refs, metadata_accession) and db_summary.tsv are removed at the start and written only after every
+     DB was built, so a failed run never leaves a lookup behind.
 
 Exit status: 0 success; 1 a DB failed to build, a genome could not be placed or matched, or an input is invalid.
 
@@ -167,6 +168,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.min_refs < 1 or a.max_refs < 2 or a.threads < 1:
         ap.error("--min-refs >= 1, --max-refs >= 2 and --threads >= 1 are required")
+    # A lookup from an earlier run must never survive a run that fails or changes the plan (CC-25): remove it first;
+    # it is written again only after every database of this run was built.
+    gtd_path, summ_path = os.path.join(a.outdir, "genome_to_db.tsv"), os.path.join(a.outdir, "db_summary.tsv")
+    for stale in (gtd_path, summ_path):
+        if os.path.exists(stale):
+            os.remove(stale)
 
     # genomes and their ids (contract 2.3)
     if a.genome_list:
@@ -282,10 +289,6 @@ def main(argv=None):
     prefix_of = {p["key"]: p["prefix"] for p in plan}
     members_of = {p["key"]: {g for g, _ in p["members"]} for p in plan}
 
-    gtd_path, summ_path = os.path.join(a.outdir, "genome_to_db.tsv"), os.path.join(a.outdir, "db_summary.tsv")
-    for stale in (gtd_path, summ_path):   # never leave a lookup that points at DBs this run did not build
-        if os.path.exists(stale):
-            os.remove(stale)
     levels = {}
     for p in plan:
         levels[p["key"][0]] = levels.get(p["key"][0], 0) + 1
