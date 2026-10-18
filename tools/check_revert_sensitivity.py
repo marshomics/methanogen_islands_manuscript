@@ -72,11 +72,29 @@ TRIVIAL = re.compile(r"(ImportError|ModuleNotFoundError|AttributeError: module|h
                      r"FileNotFoundError: \[Errno 2\] No such file or directory: '[^']*bin/)")
 
 
+def collectable(tree, tests):
+    """Drop node ids pytest cannot collect because their module skips itself here (e.g. a module-level
+    importorskip of an optional tool); returns (kept, dropped)."""
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg", COLUMNS="4000")
+    env.pop("GIT_DIR", None)
+    env.pop("GIT_WORK_TREE", None)
+    p = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", "-m",
+                        "not morty", *tests], cwd=tree, capture_output=True, text=True, env=env, timeout=600)
+    if "found no collectors" not in (p.stdout + p.stderr):
+        return tests, []
+    ok = set(ln.strip() for ln in p.stdout.splitlines() if "::" in ln)
+    kept = [t for t in tests if t in ok or any(o.startswith(t + "[") or o.startswith(t + "::") for o in ok)]
+    return kept, [t for t in tests if t not in kept]
+
+
 def assess(rec, head_tar, base):
     tests = sorted(set(rec.get("tests") or []))
     code = [f for f in rec.get("files") or [] if not f.startswith(NOT_CODE)]
     with tempfile.TemporaryDirectory(prefix="revert_") as tmp:
         tarfile.open(fileobj=io.BytesIO(head_tar)).extractall(tmp, filter="data")
+        tests, dropped = collectable(tmp, tests)
+        if not tests:
+            return rec["id"], "env-skipped", f"no test collectable here (module-level skips): {dropped[:2]}"
         rc, tail, _ = pytest(tmp, tests)
         if rc == 5 or "deselected" in tail and "passed" not in tail and "failed" not in tail:
             return rec["id"], "morty-only", tail
@@ -101,7 +119,8 @@ def assess(rec, head_tar, base):
         if fails and all(TRIVIAL.search(f) for f in fails):
             return rec["id"], "sensitive(trivial)", f"{tail2} | {fails[0][:160]}"
         real = [f for f in fails if not TRIVIAL.search(f)]
-        return rec["id"], "sensitive", f"{tail2} | {(real or fails or [''])[0][:160]}"
+        note = f" (env-skipped here: {len(dropped)})" if dropped else ""
+        return rec["id"], "sensitive", f"{tail2}{note} | {(real or fails or [''])[0][:160]}"
 
 
 def main():
@@ -129,6 +148,9 @@ def main():
     for r in res:
         counts[r[1]] = counts.get(r[1], 0) + 1
     print("summary:", counts)
+    envs = [r[0] for r in res if r[1] == "env-skipped"]
+    if envs:
+        print(f"not assessable here (all tests skipped by an optional dependency): {envs}")
     triv = [r[0] for r in res if r[1] == "sensitive(trivial)"]
     if triv:
         print(f"review: {len(triv)} record(s) caught only through interface errors: {triv}")
