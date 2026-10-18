@@ -1,10 +1,10 @@
-pipeline_commit: 6cbf269c6817131085382614b282eb14ac4b8c99
-generated_utc: 2026-10-18 21:26:44
-run_dir: /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run
+pipeline_commit: eab4ec4474085f2bd91447528d81b8fe2d230c5d
+generated_utc: 2026-10-18 21:43:45
+run_dir: /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run
 environment: python 3.12.3, pandas 2.3.3, numpy 2.5.4, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.9.1, pyhmmer 0.12.3
 == steps (rc, seconds, command)
-convert	rc=0	0s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python tests/defense/defense_june_inputs.py /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in --island-fasta /ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/island_sequences.fna
-adaptive_cargo	rc=0	18s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python bin/adaptive_cargo.py --genes /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/island_genes.tsv --island-calls /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/island_calls.tsv --genome-table /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/genome_table.tsv --metadata /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/nanopore_metadata_cds.txt --allow-missing-metadata --domain A --curated-cargo /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/cargo/curated_cargo.tsv --defense-islands-dir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/defense_islands --outdir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/adaptive_cargo
+convert	rc=0	1s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python tests/defense/defense_june_inputs.py /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in --island-fasta /ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/island_sequences.fna
+adaptive_cargo	rc=0	19s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python bin/adaptive_cargo.py --genes /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_genes.tsv --island-calls /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_calls.tsv --genome-table /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/genome_table.tsv --metadata /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/nanopore_metadata_cds.txt --allow-missing-metadata --domain A --curated-cargo /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/cargo/curated_cargo.tsv --defense-islands-dir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/defense_islands --outdir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/adaptive_cargo
 == tagged genes per category: baseline (substring panel on product) -> fixed
 cobalamin_corrinoid	6	->	4
 crispr_cas	0	->	2
@@ -41,7 +41,7 @@ island_universe_source	island_calls
 islands_without_genes	0
 islands_with_any_category	52
 islands_with_curated_evidence	33
-panel	/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/hmms/adaptive_cargo_panel.tsv
+panel	/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/hmms/adaptive_cargo_panel.tsv
 domain	A
 islands_with_restriction_modification	31
 islands_with_crispr_cas	2
