@@ -1,11 +1,14 @@
 # OPTIONAL environment for curated cargo annotation of island sequences (--annotate-cargo; annotate_cargo.sh).
-# Heavy tools that download their own databases, kept out of the core env. This environment was not part of
-# the October 2026 validation, so versions are lower bounds only. Channels conda-forge and bioconda only
-# ('nodefaults': the anaconda defaults channel fails TLS on morty).
+# Heavy tools that download their own databases, kept out of the core env. Lower bounds as tested by the
+# Defense leaf (DefenseFinder 3.0.0, AMRFinderPlus 4.2.7); not part of the Calling leaf's morty validation.
+# Channels conda-forge and bioconda only ('nodefaults': the anaconda defaults channel fails TLS on morty).
 #
 #   mamba env create -f environment-annotation.yml
 #   conda activate tiger_islander_annot
-#   defense-finder update ; amrfinder -u      # databases
+#   defense-finder update --models-dir DIR     # then: run_pipeline.sh --defensefinder-models DIR
+#                                              # (DefenseFinder refuses to start when ~/.macsyfinder holds two
+#                                              #  Cas model packages, as on morty)
+#   amrfinder -u  (or amrfinder_update -d DIR) # then: run_pipeline.sh --amrfinder-db DIR
 # run_pipeline.sh's preflight requires prodigal plus at least one of defense-finder, amrfinder or isescan on PATH.
 name: tiger_islander_annot
 channels:
@@ -15,8 +18,8 @@ channels:
 dependencies:
   - python>=3.9
   - prodigal>=2.6.3          # ORFs for the annotators
-  - defense-finder           # MacSyFinder-based defense-system detection
-  - ncbi-amrfinderplus       # acquired resistance / virulence genes
-  - isescan                  # insertion sequences
+  - defense-finder>=2        # MacSyFinder-based defense-system detection (3.0.0 tested)
+  - ncbi-amrfinderplus>=4    # acquired resistance / virulence genes (4.2.7 tested; needs its database)
+  - isescan                  # insertion sequences (optional)
   - hmmer>=3.3
   - blast>=2.13

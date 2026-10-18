@@ -124,7 +124,8 @@ def gtdb_meta(pipe, gids):
 
 def test_m_is_a_deprecated_alias_of_ref_meta(tmp_path):
     """L09: -m keeps working as the reference-DB metadata (--ref-meta) with a deprecation warning, and no longer
-    feeds --extra-analyses, which needs --gtdb-meta (usage error otherwise)."""
+    feeds --extra-analyses: without --gtdb-meta no extra analysis gets the -m table, and the marker-sensitivity
+    survey (the one that needs GTDB metadata) is skipped with that reason."""
     pipe = Pipe(tmp_path)
     gids = ["G0001_i1", "G0002_i1", "G0003_i1", "G0004_i1"]
     for i, g in enumerate(gids):
@@ -136,14 +137,20 @@ def test_m_is_a_deprecated_alias_of_ref_meta(tmp_path):
     assert pipe.steps()["refdb"]["status"] == "OK"
     ref = read_kv(os.path.join(pipe.out, "per_genome", "G0001_i1", "reference_db.tsv"))
     assert ref["db_source"] == "per_taxon" and ref["db_level"] == "genus" and ref["n_ref_genomes"] == "3"
-    r = pipe.run("-m", m, "--classify-mge", "--extra-analyses")
-    assert r.returncode == 2 and "--gtdb-meta" in r.stderr
+    r = pipe.run("-m", m, "--classify-mge", "--extra-analyses", "--no-plots")
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    st = pipe.steps()
+    assert st["marker_sensitivity"]["status"] == "SKIPPED" and "--gtdb-meta" in st["marker_sensitivity"]["reason"]
+    assert st["genome_ecology"]["status"] == "OK" and st["mge_cooccurrence"]["status"] == "OK"
+    for name in ("island_genome_ecology.py", "island_mge_cooccurrence.py"):
+        assert m not in pipe.calls(name)[-1]["args"]
 
 
 def test_extra_analyses_get_design_metadata_and_status(pipe):
-    """EA-24, EA-23, EA-25: the extra analyses get --gtdb-meta as --meta and the --compare design as --design, plus
-    the genome table and domain; each one's outcome is a step (FAILED, NOT_APPLICABLE ...), and the closing note
-    names the real missing input (besthits_with_confidence.tsv), not a script that does not exist."""
+    """EA-24, EA-23, EA-25: the extra analyses get the --compare design as --design, the grouping factors, the genome
+    table and domain; --gtdb-meta reaches only the two analyses that use GTDB metadata (marker sensitivity, genome
+    ecology); each one's outcome is a step (FAILED, NOT_APPLICABLE ...), and the closing note names the real
+    missing input (besthits_with_confidence.tsv), not a script that does not exist."""
     g = gtdb_meta(pipe, ["G0001_i1", "G0002_i1"])
     c = meta(pipe)
     r = pipe.run("--classify-mge", "--extra-analyses", "--gtdb-meta", g, "--compare", c, "--no-plots",
@@ -156,9 +163,13 @@ def test_extra_analyses_get_design_metadata_and_status(pipe):
     assert st["mge_cooccurrence"]["status"] == "NOT_APPLICABLE"
     for name in ("island_marker_sensitivity.py", "island_genome_ecology.py", "island_mge_cooccurrence.py"):
         a = pipe.calls(name)[0]["args"]
-        assert opt_value(a, "--meta") == g and opt_value(a, "--design") == c, (name, a)
+        assert opt_value(a, "--design") == c and opt_value(a, "--group-cols") == "species,location", (name, a)
         assert opt_value(a, "--genome-table").endswith("results/island_summary_per_genome.tsv")
-        assert opt_value(a, "--domain") == "A"
+        assert opt_value(a, "--domain") == "A" and "--legacy-island-ids" not in a
+    assert opt_value(pipe.calls("island_marker_sensitivity.py")[0]["args"], "--meta") == g
+    assert opt_value(pipe.calls("island_genome_ecology.py")[0]["args"], "--meta") == g
+    assert "--meta" not in pipe.calls("island_mge_cooccurrence.py")[0]["args"]
+    assert "--tree" not in pipe.calls("island_marker_sensitivity.py")[0]["args"]
     assert "besthits_with_confidence.tsv" in r.stdout
     assert "compare_islands_to_known_plasmids" not in r.stdout + r.stderr
 
@@ -316,6 +327,50 @@ def test_stats_interfaces_and_not_applicable_clustering(pipe):
     assert st["cluster"]["status"] == "NOT_APPLICABLE"
     for name in ("family_occupancy", "rda", "betadiv", "phylo"):
         assert st[name]["status"] == "NOT_APPLICABLE", (name, st[name])
+
+
+def test_defense_interfaces_are_wired(pipe):
+    """CC-01: the defense and cargo scripts get the options of the returned Defense leaf: defense_islands.py the
+    genome table and --genome-list (plus families, grouping, metadata options); island_replication_arcogs.py the
+    genome table, MGE classification, families and domain; annotate_cargo.sh the island genes, per-genome Prokka
+    proteins, defense results, domain and the --defensefinder-models / --amrfinder-db pass-through;
+    adaptive_cargo.py the island calls, curated cargo and defense results."""
+    sys_tab = pipe.table("systems.tsv", ["sys_id", "type"], [("s1", "RM")])
+    gffs = os.path.join(pipe.tmp, "gffs")
+    os.makedirs(gffs)
+    hmm = pipe.table("arcogs.h3m", ["x"], [("y",)])
+    tab = pipe.table("arcogs.tsv", ["arcog"], [("arCOG00001",)])
+    models = os.path.join(pipe.tmp, "df_models")
+    amr = os.path.join(pipe.tmp, "amr_db")
+    os.makedirs(models)
+    os.makedirs(amr)
+    c = meta(pipe)
+    r = pipe.run("--defensefinder", sys_tab, "--gff-dir", gffs, "--replication-arcogs", "--hmm-db", hmm, "--arcog-table", tab,
+                 "--annotate-cargo", "--cluster-islands", "--classify-mge", "--compare", c, "--allow-missing-metadata",
+                 "--defensefinder-models", models, "--amrfinder-db", amr, "--no-plots",
+                 PYTHONPATH=os.path.join(STUBS, "python"))
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    gt = lambda a: opt_value(a, "--genome-table").endswith("results/island_summary_per_genome.tsv")
+    fam = lambda a: opt_value(a, "--families").endswith("results/families/island_families.tsv")
+    di = pipe.calls("defense_islands.py")[-1]["args"]
+    assert gt(di) and opt_value(di, "--genome-list").endswith("logs/genomes.list") and fam(di)
+    assert opt_value(di, "--group-cols") == "species,location" and "--allow-missing-metadata" in di
+    assert opt_value(di, "--island-classification").endswith("island_mge_analysis/island_mge_classification.tsv")
+    ra = pipe.calls("island_replication_arcogs.py")[-1]["args"]
+    assert gt(ra) and fam(ra) and opt_value(ra, "--domain") == "A"
+    assert opt_value(ra, "--island-classification").endswith("island_mge_classification.tsv")
+    an = pipe.calls("annotate_cargo.sh")[-1]["args"]
+    assert opt_value(an, "--island-genes").endswith("results/island_genes.tsv")
+    assert opt_value(an, "--outbase").endswith("per_genome") and opt_value(an, "--domain") == "A"
+    assert opt_value(an, "--defense-islands-dir").endswith("results/defense_islands")
+    assert opt_value(an, "--defensefinder-models") == models and opt_value(an, "--amrfinder-db") == amr
+    ac = pipe.calls("adaptive_cargo.py")[-1]["args"]
+    assert gt(ac) and fam(ac) and opt_value(ac, "--island-calls").endswith("results/island_calls.tsv")
+    assert opt_value(ac, "--curated-cargo").endswith("results/curated_cargo.tsv")
+    assert opt_value(ac, "--defense-islands-dir").endswith("results/defense_islands")
+    assert opt_value(ac, "--domain") == "A" and "--allow-missing-metadata" in ac
+    r = pipe.run("--annotate-cargo", "--defensefinder-models", os.path.join(pipe.tmp, "missing"))
+    assert r.returncode == 2 and "--defensefinder-models" in r.stderr
 
 
 def test_combined_reference_db_is_renamed_newline_safe_and_rebuilt(tmp_path):

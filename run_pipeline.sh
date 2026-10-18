@@ -30,6 +30,7 @@ CLASSIFY_MGE=0; GENOMAD_DB="${GENOMAD_DB:-}"; CHECKV_DB="${CHECKVDB:-}"; VIRSORT
 CONJSCAN_PROFILES="${CONJSCAN_PROFILES:-}"
 RDA=0; RDA_ENV_COLS=""; BETADIV=0; PHYLO_TREE=""; CRISPR=0; EXTRA=0
 DEFENSEFINDER=""; GFF_DIR=""; ASSEMBLY_INFO=""; TIGER_MODE="auto"; RESOLVE_LOGIC="lenient"
+DF_MODELS="${DEFENSEFINDER_MODELS:-}"; AMR_DB="${AMRFINDER_DB:-}"
 REPL_ARCOG=0; HMM_DB="${HMM_DB:-$HERE/hmms/hmm/arCOGs_combined.h3m}"; ARCOG_TABLE="${ARCOG_TABLE:-$HERE/hmms/arcog_replication.tsv}"
 
 usage() {
@@ -74,6 +75,10 @@ Optional analyses:
   --cluster-islands   cluster island sequences into families (skani); with --reblast also per-family occupancy
   --tree              Mash genome distances + dendrogram (genome_distance.py)
   --annotate-cargo    curated cargo annotation (DefenseFinder/AMRFinder/ISEScan; annotate_cargo.sh)
+  --defensefinder-models DIR
+                      DefenseFinder models (defense-finder update --models-dir DIR; or DEFENSEFINDER_MODELS),
+                      needed where ~/.macsyfinder holds two Cas model packages
+  --amrfinder-db DIR  AMRFinderPlus database (or AMRFINDER_DB)
   --classify-mge      classify islands as plasmid/virus/ICE/... (geNomad +/- CheckV/VS2; environment-mge.yml)
   --genomad-db DIR    geNomad database (or GENOMAD_DB)
   --checkv-db DIR     CheckV database (or CHECKVDB)
@@ -90,8 +95,9 @@ Optional analyses:
   --replication-arcogs  island ORFs vs the DNA-replication arCOG HMMs (island_replication_arcogs.py)
   --hmm-db FILE / --arcog-table FILE   inputs of --replication-arcogs
   --extra-analyses    marker sensitivity, genome ecology, MGE co-occurrence (+ phylogenetic signal with --phylo);
-                      needs --classify-mge and --gtdb-meta
-  --gtdb-meta FILE    GTDB metadata for --extra-analyses
+                      needs --classify-mge; the --compare table is their --design
+  --gtdb-meta FILE    GTDB metadata (--meta) for the marker-sensitivity and genome-ecology analyses; without it
+                      the marker-sensitivity survey is skipped
   -h, --help          this help
 
 Outputs: OUTDIR/results (tables), OUTDIR/plots, OUTDIR/compare, OUTDIR/per_genome/<genome>/ (status.tsv done
@@ -138,6 +144,8 @@ while [ $# -gt 0 ]; do
     --phylo) need_arg "$@"; PHYLO_TREE="$2"; shift 2;;
     --crispr) CRISPR=1; shift;;
     --defensefinder) need_arg "$@"; DEFENSEFINDER="$2"; shift 2;;
+    --defensefinder-models) need_arg "$@"; DF_MODELS="$2"; shift 2;;
+    --amrfinder-db) need_arg "$@"; AMR_DB="$2"; shift 2;;
     --gff-dir) need_arg "$@"; GFF_DIR="$2"; shift 2;;
     --replication-arcogs) REPL_ARCOG=1; shift;;
     --hmm-db) need_arg "$@"; HMM_DB="$2"; shift 2;;
@@ -168,6 +176,10 @@ for pair in "--ref-meta:$REF_META" "--gtdb-meta:$GTDB_META" "--assembly-info:$AS
   [ -z "$f" ] || [ -s "$f" ] || usage_error "$opt file not found or empty: $f"
 done
 [ -z "$GFF_DIR" ] || [ -d "$GFF_DIR" ] || usage_error "--gff-dir directory not found: $GFF_DIR"
+if [ "$ANNOT" = 1 ]; then
+  [ -z "$DF_MODELS" ] || [ -d "$DF_MODELS" ] || usage_error "--defensefinder-models (or DEFENSEFINDER_MODELS) not found: $DF_MODELS"
+  [ -z "$AMR_DB" ] || [ -e "$AMR_DB" ] || usage_error "--amrfinder-db (or AMRFINDER_DB) not found: $AMR_DB"
+fi
 [ "$CLASSIFY_MGE" = 0 ] || [ -z "$CONJSCAN_PROFILES" ] || [ -e "$CONJSCAN_PROFILES" ] \
   || usage_error "--conjscan-profiles (or CONJSCAN_PROFILES) not found: $CONJSCAN_PROFILES"
 { [ -n "$DEFENSEFINDER" ] && [ -z "$GFF_DIR" ]; } || { [ -z "$DEFENSEFINDER" ] && [ -n "$GFF_DIR" ]; } \
@@ -177,7 +189,6 @@ done
 [ -z "$PHYLO_TREE" ] || [ "$CLUSTER" = 1 ] || [ "$EXTRA" = 1 ] || usage_error "--phylo needs --cluster-islands (or --extra-analyses for the phylogenetic signal)"
 [ -z "$RDA_ENV_COLS" ] || [ "$RDA" = 1 ] || usage_error "--rda-env-cols needs --rda"
 [ "$EXTRA" = 0 ] || [ "$CLASSIFY_MGE" = 1 ] || usage_error "--extra-analyses needs --classify-mge in the same run"
-[ "$EXTRA" = 0 ] || [ -n "$GTDB_META" ] || usage_error "--extra-analyses needs --gtdb-meta FILE (formerly -m; -m now only selects the reference DBs)"
 [ "$REPL_ARCOG" = 0 ] || { [ -s "$HMM_DB" ] && [ -s "$ARCOG_TABLE" ]; } || usage_error "--replication-arcogs needs --hmm-db ($HMM_DB) and --arcog-table ($ARCOG_TABLE)"
 [ -d "$TIGER_BIN" ] || usage_error "TIGER/bin not found: $TIGER_BIN (run setup.sh, or pass --tiger-bin)"
 
@@ -188,7 +199,7 @@ abspath() {  # absolute path of an existing file or directory (directories: phys
 mkdir -p "$OUTDIR" || { echo "ERROR: cannot create $OUTDIR" >&2; exit 1; }
 OUTDIR="$(abspath "$OUTDIR")"; INPUT="$(abspath "$INPUT")"; TIGER_BIN="$(abspath "$TIGER_BIN")"
 for v in REF_META GTDB_META ASSEMBLY_INFO TAXONOMY COMPARE DEFENSEFINDER GFF_DIR PHYLO_TREE HMM_DB ARCOG_TABLE \
-         GENOMAD_DB CHECKV_DB VIRSORTER_DB CONJSCAN_PROFILES; do
+         GENOMAD_DB CHECKV_DB VIRSORTER_DB CONJSCAN_PROFILES DF_MODELS AMR_DB; do
   eval "val=\${$v}"
   if [ -n "$val" ] && [ -e "$val" ]; then printf -v "$v" '%s' "$(abspath "$val")"; fi
 done
@@ -242,7 +253,7 @@ run_step() {  # run_step NAME CMD... : output to the terminal and logs/steps/NAM
 # Contract section 7 options a script may not implement yet (scripts are updated per leaf). By default every
 # option is passed and a script that rejects one fails its step. MI_ALLOW_SCRIPT_SKEW=1 (pre-merge testing
 # only) drops the options a script's --help does not list, with a warning recorded in the step's reason.
-CONTRACT_OPTS=" --genome-table:1 --domain:1 --families:1 --group-cols:1 --allow-missing-metadata:0 --genome-list:1 --assembly-info:1 --design:1 --env-cols:1 --jobs:1 --metadata:1 --species-col:1 --island-calls:1 "
+CONTRACT_OPTS=" --genome-table:1 --domain:1 --families:1 --group-cols:1 --allow-missing-metadata:0 --genome-list:1 --assembly-info:1 --design:1 --env-cols:1 --jobs:1 --metadata:1 --species-col:1 --island-calls:1 --island-classification:1 --curated-cargo:1 --defense-islands-dir:1 "
 script_help() {  # script_help SCRIPT -> cached --help text in logs/help/; returns the --help exit status
   local help="$LOGS/help/$(basename "$1").txt"
   if [ ! -f "$help" ]; then python3 "$1" --help > "$help" 2>&1; echo $? > "$help.rc"; fi
@@ -411,7 +422,11 @@ if [ -n "$COMPARE" ]; then
   for o in --genome-table --group-cols; do add_want compare_groups.py "$o"; done
   [ "$CLUSTER" = 1 ] && add_want compare_groups.py --families
   [ "$ALLOW_MISSING_META" = 1 ] && add_want compare_groups.py --allow-missing-metadata
-  for o in --genome-table --domain --group-cols; do add_want adaptive_cargo.py "$o"; done
+  for o in --genome-table --domain --group-cols --island-calls; do add_want adaptive_cargo.py "$o"; done
+  [ "$CLUSTER" = 1 ] && add_want adaptive_cargo.py --families
+  [ "$ANNOT" = 1 ] && add_want adaptive_cargo.py --curated-cargo
+  [ -n "$DEFENSEFINDER" ] && add_want adaptive_cargo.py --defense-islands-dir
+  [ "$ALLOW_MISSING_META" = 1 ] && add_want adaptive_cargo.py --allow-missing-metadata
 fi
 if [ "$CLASSIFY_MGE" = 1 ]; then
   for o in --genome-table --domain --group-cols --island-sequences; do add_want classify_and_analyze_islands.py "$o"; done
@@ -419,8 +434,16 @@ if [ "$CLASSIFY_MGE" = 1 ]; then
   [ -n "$COMPARE" ] && add_want classify_and_analyze_islands.py --metadata
   [ -n "$COMPARE" ] && [ "$ALLOW_MISSING_META" = 1 ] && add_want classify_and_analyze_islands.py --allow-missing-metadata
 fi
-if [ -n "$DEFENSEFINDER" ]; then for o in --genome-table --group-cols; do add_want defense_islands.py "$o"; done; fi
-if [ "$REPL_ARCOG" = 1 ]; then for o in --genome-table --domain; do add_want island_replication_arcogs.py "$o"; done; fi
+if [ -n "$DEFENSEFINDER" ]; then
+  for o in --genome-table --group-cols --genome-list; do add_want defense_islands.py "$o"; done
+  [ "$CLUSTER" = 1 ] && add_want defense_islands.py --families
+  [ "$ALLOW_MISSING_META" = 1 ] && add_want defense_islands.py --allow-missing-metadata
+fi
+if [ "$REPL_ARCOG" = 1 ]; then
+  for o in --genome-table --domain; do add_want island_replication_arcogs.py "$o"; done
+  [ "$CLUSTER" = 1 ] && add_want island_replication_arcogs.py --families
+  [ "$CLASSIFY_MGE" = 1 ] && add_want island_replication_arcogs.py --island-classification
+fi
 [ "$CLUSTER" = 1 ] && add_want cluster_islands.py --island-calls
 if [ "$CLUSTER" = 1 ] && [ "$REBLAST" = 1 ]; then
   add_want family_occupancy.py --genome-table; add_want family_occupancy.py --island-calls
@@ -435,8 +458,13 @@ if [ "$ALLOW_MISSING_META" = 1 ]; then
 fi
 [ -n "$PHYLO_TREE" ] && [ "$CLUSTER" = 1 ] && add_want island_phylo.py --genome-table
 if [ "$EXTRA" = 1 ]; then
-  for s in island_marker_sensitivity.py island_genome_ecology.py island_mge_cooccurrence.py; do
-    add_want "$s" --genome-table; add_want "$s" --domain; [ -n "$COMPARE" ] && add_want "$s" --design
+  EX_SCRIPTS="island_genome_ecology.py island_mge_cooccurrence.py"
+  [ -n "$GTDB_META" ] && EX_SCRIPTS="island_marker_sensitivity.py $EX_SCRIPTS"
+  [ -n "$PHYLO_TREE" ] && EX_SCRIPTS="$EX_SCRIPTS island_phylo_signal.py"
+  for s in $EX_SCRIPTS; do
+    add_want "$s" --genome-table; add_want "$s" --domain; add_want "$s" --group-cols
+    [ -n "$COMPARE" ] && add_want "$s" --design
+    [ "$ALLOW_MISSING_META" = 1 ] && add_want "$s" --allow-missing-metadata
   done
 fi
 SKEW=""; HELPFAIL=""
@@ -742,7 +770,8 @@ fi
 if [ -n "$DEFENSEFINDER" ]; then
   if step_ok collect; then
     DI_OPT=(--defensefinder "$DEFENSEFINDER" --gff-dir "$GFF_DIR" --island-calls "$RESULTS/island_calls.tsv"
-            --replicon-summary "$RESULTS/replicon_summary.tsv" --outdir "$RESULTS/defense_islands")
+            --replicon-summary "$RESULTS/replicon_summary.tsv" --outdir "$RESULTS/defense_islands"
+            --genome-list "$GENOME_LIST")
     step_ok classify_mge && [ -s "$MGEDIR/island_mge_classification.tsv" ] && DI_OPT+=(--island-classification "$MGEDIR/island_mge_classification.tsv")
     DI_META=(); [ -n "$COMPARE" ] && DI_META=(--metadata "$COMPARE")
     fresh_outputs "$RESULTS/defense_islands"
@@ -753,15 +782,20 @@ if [ -n "$DEFENSEFINDER" ]; then
   fi
 fi
 if [ "$REPL_ARCOG" = 1 ] && island_step_gate replication_arcogs; then
+  RA_OPT=(); step_ok classify_mge && [ -s "$MGEDIR/island_mge_classification.tsv" ] && RA_OPT=(--island-classification "$MGEDIR/island_mge_classification.tsv")
   fresh_outputs "$RESULTS/replication_arcogs"
   py_step replication_arcogs "$BIN/island_replication_arcogs.py" \
     --island-calls "$RESULTS/island_calls.tsv" --island-genes "$RESULTS/island_genes.tsv" \
     --outbase "$OUTBASE" --hmm-db "$HMM_DB" --arcog-table "$ARCOG_TABLE" \
-    --outdir "$RESULTS/replication_arcogs" --cpus "$JOBS" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${FAM_OPT[@]}"
+    --outdir "$RESULTS/replication_arcogs" --cpus "$JOBS" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${FAM_OPT[@]}" "${RA_OPT[@]}"
 fi
 if [ "$ANNOT" = 1 ] && island_step_gate annotate_cargo; then
   fresh_outputs "$RESULTS/curated_cargo.tsv"
-  run_step annotate_cargo bash "$BIN/annotate_cargo.sh" -f "$RESULTS/island_sequences.fna" -o "$RESULTS" -t "$JOBS"
+  AN_OPT=(--island-genes "$RESULTS/island_genes.tsv" --outbase "$OUTBASE" --domain "$TAX")
+  step_ok defense && [ -d "$RESULTS/defense_islands" ] && AN_OPT+=(--defense-islands-dir "$RESULTS/defense_islands")
+  [ -n "$DF_MODELS" ] && AN_OPT+=(--defensefinder-models "$DF_MODELS")
+  [ -n "$AMR_DB" ] && AN_OPT+=(--amrfinder-db "$AMR_DB")
+  run_step annotate_cargo bash "$BIN/annotate_cargo.sh" -f "$RESULTS/island_sequences.fna" -o "$RESULTS" -t "$JOBS" "${AN_OPT[@]}"
   step_ok annotate_cargo && [ -s "$RESULTS/curated_cargo.tsv" ] && CURATED="$RESULTS/curated_cargo.tsv"
 fi
 if [ "$TREE" = 1 ]; then
@@ -789,8 +823,12 @@ if [ -n "$COMPARE" ]; then
     skip_step compare "input missing: collect did not succeed"
   fi
   if island_step_gate adaptive_cargo; then
+    AC_OPT=(--island-calls "$RESULTS/island_calls.tsv")
+    [ -n "$CURATED" ] && AC_OPT+=(--curated-cargo "$CURATED")
+    step_ok defense && [ -d "$RESULTS/defense_islands" ] && AC_OPT+=(--defense-islands-dir "$RESULTS/defense_islands")
     py_step adaptive_cargo "$BIN/adaptive_cargo.py" --genes "$RESULTS/island_genes.tsv" --metadata "$COMPARE" \
-      --outdir "$OUTDIR/compare/adaptive_cargo" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${GRP_OPT[@]}" "${FAM_OPT[@]}" "${AMM_OPT[@]}"
+      --outdir "$OUTDIR/compare/adaptive_cargo" "${AC_OPT[@]}" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${GRP_OPT[@]}" \
+      "${FAM_OPT[@]}" "${AMM_OPT[@]}"
   fi
 fi
 if [ "$RDA" = 1 ] && island_step_gate rda; then
@@ -833,17 +871,25 @@ if [ "$EXTRA" = 1 ]; then
   CLS="$MGEDIR/island_mge_classification.tsv"; PGCC="$MGEDIR/per_genome_class_counts.tsv"
   EX="$RESULTS/extra_analyses"
   fresh_outputs "$EX"
+  # contract 7: genome table, domain, design, grouping and metadata options for all four; GTDB metadata (--meta)
+  # only for the marker-sensitivity survey (required) and genome ecology (optional); never --legacy-island-ids
+  EX_OPT=("${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${GRP_OPT[@]}" "${AMM_OPT[@]}")
+  GE_META=(); [ -n "$GTDB_META" ] && GE_META=(--meta "$GTDB_META")
   if step_ok classify_mge && [ -s "$CLS" ]; then
-    py_step marker_sensitivity "$BIN/island_marker_sensitivity.py" --class-tsv "$CLS" --meta "$GTDB_META" \
-      --outdir "$EX/marker_sensitivity" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${AMM_OPT[@]}"
+    if [ -n "$GTDB_META" ]; then
+      py_step marker_sensitivity "$BIN/island_marker_sensitivity.py" --class-tsv "$CLS" --meta "$GTDB_META" \
+        --outdir "$EX/marker_sensitivity" "${EX_OPT[@]}"
+    else
+      skip_step marker_sensitivity "input missing: --gtdb-meta not given (GTDB metadata of the marker-sensitivity survey)"
+    fi
     if [ -s "$PGCC" ]; then
-      py_step genome_ecology "$BIN/island_genome_ecology.py" --counts "$PGCC" --meta "$GTDB_META" \
-        --outdir "$EX/genome_ecology" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${AMM_OPT[@]}"
-      py_step mge_cooccurrence "$BIN/island_mge_cooccurrence.py" --counts "$PGCC" --meta "$GTDB_META" \
-        --outdir "$EX/mge_cooccurrence" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${AMM_OPT[@]}"
+      py_step genome_ecology "$BIN/island_genome_ecology.py" --counts "$PGCC" "${GE_META[@]}" \
+        --outdir "$EX/genome_ecology" "${EX_OPT[@]}"
+      py_step mge_cooccurrence "$BIN/island_mge_cooccurrence.py" --counts "$PGCC" \
+        --outdir "$EX/mge_cooccurrence" "${EX_OPT[@]}"
       if [ -n "$PHYLO_TREE" ]; then
-        py_step phylo_signal "$BIN/island_phylo_signal.py" --tree "$PHYLO_TREE" --counts "$PGCC" --meta "$GTDB_META" \
-          --outdir "$EX/phylo_signal" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${AMM_OPT[@]}"
+        py_step phylo_signal "$BIN/island_phylo_signal.py" --tree "$PHYLO_TREE" --counts "$PGCC" \
+          --outdir "$EX/phylo_signal" "${EX_OPT[@]}"
       fi
     else
       for an in genome_ecology mge_cooccurrence; do skip_step "$an" "input missing: classify_mge wrote no per_genome_class_counts.tsv"; done

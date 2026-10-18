@@ -35,7 +35,8 @@ STUB_PY = ["collect_islands.py", "island_reblast.py", "plot_islands.py", "cluste
 STUB_SH = ["run_mge_screen.sh", "annotate_cargo.sh", "run_crispr.sh"]
 # tools whose presence/version the preflight checks; stand-ins print a version line
 VERSION_TOOLS = ["prokka", "tRNAscan-SE", "cmscan", "cmsearch", "barrnap", "hmmsearch", "pfscan", "bedtools",
-                 "intersectBed", "blastn", "skani", "mash", "minced", "java", "genomad", "checkv", "virsorter", "prodigal"]
+                 "intersectBed", "blastn", "skani", "mash", "minced", "java", "genomad", "checkv", "virsorter", "prodigal",
+                 "defense-finder", "amrfinder"]
 
 
 def git(*args, text=True):

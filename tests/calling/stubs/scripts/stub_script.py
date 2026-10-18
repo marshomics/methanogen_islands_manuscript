@@ -15,7 +15,7 @@ NAME = os.path.basename(sys.argv[0])
 KEY = NAME.rsplit(".", 1)[0].replace("-", "_")
 CONTRACT = ["--genome-table", "--domain", "--families", "--group-cols", "--allow-missing-metadata", "--genome-list",
             "--assembly-info", "--design", "--env-cols", "--threads", "--jobs", "--metadata", "--species-col",
-            "--island-sequences", "--island-calls"]
+            "--island-sequences", "--island-calls", "--island-classification", "--curated-cargo", "--defense-islands-dir"]
 drop = [o for o in os.environ.get("STUB_HELP_DROP", "").split(",") if o]
 args = sys.argv[1:]
 if "--help" in args or "-h" in args:
