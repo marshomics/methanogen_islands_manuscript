@@ -1,29 +1,25 @@
-# Optional environment for island MGE classification (classify_islands.py via
-# run_mge_screen.sh). These tools are heavy and need separate database downloads, so
-# they are kept out of the core 'tiger_islander' env. Install when you want islands
-# classified as plasmid / virus / ICE / phage-plasmid / other.
+# Optional environment for island MGE classification (--classify-mge; run_mge_screen.sh). Heavy tools with
+# their own databases, kept out of the core env. Versions pinned to the environment validated on morty
+# (October 2026). Channels conda-forge and bioconda only ('nodefaults': the defaults channel fails TLS on morty).
 #
 #   mamba env create -f environment-mge.yml
-#   conda activate tiger_islander_mge
-#   genomad download-database  <DBDIR>     &&  export GENOMAD_DB=<DBDIR>/genomad_db
-#   checkv  download_database   <CVDIR>    &&  export CHECKVDB=<CVDIR>/checkv-db-*
-#   virsorter setup -d <VSDIR> -j 4                       # one-time VirSorter2 DB setup
-#
-# geNomad is the primary classifier (required for a call); CheckV and VirSorter2 are
-# optional corroboration. Run the screen with:
-#   bash bin/run_mge_screen.sh -f results/island_sequences.fna -o results/mge -t 8
-# or via the pipeline flag --classify-mge.
+#   genomad download-database <DBDIR>      && export GENOMAD_DB=<DBDIR>/genomad_db
+#   checkv download_database <CVDIR>       && export CHECKVDB=<CVDIR>/checkv-db-*
+#   virsorter setup -d <VSDIR> -j 4        (optional VirSorter2 corroboration)
+# run_pipeline.sh looks the tools up on PATH, so stack this environment on top of the core one
+# (conda activate tiger_islander; conda activate --stack tiger_islander_mge); its preflight fails when a
+# requested step's tool is missing.
 name: tiger_islander_mge
 channels:
   - conda-forge
   - bioconda
-  - defaults
+  - nodefaults
 dependencies:
-  - python>=3.9
-  - genomad>=1.7
-  - checkv>=1.0.1
-  - virsorter=2
-  - minced            # CRISPR array / spacer detection (for --crispr)
-  - blast             # blastn for spacer-island matching
-  - pandas
-  - numpy
+  - python=3.10
+  - genomad=1.13.0
+  - checkv=1.1.1
+  - virsorter=2.2.4
+  - minced=0.4.2      # CRISPR arrays (--crispr)
+  - blast=2.17.0      # spacer-island matching
+  - pandas=2.3.3
+  - numpy=2.2.6

@@ -1,43 +1,52 @@
-# Conda environment for the TIGER2/Islander island pipeline.
-# Create with:  mamba env create -f environment.yml   (or conda)
-# setup.sh does this for you and then clones + patches TIGER.
+# Conda environment for the TIGER2/Islander island pipeline (core calling + analyses).
+# Create with:  mamba env create -f environment.yml      (setup.sh does this, then installs and patches TIGER)
+#
+# Versions are pinned to the environment the pipeline was validated with (morty, October 2026). Channels:
+# conda-forge and bioconda only; 'nodefaults' keeps the anaconda 'defaults' channel out (it fails TLS on morty).
+# run_pipeline.sh records the versions it actually finds in OUTDIR/logs/versions.tsv on every run.
 name: tiger_islander
 channels:
   - conda-forge
   - bioconda
-  - defaults
+  - nodefaults
 dependencies:
-  # --- core island callers' dependencies ---
-  - prokka=1.14.6          # gene annotation (TIGER's tater.pl); 1.14.x is robust (uses barrnap for rRNA)
-  - trnascan-se=2.0.12     # tRNA/tmRNA detection (Islander anchors); pulls Infernal
-  - infernal>=1.1.4        # cmscan/cmsearch (tmRNA + gpI covariance models)
-  - pftools>=3             # profile tools used by TIGER
-  - bedtools>=2.30         # interval ops in tfind.pl (REQUIRED; undocumented upstream)
-  - blast>=2.13            # blastn, makeblastdb, blastdbcmd, blastdb_aliastool
-  - hmmer>=3.3             # hmmsearch (Pfam / integrase / Tnp HMMs)
-  - perl-bioperl           # prokka
-  - perl-ipc-run3          # TIGER perl scripts
-  # --- aggregation + plotting ---
-  - python>=3.9
-  - pandas>=1.3
-  - numpy>=1.21
-  - matplotlib>=3.5
-  - scipy>=1.7            # statistics (Kruskal-Wallis, Fisher, Mann-Whitney, etc.)
-  - statsmodels>=0.13     # negative-binomial GLM for island-count models (optional path)
-  - scikit-learn>=1.0     # NMDS ordination (PCoA/PERMANOVA/Mantel are hand-rolled in numpy)
-  - networkx>=2.6         # island-family similarity network + backbone-sharing network (rep_backbone_phylo.py)
-  - dendropy>=4.5         # phylogenetic signal (Blomberg K / Pagel lambda) + Rep-tree assortativity
-  - pyhmmer>=0.10         # in-process hmmsearch of replication-arCOG HMMs (island_replication_arcogs.py)
-  # --- comparative-genomics tools (optional steps; pipeline skips gracefully if absent) ---
-  - skani>=0.2            # all-vs-all ANI -> island families (cluster_islands.py)
-  - mash>=2.3             # genome distances for partial Mantel / dendrogram (genome_distance.py)
+  # --- island callers (TIGER/Islander) and their tools ---
+  - prokka=1.14.6            # gene annotation in tater.pl (rRNA via barrnap; setup.sh drops --rnammer)
+  - tbl2asn-forever=25.7.2f  # prokka requires tbl2asn (prokka --depends); this build has no expiry date
+  - openjdk=22.0.1           # prokka lists java as compulsory (prokka --depends)
+  - prodigal=2.6.3
+  - barrnap=1.10.6
+  - parallel=20260922
+  - aragorn=1.2.41           # prokka dependency; TIGER calls its own bundled aragorn1.1/1.2.40
+  - trnascan-se=2.0.12       # tRNA detection (Islander anchors)
+  - infernal=1.1.5           # cmscan / cmsearch (tmRNA, Rfam, gpI introns)
+  - pftools=3.2.12           # pfscan: Xer filter in integrase_finder.pl (a failing pfscan now stops the run)
+  - bedtools=2.31.1          # intersectBed / mergeBed in tfind.pl, rfind.pl, tiger.pl
+  - blast=2.16.0             # validated build; its blastn hangs with -num_threads > 1, so the re-BLAST uses
+                             # --reblast-threads 1 by default (TIGER's own blastn calls are single-threaded)
+  - hmmer=3.4                # hmmscan for prokka; TIGER calls its bundled hmmsearch (HMMER 3.1b2)
+  - perl=5.32.1
+  - perl-bioperl=1.7.8       # prokka (Bio::SeqIO, Bio::SearchIO, ...; checked module by module in preflight)
+  - perl-ipc-run3=0.049      # rfind.pl / rfam.pl
+  - perl-list-moreutils=0.430  # phage.pl (typing)
+  # --- aggregation, statistics, plotting ---
+  - python=3.12.3
+  - pandas=2.3.3
+  - numpy=2.5.4
+  - scipy=1.18.1
+  - statsmodels=0.15.0
+  - scikit-learn=1.9.1
+  - networkx=3.7
+  - dendropy=5.1.1
+  - matplotlib=3.9.1
+  - pyhmmer=0.12.3           # island_replication_arcogs.py
+  - pytest=9.1.1             # test suite (tests/)
+  # --- optional analysis tools (requested steps are checked in preflight) ---
+  - skani=0.4.0              # --cluster-islands
+  - mash=2.3                 # --tree
+  - minced=0.4.2             # --crispr
   # --- setup utilities ---
   - git
+  - patch                    # setup.sh applies patches/tiger/*.patch
   - wget
   - gzip
-# Notes:
-#  * ARAGORN and hmmsearch are also bundled inside TIGER/bin and called by absolute
-#    path, so the env versions are belt-and-braces.
-#  * rnammer is NOT required: setup.sh removes prokka's --rnammer flag so rRNA is
-#    annotated by the bundled barrnap (rnammer is not conda-redistributable).
-#  * If the prokka=1.14.6 solve is slow, mamba is much faster than conda.

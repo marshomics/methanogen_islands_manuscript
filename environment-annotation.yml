@@ -1,25 +1,22 @@
-# OPTIONAL environment for curated cargo annotation of island sequences.
-# These tools are heavy and download their own databases, so they are kept out of
-# the core env. Install only if you want curated defense-system / resistance / IS
-# annotation (annotate_cargo.sh auto-detects whichever of these are on PATH).
+# OPTIONAL environment for curated cargo annotation of island sequences (--annotate-cargo; annotate_cargo.sh).
+# Heavy tools that download their own databases, kept out of the core env. This environment was not part of
+# the October 2026 validation, so versions are lower bounds only. Channels conda-forge and bioconda only
+# ('nodefaults': the anaconda defaults channel fails TLS on morty).
 #
 #   mamba env create -f environment-annotation.yml
 #   conda activate tiger_islander_annot
-#   # then run the relevant DB setup, e.g.:  defense-finder update ; amrfinder -u
-#
+#   defense-finder update ; amrfinder -u      # databases
+# run_pipeline.sh's preflight requires prodigal plus at least one of defense-finder, amrfinder or isescan on PATH.
 name: tiger_islander_annot
 channels:
   - conda-forge
   - bioconda
-  - defaults
+  - nodefaults
 dependencies:
   - python>=3.9
-  - defense-finder        # MacSyFinder-based defense-system detection (PADLOC alt.)
-  - ncbi-amrfinderplus     # acquired resistance / virulence genes
-  - isescan                # insertion sequence (IS) elements
-  - hmmer
-  - blast
-# Notes:
-#  * After install: `defense-finder update` and `amrfinder -u` fetch their databases.
-#  * annotate_cargo.sh maps each tool's hits back onto islands via island_genes.tsv
-#    coordinates; missing tools are skipped with a logged note.
+  - prodigal>=2.6.3          # ORFs for the annotators
+  - defense-finder           # MacSyFinder-based defense-system detection
+  - ncbi-amrfinderplus       # acquired resistance / virulence genes
+  - isescan                  # insertion sequences
+  - hmmer>=3.3
+  - blast>=2.13
