@@ -1,0 +1,567 @@
+{
+ "leaf": "mge",
+ "contract_revision": 1,
+ "records": [
+  {
+   "id": "MC-00",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py",
+    "bin/classify_islands.py",
+    "tests/mge/data/panel_accessions_verified.tsv"
+   ],
+   "summary": "Module components are typed from verified Pfam/TIGRFAM/COG accessions in geNomad's annotation_accessions, geNomad plasmid/virus hallmark flags and CONJscan names (mi_common.match); word-boundary terms only for genes without any accession; negative controls (Rad3/XPD, RPA, DnaA/B/C, SMC/MukB, Spo0J/ParB-like nuclease, ...) veto hits and Rad3/RPA/BREX/SMC-identity plasmid hallmarks are not counted. The legacy classify_islands.py imports the same code.",
+   "tests": [
+    "tests/mge/test_june_regression.py::test_june_reclassification_counts",
+    "tests/mge/test_june_regression.py::test_no_phage_plasmid_call_rests_on_rad3_or_parb",
+    "tests/mge/test_legacy.py::test_legacy_has_no_substring_lexicon",
+    "tests/mge/test_legacy.py::test_legacy_phage_plasmid_needs_plasmid_replication_evidence",
+    "tests/mge/test_panels.py::test_brex_and_rad3_hallmarks_do_not_count",
+    "tests/mge/test_panels.py::test_every_panel_accession_is_verified",
+    "tests/mge/test_panels.py::test_panel_controls_pass",
+    "tests/mge/test_panels.py::test_parb_counts_only_as_plasmid_hallmark",
+    "tests/mge/test_panels.py::test_partition_negative_controls",
+    "tests/mge/test_panels.py::test_rad3_rpa_dnac_are_not_rep",
+    "tests/mge/test_panels.py::test_text_terms_only_without_accessions"
+   ],
+   "verification": "Must-fix test tests/mge/test_june_regression.py::test_no_phage_plasmid_call_rests_on_rad3_or_parb (independent check from the June geNomad gene table: no phage_plasmid call without a plasmid hallmark or plasmid-specific Rep accession) FAILS on the baseline script (git show 7e09a8fce30f:bin/classify_and_analyze_islands.py run via MGE_CLASSIFIER: '12 phage_plasmid call(s) without plasmid replication evidence: isl000003 ... isl000076') and PASSES on this branch; test_legacy_phage_plasmid_needs_plasmid_replication_evidence fails on the baseline classify_islands.py (same 12 islands) and passes here (both runs recorded in tests/mge/evidence/june_before_after.md). June outputs: 0 phage_plasmid calls; the 11 Rad3 islands and G0321_i2 (Spo0J/ParB-like) are virus/strong (test_june_reclassification_counts). A real-tool screen on morty (geNomad 1.13.0) gives the same 76 calls (tests/mge/evidence/morty_e2e.md).",
+   "rationale": "The audit's primary fix (accessions + hallmarks, terms only as fallback) instead of a patched keyword list: every panel accession was verified against Pfam 34.0, TIGRFAMs 15.0, eggNOG 5.0.2 or geNomad marker co-annotations and the source recorded (tests/mge/data/panel_accessions_verified.tsv, incl. rejected candidates).",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Genes without accessions fall back to word-boundary terms; Rep families outside the verified panel (e.g. novel archaeal Reps) are missed, which makes calls provisional or score-only, never phage_plasmid/plasmid.",
+   "evidence": [
+    "tests/mge/evidence/june_before_after.md",
+    "tests/mge/evidence/morty_e2e.md"
+   ]
+  },
+  {
+   "id": "MC-01",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "Virion components come from verified major-capsid, large-terminase, portal and tail accessions and geNomad virus hallmarks; 'phage'/'prohead protease' are not tail evidence, 'mcp' is not capsid (methyl-accepting chemotaxis veto), small terminase is not large terminase, capsid and terminase/portal must be distinct genes; capsid, terminase, portal, tail and virion_full are recorded.",
+   "tests": [
+    "tests/mge/test_june_regression.py::test_june_reclassification_counts",
+    "tests/mge/test_panels.py::test_every_panel_accession_is_verified",
+    "tests/mge/test_panels.py::test_panel_controls_pass",
+    "tests/mge/test_panels.py::test_virion_lexicon_is_specific"
+   ],
+   "verification": "test_virion_lexicon_is_specific ('phage'-only genes are not tail; an MCP chemotaxis gene is not capsid; a small terminase is not large terminase; a single 'capsid portal' gene is no module) and test_every_panel_accession_is_verified. June: 26 virion-module islands, 19 with a recorded tail gene; of the 12 former phage_plasmid islands 7 have a tail gene and the other 5 are strong through tool corroboration, which is now recorded (n_corroborations).",
+   "rationale": "Specific accessions plus geNomad virus hallmarks are verifiable; requiring distinct genes follows the module rule already documented (capsid AND (large terminase OR portal)).",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-00"
+   ],
+   "residual_risk": "Tail proteins of divergent archaeal viruses are poorly covered by profile databases; such islands stay strong only through corroboration.",
+   "evidence": [
+    "tests/mge/evidence/june_before_after.md"
+   ]
+  },
+  {
+   "id": "MC-02",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py",
+    "bin/run_mge_screen.sh"
+   ],
+   "summary": "Relaxase and MPF components come from CONJscan profile names (geNomad annotation_conjscan and the new optional CONJscan HMM search of run_mge_screen.sh) and verified relaxase/T4CP/VirB accessions; MobA molybdenum-cofactor guanylyltransferase, T2SS/pilus and archaellum ATPases are negative controls; text words only without accessions.",
+   "tests": [
+    "tests/mge/test_ingest.py::test_screen_conjscan_search_feeds_the_classifier",
+    "tests/mge/test_panels.py::test_every_conjscan_profile_has_a_role",
+    "tests/mge/test_panels.py::test_every_panel_accession_is_verified",
+    "tests/mge/test_panels.py::test_panel_controls_pass",
+    "tests/mge/test_panels.py::test_relaxase_and_t4ss_negative_controls",
+    "tests/mge/test_panels.py::test_text_terms_only_without_accessions"
+   ],
+   "verification": "test_relaxase_and_t4ss_negative_controls (MobA-moco, 'strain', 'extradiol', non-relaxase nickases, pilus/archaellum ATPases never type as relaxase or MPF), test_every_conjscan_profile_has_a_role (all 125 CONJScan 2.1 profile names map to a role), test_screen_conjscan_search_feeds_the_classifier (HMM hits through the manifest to a strong ICE). June: 0 relaxase or MPF genes, as measured by the audit.",
+   "rationale": "CONJscan profiles are the reference models for conjugation systems; the HMM search adds the island proteins that geNomad did not annotate with CONJscan.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-00"
+   ],
+   "residual_risk": "The CONJscan HMM search is optional (needs the profile directory); without it detection relies on geNomad's annotations and accessions, as recorded in conjugation_search.",
+   "evidence": [
+    "tests/mge/evidence/morty_e2e.md"
+   ]
+  },
+  {
+   "id": "MC-03",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "R1a phage_plasmid needs a virion module AND a plasmid replication module (plasmid-specific Rep gene or >= --min-plasmid-hallmark non-conjugation plasmid hallmarks) AND geNomad plasmid score >= chromosome score; STRONG = (virion module complete or corroborated) AND Rep + Par. The rule text in classification_criteria.md is generated from the same rule table the code implements.",
+   "tests": [
+    "tests/mge/test_june_regression.py::test_june_reclassification_counts",
+    "tests/mge/test_rules.py::test_phage_plasmid_needs_replication_module_and_plasmid_support",
+    "tests/mge/test_rules.py::test_phage_plasmid_strong_rule_matches_documentation"
+   ],
+   "verification": "test_phage_plasmid_needs_replication_module_and_plasmid_support and test_phage_plasmid_strong_rule_matches_documentation (synthetic islands; rule text compared with decide()); June: 12 -> 0 phage_plasmid, all 12 now virus/strong (test_june_reclassification_counts; tests/mge/evidence/june_before_after.md).",
+   "rationale": "Phage-plasmids are maintained as plasmids by their own replication and partition genes; geNomad plasmid >= chromosome is used as the 'supporting plasmid score' because an integrated element scores low on every class.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-00"
+   ],
+   "residual_risk": "",
+   "evidence": [
+    "tests/mge/evidence/june_before_after.md"
+   ]
+  },
+  {
+   "id": "MC-04",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "R2 ICE needs >= 2 distinct MPF components (VirB4, T4CP, VirB2-10 or type-specific CONJscan MPF profiles) on distinct genes; STRONG when a relaxase or a T4CP is present, as the rule text says.",
+   "tests": [
+    "tests/mge/test_ingest.py::test_screen_conjscan_search_feeds_the_classifier",
+    "tests/mge/test_panels.py::test_every_conjscan_profile_has_a_role",
+    "tests/mge/test_rules.py::test_ice_needs_two_mpf_components"
+   ],
+   "verification": "test_ice_needs_two_mpf_components (one T4SS gene or one CONJscan gene is not an ICE; two distinct components are; strong needs relaxase/T4CP), test_every_conjscan_profile_has_a_role, test_screen_conjscan_search_feeds_the_classifier (VirB4 + T4CP hits -> ICE/strong). June: 0 MPF genes (not measurable, as in the audit).",
+   "rationale": "The audit's first option (>= 2 distinct MPF components) is testable with profile hits alone; a MacSyFinder system-level call is not available in the pipeline's MGE environment (environment-mge.yml has no MacSyFinder), while the CONJscan HMM search of run_mge_screen.sh uses the same CONJScan 2.1 profiles.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Archaeal conjugation machines with components outside CONJScan are missed (no ICE call, never a false one)."
+  },
+  {
+   "id": "MC-05",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "Relaxase without an MPF module is the new class IME (R5, 'IME (mobilizable)'); 'ICE' is reserved for elements with an MPF module.",
+   "tests": [
+    "tests/mge/test_rules.py::test_relaxase_only_is_ime_not_ice"
+   ],
+   "verification": "test_relaxase_only_is_ime_not_ice; class vocabulary documented (test_rule_order_and_classes_documented).",
+   "rationale": "Standard nomenclature (integrative mobilizable element) and the audit's first option.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-04"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-06",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "'plasmid' needs a plasmid replication module; geNomad-score-only calls are the class plasmid_score_only ('plasmid-like (score only)', R6, always provisional), kept out of the plasmid block, plasmid figures and islands_plasmid.fna. The island integrase never counts as plasmid evidence (its geNomad plasmid-specific marker is reported in n_plasmid_markers_integrase); BREX/Rad3/SMC/RPA-identity hallmarks are not counted; geNomad n_hallmarks, marker_enrichment and FDR are carried into the table.",
+   "tests": [
+    "tests/mge/test_june_regression.py::test_june_reclassification_counts",
+    "tests/mge/test_june_regression.py::test_score_only_marker_is_the_integrase",
+    "tests/mge/test_june_regression.py::test_score_only_plasmid_calls_are_not_plasmid",
+    "tests/mge/test_panels.py::test_brex_and_rad3_hallmarks_do_not_count",
+    "tests/mge/test_rules.py::test_score_only_islands_are_not_exported_as_plasmids",
+    "tests/mge/test_rules.py::test_score_only_plasmid_is_labelled_and_not_plasmid"
+   ],
+   "verification": "Must-fix test tests/mge/test_june_regression.py::test_score_only_plasmid_calls_are_not_plasmid (23 June islands with plasmid score >= 0.7 and no hallmark/Rep gene in the geNomad gene table must not be 'plasmid') FAILS on the baseline script ({'plasmid': 23}) and PASSES on this branch (tests/mge/evidence/june_before_after.md). test_score_only_marker_is_the_integrase: in 20/23 the only plasmid-specific marker lies on the island integrase; test_brex_and_rad3_hallmarks_do_not_count: T262_i2's BrxC/D hallmark is reported but not counted (T262_i2 -> other); test_score_only_islands_are_not_exported_as_plasmids. June: plasmid 24 -> 0, plasmid_score_only 23.",
+   "rationale": "The audit offered a hallmark requirement or a marker-enrichment floor. 20/23 score-only islands have marker enrichment 1.7129, contributed by their integrase, which passes geNomad's conservative floor (1.5); a replication-gene requirement is not fooled by the integrase. Score-only calls stay visible as their own provisional class.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-00",
+    "MC-17"
+   ],
+   "residual_risk": "Real archaeal plasmids replicating with unknown Rep proteins can only reach plasmid_score_only; that class is reported and tested separately rather than discarded.",
+   "evidence": [
+    "tests/mge/evidence/june_before_after.md",
+    "tests/mge/evidence/morty_e2e.md"
+   ]
+  },
+  {
+   "id": "MC-07",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "R7 'other' is provisional unless geNomad is confidently chromosome AND >= --min-annotation-coverage (0.5) of the island's genes are annotated; annotation_coverage, genomad_argmax and its score are reported per island.",
+   "tests": [
+    "tests/mge/test_june_regression.py::test_june_reclassification_counts",
+    "tests/mge/test_rules.py::test_other_is_provisional_without_positive_evidence"
+   ],
+   "verification": "test_other_is_provisional_without_positive_evidence; June: other/strong 23 -> other/provisional 24 (test_june_reclassification_counts; tests/mge/evidence/june_before_after.md).",
+   "rationale": "Absence of module genes in sparsely annotated islands is weak evidence; the audit's first option.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/mge/evidence/june_before_after.md"
+   ]
+  },
+  {
+   "id": "MC-08",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py",
+    "bin/run_mge_screen.sh"
+   ],
+   "summary": "The score type is derived from the data: 'raw aggregated score (uncalibrated)' unless geNomad's summaries report an FDR; docstring, criteria document and figure titles follow it. run_mge_screen.sh --genomad-calibrate passes --enable-score-calibration only with >= 1,000 sequences and records in the manifest what happened.",
+   "tests": [
+    "tests/mge/test_ingest.py::test_screen_calibration_guard",
+    "tests/mge/test_june_regression.py::test_scores_not_described_as_calibrated",
+    "tests/mge/test_text.py::test_decision_space_cutoff_follows_threshold"
+   ],
+   "verification": "Must-fix test tests/mge/test_june_regression.py::test_scores_not_described_as_calibrated (no un-negated 'calibrated' in classification_criteria.md, any SVG figure or --help when fdr = NA in all June summary rows) FAILS on the baseline script (criteria document: 'calibrated plasmid/virus/chromosome scores ...') and PASSES on this branch (tests/mge/evidence/june_before_after.md). test_screen_calibration_guard (n=2: not passed, manifest 'requested but not run'; n=1000: passed, manifest 'enabled'); test_decision_space_cutoff_follows_threshold (calibrated wording only with FDR).",
+   "rationale": "Raw scores are what the run produced; calibration with < 1,000 sequences would use a preset sample composition instead of the input, so it is not offered for small inputs.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "The June run (76 sequences) cannot be calibrated; its scores remain raw.",
+   "evidence": [
+    "tests/mge/evidence/june_before_after.md",
+    "tests/mge/evidence/morty_e2e.md"
+   ]
+  },
+  {
+   "id": "MC-09",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "The decision-space figure draws and names the --genomad-min-score in use and the score type; the composition figure names the classification method; criteria text and caveats are templated on --domain.",
+   "tests": [
+    "tests/mge/test_ingest.py::test_no_genomad_requires_explicit_fallback",
+    "tests/mge/test_rules.py::test_module_negative_virus_confidence_depends_on_domain",
+    "tests/mge/test_text.py::test_composition_title_names_the_method",
+    "tests/mge/test_text.py::test_criteria_text_follows_domain",
+    "tests/mge/test_text.py::test_decision_space_cutoff_follows_threshold",
+    "tests/mge/test_text.py::test_domain_default_is_announced"
+   ],
+   "verification": "test_decision_space_cutoff_follows_threshold (cutoff 0.85 drawn and titled, no 0.7 line), test_composition_title_names_the_method, test_no_genomad_requires_explicit_fallback (annotation_fallback named in the SVG), test_criteria_text_follows_domain, test_domain_default_is_announced, test_module_negative_virus_confidence_depends_on_domain.",
+   "rationale": "Contract section 4: text in outputs is derived from the run, never hard-coded.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-08"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-10",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "Every decision variable is written (capsid, terminase, portal, tail, virion_full, rep/par genes, plasmid_module computed with the threshold, conj_full and relaxase split, cv_viral, vs2_viral, genomad_viral, n_corroborations, genomad_argmax/confident; genomad_call blank unless confident). After writing, each call is re-derived from the written table and classification_parameters.tsv; a mismatch fails the run.",
+   "tests": [
+    "tests/mge/test_june_regression.py::test_provenance_reproduces_every_call",
+    "tests/mge/test_rules.py::test_rule_order_and_classes_documented"
+   ],
+   "verification": "test_provenance_reproduces_every_call (76/76 June calls reproduce; a tampered row is detected) and test_rule_order_and_classes_documented; the criteria document states '76/76 reproduced'.",
+   "rationale": "Reproduction from the written table is the property the criteria document claims, so it is checked at run time.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-03",
+    "MC-04",
+    "MC-06",
+    "MC-07",
+    "MC-11"
+   ],
+   "residual_risk": "",
+   "evidence": [
+    "tests/mge/evidence/june_before_after.md"
+   ]
+  },
+  {
+   "id": "MC-11",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "Islands without a geNomad record are 'unclassified' (R0, documented in the rule table), excluded from tests and comparisons, and counted in a warning.",
+   "tests": [
+    "tests/mge/test_rules.py::test_missing_genomad_record_is_unclassified",
+    "tests/mge/test_rules.py::test_rule_order_and_classes_documented"
+   ],
+   "verification": "test_missing_genomad_record_is_unclassified, test_rule_order_and_classes_documented.",
+   "rationale": "The audit's fix as proposed.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-12",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "Comparisons are genome-level over the analysed universe from --genome-table (zero-island genomes included): count GLMs (stats.count_glm, genome-length offset) with all factors jointly and drop-one LR tests, CMH carriage tests stratified by the other factor, BH over each table; nested/identical, numeric and single-level factors are dropped; figure titles carry the GLM q-values; prevalence uses the analysed-genome denominator.",
+   "tests": [
+    "tests/mge/test_stats.py::test_june_genome_level_tables",
+    "tests/mge/test_stats.py::test_nested_and_invalid_factors_are_dropped",
+    "tests/mge/test_stats.py::test_per_genome_counts_include_zero_island_genomes",
+    "tests/mge/test_stats.py::test_plasmid_and_ice_blocks_use_genome_denominators"
+   ],
+   "verification": "test_per_genome_counts_include_zero_island_genomes, test_nested_and_invalid_factors_are_dropped (region dropped in either order), test_june_genome_level_tables (73 genomes, 16 without islands; score-only carriage by species: CMH within location, smithii vs intestini OR < 0.2, p < 1e-3; q_BH = BH over the table), test_plasmid_and_ice_blocks_use_genome_denominators (prevalence k/73). June: 17/24 intestini vs 6/48 smithii genomes, OR 0.074 [0.019, 0.287] (tests/mge/evidence/june_before_after.md).",
+   "rationale": "Contract section 5 (genome as unit, conditional tests, count GLMs with offset, CMH, BH); GLM rather than mixed models because the design has two fixed factors and few genomes per cell.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-15"
+   ],
+   "residual_risk": "Sparse classes can show quasi-separation in the count GLM (statsmodels warnings); cells with < 3 genomes or < 3 carriers are reported descriptively. G0315_i2 has no metadata and is excluded from group tests.",
+   "evidence": [
+    "tests/mge/evidence/june_before_after.md"
+   ]
+  },
+  {
+   "id": "MC-13",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "Cargo enrichment uses island families as units with --families (a family counts once per side; n_families reported; Fisher exact with conditional-MLE OR) and otherwise permutes class labels within genomes (contract 5.4), with the island-level OR labelled descriptive; universal categories and 'integrase' are not tested; a families table with duplicated island keys is refused.",
+   "tests": [
+    "tests/mge/test_stats.py::test_cargo_enrichment_counts_families_once",
+    "tests/mge/test_stats.py::test_cargo_enrichment_without_families_permutes_within_genomes",
+    "tests/mge/test_stats.py::test_june_families_table_with_duplicate_keys_is_refused"
+   ],
+   "verification": "test_cargo_enrichment_counts_families_once (10 copies of one family are one unit: p > 0.3 where an island-level test gives p < 0.01), test_cargo_enrichment_without_families_permutes_within_genomes, test_june_families_table_with_duplicate_keys_is_refused (June island_families.tsv: 41 duplicated keys -> exit 1). A provisional proxy-family analysis of the June R-M association is in tests/mge/evidence/june_before_after.md.",
+   "rationale": "Families are the audit's preferred unit; within-genome permutation is the contract's rule when no families table is available.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-12"
+   ],
+   "residual_risk": "For the June run the R-M association of score-only islands cannot be family-collapsed until the families table is fixed (request to the families owner); within-genome permutation does not remove cross-genome homology.",
+   "evidence": [
+    "tests/mge/evidence/june_before_after.md"
+   ]
+  },
+  {
+   "id": "MC-14",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "The reference set of every class-vs-rest cargo test is every other classified island (or family), including islands without categorised cargo.",
+   "tests": [
+    "tests/mge/test_stats.py::test_reference_set_is_every_other_island"
+   ],
+   "verification": "test_reference_set_is_every_other_island (4 class vs 6 reference islands, 1 of them with cargo).",
+   "rationale": "The audit's fix as proposed.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-13"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-15",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "ICE (and every class) load and carriage are computed from per-genome counts over the analysed universe with zeros for genomes without the class or without islands.",
+   "tests": [
+    "tests/mge/test_stats.py::test_per_genome_counts_include_zero_island_genomes",
+    "tests/mge/test_stats.py::test_plasmid_and_ice_blocks_use_genome_denominators"
+   ],
+   "verification": "test_per_genome_counts_include_zero_island_genomes (ICE counts 1,1,0,0,0,0 over 6 genomes; < 3 carriers -> descriptive), test_plasmid_and_ice_blocks_use_genome_denominators (ICE load GLM over 72 genomes with metadata).",
+   "rationale": "Contract section 5.1.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-12"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-16",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py",
+    "bin/run_mge_screen.sh"
+   ],
+   "summary": "mobility never says 'non-mobilizable': without a relaxase it reads 'no relaxase detected' and conjugation_search states what was searched; annotation_coverage is reported; run_mge_screen.sh can run the CONJscan MOB/T4SS HMMs.",
+   "tests": [
+    "tests/mge/test_ingest.py::test_screen_conjscan_search_feeds_the_classifier",
+    "tests/mge/test_june_regression.py::test_no_non_mobilizable_claims",
+    "tests/mge/test_stats.py::test_plasmid_and_ice_blocks_use_genome_denominators"
+   ],
+   "verification": "test_no_non_mobilizable_claims (June outputs: no 'non-mobilizable'; score-only islands 'no relaxase detected'), test_plasmid_and_ice_blocks_use_genome_denominators, test_screen_conjscan_search_feeds_the_classifier.",
+   "rationale": "Absence of a hit is reported as absence of evidence with its search scope.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-02"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-17",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "rep_family is typed from the same genes and accessions as rep_gene (plasmid-specific Rep models only); bare 'primase' and 'dnaA' patterns are gone.",
+   "tests": [
+    "tests/mge/test_panels.py::test_every_panel_accession_is_verified",
+    "tests/mge/test_panels.py::test_rep_family_from_rep_gene_evidence"
+   ],
+   "verification": "test_rep_family_from_rep_gene_evidence, test_every_panel_accession_is_verified.",
+   "rationale": "The audit's fix as proposed; also the bacterial-compatibility row for L918.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-00"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-18",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "The cargo heatmap (fig_11) masks and labels zero/infinite odds ratios and leaves out untested and universal categories (cargo_or_matrix).",
+   "tests": [
+    "tests/mge/test_stats.py::test_heatmap_masks_zero_and_infinite_odds_ratios"
+   ],
+   "verification": "test_heatmap_masks_zero_and_infinite_odds_ratios (OR 0 and OR inf masked and labelled; no -3 value).",
+   "rationale": "Masking keeps the colour scale equal to the reported conditional-MLE odds ratios (contract 5.8: no unlabelled Haldane correction).",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-13"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-19",
+   "status": "fixed_guard",
+   "files": [
+    "bin/classify_and_analyze_islands.py",
+    "bin/classify_islands.py"
+   ],
+   "summary": "Ingest refuses (exit 1) a missing aggregated table, zero or several geNomad runs, map/geNomad sequence-set mismatches, gene/CheckV/VS2 sequences outside the map, length mismatches, non-contract island ids, and a missing geNomad configuration without --annotation-fallback.",
+   "tests": [
+    "tests/mge/test_ingest.py::test_classifier_run_tools_here_cleans_and_fails_loudly",
+    "tests/mge/test_ingest.py::test_island_ids_with_pipe_are_refused",
+    "tests/mge/test_ingest.py::test_lengths_must_match",
+    "tests/mge/test_ingest.py::test_map_and_genomad_must_match",
+    "tests/mge/test_ingest.py::test_missing_aggregated_table_is_an_error",
+    "tests/mge/test_ingest.py::test_no_genomad_requires_explicit_fallback",
+    "tests/mge/test_ingest.py::test_screen_end_to_end_manifest_is_accepted",
+    "tests/mge/test_ingest.py::test_screen_genomad_failure_is_fatal",
+    "tests/mge/test_ingest.py::test_two_genomad_runs_are_ambiguous"
+   ],
+   "verification": "test_missing_aggregated_table_is_an_error, test_two_genomad_runs_are_ambiguous, test_map_and_genomad_must_match, test_lengths_must_match (swapped map entries detected from CheckV lengths), test_island_ids_with_pipe_are_refused, test_no_genomad_requires_explicit_fallback, test_screen_end_to_end_manifest_is_accepted, test_classifier_run_tools_here_cleans_and_fails_loudly. June: 76 map ids = 76 geNomad sequences; length checks CheckV 76, VirSorter2 input 76, geNomad summaries 23 + 26.",
+   "rationale": "Refusing is the only safe behaviour: the outputs cannot be repaired by the classifier.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "The June outputs need the '|'-free island ids (request to the producer) before the fixed classifier accepts them.",
+   "evidence": [
+    "tests/mge/evidence/morty_e2e.md"
+   ]
+  },
+  {
+   "id": "MC-20",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "ICE/IME evidence counts distinct conjugation genes (a gene matching several profiles counts once) and has no integrase layer; ice_completeness and mobility are derived from the same flags.",
+   "tests": [
+    "tests/mge/test_stats.py::test_ice_evidence_counts_distinct_genes_without_integrase",
+    "tests/mge/test_stats.py::test_plasmid_and_ice_blocks_use_genome_denominators"
+   ],
+   "verification": "test_ice_evidence_counts_distinct_genes_without_integrase, test_plasmid_and_ice_blocks_use_genome_denominators.",
+   "rationale": "The audit's fix as proposed.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-04"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-21",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "--min-plasmid-hallmark 0 means 'hallmarks not used' (a replication module then needs a Rep gene); negative values are a usage error (exit 2).",
+   "tests": [
+    "tests/mge/test_rules.py::test_min_plasmid_hallmark_zero_disables_hallmarks"
+   ],
+   "verification": "test_min_plasmid_hallmark_zero_disables_hallmarks.",
+   "rationale": "The audit's fix as proposed.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-22",
+   "status": "fixed",
+   "files": [
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "geNomad's find_proviruses output and the provirus rows of the virus summary are ingested (genomad_provirus, regions, fraction) and count as geNomad viral corroboration for R1/R4.",
+   "tests": [
+    "tests/mge/test_june_regression.py::test_genomad_proviruses_are_used",
+    "tests/mge/test_rules.py::test_provirus_region_counts_as_genomad_viral_corroboration"
+   ],
+   "verification": "test_genomad_proviruses_are_used (isl000056/58/61, fraction > 0.9), test_provirus_region_counts_as_genomad_viral_corroboration.",
+   "rationale": "The audit's fix as proposed.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "MC-23",
+   "status": "fixed",
+   "files": [
+    "bin/run_mge_screen.sh",
+    "bin/classify_and_analyze_islands.py"
+   ],
+   "summary": "run_mge_screen.sh deletes previous tool outputs before every run and partial outputs of failed tools, exits 1 when a requested tool (always geNomad) fails, 3 on empty input, validates headers, and writes an atomic manifest with checksums and per-tool status; the classifier verifies the manifest (stale or failed outputs refused).",
+   "tests": [
+    "tests/mge/test_ingest.py::test_classifier_refuses_changed_map",
+    "tests/mge/test_ingest.py::test_classifier_run_tools_here_cleans_and_fails_loudly",
+    "tests/mge/test_ingest.py::test_lengths_must_match",
+    "tests/mge/test_ingest.py::test_screen_conjscan_search_feeds_the_classifier",
+    "tests/mge/test_ingest.py::test_screen_end_to_end_manifest_is_accepted",
+    "tests/mge/test_ingest.py::test_screen_genomad_failure_is_fatal",
+    "tests/mge/test_ingest.py::test_screen_input_validation",
+    "tests/mge/test_ingest.py::test_screen_removes_stale_outputs"
+   ],
+   "verification": "test_screen_removes_stale_outputs, test_screen_genomad_failure_is_fatal, test_screen_input_validation, test_classifier_refuses_changed_map, test_lengths_must_match, test_screen_end_to_end_manifest_is_accepted, test_classifier_run_tools_here_cleans_and_fails_loudly, test_screen_conjscan_search_feeds_the_classifier; on morty a failed re-run with changed input removed every previous output, exited 1, and the classifier refused the directory (tests/mge/evidence/morty_e2e.md).",
+   "rationale": "Both remedies the audit offered (delete before running; checksum manifest verified by the consumer).",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-19"
+   ],
+   "residual_risk": "run_pipeline.sh still appends '|| true' to the screen and classifier calls (request to Calling).",
+   "evidence": [
+    "tests/mge/evidence/morty_e2e.md"
+   ]
+  },
+  {
+   "id": "MC-24",
+   "status": "fixed",
+   "files": [
+    "bin/run_mge_screen.sh",
+    "bin/classify_islands.py"
+   ],
+   "summary": "The screen's header names classify_and_analyze_islands.py as the consumer; classify_islands.py is a thin legacy entry point importing the fixed detection, rules and checks.",
+   "tests": [
+    "tests/mge/test_ingest.py::test_screen_header_names_its_consumer",
+    "tests/mge/test_legacy.py::test_legacy_has_no_substring_lexicon",
+    "tests/mge/test_legacy.py::test_legacy_matches_main_classifier",
+    "tests/mge/test_legacy.py::test_legacy_phage_plasmid_needs_plasmid_replication_evidence"
+   ],
+   "verification": "test_screen_header_names_its_consumer, test_legacy_has_no_substring_lexicon, test_legacy_matches_main_classifier (identical class, confidence and rule for the 76 June islands; also on morty), test_legacy_phage_plasmid_needs_plasmid_replication_evidence.",
+   "rationale": "Keeping one implementation behind both entry points prevents the two classifiers from diverging again.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-00"
+   ],
+   "residual_risk": "",
+   "evidence": [
+    "tests/mge/evidence/morty_e2e.md"
+   ]
+  }
+ ],
+ "requests": [
+  "calling (run_pipeline.sh): pass --domain (from -t), --genome-table results/island_summary_per_genome.tsv, --families results/families/island_families.tsv (when present), --group-cols and --island-sequences to classify_and_analyze_islands.py; drop '|| true' after run_mge_screen.sh and the classifier, stop on exit 1 and treat exit 3 as not applicable; pass --conjscan-profiles to run_mge_screen.sh when CONJScan profiles are configured.",
+  "aggregation/producer of island ids (collect_islands.py): island ids must not contain '|' (contract section 1); 28 of the 76 June ids do (e.g. G0038_i2 'NoNick.56.HYP|DUF11'); the fixed classifier and screen refuse them.",
+  "families owner: results/families/island_families.tsv must have one row per island key; the June table has 76 rows with 41 duplicated accession+island_id keys and is refused by the classifier (--families).",
+  "consumers of island_mge_classification.tsv / per_genome_class_counts.tsv (defense, extra, reporting): new class values IME, plasmid_score_only, unclassified; genomad_call blank unless confident (use genomad_argmax); 'conjugation'/'t4ss' replaced by conj_full and relaxase; per-genome counts include zero-island genomes and n_islands."
+ ]
+}
