@@ -13,9 +13,10 @@ if ($virus) {for (split ',', $virus) {$virus{$_} ++}}
 my $dna = $ARGV[0]; $dna =~ s/\.fn*a$//;
 
 # PROGRAM
-my ($entry, $seq, $tax, %stats, %gff, %dom, %trna, %trna2dna); 
+my ($entry, $seq, $tax, %stats, %gff, %dom, %trna, %trna2dna, %repEvidence); 
 MoveDnas();
 Tax();
+RepliconEvidence();
 for (keys %stats) {$stats{$_}{replicon} = Replicon($_)};
 Stats();
 Gffs();
@@ -61,13 +62,28 @@ sub Tax {
  if ($tax =~ s/^O/B/) {print "Taxonomy $tax not resolveable; using default, Bacteria\n" if $verbose}
 }
 
+sub RepliconEvidence {
+ # meth_islands patch 09 (CC-34, L05): replicon types from assembly evidence. Optional file <prefix>.replicons,
+ # one line per typed contig: contig<TAB>Chr|Plm|Vir|Scf (written by run_one_genome.sh from --assembly-info).
+ return unless -f "$dna.replicons";
+ my %ok = map {$_ => 1} qw/Chr Plm Vir Scf/;
+ for (@{ReadFile("$dna.replicons")}) {
+  next unless /\S/;
+  my ($id, $type) = split /\t/;
+  die "ERROR: $dna.replicons: malformed line '$_' (expected contig<TAB>Chr|Plm|Vir|Scf)\n" unless defined $type and $ok{$type};
+  die "ERROR: $dna.replicons: contig '$id' is not a sequence of $dna.fa\n" unless $stats{$id};
+  $repEvidence{$id} = $type;
+ }
+}
+
 sub Replicon {
  return 'Vir' if $tax eq 'V' or $virus{$_[0]};
+ return $repEvidence{$_[0]} if $repEvidence{$_[0]};  # meth_islands patch 09: assembly evidence first
  return 'Scf' unless $complete;
  return 'Chr' if keys %stats == 1;
- return 'Plm' if $stats{$_[0]}{len} <= 278000; 
- return 'Chr' if $stats{$_[0]}{len} >= 2580000; 
- return 'Int';
+ # meth_islands patch 09 (CC-34): upstream typed the other replicons of a complete genome by bacterial size
+ # thresholds (<= 278,000 bp 'Plm', >= 2,580,000 bp 'Chr', otherwise 'Int'); without evidence they stay untyped.
+ return 'Scf';
 }
 
 sub Stats {
@@ -117,7 +133,7 @@ sub Circularity {
  elsif (not -f $circularity) {for (keys %stats) {$stats{$_}{circ} = 'Cir'} return}
  for (@{ReadFile($circularity)}) {
   next unless /^(\S+)\t([CL])/i and $stats{$1};
-  $stats{$1}{circ} = uc $2;
+  $stats{$1}{circ} = (uc $2 eq 'C') ? 'Cir' : 'Lin';  # meth_islands patch 09: same codes as -circle C/L (island_finder.pl tests 'Cir')
  }
  for (keys %stats) {$stats{$_}{circ} = 'Cir' unless $stats{$_}{circ}}
 }
