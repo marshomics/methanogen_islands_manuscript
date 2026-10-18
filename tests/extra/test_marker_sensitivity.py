@@ -161,7 +161,7 @@ def test_ea02_zero_coverage_is_a_clear_error(circular, tmp_path):
     p = run_script(SCRIPT, ["--class-tsv", circular["cls"], "--genome-table", circular["gt"], "--meta",
                             write_tsv(none, tmp_path / "none.tsv"), "--outdir", tmp_path / "o",
                             "--allow-missing-metadata"])
-    assert p.returncode == 1 and "only 0 of 60 analysed genomes" in p.stderr and "Traceback" not in p.stderr
+    assert p.returncode == 1 and "only 0 of 60 host genome(s)" in p.stderr and "Traceback" not in p.stderr
 
 
 def test_ea02_baseline_unmapped_counted_as_other_and_crash(circular, tmp_path):

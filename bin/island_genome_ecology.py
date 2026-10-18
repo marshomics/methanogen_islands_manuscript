@@ -196,13 +196,16 @@ def resolve_ids(genomes, candidates, what="identifier"):
     return out
 
 
-def load_meta_resolved(path, key_col, universe, allow_missing, report_path, min_fraction, tag, required=()):
+def load_meta_resolved(path, key_col, universe, allow_missing, report_path, min_fraction, tag, required=(),
+                       what="analysed genome(s)"):
     """Load a metadata table keyed by genome id or GTDB/assembly accession and join it to the analysed genomes.
 
     The table is validated with mi_common.io.load_metadata (CRLF, empty or duplicated keys, required columns), its
     keys are resolved to genome ids with resolve_ids(), and the re-keyed table is joined with
     load_metadata(universe=...) so the contract rules (stop on missing genomes unless allow_missing, join report)
-    apply unchanged. Fewer than min_fraction of the genomes matched is an error even with allow_missing.
+    apply unchanged. Metadata rows that match no genome stay in the re-keyed table under their own key (which cannot
+    equal a genome id: that would have been an exact match), so the join summary and report list them as 'not in the
+    analysed set'. Fewer than min_fraction of the genomes matched is an error even with allow_missing.
     Returns (table keyed by 'accession' = genome id, JoinReport, matches DataFrame, full validated table).
     """
     md, _ = mio.load_metadata(path, universe=None, key=key_col, required=required)
@@ -218,6 +221,14 @@ def load_meta_resolved(path, key_col, universe, allow_missing, report_path, min_
         sub = sub.rename(columns={"accession": "meta_accession"})
     sub.insert(0, "accession", keep)
     sub["meta_match"] = [m[g][1] for g in keep]
+    used_keys = {m[g][0] for g in keep}
+    rest = rows.loc[[k for k in rows.index if k not in used_keys]].reset_index()
+    rest = rest.rename(columns={key_col: "meta_key"})
+    if "accession" in rest.columns:
+        rest = rest.rename(columns={"accession": "meta_accession"})
+    rest.insert(0, "accession", rest["meta_key"])
+    rest["meta_match"] = ""
+    sub = pd.concat([sub, rest], ignore_index=True)
     tmpd = tempfile.mkdtemp(prefix="meta_join_")
     tmp = os.path.join(tmpd, os.path.basename(path) + ".rekeyed.tsv")
     try:
@@ -230,10 +241,10 @@ def load_meta_resolved(path, key_col, universe, allow_missing, report_path, min_
         os.rmdir(tmpd)
     n_u = len(set(universe))
     frac = len(rep.matched) / n_u if n_u else 0.0
-    log(f"{tag}: {len(rep.matched)} of {n_u} analysed genome(s) matched in {path} "
+    log(f"{tag}: {len(rep.matched)} of {n_u} {what} matched in {path} "
         f"({len(md) - len(rep.matched)} metadata row(s) unused)")
     if frac < min_fraction:
-        raise SystemExit(f"ERROR: only {len(rep.matched)} of {n_u} analysed genomes ({frac:.0%}) matched {path} "
+        raise SystemExit(f"ERROR: only {len(rep.matched)} of {n_u} {what} ({frac:.0%}) matched {path} "
                          f"(--min-match-fraction {min_fraction}); check that its key column {key_col!r} holds the "
                          "pipeline genome ids or GTDB/assembly accessions")
     matches = pd.DataFrame([(g, m[g][0], m[g][1]) for g in keep], columns=["accession", "meta_key", "match_method"])

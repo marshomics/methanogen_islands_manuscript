@@ -84,7 +84,7 @@ def test_ea06_ea11_unmatched_or_missing_metadata_fails_loudly(tmp_path):
     bad = meta.assign(accession=[f"XX_{i}" for i in range(len(meta))])
     p = run_script(SCRIPT, ["--genome-table", g, "--meta", write_tsv(bad, tmp_path / "bad.tsv"), "--outdir",
                             tmp_path / "o1", "--allow-missing-metadata"])
-    assert p.returncode == 1 and "only 0 of 40 analysed genomes" in p.stderr and "Traceback" not in p.stderr
+    assert p.returncode == 1 and "only 0 of 40 analysed genome(s)" in p.stderr and "Traceback" not in p.stderr
     part = write_tsv(meta.iloc[5:], tmp_path / "part.tsv")
     p = run_script(SCRIPT, ["--genome-table", g, "--meta", part, "--outdir", tmp_path / "o2"])
     assert p.returncode == 1 and "lack metadata" in p.stderr and gt["accession"][0] in p.stderr
@@ -125,6 +125,16 @@ def test_ea08_species_markers_refused_and_design_adjusted(june_run):
     main = set(lr.loc[lr["response"] == "n_islands", "term"])
     assert {"species", "location"} <= main
     assert "genome_size_z" not in main and "gc_percentage_z" not in main
+
+
+def test_ea06_join_report_lists_unused_metadata_rows(june_run):
+    """EA-06: the --meta join report covers the whole metadata table (contract section 3): 60 analysed genomes
+    matched and the 12 metadata rows of genomes outside the analysed set listed as unused, as on stderr."""
+    rep = read_tsv(june_run["out"] / "metadata_join_report_meta.tsv")
+    cnt = rep.groupby(["in_universe", "in_metadata", "used"]).size().to_dict()
+    assert cnt == {("yes", "yes", "yes"): 60, ("no", "yes", "no"): 12}
+    assert "60 matched, 0 analysed genome(s) without metadata, 12 metadata row(s) not in the analysed set" \
+        in june_run["p"].stderr
 
 
 def test_ea08_most_frequent_level_is_the_reference(june_run):
