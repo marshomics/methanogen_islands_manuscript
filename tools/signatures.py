@@ -520,14 +520,22 @@ def d_MC08(m):
     fdr = pd.concat([x["fdr"] for x in (s1, s2) if x is not None])
     if num(fdr).notna().any():
         return absent("geNomad FDR present (calibration ran)")
+    if not m.has(CLS):
+        return unmeasurable(f"classifier outputs missing ({CLS}): its text cannot be read")
     hits = []
     pat = re.compile(r"(?<!un)(?<!not )calibrated", re.I)
     d = m.p("results/island_mge_analysis")
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+    for f in sorted(os.listdir(d)):
         if f.endswith((".md", ".tsv", ".txt")):
             for i, ln in enumerate(open(os.path.join(d, f), errors="replace")):
                 if pat.search(ln):
                     hits.append(f"{f}:{i + 1}")
+    for name, fig in (figprobe(m, "classify") or {}).items():  # figure text, when recorded
+        for ax in fig.get("axes", []):
+            for t in [fig.get("suptitle", ""), ax.get("title", ""), ax.get("xlabel", ""), ax.get("ylabel", "")] + \
+                    ax.get("legend", []):
+                if pat.search(t or ""):
+                    hits.append(f"{name} (figure text)")
     if hits:
         return detected(f"'calibrated' in {len(hits)} line(s) ({', '.join(hits[:3])}) with fdr NA in all "
                         f"{len(fdr)} geNomad rows", n_lines=len(hits))
@@ -611,11 +619,14 @@ def d_DC02(m):
     rels = [r for r in rels if m.has(r)]
     if not rels:
         return unmeasurable("no defense statistics tables")
-    anti_sub = set()
+    anti_sub, reported = set(), None
     if m.has(f"{DEF}/defense_systems_annotated.tsv"):
         s = m.tsv(f"{DEF}/defense_systems_annotated.tsv")
         is_anti = s["type"].str.match(ANTI_RE) if "activity" not in s.columns else s["activity"].str.lower().str.startswith("anti")
         anti_sub = set(s.loc[is_anti, "subtype"])
+    if m.has(f"{DEF}/antidefense_systems_annotated.tsv"):  # fixed format: anti-defense reported in its own table
+        reported = m.tsv(f"{DEF}/antidefense_systems_annotated.tsv")
+        anti_sub |= set(reported["subtype"])
     found = Counter()
     for r in rels:
         t = m.tsv(r)
@@ -626,7 +637,11 @@ def d_DC02(m):
     if found:
         return detected(f"anti-defense subtypes {sorted(anti_sub)[:3]} in statistics tables {dict(found)}",
                         n_rows=sum(found.values()))
-    return absent(f"no anti-defense subtype in {len(rels)} statistics tables (anti-defense subtypes known: {len(anti_sub)})")
+    sep = (f"; {len(reported)} anti-defense system(s) of {reported['subtype'].nunique()} subtype(s) "
+           f"({', '.join(sorted(set(reported['subtype']))[:3])}) reported in antidefense_systems_annotated.tsv"
+           if reported is not None else "")
+    return absent(f"no anti-defense subtype in {len(rels)} statistics tables (anti-defense subtypes known: "
+                  f"{len(anti_sub)}){sep}")
 
 
 def d_DC00(m):
@@ -662,7 +677,7 @@ def d_DC00(m):
 def d_DC03(m, code="baseline"):
     """fig_def_07 colours significantly depleted subtypes red under 'red = enriched on islands'."""
     if code != "baseline":
-        return fixed_rerender_dispatch("DC-03", m)
+        return _fixed_DC03(m)
     rr = baseline_defense_rerender(m)
     if rr is None:
         return unmeasurable("defense tables missing")
@@ -701,7 +716,7 @@ def d_DC04(m, code="baseline"):
     if ref is None:
         return unmeasurable("genome table or metadata missing")
     if code != "baseline":
-        return fixed_rerender_dispatch("DC-04", m)
+        return _fixed_DC04(m, ref)
     rr = baseline_defense_rerender(m)
     if rr is None:
         return unmeasurable("defense tables missing")
@@ -842,6 +857,117 @@ def d_DC24(m):
 
 def fixed_rerender_dispatch(fid, m):
     return unmeasurable(f"{fid}: fixed-format figure reader not configured")
+
+
+def figprobe(m, script):
+    """Figure semantics recorded by tools/figprobe.py for one script of the material (figprobe/<script>.json)."""
+    rel = f"figprobe/{script}.json"
+    if not m.has(rel):
+        return None
+    if rel not in m._cache:
+        with open(m.p(rel)) as fh:
+            m._cache[rel] = json.load(fh)
+    return m._cache[rel]
+
+
+COLOUR_WORDS = {"red": lambda r, g, b: r > 0.8 and g < 0.55 and b < 0.55,
+                "blue": lambda r, g, b: b > 0.55 and r < 0.5,
+                "grey": lambda r, g, b: abs(r - g) < 0.08 and abs(g - b) < 0.08,
+                "gray": lambda r, g, b: abs(r - g) < 0.08 and abs(g - b) < 0.08}
+
+
+def _claim_holds(label, sig, odds):
+    lab = label.lower()
+    if "enrich" in lab:
+        return bool(sig and odds > 1)
+    if "deplet" in lab:
+        return bool(sig and odds < 1)
+    if "not significant" in lab or lab.strip() in ("ns", "n.s."):
+        return not sig
+    return None
+
+
+def judge_fig07_record(ax, enr):
+    """Judge one recorded fig_def_07 axes (tools/figprobe.py format) against the enrichment table.
+    Colour semantics come from the legend (fixed format) or, without a legend, from a colour key declared in the
+    title such as '(red = enriched on islands, q<0.05)' (baseline format); a bar in an undeclared colour then
+    claims only that the declared meanings do not hold for it."""
+    from matplotlib import colors as mcolors
+    legend = dict(zip(ax.get("legend_colors", []), ax.get("legend", [])))
+    declared = [] if legend else re.findall(r"\b(red|blue|grey|gray)\s*=\s*([^,;)]+)",
+                                            ax.get("title", "") + " " + ax.get("xlabel", ""), re.I)
+    if not legend and not declared:
+        return unmeasurable("fig_def_07 has no legend and no colour key in the title: colour semantics unknown")
+    lab_at = {round(t): lab for t, lab in zip(ax["yticks"], ax["yticklabels"])}
+    orr = dict(zip(enr["subtype"], num(enr["odds_ratio"])))
+    q = dict(zip(enr["subtype"], num(enr["q_BH"])))
+    wrong, checked = [], 0
+    for bar in ax["bars"]:
+        st = lab_at.get(round(bar["y"] + bar["h"] / 2))
+        if st is None or st not in orr:
+            continue
+        sig = bool(q.get(st, 1) < 0.05)
+        if legend:
+            label = legend.get(bar["color"], "")
+            holds = _claim_holds(label, sig, orr[st])
+            if holds is None:
+                continue
+            bad = not holds
+        else:
+            rgb = mcolors.to_rgb(bar["color"])
+            hits = [mean for word, mean in declared if COLOUR_WORDS[word.lower()](*rgb)]
+            if hits:
+                label = hits[0]
+                bad = any(_claim_holds(h, sig, orr[st]) is False for h in hits)
+            else:  # undeclared colour: wrong only if a declared meaning holds for this subtype
+                label = "not " + " / ".join(mean for _, mean in declared)
+                bad = any(_claim_holds(mean, sig, orr[st]) is True for _, mean in declared)
+        checked += 1
+        if bad:
+            wrong.append((st, label.strip(), orr[st], q.get(st, float("nan"))))
+    if not checked:
+        return unmeasurable("no fig_def_07 bar could be matched to a subtype of the table")
+    key = f"legend {list(legend.values())}" if legend else f"title key {[f'{w} = {mn.strip()}' for w, mn in declared]}"
+    if wrong:
+        return detected(f"{len(wrong)} of {checked} bars coloured against the table ({key}): "
+                        + "; ".join(f"{st} drawn '{lab}' (OR {o:.3g}, q {qq:.3g})" for st, lab, o, qq in wrong[:5]),
+                        n_wrong=len(wrong), wrong=[w[0] for w in wrong])
+    return absent(f"{checked} bars; every colour agrees with the table's direction and BH q ({key})")
+
+
+def _fixed_DC03(m):
+    """Fixed format: read the recorded figure (tools/figprobe.py) and judge it against the material's table."""
+    fp = figprobe(m, "defense_islands")
+    if fp is None:
+        return unmeasurable("figprobe/defense_islands.json missing (run defense_islands.py under tools/figprobe.py)")
+    f = fp.get("fig_def_07_subtype_enrichment")
+    if not f or "error" in f or not f.get("axes"):
+        return unmeasurable("fig_def_07 not recorded")
+    if not m.has(f"{DEF}/defense_subtype_enrichment.tsv"):
+        return unmeasurable("defense_subtype_enrichment.tsv missing")
+    return judge_fig07_record(f["axes"][0], m.tsv(f"{DEF}/defense_subtype_enrichment.tsv"))
+
+
+def _fixed_DC04(m, ref):
+    """Fixed format: the load tests (defense_island_load_tests.tsv) and fig_def_08 cover every analysed genome."""
+    rel = f"{DEF}/defense_island_load_tests.tsv"
+    if not m.has(rel):
+        return unmeasurable("defense_island_load_tests.tsv missing")
+    lt = m.tsv(rel)
+    ns = sorted(set(num(lt["n"]).dropna().astype(int))) if "n" in lt.columns else []
+    if not ns:
+        return unmeasurable("load-test table has no n")
+    fp = figprobe(m, "defense_islands")
+    f = (fp or {}).get("fig_def_08_load_by_species")
+    pts = sum(f["axes"][0]["scatter_points"]) if f and f.get("axes") else None
+    exp = len(ref)
+    short = [k for k in ns if k < exp] + ([pts] if pts is not None and pts < exp else [])
+    desc = (f"load tests n={ns}, fig_def_08 points={pts if pts is not None else 'not recorded'}, "
+            f"analysed genomes with metadata={exp}; model: {sorted(set(lt.get('family', pd.Series(dtype=str))))} "
+            f"offset {sorted(set(lt.get('offset', pd.Series(dtype=str))))}")
+    if short:
+        return detected(desc, n_test=min(short), n_expected=exp)
+    return absent(desc)
 
 
 DETECTORS = {

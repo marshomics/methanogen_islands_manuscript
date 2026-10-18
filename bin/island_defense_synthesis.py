@@ -264,6 +264,13 @@ def selftest():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from mi_common.unvalidated import guard
+    guard("island_defense_synthesis.py", [
+        'counts anti-defense (Anti_CRISPR) systems as defense when given the raw DefenseFinder table (the DC-02 defect)',
+        "joins genome size through a numeric accession key and drop_duplicates('nkey'): unkeyed genomes all inherit one size (the EA-06/EA-12 defect)",
+        'pre-fix MGE classes (plasmid, virus, ICE, phage_plasmid, other)',
+    ])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--defense", help="DefenseFinder systems table (or defense_systems_annotated.tsv)")
     ap.add_argument("--defense-acc-col", help="column holding the genome accession (else auto-detected)")

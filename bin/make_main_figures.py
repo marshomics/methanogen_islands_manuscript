@@ -288,6 +288,16 @@ def selftest():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from mi_common.unvalidated import guard
+    guard("make_main_figures.py", [
+        'hard-coded inputs of another project (island_analysis/, island_plasmid_comparison/, known_lineage/, integrase_comparison/)',
+        'pre-fix MGE classes (no IME, plasmid_score_only, unclassified) and cargo category names (fixed codes RM/TA/CAS/...)',
+        "a figure title states a fixed conclusion ('Conjugative islands concentrate antiviral defenses'), the EA-15 defect",
+    ])
+    if any(x in ("-h", "--help") for x in sys.argv[1:]):
+        print(__doc__)
+        sys.exit(0)
     if "--selftest" in sys.argv:
         selftest()
     else:

@@ -340,6 +340,14 @@ def selftest():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from mi_common.unvalidated import guard
+    guard("aggregate_island_presence_absence.py", [
+        "reads the pre-fix re-BLAST vocabulary (status 'interrupted', contig-level ref_subject); the fixed island_reblast.py reports site_state and ref_accession, so interrupted/occupied counts would be silently wrong",
+        'joins GTDB metadata through a numeric accession key (nkey): pipeline genome ids such as G0010_i1 yield no key (the EA-02/EA-06 defect of the extra analyses)',
+        'keys islands by island_id alone (pre island_uid; TIGER ids repeat across genomes)',
+        "default paths belong to another project's layout (island_analysis/...)",
+    ])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--islands", default="island_calls.tsv", help="collect_islands.py output (one row per island)")
     ap.add_argument("--reblast-status", default="", help="island_reblast.py --out-status (richest; per island x reference)")

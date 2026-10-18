@@ -266,6 +266,13 @@ def selftest():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from mi_common.unvalidated import guard
+    guard("plot_presence_absence_evolution.py", [
+        "default inputs belong to another project's layout (island_analysis/..., besthits_with_confidence.tsv)",
+        'joins GTDB metadata through a numeric accession key (nkey) (the EA-02/EA-06 defect)',
+        'uses the pre-fix MGE classes and presence/absence vocabulary',
+    ])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pa", default="island_analysis/island_presence_absence.tsv")
     ap.add_argument("--classification", default="island_analysis/analysis/island_mge_classification.tsv")

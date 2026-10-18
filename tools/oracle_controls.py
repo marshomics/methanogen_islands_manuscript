@@ -4,7 +4,7 @@
     python tools/oracle_controls.py --base <commit>
 
 Extracts <commit> into a temporary directory (git archive), overlays the current tools/ (so oracles added after
-<commit> are controlled too) and runs every integration oracle there. Each must exit non-zero with its specific
+<commit> are controlled too) and the current tests/fixtures/ (input data only; refused if it holds code), and runs every integration oracle there. Each must exit non-zero with its specific
 failure message, otherwise it could not detect the absence of what it certifies:
   check_interfaces.py            (N2)  'does not accept --genome-table'
   check_calling_evidence.py      (G6)  'evidence file missing'
@@ -33,7 +33,7 @@ CONTROLS = [
     (["check_run.py", "--run", "controls"], "no evidence directory", "RUN_CONTROLS_OK"),
     (["check_run.py", "--run", "methanogens"], "no evidence directory", "RUN_METHANOGENS_OK"),
     (["check_signatures.py"], "signatures not absent", "SIGNATURES_ABSENT_OK"),
-    (["offline_regression.py"], "OFFLINE_REGRESSION_FAIL", "OFFLINE_REGRESSION_OK"),
+    (["offline_regression.py", "--inputs", "{inputs}"], "OFFLINE_REGRESSION_FAIL", "OFFLINE_REGRESSION_OK"),
     (["check_revert_sensitivity.py"], "no fixed records", "REVERT_SENSITIVITY_OK"),
     (["check_resolution_table.py"], "without a record", "RESOLUTION_TABLE_OK"),
     (["check_sync.py"], "no sync record", "SYNC_OK"),
@@ -51,6 +51,15 @@ def main():
         shutil.rmtree(os.path.join(tmp, "tools"), ignore_errors=True)
         shutil.copytree(os.path.join(REPO, "tools"), os.path.join(tmp, "tools"),
                         ignore=shutil.ignore_patterns("__pycache__"))
+        # test fixtures are input data (no code): the current ones are overlaid so that an oracle fails on the base
+        # commit because the module fixes are missing, not because a fixture added later is
+        fx = os.path.join(REPO, "tests", "fixtures")
+        code = [os.path.join(d, f) for d, _, fs in os.walk(fx) for f in fs if f.endswith((".py", ".sh", ".R"))]
+        if code:
+            raise SystemExit(f"ORACLE_CONTROLS: tests/fixtures holds code, refusing to overlay it: {code[:3]}")
+        shutil.rmtree(os.path.join(tmp, "tests", "fixtures"), ignore_errors=True)
+        shutil.copytree(fx, os.path.join(tmp, "tests", "fixtures"))
+        inputs = os.environ.get("MI_JUNE_INPUTS") or os.path.join(os.path.dirname(REPO), "june_inputs")
         env = dict(os.environ, GIT_WORK_TREE=tmp, MPLBACKEND="Agg")
         if env.get("GIT_DIR"):
             env["GIT_DIR"] = os.path.abspath(os.path.join(REPO, env["GIT_DIR"]))
@@ -61,7 +70,7 @@ def main():
                     continue  # written for gates N4/I3; controlled once present
                 errs.append(f"{argv[0]} missing")
                 continue
-            args = [x.replace("{base}", a.base) for x in argv[1:]]
+            args = [x.replace("{base}", a.base).replace("{inputs}", inputs) for x in argv[1:]]
             r = subprocess.run([sys.executable, tool, *args], cwd=tmp, capture_output=True, text=True, env=env)
             out = r.stdout + r.stderr
             ran += 1
