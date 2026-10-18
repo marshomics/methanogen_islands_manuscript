@@ -452,7 +452,7 @@ def _run():
     except cg.UsageError as e:
         print(f"ERROR: {e}", file=sys.stderr, flush=True)
         sys.exit(mstatus.EXIT_USAGE)
-    except (ValueError, RuntimeError) as e:
+    except (ValueError, RuntimeError, OSError) as e:
         print(f"ERROR: {e}", file=sys.stderr, flush=True)
         sys.exit(mstatus.EXIT_ERROR)
 

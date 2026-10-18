@@ -357,7 +357,7 @@ def run(args):
     st = resolve_subjects(st, c2a)
 
     design = None
-    group_cols = [c.strip() for c in args.group_cols.split(",") if c.strip()]
+    group_cols = cg.parse_group_cols(args.group_cols)
     if args.genome_table:
         gt = mio.load_genome_table(args.genome_table)
         universe = sorted(mio.analysed_genomes(gt)["accession"])
@@ -483,7 +483,7 @@ def _run():
     except cg.UsageError as e:
         print(f"ERROR: {e}", file=sys.stderr, flush=True)
         sys.exit(mstatus.EXIT_USAGE)
-    except (ValueError, RuntimeError) as e:
+    except (ValueError, RuntimeError, OSError) as e:
         print(f"ERROR: {e}", file=sys.stderr, flush=True)
         sys.exit(mstatus.EXIT_ERROR)
 

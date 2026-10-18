@@ -491,11 +491,14 @@ def block_load(ctx):
 
 def block_load_quality(ctx, model_d, terms):
     """Detection vs assembly quality: log2 of the quality covariate in the count model (rate ratio per doubling)."""
-    cands = [c for c in ("n50_bp", "assembly_N50", "completeness") if c in model_d.columns]
+    trans = {"n50_bp": ("log2", "per doubling"), "assembly_N50": ("log2", "per doubling"),
+             "n_contigs": ("log2", "per doubling"), "completeness": ("x/10", "per 10 percentage points")}
+    cands = [c for c in trans if c in model_d.columns]
     rows = []
     for cov in cands:
         x = pd.to_numeric(model_d[cov], errors="coerce")
-        dd = model_d.assign(_q=np.log2(x.where(x > 0)))
+        q = np.log2(x.where(x > 0)) if trans[cov][0] == "log2" else x / 10.0
+        dd = model_d.assign(_q=q)
         dd, n_miss = complete_rows(dd, ["_q"])
         if len(dd) < 10 or dd["_q"].nunique() < 3:
             ctx.note("load", f"quality diagnostic for {cov} skipped: {len(dd)} genome(s) with a positive value")
@@ -504,7 +507,8 @@ def block_load_quality(ctx, model_d, terms):
         co = res["coefficients"].set_index("term")
         lr = res["lr_tests"].set_index("term")
         qt = 'Q("_q")'
-        rows.append({"covariate": cov, "transform": "log2", "rate_ratio_per_doubling": co.loc[qt, "rate_ratio"],
+        rows.append({"covariate": cov, "transform": trans[cov][0], "rate_ratio_unit": trans[cov][1],
+                     "rate_ratio_per_unit": co.loc[qt, "rate_ratio"],
                      "rr_ci_low": co.loc[qt, "rr_ci_low"], "rr_ci_high": co.loc[qt, "rr_ci_high"],
                      "lr_chi2": lr.loc["_q", "lr_chi2"], "df": lr.loc["_q", "df"], "p": lr.loc["_q", "p"],
                      "adjusted_for": "+".join(terms) or "none", "family": res["family"], "n_genomes": res["n"],
@@ -512,10 +516,12 @@ def block_load_quality(ctx, model_d, terms):
         fig, ax = plt.subplots(figsize=(4.4, 3.4))
         ax.scatter(x.loc[dd.index], dd["n_islands"] + np.random.default_rng(0).normal(0, 0.05, len(dd)), s=14,
                    color=C["grey"], edgecolor=C["dark"], linewidth=0.3)
-        ax.set_xscale("log"); ax.set_xlabel(cov); ax.set_ylabel("islands per genome (jittered)")
-        ax.set_title("Detection vs %s\nRR per doubling %.2f [%.2f, %.2f], LR p=%s (n=%d)"
-                     % (cov, rows[-1]["rate_ratio_per_doubling"], rows[-1]["rr_ci_low"], rows[-1]["rr_ci_high"],
-                        fmt_p(rows[-1]["p"]), res["n"]))
+        ax.set_xlabel(cov); ax.set_ylabel("islands per genome (jittered)")
+        ax.set_title("Detection vs %s\nRR %s %.2f [%.2f, %.2f], LR p=%s (n=%d)"
+                     % (cov, trans[cov][1], rows[-1]["rate_ratio_per_unit"], rows[-1]["rr_ci_low"],
+                        rows[-1]["rr_ci_high"], fmt_p(rows[-1]["p"]), res["n"]))
+        if trans[cov][0] == "log2":
+            ax.set_xscale("log")
         save(fig, ctx.outdir, "cmp_diag_load_vs_%s" % cov)
     if rows:
         write_stats(ctx.outdir, "load_quality_diagnostic", pd.DataFrame(rows))
@@ -865,9 +871,10 @@ def block_family_sharing(ctx, nonempty):
     multi_idx = np.where(n_g >= 2)[0]
     null_rows = []
     for f in gc:
-        lab = nonempty[f].astype(str).values
-        lv = [";".join(sorted(set(lab[Pm[:, k] > 0]))) for k in range(Pm.shape[1])]
-        span = np.array([len(set(lab[Pm[:, k] > 0])) for k in range(Pm.shape[1])])
+        lab = nonempty[f].astype(str).str.strip().values
+        known = lab != ""                                   # a missing value is not a level (never 'cross-group')
+        lv = [";".join(sorted(set(lab[(Pm[:, k] > 0) & known]))) for k in range(Pm.shape[1])]
+        span = np.array([len(set(lab[(Pm[:, k] > 0) & known])) for k in range(Pm.shape[1])])
         cls["scope_%s" % f] = np.where(n_g == 1, "singleton (1 genome)",
                                        np.where(span >= 2, "cross-%s" % f, "single-%s" % f))
         cls["%s_levels" % f] = lv
@@ -1213,7 +1220,7 @@ def _run():
     except UsageError as e:
         print(f"ERROR: {e}", file=sys.stderr, flush=True)
         sys.exit(mstatus.EXIT_USAGE)
-    except (ValueError, RuntimeError) as e:
+    except (ValueError, RuntimeError, OSError) as e:
         print(f"ERROR: {e}", file=sys.stderr, flush=True)
         sys.exit(mstatus.EXIT_ERROR)
 

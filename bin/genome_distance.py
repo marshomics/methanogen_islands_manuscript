@@ -220,7 +220,7 @@ def main(argv=None):
 def _run():
     try:
         mstatus.run_main(main)
-    except (ValueError, RuntimeError) as e:
+    except (ValueError, RuntimeError, OSError) as e:
         print(f"ERROR: {e}", file=sys.stderr, flush=True)
         sys.exit(mstatus.EXIT_ERROR)
 

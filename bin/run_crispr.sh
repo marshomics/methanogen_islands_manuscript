@@ -94,9 +94,9 @@ n_g=0; n_sp=0; n_fail=0
 while IFS=$'\t' read -r g gid; do
   d="$OUT/minced/$gid"; mkdir -p "$d"
   inp="$g"
-  case "$g" in *.gz) inp="$d/genome.fna"; gzip -dc "$g" > "$inp";; esac
+  case "$g" in *.gz) inp="$d/genome.fna"; gzip -dc "$g" > "$inp" < /dev/null;; esac
   rc=0
-  minced -spacers "$inp" "$d/$gid.crisprs" "$d/$gid.gff" > "$d/minced.log" 2>&1 || rc=$?
+  minced -spacers "$inp" "$d/$gid.crisprs" "$d/$gid.gff" < /dev/null > "$d/minced.log" 2>&1 || rc=$?
   spf="$d/${gid}_spacers.fa"                  # the exact file minced writes for this output prefix
   [ "$inp" != "$g" ] && rm -f "$inp"
   if [ "$rc" -ne 0 ] || [ ! -e "$spf" ] || [ ! -e "$d/$gid.gff" ]; then
@@ -121,7 +121,7 @@ fi
 
 # CRISPR arrays carried by the islands themselves (CS-17)
 rc=0
-minced -spacers "$ISL" "$OUT/island_arrays/islands.crisprs" "$OUT/island_arrays/islands.gff" > "$OUT/island_arrays/minced.log" 2>&1 || rc=$?
+minced -spacers "$ISL" "$OUT/island_arrays/islands.crisprs" "$OUT/island_arrays/islands.gff" < /dev/null > "$OUT/island_arrays/minced.log" 2>&1 || rc=$?
 if [ "$rc" -ne 0 ] || [ ! -e "$OUT/island_arrays/islands.gff" ]; then
   echo "ERROR: minced failed on the island sequences (exit $rc); see $OUT/island_arrays/minced.log" >&2
   exit 1
