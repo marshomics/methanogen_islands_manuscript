@@ -1,0 +1,73 @@
+# Labelled examples for the adaptive-cargo panel (adaptive_cargo.py reports per-category precision/recall on them).
+# 'categories' is the complete set of correct categories for the product/Pfam pair (empty = none).
+product	pfam	categories	source
+UDP-glucose 6-dehydrogenase AglM			June island gene (baseline tag or RM product)
+Inosine-5'-monophosphate dehydrogenase			June island gene (baseline tag or RM product)
+L-rhamnose 1-dehydrogenase (NADP(+))			June island gene (baseline tag or RM product)
+3-isopropylmalate/3-methylmalate dehydrogenase			June island gene (baseline tag or RM product)
+RNA polymerase-associated protein RapA			June island gene (baseline tag or RM product)
+ADP-L-glycero-D-manno-heptose-6-epimerase			June island gene (baseline tag or RM product)
+DNA polymerase II			audit DC-22 probe
+DNA topoisomerase VI			audit DC-22 probe
+prepilin leader peptidase			audit DC-22 probe
+[NiFe] hydrogenase large subunit		hydrogenase	audit DC-22 probe
+acriflavin resistance protein		transporter	audit DC-22 probe
+macrolide export protein		transporter	audit DC-22 probe
+iron-sulfur cluster assembly protein			audit DC-22 probe
+DsrE/DsrF-like protein			audit DC-22 probe
+Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S	restriction_modification	June island gene (baseline tag or RM product)
+Type-1 restriction enzyme MjaXIP specificity protein		restriction_modification	June island gene (baseline tag or RM product)
+hypothetical protein	Methylase_S	restriction_modification	June island gene (baseline tag or RM product)
+hypothetical protein	N6_Mtase	restriction_modification	June island gene (baseline tag or RM product)
+hypothetical protein	EcoR124_C	restriction_modification	June island gene (baseline tag or RM product)
+hypothetical protein	HSDR_N	restriction_modification	June island gene (baseline tag or RM product)
+hypothetical protein	N6_N4_Mtase	restriction_modification	June island gene (baseline tag or RM product)
+Type I restriction enzyme R protein		restriction_modification	curated example
+Modification methylase HaeIII		restriction_modification	curated example
+5-methylcytosine-specific restriction enzyme B		restriction_modification	curated example
+tRNA (guanosine(18)-2'-O)-methyltransferase			June island gene (baseline tag or RM product)
+2-methoxy-6-polyprenyl-1,4-benzoquinol methylase, mitochondrial			June island gene (baseline tag or RM product)
+CRISPR-associated endonuclease Cas1		crispr_cas	curated example
+hypothetical protein	Cas_Cas6	crispr_cas	June island gene (baseline tag or RM product)
+anti-CRISPR protein AcrIIA4		anti_crispr	curated example
+RelE/ParE family toxin		toxin_antitoxin	curated example
+tRNA(fMet)-specific endonuclease VapC		toxin_antitoxin	June island gene (baseline tag or RM product)
+type II toxin-antitoxin system antitoxin		toxin_antitoxin	curated example
+hypothetical protein	PIN	toxin_antitoxin	June island gene (baseline tag or RM product)
+hypothetical protein	Plasmid_stabil	toxin_antitoxin	curated example
+Mercuric reductase		heavy_metal_resistance	curated example
+Copper-exporting P-type ATPase B		heavy_metal_resistance;transporter	June island gene (baseline tag or RM product)
+cobalt-zinc-cadmium resistance protein CzcD		heavy_metal_resistance;transporter	curated example
+MerR family transcriptional regulator			curated example
+Lysine decarboxylase CadA			curated example
+arsenate reductase ArsC		arsenic_resistance	curated example
+arsenical pump membrane protein		arsenic_resistance;transporter	curated example
+ArsR family transcriptional regulator			curated example
+nitrogenase iron protein NifH		nitrogen_fixation	curated example
+Ni-sirohydrochlorin a,c-diamide reductive cyclase complex, component CfbC	Fer4_NifH		June island gene (F430 synthesis, NifH-like)
+trimethylamine methyltransferase MttB		methyltransferase_methanogenesis	curated example
+methyl-coenzyme M reductase subunit alpha		methanogenesis_core	curated example
+Methyl-coenzyme M reductase I operon protein C		methanogenesis_core	curated example
+F420-reducing hydrogenase subunit G		hydrogenase	curated example
+Hydrogenase maturation factor HypF		hydrogenase	curated example
+NADH dehydrogenase subunit B			curated example
+Formate dehydrogenase subunit alpha			curated example
+Glutamate dehydrogenase			curated example
+Isocitrate dehydrogenase			curated example
+Vitamin B12 import ATP-binding protein BtuD		cobalamin_corrinoid;transporter	June island gene (baseline tag or RM product)
+Cobalamin biosynthesis protein CbiG		cobalamin_corrinoid	curated example
+hypothetical protein	B12-binding	cobalamin_corrinoid	curated example
+ABC transporter permease		transporter	curated example
+queuosine precursor transporter		transporter	June island gene (baseline tag or RM product)
+Cation/acetate symporter ActP		transporter	June island gene (baseline tag or RM product)
+hypothetical protein	ABC_tran	transporter	June island gene (baseline tag or RM product)
+sulfite reductase		sulfur_metabolism	curated example
+Sulfate adenylyltransferase		sulfur_metabolism	curated example
+hypothetical protein			June island gene (baseline tag or RM product)
+Tyrosine recombinase XerA	Phage_integrase		June island gene (baseline tag or RM product)
+Putative nickel-responsive regulator			June island gene (baseline tag or RM product)
+Ion-translocating oxidoreductase complex subunit B			June island gene (baseline tag or RM product)
+Trimethylamine-N-oxide reductase			curated example
+DNA-directed RNA polymerase subunit A'			curated example
+Serine/threonine-protein kinase PknD			June island gene (baseline tag or RM product)
+Proteasome-activating nucleotidase			June island gene (baseline tag or RM product)
