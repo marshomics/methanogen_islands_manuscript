@@ -55,7 +55,7 @@ sub RunCommand {
  if (not $force and ($checkfile and -e $checkfile)) {print "Skipping command: $command\n" if $verbose; return}
  print "Running command: $command\n" if $verbose;
  my $out = system($command);
- if ($out) {print "Command '$command' failed with error message $out\n"; exit}
+ if ($out) {print "Command '$command' failed with error message $out\n"; exit 1}  # meth_islands patch 05 (CC-08): non-zero status, not a bare exit (0)
  else {print "Command '$command' succeeded\n"}
 }
 
@@ -69,19 +69,24 @@ sub ReadFile {
 
 sub PerDna { # Find islands
  my ($entry) = @_;
- chdir($entry); print "Changing to $entry directory\n" if $verbose;
+ chdir($entry) or die "ERROR: islander.pl: cannot enter contig directory $entry: $!\n"; print "Changing to $entry directory\n" if $verbose;
  RunCommand("makeblastdb -in in.fa -out in -dbtype nucl > /dev/null", "in.nsq");
  RunCommand("blastn -query in.trna.fa -db in -outfmt 6 -dust no -task  blastn > in.trnablast", "in.trnablast");
  RunCommand("perl $dir/island_finder.pl in $prefix $nickname $verbose -criterion $criterion > in.islander.log", "in.islander.log");
- chdir('..');
+ chdir('..') or die "ERROR: islander.pl: cannot leave contig directory $entry: $!\n";
 }
 
 sub PrintFinal {
+ # meth_islands patch 05 (CC-08): every contig must have an island_finder.pl result (an empty file is a valid
+ # result); per-contig candidate and island counts are logged; contigs are visited in sorted order so that
+ # duplicate-name serials are reproducible.
  my %serials;
- open OUT, ">$outfolder/islander.gff"; 
- for (keys %stats) {
+ open OUT, ">$outfolder/islander.gff" or die "ERROR: islander.pl: cannot write $outfolder/islander.gff: $!\n";
+ for (sort keys %stats) {
   next if $_ eq "all";
-  open IN, "$_/in.island.gff";
+  open IN, "$_/in.island.gff" or die "ERROR: islander.pl: $_/in.island.gff is missing: island_finder.pl did not complete for contig $_\n";
+  my ($candidates, $written) = ('NA', 0);
+  if (open LOG, "$_/in.islander.log") {while (<LOG>) {$candidates = $1 if /^(\d+) candidate islands \(blast hits\) initially/} close LOG}
   while (<IN>) {
    chomp;
    next unless /;name=([^;]+)/;
@@ -91,10 +96,12 @@ sub PrintFinal {
    s/ID=[^;]+/ID=$name/;
    s/;name=([^;]+)//;
    print OUT $_ . $taxonomy . "\n";
+   $written ++;
   }
   close IN;
+  print "Islander contig $_: $candidates candidate(s) from tRNA fragment hits, $written island(s) written\n";
  }
- close OUT;
+ close OUT or die "ERROR: islander.pl: cannot close $outfolder/islander.gff: $!\n";
 }
 
 sub log10 {return log(shift)/log(10);}
