@@ -9,24 +9,33 @@ site is present), which have the site OCCUPIED by something else, and which coul
 Inputs
   --families     island_families.tsv (cluster_islands.py; keyed by island_uid)
   --island-calls island_calls.tsv (default: next to --status). Carriers are the genomes with a called island of
-                 the family, keyed by (accession, island_id) (CS-11); the calls also locate occupants.
-  --status       island_reference_status.tsv (island_reblast.py): per focal island and reference contig, the
-                 flank re-BLAST outcome (island_absent, interrupted, one_flank_only(L|R), inverted, ...)
-  --genome-table analysed universe (status ok/no_islands; contract section 2)
+                 the family, keyed by island_uid (CS-11); the calls also locate occupants (replicon, start, end).
+  --status       island_reference_status.tsv (island_reblast.py, contract format): one row per focal island and
+                 reference genome with ref_accession, ref_contig, status, site_state (empty | occupied_same_size |
+                 occupied_other | uninformative) and the gap between the flanks on the reference (ref_gap_start,
+                 ref_gap_end, gap_wraps_origin, gap_bp). The reference genome is ref_accession (CS-13); unknown
+                 status or site_state values are an error.
+  --legacy-status  read a pre-contract table instead (runs before contract revision 1, e.g. June 2026: status
+                 'interrupted', flank coordinates l_sstart..r_send, subjects named by contig). Island ids are keyed
+                 with the rule collect_islands.py applies ('|' -> '_', whitespace runs -> '_', '__' -> '_');
+                 subjects are assigned to genomes by ref_accession, '<accession>__<contig>' ids, or --contig-map /
+                 --genome-dir, where a contig id found in two assemblies is an error, never last-file-wins (CS-13).
+                 Without the flag such a table is refused.
+  --genome-table analysed universe (status ok/no_islands; contract section 2) [next to --status, if present]
   --metadata     enables carriage tests (with --group-cols, default species,location)
-  Subjects of the re-BLAST are mapped to genomes as contract section 1 specifies: a ``ref_accession`` column when
-  present, else ``<accession>__<contig>`` subject ids (keys.split_uid). Legacy subject ids without the separator
-  need --contig-map (contig<TAB>accession) or --genome-dir (contig headers of the assemblies); a contig id that
-  occurs in two assemblies is an error, never last-file-wins (CS-13). An unresolvable subject is an error.
 
-Site outcome per member island and target genome
-  empty      island_absent: flanks collinear and adjacent (empty att site)
-  same       interrupted, and a called island OF THE SAME FAMILY in the target genome overlaps the flank gap
-  other      interrupted, and called island(s) of other families overlap the gap (occupant families recorded)
-  unknown    interrupted, no called island overlaps the gap (uncalled insert, or no island at all)
-  ambiguous  one flank only, inverted, or any other outcome
+Site verdict per member island and reference genome
+  empty      site_state empty: flanks collinear and adjacent, the att site is empty (legacy: island_absent)
+  same       site occupied (occupied_same_size / occupied_other; legacy: interrupted) and a called island OF THE
+             SAME FAMILY in the reference genome overlaps the gap. An insertion of the island's size alone is not
+             carriage: the occupant is always checked against the called islands.
+  other      site occupied and called island(s) of other families overlap the gap (occupant families recorded)
+  unknown    site occupied and no called island overlaps the gap (uncalled insert), or gap coordinates missing
+  ambiguous  site_state uninformative (one flank only, inverted, rearranged, overlap, split by a contig break,
+             no hit)
 An occupant overlaps when the intersection covers >= --min-occupant-overlap (default 0.5) of the shorter of
-gap and island. Every interrupted row and its verdict is listed in site_occupants.tsv.
+gap and island; a gap that wraps the origin of a circular contig is [ref_gap_start, contig end] + [1, ref_gap_end].
+Every row and its verdict is listed in site_occupants.tsv.
 
 State per (family, genome)
   present             the genome has a called island of the family
@@ -57,6 +66,7 @@ import glob
 import gzip
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -75,6 +85,26 @@ STATE_CODE = {"present": "P", "absent_empty_site": "A", "occupied_by_other": "O"
 STATES = list(STATE_CODE)
 OUTPUTS = ("family_genome_occupancy_long.tsv", "family_occupancy_matrix.tsv", "family_occupancy_summary.tsv",
            "site_occupants.tsv", "family_carriage_by_group.tsv", "metadata_join_report.tsv")
+STATUS_VALUES = ("island_absent", "interrupted_same_size", "other_insertion", "rearranged", "inverted", "overlap",
+                 "split_by_contig_break", "one_flank_only(L)", "one_flank_only(R)", "no_hit")
+SITE_STATES = ("empty", "occupied_same_size", "occupied_other", "uninformative")
+OCCUPIED = ("occupied_same_size", "occupied_other")
+SITE_COLS = ["focal_uid", "accession", "target_accession", "target_contig", "reblast_status", "site_state",
+             "gap_start", "gap_end", "gap_wraps", "gap_bp", "note"]
+
+
+def safe_island_id(x):
+    """Island id as collect_islands.py writes it (Aggregation leaf; contract section 1 forbids '|'): '|' -> '_',
+    each run of whitespace -> '_', then '__' collapsed to '_' until none is left (no uid separator inside an id).
+    Used only for pre-contract tables (--legacy-status): 28 of the 76 June 2026 island ids contain '|'."""
+    s = re.sub(r"\s+", "_", str(x).replace("|", "_"))
+    while "__" in s:
+        s = s.replace("__", "_")
+    return s
+
+
+def _truthy(x):
+    return str(x).strip().lower() in ("1", "true", "yes", "y", "t")
 
 
 def opener(path):
@@ -152,6 +182,118 @@ def resolve_subjects(st, c2a):
     return out
 
 
+# ------------------------------------------------------------------------------ re-BLAST table readers
+def read_status(path, legacy=False, contig_map=None, genome_dir=None):
+    """Normalised re-BLAST rows (columns SITE_COLS) from island_reference_status.tsv.
+
+    Contract tables (with site_state) are read as they are; a pre-contract table is read only with
+    ``legacy=True`` (--legacy-status) and refused otherwise.
+    """
+    st = mio.read_tsv(path)
+    if "site_state" in st.columns:
+        if legacy:
+            print("NOTE: --legacy-status ignored: the table has the contract columns (site_state)", file=sys.stderr)
+        if contig_map or genome_dir:
+            print("NOTE: --contig-map/--genome-dir not used: reference genomes are taken from ref_accession",
+                  file=sys.stderr)
+        return contract_status(st, path)
+    if not legacy:
+        vals = sorted(set(st["status"]))[:8] if "status" in st.columns else []
+        raise ValueError(f"{path} is a pre-contract island_reference_status.tsv (no site_state column; status values "
+                         f"{vals}). Re-run island_reblast.py, or read it explicitly with --legacy-status (with "
+                         "--contig-map or --genome-dir when subjects are bare contig ids)")
+    return legacy_status(st, path, contig_map, genome_dir)
+
+
+def contract_status(st, path):
+    """Rows of a contract-format table: one per (focal island, reference genome); ref_accession is required."""
+    need = ("status", "site_state", "ref_accession", "ref_contig", "ref_gap_start", "ref_gap_end")
+    miss = [c for c in need if c not in st.columns]
+    if miss:
+        raise ValueError(f"{path}: lacks contract column(s) {miss}")
+    st = st.copy()
+    if "accession" in st.columns and "island_id" in st.columns:
+        st["accession"] = st["accession"].map(mio.norm_acc)
+        st = keys.add_uid(st)                                   # an island_uid column is checked against the parts
+    elif "island_uid" in st.columns:
+        st["accession"] = [keys.split_uid(u)[0] for u in st["island_uid"]]
+    else:
+        raise ValueError(f"{path}: needs island_uid (or accession and island_id)")
+    bad = sorted(set(st["status"]) - set(STATUS_VALUES))
+    if bad:
+        raise ValueError(f"{path}: unknown status value(s) {bad}; expected one of {list(STATUS_VALUES)}")
+    bad = sorted(set(st["site_state"]) - set(SITE_STATES))
+    if bad:
+        raise ValueError(f"{path}: unknown site_state value(s) {bad}; expected one of {list(SITE_STATES)}")
+    ra = st["ref_accession"].astype(str).str.strip()
+    if (ra == "").any():
+        raise ValueError(f"{path}: {int((ra == '').sum())} row(s) without ref_accession (CS-13: the reference genome "
+                         "is never inferred from a contig name)")
+    n = len(st)
+    out = pd.DataFrame({
+        "focal_uid": st["island_uid"].values, "accession": st["accession"].values,
+        "target_accession": ra.map(mio.norm_acc).values,
+        "target_contig": st["ref_contig"].astype(str).str.strip().values,
+        "reblast_status": st["status"].values, "site_state": st["site_state"].values,
+        "gap_start": pd.to_numeric(st["ref_gap_start"], errors="coerce").values,
+        "gap_end": pd.to_numeric(st["ref_gap_end"], errors="coerce").values,
+        "gap_wraps": (st["gap_wraps_origin"].map(_truthy).values if "gap_wraps_origin" in st.columns
+                      else np.zeros(n, dtype=bool)),
+        "gap_bp": (pd.to_numeric(st["gap_bp"], errors="coerce").values if "gap_bp" in st.columns
+                   else np.full(n, np.nan)),
+        "note": [""] * n}, columns=SITE_COLS)
+    dup = out.duplicated(["focal_uid", "target_accession"], keep=False)
+    if dup.any():
+        ex = out.loc[dup, ["focal_uid", "target_accession"]].drop_duplicates().head(3).values.tolist()
+        raise ValueError(f"{path}: {int(dup.sum())} rows repeat an (island, reference genome) pair, e.g. {ex}; the "
+                         "contract table has one row per pair")
+    return out
+
+
+def legacy_status(st, path, contig_map=None, genome_dir=None):
+    """Rows of a pre-contract table (status 'interrupted', flank coordinates, contig-named subjects)."""
+    for c in ("island_id", "accession", "ref_subject", "status"):
+        if c not in st.columns:
+            raise ValueError(f"{path}: lacks column {c!r}")
+    st = st.drop(columns=[c for c in ("island_uid",) if c in st.columns]).copy()
+    st["island_id"] = st["island_id"].map(safe_island_id)
+    st["accession"] = st["accession"].map(mio.norm_acc)
+    st = keys.add_uid(st)
+    c2a = {}
+    if contig_map:
+        c2a = contig_map_from_file(contig_map)
+    elif genome_dir and not st["ref_subject"].astype(str).str.contains(keys.SEP, regex=False).all():
+        c2a = contig_map_from_dir(genome_dir)
+    st = resolve_subjects(st, c2a)
+    rows = []
+    for r in st.to_dict("records"):
+        status = r["status"]
+        site, g0, g1, note = "uninformative", np.nan, np.nan, ""
+        gbp = pd.to_numeric(r.get("gap_bp", ""), errors="coerce")
+        ilen = pd.to_numeric(r.get("island_len", ""), errors="coerce")
+        if status == "island_absent":
+            site = "empty"
+        elif status == "interrupted":
+            same = np.isfinite(gbp) and np.isfinite(ilen) and ilen > 0 and abs(gbp - ilen) <= 0.1 * ilen
+            site = "occupied_same_size" if same else "occupied_other"
+            gap = flank_gap(r)
+            if gap is None:
+                note = "flank coordinates missing"
+            else:
+                glen = gap[1] - gap[0] + 1
+                if np.isfinite(gbp) and abs(glen - gbp) > max(50, 0.1 * gbp):
+                    note = f"gap from coordinates ({glen} bp) disagrees with gap_bp ({int(gbp)})"
+                else:
+                    g0, g1 = gap
+        rows.append({"focal_uid": r["island_uid"], "accession": r["accession"],
+                     "target_accession": r["target_accession"], "target_contig": r["target_contig"],
+                     "reblast_status": status, "site_state": site, "gap_start": g0, "gap_end": g1,
+                     "gap_wraps": False, "gap_bp": gbp, "note": note})
+    print(f"NOTE: {path} read as a pre-contract table (--legacy-status): island ids keyed with the collect_islands.py "
+          "rule; 'interrupted' sites are verified against the called islands", file=sys.stderr)
+    return pd.DataFrame(rows, columns=SITE_COLS)
+
+
 # ------------------------------------------------------------------------------ occupant check (CS-11)
 def flank_gap(row):
     """(start, end) of the gap between the two flank hits on the subject, or None."""
@@ -165,57 +307,67 @@ def flank_gap(row):
     return (g0, g1) if g1 >= g0 else None
 
 
-def occupants(gap, contig, calls_t, min_overlap):
-    """Called islands of the target genome on ``contig`` overlapping the gap enough."""
+def occupants(gap, contig, calls_t, min_overlap, wraps=False, gap_len=None):
+    """Called islands of the target genome on ``contig`` overlapping the gap enough.
+
+    A gap that wraps the origin covers [gap start, contig end] and [1, gap end]; its length is ``gap_len``.
+    """
     if gap is None or calls_t is None:
         return []
     g0, g1 = gap
-    sub = calls_t[calls_t["replicon"] == contig]
+    if wraps:
+        glen = gap_len if gap_len is not None and np.isfinite(gap_len) and gap_len > 0 else None
+    else:
+        g0, g1 = min(g0, g1), max(g0, g1)
+        glen = g1 - g0 + 1
+    sub = calls_t[calls_t["replicon"].astype(str) == str(contig)]
     out = []
     for r in sub.itertuples():
-        s, e = sorted((int(r.start), int(r.end)))
-        ov = min(g1, e) - max(g0, s) + 1
+        s, e = sorted((int(float(r.start)), int(float(r.end))))
+        if wraps:
+            ov = max(0, e - max(s, g0) + 1) + max(0, min(e, g1) - s + 1)
+        else:
+            ov = min(g1, e) - max(g0, s) + 1
         if ov <= 0:
             continue
-        frac = ov / min(g1 - g0 + 1, e - s + 1)
-        if frac >= min_overlap:
+        denom = min(glen, e - s + 1) if glen else e - s + 1
+        if ov / denom >= min_overlap:
             out.append(r.island_uid)
     return out
 
 
 def site_outcomes(fams, calls, st, min_overlap):
-    """One row per (focal member island, target genome) re-BLAST row with the site verdict."""
+    """One row per (focal member island, reference genome) re-BLAST row (normalised, SITE_COLS) with its verdict."""
     fam_of = dict(zip(fams["island_uid"], fams["family_id"]))
     calls_by = {a: g for a, g in calls.groupby("accession")}
     rows = []
     for r in st.to_dict("records"):
         focal, tgt = r["focal_uid"], r["target_accession"]
         f = fam_of[focal]
-        status = r["status"]
-        occ, verdict, gap, note = [], "ambiguous", None, ""
-        if status == "island_absent":
+        site = r["site_state"]
+        occ, verdict, note = [], "ambiguous", str(r.get("note") or "")
+        g0, g1 = r.get("gap_start"), r.get("gap_end")
+        has_gap = pd.notna(g0) and pd.notna(g1) and str(g0) != "" and str(g1) != ""
+        if site == "empty":
             verdict = "empty"
-        elif status == "interrupted":
-            gap = flank_gap(r)
-            rep = pd.to_numeric(r.get("gap_bp", ""), errors="coerce")
-            if gap is None:
-                verdict, note = "unknown", "flank coordinates missing"
+        elif site in OCCUPIED:
+            if not has_gap:
+                verdict, note = "unknown", note or "gap coordinates missing"
             else:
-                glen = gap[1] - gap[0] + 1
-                if np.isfinite(rep) and abs(glen - rep) > max(50, 0.1 * rep):
-                    verdict, note = "unknown", f"gap from coordinates ({glen} bp) disagrees with gap_bp ({int(rep)})"
-                else:
-                    occ = occupants(gap, r["target_contig"], calls_by.get(tgt), min_overlap)
-                    ofam = sorted({fam_of[o] for o in occ})
-                    verdict = "same" if f in ofam else ("other" if ofam else "unknown")
+                gl = pd.to_numeric(r.get("gap_bp"), errors="coerce")
+                occ = occupants((int(float(g0)), int(float(g1))), r["target_contig"], calls_by.get(tgt), min_overlap,
+                                wraps=bool(r.get("gap_wraps", False)), gap_len=gl)
+                ofam = sorted({fam_of[o] for o in occ})
+                verdict = "same" if f in ofam else ("other" if ofam else "unknown")
         rows.append({"family_id": f, "focal_island_uid": focal, "target_accession": tgt,
-                     "target_contig": r["target_contig"], "reblast_status": status,
-                     "gap_start": gap[0] if gap else "", "gap_end": gap[1] if gap else "",
+                     "target_contig": r["target_contig"], "reblast_status": r["reblast_status"], "site_state": site,
+                     "gap_start": int(float(g0)) if has_gap else "", "gap_end": int(float(g1)) if has_gap else "",
+                     "gap_wraps_origin": bool(r.get("gap_wraps", False)),
                      "occupant_island_uids": ";".join(occ), "occupant_families": ";".join(sorted({fam_of[o] for o in occ})),
                      "verdict": verdict, "note": note})
     return pd.DataFrame(rows, columns=["family_id", "focal_island_uid", "target_accession", "target_contig",
-                                       "reblast_status", "gap_start", "gap_end", "occupant_island_uids",
-                                       "occupant_families", "verdict", "note"])
+                                       "reblast_status", "site_state", "gap_start", "gap_end", "gap_wraps_origin",
+                                       "occupant_island_uids", "occupant_families", "verdict", "note"])
 
 
 def resolve_states(fams, calls, sites, universe):
@@ -340,24 +492,18 @@ def run(args):
     if miss or extra:
         raise ValueError(f"families table and island calls disagree: {len(miss)} called island(s) without a family "
                          f"{miss[:5]}, {len(extra)} family member(s) not in the calls {extra[:5]}")
-    st = mio.read_tsv(args.status)
-    for c in ("island_id", "accession", "ref_subject", "status"):
-        if c not in st.columns:
-            raise ValueError(f"{args.status}: lacks column {c!r}")
-    st["accession"] = st["accession"].map(mio.norm_acc)
-    st = keys.add_uid(st).rename(columns={"island_uid": "focal_uid"})
+    st = read_status(args.status, args.legacy_status, args.contig_map, args.genome_dir)
     unk = sorted(set(st["focal_uid"]) - set(fams["island_uid"]))
     if unk:
         raise ValueError(f"{args.status}: {len(unk)} focal island(s) are not in the families table, e.g. {unk[:5]}")
-    c2a = {}
-    if args.contig_map:
-        c2a = contig_map_from_file(args.contig_map)
-    elif args.genome_dir and not st["ref_subject"].astype(str).str.contains(keys.SEP, regex=False).all():
-        c2a = contig_map_from_dir(args.genome_dir)
-    st = resolve_subjects(st, c2a)
 
     design = None
     group_cols = cg.parse_group_cols(args.group_cols)
+    if not args.genome_table:
+        sib = os.path.join(os.path.dirname(os.path.abspath(args.status)), "island_summary_per_genome.tsv")
+        if os.path.exists(sib):
+            print(f"NOTE: --genome-table not given; using {sib} (next to --status)", file=sys.stderr)
+            args.genome_table = sib
     if args.genome_table:
         gt = mio.load_genome_table(args.genome_table)
         universe = sorted(mio.analysed_genomes(gt)["accession"])
@@ -431,16 +577,15 @@ def selftest():
     calls = pd.DataFrame({"island_uid": ["A__i1", "B__i1", "A__i9", "D__k1"], "accession": ["A", "B", "A", "D"],
                           "replicon": ["A_c1", "B_c1", "A_c1", "D_c1"], "start": [100, 200, 5000, 1000],
                           "end": [1100, 1200, 6000, 2000]})
-    st = pd.DataFrame([
-        {"focal_uid": "A__i1", "accession": "A", "target_accession": "C", "target_contig": "C_c1", "status": "island_absent"},
-        {"focal_uid": "A__i1", "accession": "A", "target_accession": "D", "target_contig": "D_c1", "status": "interrupted",
-         "l_sstart": 800, "l_send": 999, "r_sstart": 2001, "r_send": 2200, "gap_bp": 1001},
-        {"focal_uid": "A__i1", "accession": "A", "target_accession": "B", "target_contig": "B_c1", "status": "interrupted",
-         "l_sstart": 1, "l_send": 199, "r_sstart": 1201, "r_send": 1400, "gap_bp": 1001},
-        {"focal_uid": "B__i1", "accession": "B", "target_accession": "E", "target_contig": "E_c1", "status": "interrupted",
-         "l_sstart": 1, "l_send": 100, "r_sstart": 3101, "r_send": 3200, "gap_bp": 3000},
-        {"focal_uid": "B__i1", "accession": "B", "target_accession": "F", "target_contig": "F_c1",
-         "status": "one_flank_only(L)"}])
+    def row(focal, tgt, status, site, g0=np.nan, g1=np.nan, wraps=False, gbp=np.nan):
+        return {"focal_uid": focal, "accession": focal.split("__")[0], "target_accession": tgt,
+                "target_contig": tgt + "_c1", "reblast_status": status, "site_state": site, "gap_start": g0,
+                "gap_end": g1, "gap_wraps": wraps, "gap_bp": gbp, "note": ""}
+    st = pd.DataFrame([row("A__i1", "C", "island_absent", "empty"),
+                       row("A__i1", "D", "interrupted_same_size", "occupied_same_size", 1000, 2000),
+                       row("A__i1", "B", "interrupted_same_size", "occupied_same_size", 200, 1200),
+                       row("B__i1", "E", "other_insertion", "occupied_other", 101, 3100),
+                       row("B__i1", "F", "one_flank_only(L)", "uninformative")], columns=SITE_COLS)
     sites = site_outcomes(fams, calls, st, 0.5)
     v = dict(zip(sites["target_accession"], sites["verdict"]))
     assert v == {"C": "empty", "D": "other", "B": "same", "E": "unknown", "F": "ambiguous"}, v
@@ -449,17 +594,25 @@ def selftest():
     assert s1 == {"A": "present", "B": "present", "C": "absent_empty_site", "D": "occupied_by_other",
                   "E": "occupied_unknown", "F": "ambiguous", "G": "not_assessed"}, s1
     assert occ["f1"]["D"]["occupant_families"] == "f3"
-    print("SELFTEST PASS (empty/same/other/unknown/ambiguous verdicts; carriers from calls)")
+    wrap = occupants((9500, 400), "W_c1", pd.DataFrame({"replicon": ["W_c1"] * 3, "start": [9550, 100, 5000],
+                                                         "end": [9990, 380, 6000], "island_uid": ["w1", "w2", "w3"]}),
+                     0.5, wraps=True, gap_len=900)
+    assert wrap == ["w1", "w2"], wrap
+    assert safe_island_id("NoNick.56.HYP|DUF11") == "NoNick.56.HYP_DUF11" and safe_island_id("a| b") == "a_b"
+    print("SELFTEST PASS (empty/same/other/unknown/ambiguous verdicts; carriers from calls; origin-wrapping gaps)")
     return 0
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--families", help="island_families.tsv from cluster_islands.py")
-    ap.add_argument("--status", help="island_reference_status.tsv from island_reblast.py")
+    ap.add_argument("--status", help="island_reference_status.tsv from island_reblast.py (contract format)")
+    ap.add_argument("--legacy-status", action="store_true",
+                    help="read a pre-contract island_reference_status.tsv (status 'interrupted', flank coordinates)")
     ap.add_argument("--island-calls", default="", help="island_calls.tsv [next to --status]")
-    ap.add_argument("--genome-table", default="")
-    ap.add_argument("--genome-dir", help="input assemblies (contig ids of legacy re-BLAST subjects)")
+    ap.add_argument("--genome-table", default="",
+                    help="island_summary_per_genome.tsv [next to --status, if present]")
+    ap.add_argument("--genome-dir", help="input assemblies (contig ids of legacy re-BLAST subjects; --legacy-status)")
     ap.add_argument("--contig-map", help="contig<TAB>accession table (alternative to --genome-dir)")
     ap.add_argument("--metadata", help="metadata table; enables carriage tests")
     ap.add_argument("--group-cols", default="species,location")

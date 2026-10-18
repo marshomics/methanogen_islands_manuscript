@@ -10,9 +10,15 @@ The June tables predate contract revision 1, so tests convert them in a temporar
   provisional correction assigns every called island the family of its island_id (the 35 clustered ids);
   island sequences are not in the bundle, so this is the best available stand-in for re-clustering.
 * identifiers: 28 of the 76 June island_ids contain '|' (TIGER target names such as 'HYP|DUF11'), which
-  contract section 1 forbids in identifiers (keys.island_uid() rejects it). Every derived table therefore
-  replaces '|' by '_' in island ids, consistently (no collisions arise; checked in sanitise_ids()).
+  contract section 1 forbids (keys.island_uid() rejects it). collect_islands.py (Aggregation leaf) now writes
+  safe ids: '|' -> '_', whitespace runs -> '_', then '__' collapsed to '_', keeping TIGER's id in
+  tiger_island_id. Every derived table applies exactly that rule (sid(); no collisions arise in June), and
+  island_calls.tsv gets the island_uid and tiger_island_id columns of the new format.
+* island_calls.tsv: pct_support is renamed supp_pct_of_genome_max (Aggregation interface).
+* island_reference_status.tsv stays in the June (pre-contract) format, ids made safe; family_occupancy.py reads
+  it only through its explicit --legacy-status path (the contract table has site_state, ref_accession, ...).
 """
+import re
 import os
 import shutil
 
@@ -35,8 +41,11 @@ def read(path):
 
 
 def sid(x):
-    """June island id -> contract-safe island id ('|' -> '_')."""
-    return str(x).replace("|", "_")
+    """June island id -> the id collect_islands.py writes: '|' -> '_', whitespace runs -> '_', '__' -> '_'."""
+    s = re.sub(r"\s+", "_", str(x).replace("|", "_"))
+    while "__" in s:
+        s = s.replace("__", "_")
+    return s
 
 
 def sanitise_ids(df, cols):
@@ -68,8 +77,12 @@ def genome_table(dest):
 def results_dir(dest):
     """A results directory with the June calls/genes and a contract-format genome table."""
     os.makedirs(dest, exist_ok=True)
-    calls = sanitise_ids(read(os.path.join(RESULTS, "island_calls.tsv")), ["island_id"])
+    raw = read(os.path.join(RESULTS, "island_calls.tsv"))
+    calls = sanitise_ids(raw, ["island_id"])
     assert not calls.duplicated(["accession", "island_id"]).any()
+    calls.insert(0, "island_uid", calls["accession"] + "__" + calls["island_id"])
+    calls["tiger_island_id"] = raw["island_id"]
+    calls = calls.rename(columns={"pct_support": "supp_pct_of_genome_max"})
     calls.to_csv(os.path.join(dest, "island_calls.tsv"), sep="\t", index=False)
     for f, cols in (("island_genes.tsv", ["island_id"]), ("island_presence_absence.tsv", ["island_id"]),
                     ("island_reference_status.tsv", ["island_id"])):

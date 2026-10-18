@@ -113,7 +113,7 @@ def read_islands(fasta):
         recs.append({"island_uid": keys.island_uid(acc, iid), "accession": acc, "island_id": iid,
                      "length_bp": len(seq), "seq": seq})
     if not recs:
-        raise ValueError(f"no island sequences in {fasta}")
+        raise mstatus.NotApplicable(f"no island sequences in {fasta} (no islands were called; no families to build)")
     keys.assert_unique([r["island_uid"] for r in recs], f"island_uid in {fasta}")
     return recs
 

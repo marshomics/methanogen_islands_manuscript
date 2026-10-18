@@ -232,3 +232,24 @@ def test_missing_or_failing_skani_is_an_error(impl, tmp_path):
         p = J.run(script, ["--fasta", tmp_path / "isl.fna", "--outdir", out, "--skani", sk])
         assert p.returncode != 0
         assert not (out / "family_presence_absence.tsv").exists() and not (out / "island_families.tsv").exists()
+
+
+def test_no_island_sequences_is_not_applicable(tmp_path):
+    """CS-02: an empty island FASTA (no islands called anywhere) is 'nothing to analyse' (exit 3, NOT_APPLICABLE),
+    not an empty family result; stale family tables of an earlier run are removed. One island gives one
+    singleton family."""
+    (tmp_path / "empty.fna").write_text("")
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "island_families.tsv").write_text("island_uid\tfamily_id\nOLD__x\tfam_00001\n")
+    p = J.run(os.path.join(J.BIN, "cluster_islands.py"), ["--fasta", tmp_path / "empty.fna", "--outdir", out])
+    assert p.returncode == 3 and p.stderr.strip().splitlines()[-1].startswith("NOT_APPLICABLE:")
+    assert not (out / "island_families.tsv").exists()
+    if SKANI is None:
+        pytest.skip("skani not available for the one-island case")
+    write_fasta(tmp_path / "one.fna", [("G1__i1", rand_seq(np.random.default_rng(1), 6000))])
+    p = J.run(os.path.join(J.BIN, "cluster_islands.py"), ["--fasta", tmp_path / "one.fna", "--outdir", out,
+                                                          "--skani", SKANI])
+    assert p.returncode == 0, p.stderr[-2000:]
+    fam = pd.read_csv(out / "island_families.tsv", sep="\t")
+    assert list(fam["island_uid"]) == ["G1__i1"] and list(fam["family_size"]) == [1]
