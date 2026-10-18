@@ -1,4 +1,4 @@
-pipeline_commit: 8626958f833347ec7b6000a827a96465e3bfeddb
+pipeline_commit: f9fc39f493841158783f47c9b0b25567eb8d667b
 meta_sha256: 1ea838781efe91adffe0ca0a5cd8f04741c6db5f13769b228e6a9ff8ae9623b3
 tree_sha256: e55e24b4c3b0b62b45ff351ed0257ed6d7067c7e7c4aa25fff486efdfe00ef79
 meta_source: /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/ar53_metadata.tsv (copy)
@@ -14,7 +14,7 @@ python: 3.12.15
  },
  "island_marker_sensitivity": {
   "exit": 0,
-  "seconds": 12.5,
+  "seconds": 13.1,
   "stderr_tail": [
    "metadata join: 127 matched, 0 analysed genome(s) without metadata, 22216 metadata row(s) not in the analysed set",
    "[marker sensitivity] --meta: 127 of 127 host genome(s) matched in ../gtdb/ar53_metadata.tsv (22216 metadata row(s) unused)",
@@ -47,7 +47,7 @@ python: 3.12.15
  },
  "island_phylo_signal": {
   "exit": 0,
-  "seconds": 3.6,
+  "seconds": 3.7,
   "stderr_tail": [
    "[phylo signal] genome table: 300 genome(s); 300 analysed (status ok/no_islands), 0 excluded by status",
    "[phylo signal] tree tips 10122; 300 of 300 analysed genomes matched a tip (gtdb_prefix: 200, assembly_accession: 100)"
@@ -143,7 +143,7 @@ python: 3.12.15
  },
  "island_mge_cooccurrence": {
   "exit": 0,
-  "seconds": 2.2,
+  "seconds": 2.3,
   "stderr_tail": [
    "[cooccurrence] --exclude-classes ['unclassified'] not present in the counts table (nothing to exclude)",
    "metadata join: 300 matched, 0 analysed genome(s) without metadata, 0 metadata row(s) not in the analysed set",
