@@ -8,7 +8,8 @@ Checks
              fields each status requires; listed files exist; 'superseded' points at a fixed record
   tests      every test cited by a record exists, its docstring names the finding id, and pytest passes on
              tests/<leaf>/ and tests/common/ (tests marked 'morty' are skipped off morty)
-  ownership  every path changed since --base (committed or not) belongs to the leaf (contract section 9)
+  ownership  every path changed between --base and --head (default HEAD, plus uncommitted work) belongs to the
+             leaf (contract section 9); after a merge pass --head leaf/<name>
   syntax     changed Python files compile, changed shell scripts pass 'bash -n'
   evidence   evidence files cited by records exist, name a commit, and the leaf's owned files are unchanged
              between that commit and HEAD (stale evidence fails)
@@ -188,16 +189,17 @@ def check_tests(leaf, d, run=True):
     return errs
 
 
-def changed_paths(base):
-    paths = set(git("diff", "--name-only", f"{base}..HEAD").split())
-    paths |= set(git("diff", "--name-only", "HEAD").split())
-    paths |= set(git("ls-files", "--others", "--exclude-standard").split())
+def changed_paths(base, head="HEAD"):
+    paths = set(git("diff", "--name-only", f"{base}..{head}").split())
+    if head == "HEAD":  # include uncommitted work only when checking the working tree
+        paths |= set(git("diff", "--name-only", "HEAD").split())
+        paths |= set(git("ls-files", "--others", "--exclude-standard").split())
     junk = ("__pycache__/", ".pytest_cache/")
     return sorted(p for p in paths if p and not any(j in p for j in junk) and not p.endswith(".pyc"))
 
 
-def check_ownership(leaf, base):
-    bad = [p for p in changed_paths(base) if not owned(p, leaf)]
+def check_ownership(leaf, base, head="HEAD"):
+    bad = [p for p in changed_paths(base, head) if not owned(p, leaf)]
     return [f"changed path not owned by {leaf}: {p}" for p in bad]
 
 
@@ -248,6 +250,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--leaf", required=True, choices=sorted(OWNS))
     ap.add_argument("--base", required=True, help="commit the leaf started from")
+    ap.add_argument("--head", default="HEAD", help="ref whose changes since --base are checked for ownership (e.g. leaf/mge after a merge)")
     ap.add_argument("--check", default="all", choices=["all", "records", "tests", "ownership", "syntax", "evidence"])
     a = ap.parse_args()
     d, errs = load_records(a.leaf)
@@ -258,7 +261,7 @@ def main():
         elif chk == "tests" and d is not None:
             errs += check_tests(a.leaf, d)
         elif chk == "ownership":
-            errs += check_ownership(a.leaf, a.base)
+            errs += check_ownership(a.leaf, a.base, a.head)
         elif chk == "syntax":
             errs += check_syntax(a.leaf, a.base)
         elif chk == "evidence" and d is not None:
