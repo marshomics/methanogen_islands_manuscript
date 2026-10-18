@@ -54,8 +54,9 @@ or no defense systems.
   tested only with ≥ `--min-carriers` (5) copy groups, and `min_attainable_p` is reported. June: the two PCNA
   carriers are one copy group, so they are not testable. The baseline tested them, and the Orc1/Cdc6 calls,
   as virus 2/17 vs 0/59 with a Haldane OR of 19.19 and p = 0.048.
-* Circularity (DC-19): plasmid/viral-tier profiles are not tested against plasmid or phage_plasmid; those cells are
-  flagged `circular`, with the class-call replication evidence when available.
+* Circularity (DC-19): plasmid/viral-tier profiles are not tested against plasmid, phage_plasmid or
+  plasmid_score_only (whose geNomad plasmid score draws on plasmid marker genes, including replication proteins);
+  those cells are flagged `circular`, with the class-call replication evidence when available.
 * Odds ratio (DC-20): conditional MLE with exact CI from `stats.fisher_2x2` (no Haldane +0.5).
 * Universe (DC-21): islands without searched proteins (no proteome) are listed in `replication_arcog_islands.tsv`
   and excluded. Islands without a class are `unclassified`. Panel HMMs missing from the database are listed in
@@ -113,6 +114,11 @@ or no defense systems.
   (DefenseFinder, AMRFinderPlus) and `defense_islands.py` are domain-neutral.
 * Legacy June tables are converted only in tests (`tests/defense/defense_june_inputs.py`, using the collect_islands
   `safe_island_id` rule). The scripts refuse `|` in island ids.
+* MGE classes (classify_and_analyze_islands.py) are used as given. The classification table takes precedence over an
+  `mge_class` column of island_calls. `plasmid_score_only` (geNomad plasmid score without hallmark/module support),
+  `IME` and `unclassified` are strata of their own in `defense_by_island_class.tsv`, `antidefense_by_island_class.tsv`,
+  the replication tables and the figures; `plasmid_score_only` is never merged into `plasmid` (stratified, not
+  excluded).
 
 ## 6. Residual limitations
 
@@ -122,3 +128,6 @@ or no defense systems.
   (`defense-finder update --models-dir`) because the user's `~/.macsyfinder` holds duplicate and outdated CasFinder
   models.
 * Transporter recall on the labelled set is 0.7. The panel is conservative by design (precision first).
+* The June per-class numbers above (e.g. phage_plasmid 11/12 → 0/12) use the June (legacy) classification. The MGE
+  leaf reclassifies these islands (phage_plasmid 12 → 0, plasmid 24 → 0: 23 plasmid_score_only, 1 other), so the
+  per-class rows change after the merge; the anti-defense exclusion itself (DC-02) does not depend on the classes.

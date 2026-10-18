@@ -430,3 +430,22 @@ def test_load_model_that_cannot_be_fitted_is_reported(tmp_path):
     lt = T.read(os.path.join(out, "defense_island_load_tests.tsv"))
     assert len(lt) == 1 and lt.iloc[0]["note"].startswith("not estimated: no grouping factor")
     assert not os.path.exists(os.path.join(out, "defense_island_load_model.tsv"))
+
+
+def test_mge_classes_are_kept_as_given(tmp_path):
+    """DC-02: per-class tables use the classification table's classes as given (it wins over an mge_class column
+    of island_calls): plasmid_score_only, IME and unclassified are rows of their own, never merged into plasmid."""
+    paths = T.defense_inputs(str(tmp_path))
+    calls = T.read(paths["island_calls"])
+    calls["mge_class"] = "other"                                     # stale copy in island_calls
+    calls.to_csv(paths["island_calls"], sep="\t", index=False)
+    uids = sorted(calls["accession"] + "__" + calls["island_id"])
+    assert len(uids) == 4
+    cls = T.write_tsv(str(tmp_path / "cls.tsv"), ["accession", "island_id", "island_uid", "mge_class"],
+                      [(u.split("__")[0], u.split("__")[1], u, c)
+                       for u, c in zip(uids[:3], ("plasmid_score_only", "IME", "plasmid"))])
+    out = str(tmp_path / "out")
+    _run({**paths, "island_classification": cls}, out)
+    bc = T.read(os.path.join(out, "defense_by_island_class.tsv")).set_index("mge_class")
+    assert set(bc.index) == {"plasmid_score_only", "IME", "plasmid", "unclassified"}
+    assert set(bc["islands_total"]) == {"1"}

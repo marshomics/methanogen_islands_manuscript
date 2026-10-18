@@ -205,3 +205,15 @@ def test_bacterial_domain_is_not_applicable(tmp_path):
     p = T.run_script("island_replication_arcogs.py", _cli_inputs(str(tmp_path)) + ["--outdir", str(tmp_path / "o"),
                                                                                   "--domain", "B"])
     assert p.returncode == 3 and "NOT_APPLICABLE" in p.stderr
+
+
+def test_plasmid_score_only_is_its_own_circular_class():
+    """DC-19: plasmid_score_only (geNomad plasmid score without hallmark support) stays a class of its own, is not
+    merged into plasmid, and plasmid/viral-tier profiles are not tested against it; IME is tested normally."""
+    uni = _universe(["plasmid_score_only"] * 5 + ["IME"] * 5 + ["plasmid"] * 3 + ["virus"] * 5)
+    pres, enr, classes, n_by_class, *_ = ira.compute(_hits(range(10), profile="arCOG06276"), uni, META, None, 5, None)
+    e = enr.set_index("mge_class")
+    assert n_by_class["plasmid"] == 3 and n_by_class["plasmid_score_only"] == 5
+    assert e.loc["plasmid_score_only", "status"] == "circular" and e.loc["plasmid", "status"] == "circular"
+    assert e.loc["IME", "status"] == "tested" and e.loc["virus", "status"] == "tested"
+    assert classes.index("IME") < classes.index("plasmid") < classes.index("plasmid_score_only")

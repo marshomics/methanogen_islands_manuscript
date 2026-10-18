@@ -14,8 +14,11 @@ Inputs
   --gff-dir DIR             GFF3 files, one per genome (<genome>.gff[3][.gz]) - the annotation DefenseFinder
                             was run on. Every CDS is indexed under all of its aliases (ID, locus_tag, protein_id,
                             Name, gene, old_locus_tag, Alias, and the aliases of its Parent gene).
-  --island-calls FILE       island_calls.tsv (collect_islands.py); mge_class from that table or from
-                            --island-classification (joined on island_uid).
+  --island-calls FILE       island_calls.tsv (collect_islands.py).
+  --island-classification FILE  island_mge_classification.tsv (classify_and_analyze_islands.py), joined on
+                            island_uid; it takes precedence over an mge_class column of island_calls. Classes are
+                            used as given: IME, plasmid_score_only and unclassified are strata of their own and are
+                            never merged into ICE, plasmid or other.
   --genome-table FILE       island_summary_per_genome.tsv: the analysed genome universe (status ok/no_islands).
   --replicon-summary FILE   replicon_summary.tsv (TIGER replicon names and lengths).
   --genome-list FILE        logs/genomes.list (input assemblies): contig sequences for identity-based mapping.
@@ -101,8 +104,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mi_common import io as mio  # noqa: E402
 from mi_common import keys, stats, status  # noqa: E402
 
-CLASS_ORDER = ["virus", "phage_plasmid", "ICE", "plasmid", "other", "unclassified"]
-CLASS_COL = {"virus": "#EE6677", "phage_plasmid": "#AA3377", "ICE": "#EE7733", "plasmid": "#4477AA",
+# MGE classes of classify_and_analyze_islands.py; plasmid_score_only (geNomad plasmid score without hallmark/module
+# support) is a class of its own and is never merged into plasmid
+CLASS_ORDER = ["virus", "phage_plasmid", "ICE", "IME", "plasmid", "plasmid_score_only", "other", "unclassified"]
+CLASS_COL = {"virus": "#EE6677", "phage_plasmid": "#AA3377", "ICE": "#EE7733", "IME": "#CCBB44", "plasmid": "#4477AA",
+             "plasmid_score_only": "#66CCEE",
              "other": "#BBBBBB", "unclassified": "#DDDDDD"}
 COL = {"blue": "#4477AA", "red": "#EE6677", "green": "#228833", "yellow": "#CCBB44", "purple": "#AA3377",
        "cyan": "#66CCEE", "orange": "#EE7733", "grey": "#BBBBBB", "teal": "#009988", "dark": "#333333"}
@@ -669,14 +675,14 @@ def load_islands(island_calls, classification, universe):
                              f"e.g. {df.loc[v.isna(), 'island_uid'].head(3).tolist()}")
         df[c] = v.astype(int)
     cls = None
-    if "mge_class" in df.columns and (df["mge_class"] != "").any():
-        cls = df["mge_class"]
-    elif classification:
+    if classification:                       # the MGE classification table wins over an mge_class copy in island_calls
         cl = with_uid(mio.read_tsv(classification), classification)
         keys.assert_unique(cl["island_uid"], "island_uid in the island classification")
         if "mge_class" not in cl.columns:
             raise ValueError(f"{classification}: no mge_class column")
         cls = df["island_uid"].map(dict(zip(cl["island_uid"], cl["mge_class"])))
+    elif "mge_class" in df.columns and (df["mge_class"] != "").any():
+        cls = df["mge_class"]
     else:
         note("NOTE: no mge_class (island_calls without it and no --island-classification): "
              "all islands are 'unclassified'")

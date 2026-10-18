@@ -61,6 +61,7 @@
    "tests": [
     "tests/defense/test_defense_islands.py::test_antidefense_systems_are_not_defense",
     "tests/defense/test_defense_islands.py::test_antidefense_reported_separately",
+    "tests/defense/test_defense_islands.py::test_mge_classes_are_kept_as_given",
     "tests/defense/test_defense_june.py::test_june_antidefense_is_reported_separately",
     "tests/defense/test_defense_june.py::test_june_phage_plasmid_defense_was_anticrispr_only",
     "tests/defense/test_defense_june.py::test_june_majority_rule_counts"
@@ -69,7 +70,7 @@
    "rationale": "DefenseFinder's activity field is authoritative; the prefix fallback keeps older tables usable.",
    "behaviour_change": true,
    "depends_on": [],
-   "residual_risk": "Anti-defense families outside the AntiDefenseFinder models are not detected.",
+   "residual_risk": "Anti-defense families outside the AntiDefenseFinder models are not detected. The June per-class numbers use the legacy June classification; the MGE leaf's new classes (phage_plasmid 12 -> 0, plasmid -> plasmid_score_only) change the per-class rows after the merge, while plasmid_score_only, IME and unclassified are kept as separate strata.",
    "evidence": [
     "tests/defense/evidence/june_defense_islands.txt",
     "tests/defense/evidence/baseline_check.txt"
@@ -465,11 +466,12 @@
    "files": [
     "bin/island_replication_arcogs.py"
    ],
-   "summary": "plasmid/viral-tier profiles are not tested against plasmid or phage_plasmid (classes whose call can rest on replication genes); those cells are flagged 'circular' with the class-call replication evidence when available.",
+   "summary": "plasmid/viral-tier profiles are not tested against plasmid, phage_plasmid or plasmid_score_only (classes whose call can rest on replication genes or plasmid marker genes); those cells are flagged 'circular' with the class-call replication evidence when available; plasmid_score_only stays its own class.",
    "tests": [
-    "tests/defense/test_defense_replication.py::test_replication_defined_classes_are_flagged_circular"
+    "tests/defense/test_defense_replication.py::test_replication_defined_classes_are_flagged_circular",
+    "tests/defense/test_defense_replication.py::test_plasmid_score_only_is_its_own_circular_class"
    ],
-   "verification": "test_replication_defined_classes_are_flagged_circular.",
+   "verification": "test_replication_defined_classes_are_flagged_circular; test_plasmid_score_only_is_its_own_circular_class.",
    "rationale": "Testing a class against the evidence that defines it cannot be informative.",
    "behaviour_change": true,
    "depends_on": [],

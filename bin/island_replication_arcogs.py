@@ -26,7 +26,7 @@ Statistics (DC-18 to DC-21)
   * copies: carriers are collapsed into copy groups (island families with --families, otherwise identical hit
     protein sequences); a profile x class cell is tested only when the profile has >= --min-carriers copy
     groups, otherwise it is reported as not testable; the minimum attainable p is reported;
-  * circularity: classes whose definition uses replication evidence (plasmid, phage_plasmid) are not tested
+  * circularity: classes whose definition can use replication evidence (plasmid, phage_plasmid, plasmid_score_only) are not tested
     against plasmid/viral-tier profiles (flagged 'circular');
   * Fisher exact test (class vs rest) with the conditional-MLE odds ratio and exact CI (no Haldane correction),
     BH over the tested cells.
@@ -59,10 +59,15 @@ from mi_common import io as mio  # noqa: E402
 from mi_common import keys, stats, status  # noqa: E402
 import defense_islands as dfi  # noqa: E402  (island keys, families, class loading)
 
-CLASS_ORDER = ["virus", "phage_plasmid", "ICE", "plasmid", "other", "unclassified"]
-CLASS_COL = {"virus": "#EE6677", "phage_plasmid": "#AA3377", "ICE": "#EE7733", "plasmid": "#4477AA",
+# MGE classes of classify_and_analyze_islands.py; plasmid_score_only (geNomad plasmid score without hallmark/module
+# support) is a class of its own and is never merged into plasmid
+CLASS_ORDER = ["virus", "phage_plasmid", "ICE", "IME", "plasmid", "plasmid_score_only", "other", "unclassified"]
+CLASS_COL = {"virus": "#EE6677", "phage_plasmid": "#AA3377", "ICE": "#EE7733", "IME": "#CCBB44", "plasmid": "#4477AA",
+             "plasmid_score_only": "#66CCEE",
              "other": "#BBBBBB", "unclassified": "#DDDDDD", "mixed": "#999999"}
-REPLICATION_CLASSES = ("plasmid", "phage_plasmid")
+# classes whose call can rest on replication genes: plasmid / phage_plasmid hallmarks, and the geNomad plasmid score
+# (plasmid_score_only), which draws on plasmid marker genes including replication proteins (DC-19)
+REPLICATION_CLASSES = ("plasmid", "phage_plasmid", "plasmid_score_only")
 TIER_ORDER = ["core", "associated", "plasmid/viral"]
 TIER_COL = {"core": "#33682d", "associated": "#4477AA", "plasmid/viral": "#CC6677"}
 CIRCULAR_TIERS = ("plasmid/viral",)
@@ -467,7 +472,8 @@ def fig_island_carriage(hits_df, cls, meta, outdir):
     ax.set_xlim(-1.4, len(subs) - 0.5)
     ax.set_ylim(-0.7, len(isls) - 0.3)
     present = {cls.get(u, "") for u in isls}
-    ax.legend(handles=[plt.Line2D([0], [0], marker="o", ls="", color=CLASS_COL[c], label=c) for c in CLASS_ORDER if c in present],
+    ax.legend(handles=[plt.Line2D([0], [0], marker="o", ls="", color=CLASS_COL.get(c, GREY), label=c)
+                       for c in sorted(present, key=lambda c: (CLASS_ORDER.index(c) if c in CLASS_ORDER else 99, c))],
               title="island class", fontsize=7, title_fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False)
     ax.set_title("Which islands carry replication proteins (island_uid; strip and dot colour = MGE class)")
     save(fig, outdir, "repl_03_island_carriage")
