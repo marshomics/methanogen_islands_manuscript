@@ -1,0 +1,68 @@
+pipeline_commit: eab4ec4474085f2bd91447528d81b8fe2d230c5d
+generated_utc: 2026-10-18 21:43:45
+run_dir: /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run
+environment: python 3.12.3, pandas 2.3.3, numpy 2.5.4, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.9.1, pyhmmer 0.12.3
+== steps (rc, seconds, command)
+convert	rc=0	1s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python tests/defense/defense_june_inputs.py /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in --island-fasta /ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/island_sequences.fna
+replication_all	rc=0	54s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python bin/island_replication_arcogs.py --island-calls /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_calls.tsv --island-genes /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_genes.tsv --island-classification /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_classification.tsv --genome-table /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/genome_table.tsv --outbase /ebio/abt3_scratch/jmarsh/software/meth_islands/output/per_genome --hmm-db /ebio/abt3_scratch/jmarsh/software/meth_islands/hmms/hmm/arCOGs_combined.h3m --arcog-table hmms/arcog_replication.tsv --domain A --competition all --cpus 4 --outdir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/replication_all
+replication_panel	rc=0	5s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python bin/island_replication_arcogs.py --island-calls /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_calls.tsv --island-genes /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_genes.tsv --island-classification /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_classification.tsv --genome-table /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/genome_table.tsv --outbase /ebio/abt3_scratch/jmarsh/software/meth_islands/output/per_genome --hmm-db /ebio/abt3_scratch/jmarsh/software/meth_islands/hmms/hmm/arCOGs_combined.h3m --arcog-table hmms/arcog_replication.tsv --domain A --competition panel --cpus 4 --outdir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/replication_panel
+== baseline (June fixture): 5 accepted hits, 3 arCOGs, 5 islands (panel HMMs only, Z = proteins searched)
+== competition all: 3 accepted proteins, 2 profiles, 3 islands; 2 outscored/tied panel candidates; islands searched 76/76, without proteome 0, unclassified 0
+== competition all: hits (replication_arcog_hits.tsv, 3 rows)
+accession	island_id	island_uid	mge_class	gene_id	profile_id	arCOG	subsystem	tier	score	evalue	Z	best_domain_ievalue	coverage	n_domains	runner_up_profile	runner_up_score	score_margin	competition	md5
+V115_i2	NoNick.79.UPF0020	V115_i2__NoNick.79.UPF0020	other	genome_00552	arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	557.92	1.6069548616339624e-168	1772	1.820516956372069e-168	0.988	1	arCOG01486	18.04	539.88	all	06b174eac28551915426a3c2d10db07b
+G0065_i2	NoNick.57.HYP	G0065_i2__NoNick.57.HYP	virus	genome_01565	arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	91.11	6.99081276536064e-27	1943	8.448134392341347e-27	0.98	1	arCOG07224	15.35	75.77	all	1fcc9db7d0b160a9e8189f92d9c8e0c7
+G0363_i4	NoNick.57.HYP	G0363_i4__NoNick.57.HYP	virus	genome_01473	arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	91.11	6.994410713258407e-27	1944	8.452482377103232e-27	0.98	1	arCOG07224	15.35	75.77	all	1fcc9db7d0b160a9e8189f92d9c8e0c7
+== competition all: candidates (replication_arcog_candidates.tsv, 2 rows)
+accession	island_id	island_uid	mge_class	gene_id	profile_id	arCOG	subsystem	tier	score	evalue	Z	best_domain_ievalue	coverage	n_domains	runner_up_profile	runner_up_score	score_margin	competition	md5	reason
+G0055_i1	NoNick.39.gltX	G0055_i1__NoNick.39.gltX	virus	genome_00994	arCOG00472	arCOG00472	Initiation (Orc1/Cdc6)	core	22.49	5.081948518926428e-06	1770	6.835114766552597e-06	0.685	1	arCOG03169	218.7	-196.2	all	de9f1e1dbe7f5466f62e1e30fb85fed9	outscored by arCOG03169 (218.7 vs 22.5 bits)
+G0055_i2	NoNick.39.gltX	G0055_i2__NoNick.39.gltX	virus	genome_01097	arCOG00472	arCOG00472	Initiation (Orc1/Cdc6)	core	22.49	5.087690833637079e-06	1772	6.842838060074125e-06	0.685	1	arCOG03169	218.7	-196.2	all	de9f1e1dbe7f5466f62e1e30fb85fed9	outscored by arCOG03169 (218.7 vs 22.5 bits)
+== competition all: presence (replication_arcog_presence.tsv, 2 rows)
+profile_id	arCOG	subsystem	tier	category	n_islands_carrying	n_copy_groups	unit	n_genomes_carrying	n_virus	prev_virus	n_phage_plasmid	prev_phage_plasmid	n_plasmid	prev_plasmid	n_other	prev_other
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	L	2	1	island	2	2	0.1176	0	0.0	0	0.0	0	0.0
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	L	1	1	island	1	0	0.0	0	0.0	0	0.0	1	0.0435
+== competition all: class_enrichment (replication_arcog_class_enrichment.tsv, 8 rows)
+profile_id	arCOG	subsystem	tier	mge_class	n_carry_in_class	n_class	prevalence	unit	carrier_groups_in_class	carrier_groups_other	noncarrier_units_in_class	noncarrier_units_other	mixed_carrier_groups	min_attainable_p	odds_ratio	ci_low	ci_high	p	test	status	note	q_BH
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	virus	2	17	0.1176	island	1	0	15	59	0	0.2133333333333333					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	phage_plasmid	0	12	0.0	island	0	1	12	62	0	0.15999999999999998					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	plasmid	0	24	0.0	island	0	1	24	50	0	0.3199999999999999					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	other	0	23	0.0	island	0	1	23	51	0	0.30666666666666664					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	virus	0	17	0.0	island	0	1	17	58	0	0.22368421052631582					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	phage_plasmid	0	12	0.0	island	0	1	12	63	0	0.15789473684210525					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	plasmid	0	24	0.0	island	0	1	24	51	0	0.3157894736842105					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	other	1	23	0.0435	island	1	0	22	53	0	0.3026315789473684					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+== competition all: missing_hmms (replication_arcog_missing_hmms.tsv, 0 rows)
+profile_id
+== competition panel: 3 accepted proteins, 2 profiles, 3 islands; 2 outscored/tied panel candidates; islands searched 76/76, without proteome 0, unclassified 0
+== competition panel: hits (replication_arcog_hits.tsv, 3 rows)
+accession	island_id	island_uid	mge_class	gene_id	profile_id	arCOG	subsystem	tier	score	evalue	Z	best_domain_ievalue	coverage	n_domains	runner_up_profile	runner_up_score	score_margin	competition	md5
+V115_i2	NoNick.79.UPF0020	V115_i2__NoNick.79.UPF0020	other	genome_00552	arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	557.92	1.6069548616339624e-168	1772	1.820516956372069e-168	0.988	1				panel	06b174eac28551915426a3c2d10db07b
+G0065_i2	NoNick.57.HYP	G0065_i2__NoNick.57.HYP	virus	genome_01565	arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	91.11	6.99081276536064e-27	1943	8.448134392341347e-27	0.98	1				panel	1fcc9db7d0b160a9e8189f92d9c8e0c7
+G0363_i4	NoNick.57.HYP	G0363_i4__NoNick.57.HYP	virus	genome_01473	arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	91.11	6.994410713258407e-27	1944	8.452482377103232e-27	0.98	1				panel	1fcc9db7d0b160a9e8189f92d9c8e0c7
+== competition panel: candidates (replication_arcog_candidates.tsv, 2 rows)
+accession	island_id	island_uid	mge_class	gene_id	profile_id	arCOG	subsystem	tier	score	evalue	Z	best_domain_ievalue	coverage	n_domains	runner_up_profile	runner_up_score	score_margin	competition	md5	reason
+G0055_i1	NoNick.39.gltX	G0055_i1__NoNick.39.gltX	virus	genome_00994	arCOG00472	arCOG00472	Initiation (Orc1/Cdc6)	core	22.49	5.081948518926428e-06	1770	6.835114766552597e-06	0.685	1	arCOG00467	50.67	-28.18	panel	de9f1e1dbe7f5466f62e1e30fb85fed9	outscored by arCOG00467 (50.7 vs 22.5 bits)
+G0055_i2	NoNick.39.gltX	G0055_i2__NoNick.39.gltX	virus	genome_01097	arCOG00472	arCOG00472	Initiation (Orc1/Cdc6)	core	22.49	5.087690833637079e-06	1772	6.842838060074125e-06	0.685	1	arCOG00467	50.67	-28.18	panel	de9f1e1dbe7f5466f62e1e30fb85fed9	outscored by arCOG00467 (50.7 vs 22.5 bits)
+== competition panel: presence (replication_arcog_presence.tsv, 2 rows)
+profile_id	arCOG	subsystem	tier	category	n_islands_carrying	n_copy_groups	unit	n_genomes_carrying	n_virus	prev_virus	n_phage_plasmid	prev_phage_plasmid	n_plasmid	prev_plasmid	n_other	prev_other
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	L	2	1	island	2	2	0.1176	0	0.0	0	0.0	0	0.0
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	L	1	1	island	1	0	0.0	0	0.0	0	0.0	1	0.0435
+== competition panel: class_enrichment (replication_arcog_class_enrichment.tsv, 8 rows)
+profile_id	arCOG	subsystem	tier	mge_class	n_carry_in_class	n_class	prevalence	unit	carrier_groups_in_class	carrier_groups_other	noncarrier_units_in_class	noncarrier_units_other	mixed_carrier_groups	min_attainable_p	odds_ratio	ci_low	ci_high	p	test	status	note	q_BH
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	virus	2	17	0.1176	island	1	0	15	59	0	0.2133333333333333					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	phage_plasmid	0	12	0.0	island	0	1	12	62	0	0.15999999999999998					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	plasmid	0	24	0.0	island	0	1	24	50	0	0.3199999999999999					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	other	0	23	0.0	island	0	1	23	51	0	0.30666666666666664					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	virus	0	17	0.0	island	0	1	17	58	0	0.22368421052631582					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	phage_plasmid	0	12	0.0	island	0	1	12	63	0	0.15789473684210525					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	plasmid	0	24	0.0	island	0	1	24	51	0	0.3157894736842105					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	other	1	23	0.0435	island	1	0	22	53	0	0.3026315789473684					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+== competition panel: missing_hmms (replication_arcog_missing_hmms.tsv, 0 rows)
+profile_id
+== baseline replication_arcog_hits.tsv (June fixture) (replication_arcog_hits.tsv, 5 rows)
+genome	island_id	mge_class	gene_id	arCOG	subsystem	tier	evalue	coverage
+V115_i2	NoNick.79.UPF0020	other	genome_00552	arCOG04281	Primase bacterial-type (DnaG)	associated	2.299795445318131e-168	0.988
+G0055_i1	NoNick.39.gltX	virus	genome_00994	arCOG00472	Initiation (Orc1/Cdc6)	core	7.281255053105888e-06	0.685
+G0055_i2	NoNick.39.gltX	virus	genome_01097	arCOG00472	Initiation (Orc1/Cdc6)	core	7.281255053105888e-06	0.685
+G0065_i2	NoNick.57.HYP	virus	genome_01565	arCOG00488	Sliding clamp (PCNA)	core	9.124395868736276e-27	0.98
+G0363_i4	NoNick.57.HYP	virus	genome_01473	arCOG00488	Sliding clamp (PCNA)	core	9.124395868736276e-27	0.98

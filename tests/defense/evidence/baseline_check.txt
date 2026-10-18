@@ -1,0 +1,17 @@
+pipeline_commit: eab4ec4474085f2bd91447528d81b8fe2d230c5d
+baseline_commit: 7e09a8fce30f3c93fe83c0a128ad20897509ed32
+working_tree_changes_in_bin_hmms_tests: no
+finding	test	baseline	fixed	baseline failure (first assertion line)
+DC-00	test_defense_islands.py::test_every_alias_of_a_cds_is_matched	FAIL	pass	E       AssertionError: assert (8 + 6) == (4 * 6)
+DC-02	test_defense_islands.py::test_antidefense_systems_are_not_defense	FAIL	pass	E       AssertionError: assert not np.True_
+DC-03	test_defense_islands.py::test_fig07_colours_follow_the_direction_of_the_effect	FAIL	pass	E           AssertionError: ('RM_Type_IV_1', 0.00011644378716946031, 0.0, '#ee6677')
+DC-04	test_defense_islands.py::test_load_comparison_includes_zero_load_genomes	FAIL	pass	E       AssertionError: {'PathCollection_1': 1, 'PathCollection_2': 3}
+DC-05	test_defense_islands.py::test_group_composition_uses_the_full_table	FAIL	pass	E       AssertionError: assert 'Sub12' in {'Sub00', 'Sub01', 'Sub02', 'Sub03', 'Sub04', 'Sub05', ...}
+DC-22	test_defense_adaptive_cargo.py::test_panel_terms_match_whole_words_only	FAIL	pass	E           AssertionError: ('Glutamate dehydrogenase', {'hydrogenase'})
+DC-23	test_defense_adaptive_cargo.py::test_restriction_modification_found_from_pfam_and_type1_names	FAIL	pass	E       assert 1 == 5
+DC-24	test_defense_adaptive_cargo.py::test_denominators_are_all_islands_of_the_group	FAIL	pass	E       AssertionError: assert {'intestini': 4, 'smithii': 3} == {'smithii': 8, 'intestini': 6}
+DC-26	test_defense_adaptive_cargo.py::test_counts_table_is_rectangular_with_lf_and_mcr_is_core	FAIL	pass	E           AssertionError: assert b'\r' not in b'category\tintestini\tsmithii\ttotal_islands_per_group->\t4\t3\r\nrestriction_modification\t1\t0\r\nanti_crispr
+DC-27	test_defense_annotate_cargo.py::test_defensefinder_hits_keep_their_island_accession	FAIL	pass	E       AssertionError: assert 'island_proteins' not in {'island_proteins'}
+DC-28	test_defense_annotate_cargo.py::test_defensefinder_runs_one_replicon_per_island	FAIL	pass	E       AssertionError:          accession        island_id           tool   system
+DC-29	test_defense_annotate_cargo.py::test_amrfinder_runs_with_plus_and_records_the_class	FAIL	pass	E       assert (0 == 1)
+RESULT: all listed tests fail on the baseline and pass on the fix

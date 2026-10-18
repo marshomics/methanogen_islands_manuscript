@@ -1,0 +1,344 @@
+pipeline_commit: eab4ec4474085f2bd91447528d81b8fe2d230c5d
+generated_utc: 2026-10-18 21:43:45
+run_dir: /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run
+environment: python 3.12.3, pandas 2.3.3, numpy 2.5.4, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.9.1, pyhmmer 0.12.3
+== steps (rc, seconds, command)
+convert	rc=0	1s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python tests/defense/defense_june_inputs.py /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in --island-fasta /ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/island_sequences.fna
+adaptive_cargo	rc=0	19s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python bin/adaptive_cargo.py --genes /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_genes.tsv --island-calls /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/island_calls.tsv --genome-table /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/in/genome_table.tsv --metadata /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/nanopore_metadata_cds.txt --allow-missing-metadata --domain A --curated-cargo /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/cargo/curated_cargo.tsv --defense-islands-dir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/defense_islands --outdir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run/adaptive_cargo
+== tagged genes per category: baseline (substring panel on product) -> fixed
+cobalamin_corrinoid	6	->	4
+crispr_cas	0	->	2
+heavy_metal_resistance	3	->	1
+hydrogenase	5	->	1
+restriction_modification	0	->	126
+toxin_antitoxin	2	->	11
+transporter	4	->	16
+== fixed evidence kinds per category
+cobalamin_corrinoid	term	4
+crispr_cas	pfam	2
+heavy_metal_resistance	term	1
+hydrogenase	pfam	1
+restriction_modification	pfam	126
+toxin_antitoxin	pfam	11
+transporter	pfam	9
+transporter	term	7
+== adaptive_cargo_annotation_qc.tsv (adaptive_cargo_annotation_qc.tsv, 32 rows)
+metric	value
+cds_genes	2536.0
+hypothetical_product	2388.0
+fraction_hypothetical	0.9416
+with_pfam	803.0
+fraction_with_pfam	0.3166
+hypothetical_but_pfam	656.0
+informative_annotation	804.0
+genes_tagged	156.0
+genes_tagged_pfam_only	145.0
+genes_tagged_product_only	7.0
+genes_tagged_pfam_and_product	4.0
+island_genes_format	legacy (URL-escaped products, no pfam_all)
+islands_in_universe	76
+island_universe_source	island_calls
+islands_without_genes	0
+islands_with_any_category	52
+islands_with_curated_evidence	33
+panel	/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/hmms/adaptive_cargo_panel.tsv
+domain	A
+islands_with_restriction_modification	31
+islands_with_crispr_cas	2
+islands_with_toxin_antitoxin	11
+islands_with_heavy_metal_resistance	1
+islands_with_arsenic_resistance	0
+islands_with_nitrogen_fixation	0
+islands_with_methyltransferase_methanogenesis	0
+islands_with_methanogenesis_core	0
+islands_with_hydrogenase	1
+islands_with_cobalamin_corrinoid	2
+islands_with_transporter	4
+islands_with_sulfur_metabolism	0
+islands_with_anti_crispr	11
+== adaptive_cargo_panel_validation.tsv (adaptive_cargo_panel_validation.tsv, 13 rows)
+category	true_positive	false_positive	false_negative	precision	recall	n_labelled_examples
+restriction_modification	10	0	0	1.0	1.0	70
+crispr_cas	2	0	0	1.0	1.0	70
+toxin_antitoxin	5	0	0	1.0	1.0	70
+heavy_metal_resistance	3	0	0	1.0	1.0	70
+arsenic_resistance	2	0	0	1.0	1.0	70
+nitrogen_fixation	1	0	0	1.0	1.0	70
+methyltransferase_methanogenesis	1	0	0	1.0	1.0	70
+methanogenesis_core	2	0	0	1.0	1.0	70
+hydrogenase	3	0	0	1.0	1.0	70
+cobalamin_corrinoid	3	0	0	1.0	1.0	70
+transporter	7	0	3	1.0	0.7	70
+sulfur_metabolism	2	0	0	1.0	1.0	70
+anti_crispr	1	0	0	1.0	1.0	70
+== adaptive_cargo_counts_species.tsv (adaptive_cargo_counts_species.tsv, 26 rows)
+factor	category	group	n_islands_with_category	n_islands_in_group	fraction_islands	n_genomes_with_category	n_genomes_in_group	fraction_genomes
+species	restriction_modification	intestini	17	29	0.5862068965517241	17	24	0.7083333333333334
+species	crispr_cas	intestini	0	29	0.0	0	24	0.0
+species	toxin_antitoxin	intestini	2	29	0.06896551724137931	2	24	0.08333333333333333
+species	heavy_metal_resistance	intestini	1	29	0.034482758620689655	1	24	0.041666666666666664
+species	arsenic_resistance	intestini	0	29	0.0	0	24	0.0
+species	nitrogen_fixation	intestini	0	29	0.0	0	24	0.0
+species	methyltransferase_methanogenesis	intestini	0	29	0.0	0	24	0.0
+species	methanogenesis_core	intestini	0	29	0.0	0	24	0.0
+species	hydrogenase	intestini	0	29	0.0	0	24	0.0
+species	cobalamin_corrinoid	intestini	1	29	0.034482758620689655	1	24	0.041666666666666664
+species	transporter	intestini	2	29	0.06896551724137931	2	24	0.08333333333333333
+species	sulfur_metabolism	intestini	0	29	0.0	0	24	0.0
+species	anti_crispr	intestini	5	29	0.1724137931034483	5	24	0.20833333333333334
+species	restriction_modification	smithii	14	47	0.2978723404255319	13	48	0.2708333333333333
+species	crispr_cas	smithii	2	47	0.0425531914893617	2	48	0.041666666666666664
+species	toxin_antitoxin	smithii	9	47	0.19148936170212766	9	48	0.1875
+species	heavy_metal_resistance	smithii	0	47	0.0	0	48	0.0
+species	arsenic_resistance	smithii	0	47	0.0	0	48	0.0
+species	nitrogen_fixation	smithii	0	47	0.0	0	48	0.0
+species	methyltransferase_methanogenesis	smithii	0	47	0.0	0	48	0.0
+species	methanogenesis_core	smithii	0	47	0.0	0	48	0.0
+species	hydrogenase	smithii	1	47	0.02127659574468085	1	48	0.020833333333333332
+species	cobalamin_corrinoid	smithii	1	47	0.02127659574468085	1	48	0.020833333333333332
+species	transporter	smithii	2	47	0.0425531914893617	2	48	0.041666666666666664
+species	sulfur_metabolism	smithii	0	47	0.0	0	48	0.0
+species	anti_crispr	smithii	6	47	0.1276595744680851	6	48	0.125
+== adaptive_cargo_counts_location.tsv (adaptive_cargo_counts_location.tsv, 39 rows)
+factor	category	group	n_islands_with_category	n_islands_in_group	fraction_islands	n_genomes_with_category	n_genomes_in_group	fraction_genomes
+location	restriction_modification	gabon	23	46	0.5	22	39	0.5641025641025641
+location	crispr_cas	gabon	2	46	0.043478260869565216	2	39	0.05128205128205128
+location	toxin_antitoxin	gabon	5	46	0.10869565217391304	5	39	0.1282051282051282
+location	heavy_metal_resistance	gabon	0	46	0.0	0	39	0.0
+location	arsenic_resistance	gabon	0	46	0.0	0	39	0.0
+location	nitrogen_fixation	gabon	0	46	0.0	0	39	0.0
+location	methyltransferase_methanogenesis	gabon	0	46	0.0	0	39	0.0
+location	methanogenesis_core	gabon	0	46	0.0	0	39	0.0
+location	hydrogenase	gabon	0	46	0.0	0	39	0.0
+location	cobalamin_corrinoid	gabon	0	46	0.0	0	39	0.0
+location	transporter	gabon	1	46	0.021739130434782608	1	39	0.02564102564102564
+location	sulfur_metabolism	gabon	0	46	0.0	0	39	0.0
+location	anti_crispr	gabon	9	46	0.1956521739130435	9	39	0.23076923076923078
+location	restriction_modification	germany	3	9	0.3333333333333333	3	11	0.2727272727272727
+location	crispr_cas	germany	0	9	0.0	0	11	0.0
+location	toxin_antitoxin	germany	4	9	0.4444444444444444	4	11	0.36363636363636365
+location	heavy_metal_resistance	germany	1	9	0.1111111111111111	1	11	0.09090909090909091
+location	arsenic_resistance	germany	0	9	0.0	0	11	0.0
+location	nitrogen_fixation	germany	0	9	0.0	0	11	0.0
+location	methyltransferase_methanogenesis	germany	0	9	0.0	0	11	0.0
+location	methanogenesis_core	germany	0	9	0.0	0	11	0.0
+location	hydrogenase	germany	0	9	0.0	0	11	0.0
+location	cobalamin_corrinoid	germany	1	9	0.1111111111111111	1	11	0.09090909090909091
+location	transporter	germany	1	9	0.1111111111111111	1	11	0.09090909090909091
+location	sulfur_metabolism	germany	0	9	0.0	0	11	0.0
+location	anti_crispr	germany	0	9	0.0	0	11	0.0
+location	restriction_modification	vietnam	5	21	0.23809523809523808	5	22	0.22727272727272727
+location	crispr_cas	vietnam	0	21	0.0	0	22	0.0
+location	toxin_antitoxin	vietnam	2	21	0.09523809523809523	2	22	0.09090909090909091
+location	heavy_metal_resistance	vietnam	0	21	0.0	0	22	0.0
+location	arsenic_resistance	vietnam	0	21	0.0	0	22	0.0
+location	nitrogen_fixation	vietnam	0	21	0.0	0	22	0.0
+location	methyltransferase_methanogenesis	vietnam	0	21	0.0	0	22	0.0
+location	methanogenesis_core	vietnam	0	21	0.0	0	22	0.0
+location	hydrogenase	vietnam	1	21	0.047619047619047616	1	22	0.045454545454545456
+location	cobalamin_corrinoid	vietnam	1	21	0.047619047619047616	1	22	0.045454545454545456
+location	transporter	vietnam	2	21	0.09523809523809523	2	22	0.09090909090909091
+location	sulfur_metabolism	vietnam	0	21	0.0	0	22	0.0
+location	anti_crispr	vietnam	2	21	0.09523809523809523	2	22	0.09090909090909091
+== adaptive_cargo_enrichment_species.tsv (adaptive_cargo_enrichment_species.tsv, 8 rows)
+factor	category	n_genomes	n_carriers	levels	carriers_by_level	strata	carriers_by_stratum	contrast	odds_ratio	ci_low	ci_high	statistic	p	test	note	q_BH
+species	restriction_modification	72	30	intestini;smithii	intestini 17/24; smithii 13/48	location	gabon: intestini 16/20, smithii 6/19 | germany: intestini 0/3, smithii 3/8 | vietnam: intestini 1/1, smithii 4/21	intestini vs smithii	4.513726845077907	1.2613224802577552	17.578599524460714	17.0	0.01084203071861735	exact_conditional_stratified	3 informative stratum/strata	0.0433681228744694
+species	crispr_cas	72	2	intestini;smithii	intestini 0/24; smithii 2/48	location	gabon: intestini 0/20, smithii 2/19 | germany: intestini 0/3, smithii 0/8 | vietnam: intestini 0/1, smithii 0/21							not_tested	fewer than 3 carrier genomes	
+species	toxin_antitoxin	72	11	intestini;smithii	intestini 2/24; smithii 9/48	location	gabon: intestini 1/20, smithii 4/19 | germany: intestini 1/3, smithii 3/8 | vietnam: intestini 0/1, smithii 2/21	intestini vs smithii	0.3344955772353055	0.030149464465810336	2.107133913291863	2.0	0.2622322258685895	exact_conditional_stratified	3 informative stratum/strata	0.34964296782478604
+species	heavy_metal_resistance	72	1	intestini;smithii	intestini 1/24; smithii 0/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 1/3, smithii 0/8 | vietnam: intestini 0/1, smithii 0/21							not_tested	fewer than 3 carrier genomes	
+species	hydrogenase	72	1	intestini;smithii	intestini 0/24; smithii 1/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 0/3, smithii 0/8 | vietnam: intestini 0/1, smithii 1/21							not_tested	fewer than 3 carrier genomes	
+species	cobalamin_corrinoid	72	2	intestini;smithii	intestini 1/24; smithii 1/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 1/3, smithii 0/8 | vietnam: intestini 0/1, smithii 1/21							not_tested	fewer than 3 carrier genomes	
+species	transporter	72	4	intestini;smithii	intestini 2/24; smithii 2/48	location	gabon: intestini 1/20, smithii 0/19 | germany: intestini 1/3, smithii 0/8 | vietnam: intestini 0/1, smithii 2/21	intestini vs smithii	6.793940390163895	0.2550985554049159	533.8805034397221	2.0	0.18584445857173126	exact_conditional_stratified	3 informative stratum/strata	0.34964296782478604
+species	anti_crispr	72	11	intestini;smithii	intestini 5/24; smithii 6/48	location	gabon: intestini 5/20, smithii 4/19 | germany: intestini 0/3, smithii 0/8 | vietnam: intestini 0/1, smithii 2/21	intestini vs smithii	1.1711108525944323	0.21255873838892256	6.5039884229261515	5.0	1.0	exact_conditional_stratified	2 informative stratum/strata	1.0
+== adaptive_cargo_enrichment_location.tsv (adaptive_cargo_enrichment_location.tsv, 8 rows)
+factor	category	n_genomes	n_carriers	levels	carriers_by_level	strata	carriers_by_stratum	contrast	odds_ratio	ci_low	ci_high	statistic	p	test	note	q_BH
+location	restriction_modification	72	30	gabon;germany;vietnam	gabon 22/39; germany 3/11; vietnam 5/22	species	intestini: gabon 16/20, germany 0/3, vietnam 1/1 | smithii: gabon 6/19, germany 3/8, vietnam 4/21					7.672327672327674	0.1301	permutation_chi2_within_strata	9999 permutations of location labels within strata; 2 informative stratum/strata	0.17346666666666666
+location	crispr_cas	72	2	gabon;germany;vietnam	gabon 2/39; germany 0/11; vietnam 0/22	species	intestini: gabon 0/20, germany 0/3, vietnam 0/1 | smithii: gabon 2/19, germany 0/8, vietnam 0/21							not_tested	fewer than 3 carrier genomes	
+location	toxin_antitoxin	72	11	gabon;germany;vietnam	gabon 5/39; germany 4/11; vietnam 2/22	species	intestini: gabon 1/20, germany 1/3, vietnam 0/1 | smithii: gabon 4/19, germany 3/8, vietnam 2/21					4.611007472408366	0.1231	permutation_chi2_within_strata	9999 permutations of location labels within strata; 2 informative stratum/strata	0.17346666666666666
+location	heavy_metal_resistance	72	1	gabon;germany;vietnam	gabon 0/39; germany 1/11; vietnam 0/22	species	intestini: gabon 0/20, germany 1/3, vietnam 0/1 | smithii: gabon 0/19, germany 0/8, vietnam 0/21							not_tested	fewer than 3 carrier genomes	
+location	hydrogenase	72	1	gabon;germany;vietnam	gabon 0/39; germany 0/11; vietnam 1/22	species	intestini: gabon 0/20, germany 0/3, vietnam 0/1 | smithii: gabon 0/19, germany 0/8, vietnam 1/21							not_tested	fewer than 3 carrier genomes	
+location	cobalamin_corrinoid	72	2	gabon;germany;vietnam	gabon 0/39; germany 1/11; vietnam 1/22	species	intestini: gabon 0/20, germany 1/3, vietnam 0/1 | smithii: gabon 0/19, germany 0/8, vietnam 1/21							not_tested	fewer than 3 carrier genomes	
+location	transporter	72	4	gabon;germany;vietnam	gabon 1/39; germany 1/11; vietnam 2/22	species	intestini: gabon 1/20, germany 1/3, vietnam 0/1 | smithii: gabon 0/19, germany 0/8, vietnam 2/21					1.451254627725216	0.3954	permutation_chi2_within_strata	9999 permutations of location labels within strata; 2 informative stratum/strata	0.3954
+location	anti_crispr	72	11	gabon;germany;vietnam	gabon 9/39; germany 0/11; vietnam 2/22	species	intestini: gabon 5/20, germany 0/3, vietnam 0/1 | smithii: gabon 4/19, germany 0/8, vietnam 2/21					4.4669369378758335	0.106	permutation_chi2_within_strata	9999 permutations of location labels within strata; 2 informative stratum/strata	0.17346666666666666
+== adaptive_cargo_genes.tsv (adaptive_cargo_genes.tsv, 161 rows)
+accession	island_id	island_uid	gene_id	category	evidence	product	pfam
+G0032_i2	NoNick.10.Methylase_S	G0032_i2__NoNick.10.Methylase_S	genome_01110	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0032_i2	NoNick.10.Methylase_S	G0032_i2__NoNick.10.Methylase_S	genome_01111	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0032_i2	NoNick.10.Methylase_S	G0032_i2__NoNick.10.Methylase_S	genome_01113	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0032_i2	NoNick.10.Methylase_S	G0032_i2__NoNick.10.Methylase_S	genome_01114	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0032_i2	NoNick.10.Methylase_S	G0032_i2__NoNick.10.Methylase_S	genome_01115	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0032_i2	NoNick.10.Methylase_S	G0032_i2__NoNick.10.Methylase_S	genome_01117	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0038_i2	NoNick.8.Methylase_S	G0038_i2__NoNick.8.Methylase_S	genome_01274	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0038_i2	NoNick.8.Methylase_S	G0038_i2__NoNick.8.Methylase_S	genome_01276	crispr_cas	pfam:Cas_Cas6	hypothetical protein	Cas_Cas6
+G0038_i2	NoNick.8.Methylase_S	G0038_i2__NoNick.8.Methylase_S	genome_01278	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0046_i2	NoNick.9.DUF11_HYP	G0046_i2__NoNick.9.DUF11_HYP	genome_00975	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0046_i2	NoNick.9.DUF11_HYP	G0046_i2__NoNick.9.DUF11_HYP	genome_00977	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0046_i2	NoNick.9.DUF11_HYP	G0046_i2__NoNick.9.DUF11_HYP	genome_00978	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0046_i2	NoNick.9.DUF11_HYP	G0046_i2__NoNick.9.DUF11_HYP	genome_00979	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0046_i2	NoNick.9.DUF11_HYP	G0046_i2__NoNick.9.DUF11_HYP	genome_00981	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0055_i1	NoNick.18.CMD	G0055_i1__NoNick.18.CMD	genome_01589	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN
+G0065_i2	NoNick.10.uxaC_HYP	G0065_i2__NoNick.10.uxaC_HYP	genome_01435	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0065_i2	NoNick.10.uxaC_HYP	G0065_i2__NoNick.10.uxaC_HYP	genome_01437	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0065_i2	NoNick.10.uxaC_HYP	G0065_i2__NoNick.10.uxaC_HYP	genome_01438	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0065_i2	NoNick.10.uxaC_HYP	G0065_i2__NoNick.10.uxaC_HYP	genome_01439	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0065_i2	NoNick.10.uxaC_HYP	G0065_i2__NoNick.10.uxaC_HYP	genome_01441	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0078_i1	NoNick.10.Methylase_S	G0078_i1__NoNick.10.Methylase_S	genome_01435	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0078_i1	NoNick.10.Methylase_S	G0078_i1__NoNick.10.Methylase_S	genome_01437	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0078_i1	NoNick.10.Methylase_S	G0078_i1__NoNick.10.Methylase_S	genome_01438	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0078_i1	NoNick.10.Methylase_S	G0078_i1__NoNick.10.Methylase_S	genome_01439	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0078_i1	NoNick.10.Methylase_S	G0078_i1__NoNick.10.Methylase_S	genome_01440	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0078_i1	NoNick.10.Methylase_S	G0078_i1__NoNick.10.Methylase_S	genome_01442	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0115_i2	NoNick.10.Methylase_S	G0115_i2__NoNick.10.Methylase_S	genome_01262	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0115_i2	NoNick.10.Methylase_S	G0115_i2__NoNick.10.Methylase_S	genome_01264	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0115_i2	NoNick.10.Methylase_S	G0115_i2__NoNick.10.Methylase_S	genome_01265	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0115_i2	NoNick.10.Methylase_S	G0115_i2__NoNick.10.Methylase_S	genome_01266	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0115_i2	NoNick.10.Methylase_S	G0115_i2__NoNick.10.Methylase_S	genome_01268	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0120_i1	NoNick.19.CMD	G0120_i1__NoNick.19.CMD	genome_00907	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0120_i1	NoNick.19.CMD	G0120_i1__NoNick.19.CMD	genome_00908	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0120_i1	NoNick.19.CMD	G0120_i1__NoNick.19.CMD	genome_00909	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0120_i1	NoNick.19.CMD	G0120_i1__NoNick.19.CMD	genome_00910	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0120_i1	NoNick.19.CMD	G0120_i1__NoNick.19.CMD	genome_00911	restriction_modification	pfam:HSDR_N	hypothetical protein	HSDR_N
+G0120_i2	NoNick.8.Methylase_S	G0120_i2__NoNick.8.Methylase_S	genome_01411	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0120_i2	NoNick.8.Methylase_S	G0120_i2__NoNick.8.Methylase_S	genome_01413	crispr_cas	pfam:Cas_Cas6	hypothetical protein	Cas_Cas6
+G0120_i2	NoNick.8.Methylase_S	G0120_i2__NoNick.8.Methylase_S	genome_01415	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0228_i3	NoNick.53.HYP_DUF11	G0228_i3__NoNick.53.HYP_DUF11	genome_00856	restriction_modification	pfam:HSDR_N	hypothetical protein	HSDR_N
+G0228_i3	NoNick.10.Methylase_S	G0228_i3__NoNick.10.Methylase_S	genome_00500	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0228_i3	NoNick.10.Methylase_S	G0228_i3__NoNick.10.Methylase_S	genome_00502	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0228_i3	NoNick.10.Methylase_S	G0228_i3__NoNick.10.Methylase_S	genome_00503	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0228_i3	NoNick.10.Methylase_S	G0228_i3__NoNick.10.Methylase_S	genome_00504	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0228_i3	NoNick.10.Methylase_S	G0228_i3__NoNick.10.Methylase_S	genome_00506	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0262_i1b	NoNick.18.CMD	G0262_i1b__NoNick.18.CMD	genome_00602	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN
+G0315_i1	NoNick.19.CMD	G0315_i1__NoNick.19.CMD	genome_00256	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN
+G0315_i1	NoNick.9.DUF11_HYP	G0315_i1__NoNick.9.DUF11_HYP	genome_00380	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0315_i1	NoNick.9.DUF11_HYP	G0315_i1__NoNick.9.DUF11_HYP	genome_00383	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0315_i1	NoNick.9.DUF11_HYP	G0315_i1__NoNick.9.DUF11_HYP	genome_00384	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0315_i1	NoNick.9.DUF11_HYP	G0315_i1__NoNick.9.DUF11_HYP	genome_00385	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0315_i1	NoNick.9.DUF11_HYP	G0315_i1__NoNick.9.DUF11_HYP	genome_00387	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0317_i1	NoNick.10.DUF11_HYP	G0317_i1__NoNick.10.DUF11_HYP	genome_01411	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0317_i1	NoNick.10.DUF11_HYP	G0317_i1__NoNick.10.DUF11_HYP	genome_01413	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0317_i1	NoNick.10.DUF11_HYP	G0317_i1__NoNick.10.DUF11_HYP	genome_01414	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0317_i1	NoNick.10.DUF11_HYP	G0317_i1__NoNick.10.DUF11_HYP	genome_01415	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0317_i1	NoNick.10.DUF11_HYP	G0317_i1__NoNick.10.DUF11_HYP	genome_01417	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0321_i2	NoNick.47.DUF1724	G0321_i2__NoNick.47.DUF1724	genome_00099	transporter	term:transporter	queuosine precursor transporter	DUF165
+G0321_i2	NoNick.10.DUF11_HYP	G0321_i2__NoNick.10.DUF11_HYP	genome_01377	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0321_i2	NoNick.10.DUF11_HYP	G0321_i2__NoNick.10.DUF11_HYP	genome_01379	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0321_i2	NoNick.10.DUF11_HYP	G0321_i2__NoNick.10.DUF11_HYP	genome_01380	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0321_i2	NoNick.10.DUF11_HYP	G0321_i2__NoNick.10.DUF11_HYP	genome_01381	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0321_i2	NoNick.10.DUF11_HYP	G0321_i2__NoNick.10.DUF11_HYP	genome_01384	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0333_i1	NoNick.53.HYP_DUF11	G0333_i1__NoNick.53.HYP_DUF11	genome_00132	restriction_modification	pfam:HSDR_N	hypothetical protein	HSDR_N
+G0349_i1	NoNick.10.Methylase_S	G0349_i1__NoNick.10.Methylase_S	genome_00300	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0349_i1	NoNick.10.Methylase_S	G0349_i1__NoNick.10.Methylase_S	genome_00302	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0349_i1	NoNick.10.Methylase_S	G0349_i1__NoNick.10.Methylase_S	genome_00303	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0349_i1	NoNick.10.Methylase_S	G0349_i1__NoNick.10.Methylase_S	genome_00304	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0349_i1	NoNick.10.Methylase_S	G0349_i1__NoNick.10.Methylase_S	genome_00305	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0349_i1	NoNick.10.Methylase_S	G0349_i1__NoNick.10.Methylase_S	genome_00307	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0354_i4	NoNick.10.uxaC_HYP	G0354_i4__NoNick.10.uxaC_HYP	genome_01050	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0354_i4	NoNick.10.uxaC_HYP	G0354_i4__NoNick.10.uxaC_HYP	genome_01052	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0354_i4	NoNick.10.uxaC_HYP	G0354_i4__NoNick.10.uxaC_HYP	genome_01053	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0354_i4	NoNick.10.uxaC_HYP	G0354_i4__NoNick.10.uxaC_HYP	genome_01054	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0354_i4	NoNick.10.uxaC_HYP	G0354_i4__NoNick.10.uxaC_HYP	genome_01056	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0363_i4	NoNick.10.uxaC_HYP	G0363_i4__NoNick.10.uxaC_HYP	genome_01598	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0363_i4	NoNick.10.uxaC_HYP	G0363_i4__NoNick.10.uxaC_HYP	genome_01600	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0363_i4	NoNick.10.uxaC_HYP	G0363_i4__NoNick.10.uxaC_HYP	genome_01601	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0363_i4	NoNick.10.uxaC_HYP	G0363_i4__NoNick.10.uxaC_HYP	genome_01602	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0363_i4	NoNick.10.uxaC_HYP	G0363_i4__NoNick.10.uxaC_HYP	genome_01604	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0366_i3	NoNick.19.CMD	G0366_i3__NoNick.19.CMD	genome_00577	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN
+G0370_i3	NoNick.9.DUF11_HYP	G0370_i3__NoNick.9.DUF11_HYP	genome_00490	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0370_i3	NoNick.9.DUF11_HYP	G0370_i3__NoNick.9.DUF11_HYP	genome_00492	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0370_i3	NoNick.9.DUF11_HYP	G0370_i3__NoNick.9.DUF11_HYP	genome_00493	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0370_i3	NoNick.9.DUF11_HYP	G0370_i3__NoNick.9.DUF11_HYP	genome_00494	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0370_i3	NoNick.9.DUF11_HYP	G0370_i3__NoNick.9.DUF11_HYP	genome_00496	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0380_i2	NoNick.9.DUF11_HYP	G0380_i2__NoNick.9.DUF11_HYP	genome_00306	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0380_i2	NoNick.9.DUF11_HYP	G0380_i2__NoNick.9.DUF11_HYP	genome_00308	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0380_i2	NoNick.9.DUF11_HYP	G0380_i2__NoNick.9.DUF11_HYP	genome_00309	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0380_i2	NoNick.9.DUF11_HYP	G0380_i2__NoNick.9.DUF11_HYP	genome_00310	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0380_i2	NoNick.9.DUF11_HYP	G0380_i2__NoNick.9.DUF11_HYP	genome_00312	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0385_i1	NoNick.20.CMD	G0385_i1__NoNick.20.CMD	genome_01340	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN
+G0385_i1	NoNick.6.Methylase_S	G0385_i1__NoNick.6.Methylase_S	genome_00968	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0385_i1	NoNick.6.Methylase_S	G0385_i1__NoNick.6.Methylase_S	genome_00971	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0391_i2	NoNick.10.Methylase_S	G0391_i2__NoNick.10.Methylase_S	genome_01493	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0391_i2	NoNick.10.Methylase_S	G0391_i2__NoNick.10.Methylase_S	genome_01495	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0391_i2	NoNick.10.Methylase_S	G0391_i2__NoNick.10.Methylase_S	genome_01496	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0391_i2	NoNick.10.Methylase_S	G0391_i2__NoNick.10.Methylase_S	genome_01497	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0391_i2	NoNick.10.Methylase_S	G0391_i2__NoNick.10.Methylase_S	genome_01499	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0411_i1	NoNick.10.Methylase_S	G0411_i1__NoNick.10.Methylase_S	genome_01525	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0411_i1	NoNick.10.Methylase_S	G0411_i1__NoNick.10.Methylase_S	genome_01527	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0411_i1	NoNick.10.Methylase_S	G0411_i1__NoNick.10.Methylase_S	genome_01528	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0411_i1	NoNick.10.Methylase_S	G0411_i1__NoNick.10.Methylase_S	genome_01529	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0411_i1	NoNick.10.Methylase_S	G0411_i1__NoNick.10.Methylase_S	genome_01530	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0411_i1	NoNick.10.Methylase_S	G0411_i1__NoNick.10.Methylase_S	genome_01532	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+G0416_i3	NoNick.10.Methylase_S	G0416_i3__NoNick.10.Methylase_S	genome_00486	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0416_i3	NoNick.10.Methylase_S	G0416_i3__NoNick.10.Methylase_S	genome_00488	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+G0416_i3	NoNick.10.Methylase_S	G0416_i3__NoNick.10.Methylase_S	genome_00489	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+G0416_i3	NoNick.10.Methylase_S	G0416_i3__NoNick.10.Methylase_S	genome_00490	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+G0416_i3	NoNick.10.Methylase_S	G0416_i3__NoNick.10.Methylase_S	genome_00492	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+T002_i2	NoNick.19.CMD	T002_i2__NoNick.19.CMD	genome_01399	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN
+T061_i1	NoNick.28.trm5b_dphB	T061_i1__NoNick.28.trm5b_dphB	genome_00103	restriction_modification	pfam:N6_N4_Mtase	hypothetical protein	N6_N4_Mtase
+T112_i1a	NoNick.28.trm5b_dphB	T112_i1a__NoNick.28.trm5b_dphB	genome_00184	restriction_modification	pfam:N6_N4_Mtase	hypothetical protein	N6_N4_Mtase
+T198_i1	NoNick.11.CMD	T198_i1__NoNick.11.CMD	genome_01526	toxin_antitoxin	pfam:PIN	tRNA(fMet)-specific endonuclease VapC	PIN
+T253_i1	NoNick.19.CMD	T253_i1__NoNick.19.CMD	genome_00160	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN
+T253_i1	NoNick.12.DUF11_HYP	T253_i1__NoNick.12.DUF11_HYP	genome_00027	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+T253_i1	NoNick.12.DUF11_HYP	T253_i1__NoNick.12.DUF11_HYP	genome_00029	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+T253_i1	NoNick.12.DUF11_HYP	T253_i1__NoNick.12.DUF11_HYP	genome_00030	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+T253_i1	NoNick.12.DUF11_HYP	T253_i1__NoNick.12.DUF11_HYP	genome_00031	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+T253_i1	NoNick.12.DUF11_HYP	T253_i1__NoNick.12.DUF11_HYP	genome_00033	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01379	transporter	pfam:ABC_tran	Vitamin B12 import ATP-binding protein BtuD	ABC_tran
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01379	cobalamin_corrinoid	term:Vitamin B12	Vitamin B12 import ATP-binding protein BtuD	ABC_tran
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01380	transporter	pfam:ABC2_membrane	hypothetical protein	ABC2_membrane
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01400	heavy_metal_resistance	term:Copper-exporting	Copper-exporting P-type ATPase B	Hydrolase
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01400	transporter	term:P-type ATPase	Copper-exporting P-type ATPase B	Hydrolase
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01405	transporter	term:transport protein	Cobalt transport protein CbiM	CbiM
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01406	transporter	term:transport protein	Cobalt transport protein CbiN	CbiN
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01407	transporter	term:transporter	Energy-coupling factor transporter transmembrane protein EcfT	CbiQ
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01408	transporter	pfam:ABC_tran	Vitamin B12 import ATP-binding protein BtuD	ABC_tran
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01408	cobalamin_corrinoid	term:Vitamin B12	Vitamin B12 import ATP-binding protein BtuD	ABC_tran
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01424	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01429	transporter	pfam:Cation_efflux	Zinc transporter ZitB	Cation_efflux
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01437	transporter	pfam:ABC_tran	Vitamin B12 import ATP-binding protein BtuD	ABC_tran
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01437	cobalamin_corrinoid	term:Vitamin B12	Vitamin B12 import ATP-binding protein BtuD	ABC_tran
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01458	transporter	term:transporter	H(+)/Cl(-) exchange transporter ClcA	Voltage_CLC
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	genome_01474	transporter	pfam:Xan_ur_permease	hypothetical protein	Xan_ur_permease
+V043_i2	NoNick.48.DZR_SAP	V043_i2__NoNick.48.DZR_SAP	genome_00187	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+V043_i2	NoNick.48.DZR_SAP	V043_i2__NoNick.48.DZR_SAP	genome_00189	restriction_modification	pfam:Eco57I	hypothetical protein	Eco57I
+V043_i2	NoNick.48.DZR_SAP	V043_i2__NoNick.48.DZR_SAP	genome_00206	transporter	pfam:ABC_tran	Vitamin B12 import ATP-binding protein BtuD	ABC_tran
+V043_i2	NoNick.48.DZR_SAP	V043_i2__NoNick.48.DZR_SAP	genome_00206	cobalamin_corrinoid	term:Vitamin B12	Vitamin B12 import ATP-binding protein BtuD	ABC_tran
+V073_i4	NoNick.19.CMD	V073_i4__NoNick.19.CMD	genome_01210	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN
+V107_i2	NoNick.11.CMD	V107_i2__NoNick.11.CMD	genome_01027	toxin_antitoxin	pfam:PIN	tRNA(fMet)-specific endonuclease VapC	PIN
+V115_i2	NoNick.9.CMD	V115_i2__NoNick.9.CMD	genome_00689	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+V115_i2	NoNick.9.CMD	V115_i2__NoNick.9.CMD	genome_00690	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+V115_i2	NoNick.79.UPF0020	V115_i2__NoNick.79.UPF0020	genome_00566	transporter	pfam:MatE	hypothetical protein	MatE
+V115_i2	NoNick.79.UPF0020	V115_i2__NoNick.79.UPF0020	genome_00583	transporter	pfam:Xan_ur_permease	hypothetical protein	Xan_ur_permease
+V115_i2	NoNick.79.UPF0020	V115_i2__NoNick.79.UPF0020	genome_00593	transporter	term:symporter	Cation/acetate symporter ActP	SSF
+V115_i2	NoNick.79.UPF0020	V115_i2__NoNick.79.UPF0020	genome_00620	hydrogenase	pfam:HycI	hypothetical protein	HycI
+V193_i1	NoNick.10.Methylase_S	V193_i1__NoNick.10.Methylase_S	genome_00437	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+V193_i1	NoNick.10.Methylase_S	V193_i1__NoNick.10.Methylase_S	genome_00438	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+V193_i1	NoNick.10.Methylase_S	V193_i1__NoNick.10.Methylase_S	genome_00440	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S
+V193_i1	NoNick.10.Methylase_S	V193_i1__NoNick.10.Methylase_S	genome_00441	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+V193_i1	NoNick.10.Methylase_S	V193_i1__NoNick.10.Methylase_S	genome_00442	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+V193_i1	NoNick.10.Methylase_S	V193_i1__NoNick.10.Methylase_S	genome_00444	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C
+V221_i4	NoNick.21.CMD	V221_i4__NoNick.21.CMD	genome_00047	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+V221_i4	NoNick.21.CMD	V221_i4__NoNick.21.CMD	genome_00048	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+V221_i4	NoNick.21.CMD	V221_i4__NoNick.21.CMD	genome_00049	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+V221_i4	NoNick.21.CMD	V221_i4__NoNick.21.CMD	genome_00050	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+V221_i4	NoNick.21.CMD	V221_i4__NoNick.21.CMD	genome_00052	restriction_modification	pfam:HSDR_N	hypothetical protein	HSDR_N
+V287_i2	NoNick.9.CMD	V287_i2__NoNick.9.CMD	genome_01151	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase
+V287_i2	NoNick.9.CMD	V287_i2__NoNick.9.CMD	genome_01152	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S
+== baseline adaptive_cargo_counts_species.tsv (June fixture) (adaptive_cargo_counts_species.tsv, 5 rows)
+category	intestini	smithii	total_islands_per_group->	2	6
+toxin_antitoxin	0	2
+heavy_metal_resistance	1	2
+hydrogenase	1	1
+cobalamin_corrinoid	1	1
+transporter	2	0
+== baseline adaptive_cargo_enrichment_species.tsv (June fixture) (adaptive_cargo_enrichment_species.tsv, 10 rows)
+factor	category	group	islands_with_cat	islands_in_group	odds_ratio	p	q_BH
+species	toxin_antitoxin	intestini	0	2	0.0	1.0	1.0
+species	toxin_antitoxin	smithii	2	6	inf	1.0	1.0
+species	heavy_metal_resistance	intestini	1	2	2.0	1.0	1.0
+species	heavy_metal_resistance	smithii	2	6	0.5	1.0	1.0
+species	hydrogenase	intestini	1	2	5.0	0.46428571428571425	0.7738095238095237
+species	hydrogenase	smithii	1	6	0.2	0.46428571428571425	0.7738095238095237
+species	cobalamin_corrinoid	intestini	1	2	5.0	0.46428571428571425	0.7738095238095237
+species	cobalamin_corrinoid	smithii	1	6	0.2	0.46428571428571425	0.7738095238095237
+species	transporter	intestini	2	2	inf	0.03571428571428571	0.17857142857142855
+species	transporter	smithii	0	6	0.0	0.03571428571428571	0.17857142857142855

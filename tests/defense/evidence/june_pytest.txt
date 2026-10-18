@@ -1,0 +1,9 @@
+pipeline_commit: eab4ec4474085f2bd91447528d81b8fe2d230c5d
+generated_utc: 2026-10-18 21:43:45
+run_dir: /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/636e186a-b153-4999-8219-e30dc61d9268/repo/../out/run
+environment: python 3.12.3, pandas 2.3.3, numpy 2.5.4, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.9.1, pyhmmer 0.12.3
+== steps (rc, seconds, command)
+pytest	rc=0	246s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python -m pytest -q -p no:cacheprovider tests/defense -rs
+== pytest tests/defense (run environment) (pytest.log, 1 rows)
+........................................................................ [ 93%]
+.....                                                                    [100%]
