@@ -1,0 +1,5 @@
+comparison	n_pairs	mean_sorensen	mean_turnover_sim	mean_nestedness_sne	MWU_turnover_within_vs_between_p
+within_species	840	0.7397	0.2286	0.5111	0.13879347169318867
+between_species	756	0.7141	0.1991	0.515	0.13879347169318867
+within_location	676	0.5996	0.1908	0.4088	0.0553452062341675
+between_location	920	0.8216	0.2321	0.5895	0.0553452062341675

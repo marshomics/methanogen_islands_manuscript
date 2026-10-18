@@ -1,0 +1,6 @@
+genome	island_id	mge_class	gene_id	arCOG	subsystem	tier	evalue	coverage
+V115_i2	NoNick.79.UPF0020	other	genome_00552	arCOG04281	Primase bacterial-type (DnaG)	associated	2.299795445318131e-168	0.988
+G0055_i1	NoNick.39.gltX	virus	genome_00994	arCOG00472	Initiation (Orc1/Cdc6)	core	7.281255053105888e-06	0.685
+G0055_i2	NoNick.39.gltX	virus	genome_01097	arCOG00472	Initiation (Orc1/Cdc6)	core	7.281255053105888e-06	0.685
+G0065_i2	NoNick.57.HYP	virus	genome_01565	arCOG00488	Sliding clamp (PCNA)	core	9.124395868736276e-27	0.98
+G0363_i4	NoNick.57.HYP	virus	genome_01473	arCOG00488	Sliding clamp (PCNA)	core	9.124395868736276e-27	0.98

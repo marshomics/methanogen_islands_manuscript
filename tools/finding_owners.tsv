@@ -1,0 +1,163 @@
+id	owner	severity	affects_june_run	file	line	title
+CC-11	aggregation	should-fix	yes	bin/collect_islands.py	324	The 'pct_support' column (plotted as '% support') is support relative to the best island in the same genome, not a cross-genome support percentage
+CC-12	aggregation	should-fix	yes	bin/collect_islands.py	57	The functional_tags/category keyword scan is an unanchored substring match: it has false positives ('repa' matches 'repair'; generic methyltransferases count as R-M) and misses (VapC)
+CC-14	aggregation	should-fix	no	bin/collect_islands.py	384	Every subdirectory of --outbase is treated as a genome, whatever the current input list contains
+CC-17	aggregation	should-fix	yes	bin/island_reblast.py	97	Flank-pair logic ignores flank order and circular subjects, and picks the best HSP for each flank independently
+CC-18	aggregation	should-fix	yes	bin/island_reblast.py	97	'interrupted' is assigned to any flank gap over gap_max with no size check, although the docstring says 'insertion ~ the island'
+CC-19	aggregation	should-fix	yes	bin/island_reblast.py	254	The presence/absence thresholds (90% identity, 50% coverage, 1-kb gap, 2-kb flank, 200-bp min flank) are unjustified, and the identity cut-off lies inside the M. smithii vs M. intestini identity distribution
+CC-20	aggregation	should-fix	yes	bin/island_reblast.py	161	Counts are per subject contig, not per reference genome; flanks split across contigs of one fragmented reference are counted as two 'one_flank_only' references
+CC-21	aggregation	should-fix	no	bin/island_reblast.py	338	A blastn failure is written as zero hits (n_subjects_both_flanks=0, n_island_absent=0), which looks like a genuine result; skip reasons are written into the reference-list column
+CC-28	aggregation	should-fix	yes	bin/plot_islands.py	369	The 'Size-normalised load vs genome size' panel regresses islands-per-Mb on its own denominator; its Spearman p reflects the ratio construction, and the docstring's reading is backwards
+L11	aggregation	should-fix	no	bin/island_reblast.py	284	--reblast aborts the whole pipeline when a dataset has no islands
+CC-13	aggregation	minor	yes	bin/collect_islands.py	550	Replicon GC is blank for genomes whose only islands are Rejects, because genome.fa is loaded lazily after the reject 'continue'
+CC-15	aggregation	minor	yes	bin/collect_islands.py	456	n_trna_genes also counts rRNA, and n_genes includes non-CDS features, so 'fraction hypothetical' (plot_islands.py) uses a denominator that does not match its numerator
+CC-16	aggregation	minor	no	bin/collect_islands.py	53	Site and sequence helper edge cases: the tRNA code set lacks 'O' (Pyl) and '?' (undetermined), and revcomp complements only ACGTN
+CC-22	aggregation	minor	yes	bin/island_reblast.py	204	The docstring promises the 'complete' presence/absence picture, but the summary's island_absent_refs list is capped at 25
+CC-29	aggregation	minor	yes	bin/plot_islands.py	343	The KS p-value for phage vs other island size treats every island as an independent observation, although islands are nested in genomes and recur as the same element
+CC-30	aggregation	minor	yes	bin/plot_islands.py	389	The 'Amelioration' figure over-claims: its y-axis is a Pfam-content score, not composition, and the x-axis units are not stated
+CC-31	aggregation	minor	no	bin/plot_islands.py	481	Any exception in any figure is caught and reduced to a stderr note; the final count says 'attempted' but counts successes
+CC-32	aggregation	minor	no	bin/plot_extras.py	187	wilson() returns (0, 0, 0) for n = 0, so an empty group is drawn as a 0% estimate with a zero-width CI
+CC-33	aggregation	minor	no	bin/plot_extras.py	154	The no-SciPy Spearman fallback uses ordinal ranks: ties are broken arbitrarily and no p-value is computed
+CC-08	calling	must-fix	no	bin/run_one_genome.sh	85	The failure check cannot see Islander failures: islander.pl's RunCommand calls a bare 'exit' (status 0) when a sub-command fails
+CC-26	calling	must-fix	no	cluster/make_tiger_batches.py	94	The SGE runner embedded in this script is a stale copy of run_one_genome.sh: it keeps the old islander gate that discards every TIGER call, and it never reports failures
+L01	calling	must-fix	yes	bin/run_one_genome.sh	81	Genomes with no islands are recorded as unfinished (MISSING_islesFinal) and re-run on every restart
+L10	calling	must-fix	no	bin/run_one_genome.sh	63	With a relative -o path no island caller runs, yet every genome 'succeeds' with zero islands
+CC-00	calling	should-fix	no	run_pipeline.sh	171	failed.list is never reset, so failure counts and the final report accumulate stale entries across resumed runs
+CC-01	calling	should-fix	no	run_pipeline.sh	242	Requested downstream analyses fail or are skipped silently ('|| true' plus output-existence gating), and the run still reports 'pipeline complete'
+CC-03	calling	should-fix	no	setup.sh	36	TIGER is cloned at an unpinned HEAD, resolve3.pl is recovered from whichever historical commit git log lists first, and the bundled binaries TIGER actually calls are never version-checked
+CC-06	calling	should-fix	no	bin/run_one_genome.sh	63	Islander and TIGER share one working directory, so TIGER silently reuses Islander's genome.gff/genome.stats and ignores its own annotation/statistics options (this traps any K4 fix)
+CC-23	calling	should-fix	no	bin/build_tiger_dbs.py	79	Only '*.fna' files whose names contain a GCA_/GCF_ accession are indexed, so -m mode is unusable for in-house genomes and for the .fa/.fasta/.gz inputs run_pipeline.sh accepts
+CC-24	calling	should-fix	no	bin/build_tiger_dbs.py	123	Species with too few genomes silently fall back to genus, family, order or class-level reference DBs; the min_refs count includes the query, and the DB level is never propagated to island calls
+CC-34	calling	should-fix	no	TIGER/bin/resolve3.pl	1016	Islands on replicons typed 'Plm' are silently dropped (here and at line 958). Combined with dnaStats.pl's bacterial size thresholds, the obvious K4 fix (adding -complete) would make plasmid island load zero by construction
+CC-37	calling	should-fix	no	TIGER/bin/typing.pl	10	typing.pl never checks the system() calls that run phage/ICE HMM typing, so if they fail every island is typed 'other' and typing still exits 0
+CC-38	calling	should-fix	no	TIGER/bin/typing.pl	91	The 5-kb Reject rule uses only the last coordinate segment, so cross-contig and origin-spanning islands are judged on one fragment
+EA-23	calling	should-fix	no	run_pipeline.sh	322	Every extra analysis is wrapped in '|| true' with no status check or summary line
+EA-24	calling	should-fix	no	run_pipeline.sh	326	EXTRA block feeds GTDB-survey analyses with GTDB metadata only and never passes the species/location design (--compare)
+L04	calling	should-fix	no	bin/run_one_genome.sh	47	Leave-one-out is silently disabled for gzipped inputs
+L05	calling	should-fix	yes	bin/run_one_genome.sh	67	Replicons are never typed (all 'Scf'), so the chromosome-vs-plasmid analysis is not performed
+L06	calling	should-fix	yes	bin/run_one_genome.sh	68	TIGER runs only in 'intact' mode: islands split by a contig break or a circular origin are never called
+L09	calling	should-fix	no	run_pipeline.sh	322	-m does double duty: it switches the reference DB build and is the GTDB metadata for --extra-analyses
+L12	calling	should-fix	no	run_pipeline.sh	122	Environment checks miss tools whose absence fails silently (pfscan, IPC::Run3, cmscan, hmmsearch)
+L13	calling	should-fix	no	run_pipeline.sh	190	--reblast hangs indefinitely in an environment built today from environment.yml (multithreaded blastn, BLAST+ 2.16.0)
+CC-02	calling	minor	no	run_pipeline.sh	152	The combined reference DB is reused whenever it exists, even if the input genome set has changed; files are concatenated without separators and contig IDs are not made unique
+CC-04	calling	minor	no	setup.sh	53	Patch order: the dash-redirect rewrite runs before resolve3.pl is restored, and 'sed -i -E' is GNU-only (patch audit otherwise clean)
+CC-09	calling	minor	no	bin/run_one_genome.sh	17	The genome ID keeps a '.fasta' suffix, although run_pipeline.sh accepts *.fasta and *.fasta.gz
+CC-25	calling	minor	no	bin/build_tiger_dbs.py	194	DB FASTAs are concatenated as raw bytes with no newline guard, and makeblastdb failures are only printed; the script exits 0 with genome_to_db.tsv pointing to DBs that were never built
+CC-27	calling	minor	no	cluster/make_tiger_batches.py	164	The SGE e-mail address defaults to a personal address, and the other defaults are cluster-specific paths
+CC-35	calling	minor	no	TIGER/bin/resolve3.pl	9	The pipeline runs resolve3 in 'lenient' logic (2-kb minimum; any annot= gene counts for splitting), then typing.pl applies strict rules (5 kb, Y-/S-integrase); the combination is undocumented
+CC-36	calling	minor	no	TIGER/bin/resolve3.pl	438	Attributes whose value is 0 or empty are omitted from resolve3.gff, so true zeros reach collect_islands.py as blanks
+EA-25	calling	minor	no	run_pipeline.sh	335	Status message points to compare_islands_to_known_plasmids.py, which is not in the repository
+DC-00	defense	must-fix	yes	bin/defense_islands.py	189	Gene-level enrichment tests defense membership on one arbitrary alias per CDS, so >=506 defense genes fall into the 'other genes' background
+DC-02	defense	must-fix	yes	bin/defense_islands.py	133	Anti-defense (Anti_CRISPR) systems are analysed and labelled as defense systems
+DC-03	defense	must-fix	yes	bin/defense_islands.py	561	fig_def_07 colours significantly DEPLETED subtypes red under the legend 'red = enriched on islands'
+DC-04	defense	must-fix	yes	bin/defense_islands.py	633	Per-genome island-borne defense load test drops every genome with zero island-borne systems
+DC-05	defense	must-fix	yes	bin/defense_islands.py	659	Top-12 subtype truncation meant for plotting also shrinks the Fisher denominators of the group composition test
+DC-22	defense	must-fix	yes	bin/adaptive_cargo.py	88	Unanchored substring matching makes several panel categories mostly false positives
+DC-23	defense	must-fix	yes	bin/adaptive_cargo.py	93	The panel reads only the 'product' column, so the dominant cargo class (restriction-modification) is missed entirely
+DC-24	defense	must-fix	yes	bin/adaptive_cargo.py	150	'islands_in_group' and the heatmap 'fraction of islands' count only islands carrying >= 1 panel hit
+DC-27	defense	must-fix	no	bin/annotate_cargo.sh	60	DefenseFinder parser picks columns in file order, so hits are written to accession 'island_proteins' and silently dropped downstream
+DC-01	defense	should-fix	yes	bin/defense_islands.py	409	Gene-level Fisher test treats co-located genes of one system/island as independent draws
+DC-06	defense	should-fix	yes	bin/defense_islands.py	670	Species and location composition tests are run marginally on a design where species and location are confounded
+DC-07	defense	should-fix	yes	bin/defense_islands.py	539	Per-subtype island enrichment counts homologous copies of the same island element as independent systems
+DC-08	defense	should-fix	yes	bin/defense_islands.py	616	Every metadata column, including numeric genome_size, gc and cds, becomes a categorical grouping factor
+DC-10	defense	should-fix	no	bin/defense_islands.py	227	Length-based contig remap can mis-assign contigs of equal or similar length and is not one-to-one
+DC-11	defense	should-fix	no	bin/defense_islands.py	300	Systems without coordinates (or on unresolved contigs) are counted as off-island rather than excluded
+DC-12	defense	should-fix	no	bin/defense_islands.py	386	Protein IDs are pooled across genomes without a genome key (prot2coord and defense_prot)
+DC-15	defense	should-fix	yes	bin/island_replication_arcogs.py	186	Replication arCOGs are assigned without competition against the other arCOG profiles
+DC-16	defense	should-fix	yes	bin/island_replication_arcogs.py	194	E-value acceptance depends on how many island proteins happen to be searched (Z not fixed)
+DC-18	defense	should-fix	yes	bin/island_replication_arcogs.py	228	Class-enrichment Fisher tests run on 1-2 carriers that are copies of the same element
+DC-19	defense	should-fix	no	bin/island_replication_arcogs.py	6	Testing replication genes across mge_class is partly circular because the classifier itself uses replication genes
+DC-25	defense	should-fix	yes	bin/adaptive_cargo.py	166	Island-level Fisher tests ignore nesting of islands in genomes/elements and the species-location confounding
+DC-28	defense	should-fix	no	bin/annotate_cargo.sh	50	DefenseFinder treats all island proteins of all genomes as one ordered replicon
+DC-09	defense	minor	no	bin/defense_islands.py	605	DefenseFinder-table 'location' and metadata 'location' use different vocabularies and are silently merged
+DC-13	defense	minor	yes	bin/defense_islands.py	596	Forest-plot reference labelled 'genome-wide rate' is the pooled on-island fraction of defense systems
+DC-14	defense	minor	yes	bin/defense_islands.py	321	A system counts as island-borne if any single gene midpoint lies inside an island
+DC-17	defense	minor	no	bin/island_replication_arcogs.py	199	Coverage uses only the best domain's HMM span while the E-value is the full-sequence value
+DC-20	defense	minor	yes	bin/island_replication_arcogs.py	109	'odds_ratio' column is a Haldane-Anscombe (+0.5) estimate paired with an uncorrected exact Fisher p
+DC-21	defense	minor	no	bin/island_replication_arcogs.py	157	Islands whose proteins were not searched stay in the denominator as non-carriers
+DC-26	defense	minor	yes	bin/adaptive_cargo.py	160	Ragged counts table, outdated output names and a mislabelled category
+DC-29	defense	minor	no	bin/annotate_cargo.sh	71	AMRFinderPlus runs without --plus and records gene symbols, so metal/stress resistance is not captured
+DC-30	defense	minor	no	bin/annotate_cargo.sh	34	Every tool failure is silenced, so 'no hits' and 'tool failed' are indistinguishable
+EA-00	extra	must-fix	no	bin/island_marker_sensitivity.py	148	Marker-detection outcome is the plasmid-class decision rule itself (circular)
+EA-01	extra	must-fix	no	bin/island_marker_sensitivity.py	319	Console FINDING is a hard-coded conclusion printed regardless of the data
+EA-02	extra	must-fix	no	bin/island_marker_sensitivity.py	161	Islands whose host fails the GTDB join are silently counted as 'other archaea'; zero matches crash
+EA-06	extra	must-fix	no	bin/island_genome_ecology.py	110	Metadata rows without an accession key collapse to one row, which pandas merges onto every unkeyed genome
+EA-12	extra	must-fix	no	bin/island_mge_cooccurrence.py	104	Unkeyed genomes all inherit one genome size; size strata become NaN, so the null is never permuted (exit 0)
+EA-13	extra	must-fix	no	bin/island_mge_cooccurrence.py	127	Size-decile null does not hold the number of islands per genome fixed, so single-island genomes manufacture 'exclusion'
+EA-14	extra	must-fix	no	bin/island_mge_cooccurrence.py	143	'BH-FDR' q-values omit the step-up minimum and split ties
+EA-15	extra	must-fix	no	bin/island_mge_cooccurrence.py	189	Figure titles contain hard-coded facts from another dataset that are false here
+EA-03	extra	should-fix	no	bin/island_marker_sensitivity.py	47	Hard-coded marker-source clades and host GC% as a divergence proxy are not defensible and do not apply to this dataset
+EA-04	extra	should-fix	no	bin/island_marker_sensitivity.py	209	Logistic LR test treats islands as independent although host GC is a genome/species-level covariate
+EA-05	extra	should-fix	no	bin/island_marker_sensitivity.py	180	Per-phylum 'marker-source' flag is taken from the first island of each phylum
+EA-07	extra	should-fix	no	bin/island_genome_ecology.py	85	Untruncated NB GLM on carriers-only (>=1) counts; the dispersion floors at 1e-3, i.e. a Poisson fit
+EA-08	extra	should-fix	no	bin/island_genome_ecology.py	141	Genome traits are species markers in this dataset; the model ignores species, location and relatedness
+EA-16	extra	should-fix	no	bin/island_mge_cooccurrence.py	120	Null ignores host species, location and relatedness
+EA-18	extra	should-fix	no	bin/island_phylo_signal.py	196	Tips are matched only by a GCA/GCF digit key, so the pipeline's --phylo host tree never matches; the empty result is reported as 'no traits with variance'
+EA-19	extra	should-fix	no	bin/island_phylo_signal.py	151	Question asks whether carrying an MGE is lineage-specific, but non-carriers are excluded and binary/zero-truncated traits are modelled as Brownian
+EA-20	extra	should-fix	no	bin/island_phylo_signal.py	93	Blomberg's K on trees with zero-length branches is set by the arbitrary 1e-6 ridge
+EA-21	extra	should-fix	no	bin/island_phylo_signal.py	63	Dense VCV is built for the whole input tree before pruning to matched genomes
+EA-09	extra	minor	no	bin/island_genome_ecology.py	130	24 Spearman tests reported without multiplicity correction
+EA-10	extra	minor	no	bin/island_genome_ecology.py	82	Any constant predictor crashes the main NB fit, which has no try block; all figures are lost
+EA-11	extra	minor	no	bin/island_genome_ecology.py	236	Selftest passes by chance; the simulated effects are not recoverable
+EA-17	extra	minor	no	bin/island_mge_cooccurrence.py	150	Absent classes are plotted as tested pairs (OR = 1); OR CIs are computed then discarded; logistic P is unadjusted
+EA-22	extra	minor	no	bin/island_phylo_signal.py	189	--meta is required by the pipeline but unused; the lambda LRT uses chi2(1) at the boundary
+MC-00	mge	must-fix	yes	bin/classify_and_analyze_islands.py	97	Substring REP/PAR keywords ('repa', 'parb', 'para', 'chromosome partition') fire on DNA-repair and chromosomal genes, creating every phage_plasmid call
+MC-06	mge	must-fix	yes	bin/classify_and_analyze_islands.py	456	23 of 24 'plasmid' calls rest only on geNomad's score; the single supporting marker is the island's own integrase
+MC-08	mge	must-fix	yes	bin/classify_and_analyze_islands.py	1643	Scores described as 'calibrated', but geNomad ran uncalibrated (fdr = NA)
+MC-01	mge	should-fix	yes	bin/classify_and_analyze_islands.py	92	Virion lexicon too broad: generic 'phage' counts as tail evidence, 'mcp' as capsid, any 'terminase' as large terminase
+MC-02	mge	should-fix	no	bin/classify_and_analyze_islands.py	100	Relaxase/T4SS substrings ('moba', 'trai', 'trad', 'nickase') can fire on unrelated genes
+MC-03	mge	should-fix	yes	bin/classify_and_analyze_islands.py	435	phage_plasmid assigned from any single plasmid-module gene, and its 'strong' rule differs from the documented one
+MC-04	mge	should-fix	no	bin/classify_and_analyze_islands.py	425	R2 'conjugation module' fires on one gene, and its strong rule contradicts the documentation
+MC-05	mge	should-fix	no	bin/classify_and_analyze_islands.py	453	Relaxase-only islands are labelled 'ICE' (they are IMEs)
+MC-07	mge	should-fix	yes	bin/classify_and_analyze_islands.py	459	'other' (no MGE signature) is labelled 'strong' whenever the island has >=1 gene
+MC-10	mge	should-fix	yes	bin/classify_and_analyze_islands.py	536	Recorded provenance does not reproduce the decisions, despite the criteria doc's claim
+MC-12	mge	should-fix	yes	bin/classify_and_analyze_islands.py	814	Class-by-group tests are island-level, unstratified and redundant; per-genome denominators drop zero-island genomes
+MC-13	mge	should-fix	yes	bin/classify_and_analyze_islands.py	1241	Cargo-enrichment Fisher tests count near-identical islands as independent; the R-M 'plasmid enrichment' is one element family
+MC-15	mge	should-fix	no	bin/classify_and_analyze_islands.py	1548	'ICE load by group' only counts ICE-carrying genomes
+MC-16	mge	should-fix	yes	bin/classify_and_analyze_islands.py	932	'non-mobilizable' asserted from absence of keyword hits
+MC-19	mge	should-fix	no	bin/classify_and_analyze_islands.py	1740	Ingest path does not require the classification table or check that geNomad results match the map
+MC-20	mge	should-fix	no	bin/classify_and_analyze_islands.py	1004	ICE evidence tiers are inflated by a constant integrase layer and double counting
+MC-23	mge	should-fix	no	bin/run_mge_screen.sh	41	Stale geNomad/CheckV/VS2 outputs survive skipped or failed runs while the positional rename map is regenerated
+MC-09	mge	minor	no	bin/classify_and_analyze_islands.py	636	Decision-space figure hard-codes the 0.7 cutoff; composition figure always says '(geNomad)'
+MC-11	mge	minor	no	bin/classify_and_analyze_islands.py	517	Islands missing from geNomad output become class 'other' (rule R0, undocumented)
+MC-14	mge	minor	no	bin/classify_and_analyze_islands.py	1244	Asymmetric denominators in plasmid/ICE cargo enrichment
+MC-17	mge	minor	yes	bin/classify_and_analyze_islands.py	1196	rep_family uses a different annotation source than rep_gene/replication_gene, giving contradictory rows
+MC-18	mge	minor	yes	bin/classify_and_analyze_islands.py	1079	Cargo-enrichment heatmap draws zero odds ratios as log2 OR = -3
+MC-21	mge	minor	no	bin/classify_and_analyze_islands.py	424	--min-plasmid-hallmark 0 gives every island a plasmid module
+MC-22	mge	minor	no	bin/classify_and_analyze_islands.py	1756	geNomad's provirus calls are never used
+MC-24	mge	minor	no	bin/run_mge_screen.sh	3	Header names the wrong consumer (classify_islands.py)
+CS-00	stats	must-fix	yes	bin/cluster_islands.py	150	Islands keyed by non-unique TIGER island_id: 41/76 islands dropped or credited to the wrong genome; 29/57 genomes zeroed in the family matrix
+CS-03	stats	must-fix	yes	bin/compare_groups.py	460	PERMANOVA tests species and location one at a time, marginally, in a confounded and unbalanced design, with no conditional test, strata or dispersion test
+CS-11	stats	must-fix	yes	bin/family_occupancy.py	157	'occupied_by_other' is inferred from re-BLAST 'interrupted' without checking what occupies the site, so true carriers are labelled occupied or absent
+CS-14	stats	must-fix	yes	bin/crispr_match.py	115	Unmapped hits are silently rolled up under 'acc|island' keys inside the family_id column; with the ID collision, 44% of hits lose their family
+CS-23	stats	must-fix	yes	bin/island_betadiv.py	105	Within- vs between-group turnover is tested with Mann-Whitney over non-independent genome pairs
+CS-24	stats	must-fix	yes	bin/island_betadiv.py	92	Empty genomes enter the Baselga partition: a pair with one empty genome scores as pure nestedness, an empty-empty pair as zero dissimilarity
+L02	stats	must-fix	yes	bin/compare_groups.py	252	Island-load statistics and plots silently exclude zero-island genomes
+L03	stats	must-fix	yes	bin/compare_groups.py	256	Rank tests on islands per Mb test genome size, not island load
+CS-01	stats	should-fix	yes	bin/cluster_islands.py	126	One-sided aligned-fraction rule plus connected components allows chaining; the ANI>=80 filter removes nothing
+CS-02	stats	should-fix	no	bin/cluster_islands.py	161	Missing or failing skani silently makes every island its own family, and downstream statistics still run
+CS-04	stats	should-fix	yes	bin/compare_groups.py	214	Jaccard between two family-less genomes is set to 0 (identical), while genomes without islands are absent from the matrix
+CS-05	stats	should-fix	yes	bin/compare_groups.py	289	Negative-binomial GLM uses statsmodels' fixed alpha=1 (dispersion never estimated) on under-dispersed counts; the output omits SE, alpha, offset flag and omnibus tests
+CS-06	stats	should-fix	yes	bin/compare_groups.py	337	Type/source/MGE-class enrichment runs Fisher tests on islands (nested within genomes) without stratifying by the confounded factor
+CS-08	stats	should-fix	yes	bin/compare_groups.py	495	family_sharing_classification has no family_id and counts single-genome families as 'single-species' / 'single-location'
+CS-09	stats	should-fix	no	bin/compare_groups.py	586	The 'HGT signal' plot tests island ANI vs genome distance with Spearman across non-independent island pairs and threshold-truncated ANI
+CS-12	stats	should-fix	yes	bin/family_occupancy.py	181	Carriage Fisher tests count occupied/mixed loci as 'confirmed absent' and drop unassessed genomes despite species-biased ascertainment
+CS-13	stats	should-fix	no	bin/family_occupancy.py	80	Contig-to-accession map is keyed by contig ID alone, so duplicate contig names across assemblies silently overwrite
+CS-15	stats	should-fix	yes	bin/crispr_match.py	75	Protospacer-match rule ignores unaligned spacer ends and gaps, so up to 6 differences per spacer pass
+CS-16	stats	should-fix	yes	bin/crispr_match.py	115	'Targeting intensity' counts spacer x island-copy x HSP, so it tracks family copy number rather than immune memory
+CS-18	stats	should-fix	no	bin/run_crispr.sh	45	Spacer file is located with a prefix glob ('${acc}*spacers*.fa' | head -1)
+CS-20	stats	should-fix	yes	bin/island_rda.py	251	Only marginal per-set and full-model tests are run; the unique fractions reported by varpart are never tested, despite the docstring
+CS-25	stats	should-fix	yes	bin/island_betadiv.py	204	'Private' (site-endemic) families include single-genome families and are not corrected for unequal sampling per site
+CS-26	stats	should-fix	yes	bin/island_betadiv.py	261	Co-occurrence: the prevalence window can silently leave nothing to test, and the tests ignore population structure
+CS-27	stats	should-fix	no	bin/island_phylo.py	295	Single-genome and zero-gain families are labelled 'single vertical acquisition'
+CS-28	stats	should-fix	no	bin/island_phylo.py	184	Fitch down-pass uses intersection-else-union for multifurcations, giving wrong change counts on polytomies (including the basal trifurcation of unrooted ML trees)
+CS-29	stats	should-fix	no	bin/island_phylo.py	330	Codivergence test imputes missing island distances with the maximum, is underpowered for small families and labels non-significance as 'horizontal'
+L07	stats	should-fix	yes	bin/island_rda.py	236	db-RDA 'environment' defaults to every numeric metadata column
+L08	stats	should-fix	yes	bin/compare_groups.py	252	Genomes missing from the metadata are dropped without a warning
+CS-07	stats	minor	yes	bin/compare_groups.py	323	Single-category tables still produce Fisher 'enrichment' rows
+CS-10	stats	minor	no	bin/compare_groups.py	470	Distance-decay Mantel is two-sided and, with three sampling sites, has only three distinct geographic distances
+CS-17	stats	minor	no	bin/crispr_match.py	100	No masking of CRISPR arrays carried inside islands, so array-to-array matches would be reported as self or same-species targeting
+CS-19	stats	minor	yes	bin/run_crispr.sh	66	BLAST settings are permissive and failures are swallowed
+CS-21	stats	minor	yes	bin/island_rda.py	326	Variance-partition bar clips negative fractions to 0, and db-RDA uses non-Euclidean Jaccard without correction
+CS-22	stats	minor	no	bin/island_rda.py	241	Missing environmental values are silently mean-imputed
+CS-30	stats	minor	no	bin/genome_distance.py	100	Missing Mash pairs become distance 0 (identical), and one-directional pairs are halved

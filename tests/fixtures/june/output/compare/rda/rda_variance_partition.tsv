@@ -1,0 +1,7 @@
+fraction	adj_R2
+total (species+geography+environment)	0.0779
+unique_species	-0.0111
+unique_geography	0.0833
+unique_environment	-0.009
+shared/joint	0.0147
+residual (unexplained)	0.9221

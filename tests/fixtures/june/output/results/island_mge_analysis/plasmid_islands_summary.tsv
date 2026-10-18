@@ -1,0 +1,25 @@
+accession	island_id	length_bp	mge_confidence	plasmid_evidence_score	plasmid_evidence_tier	plasmid_evidence	mobility	rep_family	genomad_plasmid_score	genomad_chromosome_score	delta_GC	foreign	cargo_categories
+G0032_i2	NoNick.10.Methylase_S	9575	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9004	0.0514	-0.03615	2.01205396992008	integrase;restriction-modification
+G0046_i2	NoNick.9.DUF11|HYP	9475	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9373	0.0279	-0.03705	2.0501612012922	integrase;restriction-modification
+G0065_i2	NoNick.10.uxaC|HYP	9565	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9192	0.0366	-0.03805	1.99105381638407	integrase;restriction-modification
+G0078_i1	NoNick.10.Methylase_S	9575	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.895	0.055	-0.0362	2.01393860946107	integrase;restriction-modification
+G0115_i2	NoNick.10.Methylase_S	9512	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9093	0.0482	-0.0389	2.24052888354598	integrase;restriction-modification
+G0228_i3	NoNick.10.Methylase_S	9578	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9004	0.0591	-0.0469	2.18023664399809	integrase;restriction-modification
+G0315_i1	NoNick.9.DUF11|HYP	9478	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.8842	0.0704	-0.03975	2.03379163822828	integrase;restriction-modification
+G0317_i1	NoNick.10.DUF11|HYP	9531	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9307	0.0382	-0.03905	2.04451487074778	integrase;restriction-modification
+G0321_i2	NoNick.10.DUF11|HYP	9596	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9446	0.0245	-0.0437	1.99846095192064	integrase;restriction-modification
+G0349_i1	NoNick.10.Methylase_S	9575	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.895	0.055	-0.0362	2.01600333206068	integrase;restriction-modification
+G0354_i4	NoNick.10.uxaC|HYP	9588	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9316	0.0341	-0.04005	2.04468116595236	integrase;restriction-modification
+G0363_i4	NoNick.10.uxaC|HYP	9565	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9097	0.0435	-0.0381	1.98901620914486	integrase;restriction-modification
+G0370_i3	NoNick.9.DUF11|HYP	9475	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9373	0.0279	-0.03705	2.0501612012922	integrase;restriction-modification
+G0380_i2	NoNick.9.DUF11|HYP	9475	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9323	0.0315	-0.0373	2.0468969444612	integrase;restriction-modification
+G0385_i1	NoNick.6.Methylase_S	6228	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9538	0.0195	-0.0502	2.79996330811612	integrase;restriction-modification;transposase
+G0391_i2	NoNick.10.Methylase_S	9512	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9068	0.0502	-0.03785	2.16458205397759	integrase;restriction-modification
+G0411_i1	NoNick.10.Methylase_S	9575	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.895	0.055	-0.03615	2.01205396992008	integrase;restriction-modification
+G0416_i3	NoNick.10.Methylase_S	9512	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9066	0.0503	-0.03805	2.19131148579733	integrase;restriction-modification
+LL_i39	NoNick.10.Arch_ATPase|CMD	9876	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.7636	0.1949	-0.04305	2.54381961834831	integrase
+T253_i1	NoNick.12.DUF11|HYP	11611	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.8564	0.0965	-0.0477	2.05358361463532	integrase;restriction-modification
+T262_i2	NoNick.171.Chlam_PMP|DUF772	170648	provisional	1	weak (1)	replication_gene	non-mobilizable	no Rep gene detected	0.069	0.9053	-0.0197	0.20397945653766	integrase;transposase
+V115_i2	NoNick.9.CMD	9011	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.7201	0.2125	-0.0169	2.6935413375601	integrase;restriction-modification
+V193_i1	NoNick.10.Methylase_S	9575	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.9004	0.0514	-0.0362	2.01280568840044	integrase;restriction-modification
+V287_i2	NoNick.9.CMD	9011	provisional	1	weak (1)	genomad_plasmid_score	non-mobilizable	no Rep gene detected	0.7201	0.2125	-0.01575	2.67673151822573	integrase;restriction-modification

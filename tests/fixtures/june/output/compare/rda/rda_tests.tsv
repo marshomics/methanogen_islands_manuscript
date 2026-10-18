@@ -1,0 +1,5 @@
+predictor_set	n_vars	variables	dbRDA_R2	adj_R2	pseudo_F	p_perm
+species	1	species=smithii	0.0291	0.0115	1.651	0.11
+geography	2	location=germany;location=vietnam	0.1181	0.0855	3.617	0.001
+environment	2	gc;cds	0.0443	0.0089	1.251	0.208
+FULL(species+geography+environment)	5		0.1603	0.0779	1.947	0.004

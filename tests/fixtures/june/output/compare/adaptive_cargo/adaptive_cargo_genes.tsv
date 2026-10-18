@@ -1,0 +1,21 @@
+accession	island_id	category	product
+G0321_i2	NoNick.47.DUF1724	transporter	queuosine precursor transporter
+T061_i1	NoNick.28.trm5b|dphB	heavy_metal_resistance	RNA polymerase-associated protein RapA
+T112_i1a	NoNick.28.trm5b|dphB	heavy_metal_resistance	RNA polymerase-associated protein RapA
+T198_i1	NoNick.11.CMD	toxin_antitoxin	tRNA(fMet)-specific endonuclease VapC
+T262_i2	NoNick.171.Chlam_PMP|DUF772	cobalamin_corrinoid	Vitamin B12 import ATP-binding protein BtuD
+T262_i2	NoNick.171.Chlam_PMP|DUF772	hydrogenase	UDP-glucose 6-dehydrogenase AglM
+T262_i2	NoNick.171.Chlam_PMP|DUF772	hydrogenase	Inosine-5'-monophosphate dehydrogenase
+T262_i2	NoNick.171.Chlam_PMP|DUF772	cobalamin_corrinoid	Cobalt transport protein CbiM
+T262_i2	NoNick.171.Chlam_PMP|DUF772	cobalamin_corrinoid	Cobalt transport protein CbiN
+T262_i2	NoNick.171.Chlam_PMP|DUF772	transporter	Energy-coupling factor transporter transmembrane protein EcfT
+T262_i2	NoNick.171.Chlam_PMP|DUF772	cobalamin_corrinoid	Vitamin B12 import ATP-binding protein BtuD
+T262_i2	NoNick.171.Chlam_PMP|DUF772	hydrogenase	Inosine-5'-monophosphate dehydrogenase
+T262_i2	NoNick.171.Chlam_PMP|DUF772	transporter	Zinc transporter ZitB
+T262_i2	NoNick.171.Chlam_PMP|DUF772	cobalamin_corrinoid	Vitamin B12 import ATP-binding protein BtuD
+T262_i2	NoNick.171.Chlam_PMP|DUF772	heavy_metal_resistance	ADP-L-glycero-D-manno-heptose-6-epimerase
+T262_i2	NoNick.171.Chlam_PMP|DUF772	transporter	H(+)/Cl(-) exchange transporter ClcA
+T262_i2	NoNick.171.Chlam_PMP|DUF772	hydrogenase	L-rhamnose 1-dehydrogenase (NADP(+))
+V043_i2	NoNick.48.DZR|SAP	cobalamin_corrinoid	Vitamin B12 import ATP-binding protein BtuD
+V107_i2	NoNick.11.CMD	toxin_antitoxin	tRNA(fMet)-specific endonuclease VapC
+V115_i2	NoNick.79.UPF0020	hydrogenase	3-isopropylmalate/3-methylmalate dehydrogenase

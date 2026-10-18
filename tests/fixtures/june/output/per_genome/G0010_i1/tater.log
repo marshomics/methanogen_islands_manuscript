@@ -1,0 +1,36 @@
+Called on 2026-06-19/07:34:49. perl /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/tater.pl -tax A -gencode 11 -verbose genome.fa
+Running command: perl /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/tfind.pl A .. > tfind.log 2>&1
+Command 'perl /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/tfind.pl A .. > tfind.log 2>&1' succeeded
+Running command: prokka --rfam --prefix protein --locustag genome --gcode 11 --kingdom Archaea --cpus 1 --notrna --outdir ./ --force --quiet  ../temp.fa
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in .//protein.gbf
+[tbl2asn-forever] Correcting dates in .//protein.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 19-JUN-2026
+Command 'prokka --rfam --prefix protein --locustag genome --gcode 11 --kingdom Archaea --cpus 1 --notrna --outdir ./ --force --quiet  ../temp.fa' succeeded
+Running command: /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1
+Command '/ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1' succeeded
+Running command: perl /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/integrase_domain_pfams.txt -cpu 1   --verbose
+Skipping command: /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/Pfam-A.hmm protein.faa > /dev/null
+Running command: perl /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/dom_to_gff.pl -gffin protein.gff -dom protein.domtbl -protgff protein.pfam.gff -domgff protein.domains.gff
+1732 gffs
+2 tyrosine recombinase family members
+2 integrases after removal of 0 xers
+Running command: /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/hmmsearch --acc --tblout protein.integron.tbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/intI_Cterm.hmm protein.faa > /dev/null
+24 reference Int-associated domains
+2 phage integrases after removal of 0 integrons and 0 with better non-int Pfam calls
+Command 'perl /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/integrase_domain_pfams.txt -cpu 1   --verbose' succeeded
+Running command: /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1
+Command '/ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1' succeeded
+Running command: /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1
+Command '/ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1' succeeded
+112: genome_01212
+112: genome_00423
+112: genome_00777
+112: genome_00467
+112: genome_01019
+112: genome_00902
+112: genome_00637
+112: genome_00670
+112: genome_00908
+112: genome_00048
+1783 gff lines

@@ -1,0 +1,19 @@
+factor	metric	test	groups	n	p	q_BH
+species	islands_per_Mb	Kruskal-Wallis	smithii;intestini	38;22	0.00011693866790151515	
+species	islands_per_Mb	MWU smithii vs intestini	smithii;intestini		0.00012065942699882993	0.00012065942699882993
+species	n_islands	Kruskal-Wallis	smithii;intestini	38;22	0.6838396306968713	
+species	n_islands	MWU smithii vs intestini	smithii;intestini		0.6909742340934448	0.6909742340934448
+species	pct_genome_in_islands	Kruskal-Wallis	smithii;intestini	38;22	0.02224527807707387	
+species	pct_genome_in_islands	MWU smithii vs intestini	smithii;intestini		0.022697883045997	0.022697883045997
+location	islands_per_Mb	Kruskal-Wallis	gabon;germany;vietnam	36;8;16	0.024259426219515146	
+location	islands_per_Mb	MWU gabon vs germany	gabon;germany		0.12405662965260246	0.1860849444789037
+location	islands_per_Mb	MWU gabon vs vietnam	gabon;vietnam		0.011092488877180675	0.033277466631542026
+location	islands_per_Mb	MWU germany vs vietnam	germany;vietnam		0.8541141152447519	0.8541141152447519
+location	n_islands	Kruskal-Wallis	gabon;germany;vietnam	36;8;16	0.8095963179547077	
+location	n_islands	MWU gabon vs germany	gabon;germany		0.7616612237329912	0.761661223732991
+location	n_islands	MWU gabon vs vietnam	gabon;vietnam		0.6784763260911117	0.761661223732991
+location	n_islands	MWU germany vs vietnam	germany;vietnam		0.4884223166225936	0.761661223732991
+location	pct_genome_in_islands	Kruskal-Wallis	gabon;germany;vietnam	36;8;16	0.2344404201987	
+location	pct_genome_in_islands	MWU gabon vs germany	gabon;germany		0.41986608139467585	0.4198660813946759
+location	pct_genome_in_islands	MWU gabon vs vietnam	gabon;vietnam		0.1292169593771899	0.3855808751531433
+location	pct_genome_in_islands	MWU germany vs vietnam	germany;vietnam		0.2570539167687622	0.3855808751531433

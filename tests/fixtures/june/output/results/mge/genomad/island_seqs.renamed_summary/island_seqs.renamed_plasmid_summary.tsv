@@ -1,0 +1,24 @@
+seq_name	length	topology	n_genes	genetic_code	plasmid_score	fdr	n_hallmarks	marker_enrichment	conjugation_genes	amr_genes
+isl000041	6228	No terminal repeats	5	11	0.9538	NA	0	1.7129	NA	NA
+isl000027	9596	No terminal repeats	7	11	0.9446	NA	0	1.7129	NA	NA
+isl000037	9475	No terminal repeats	7	11	0.9373	NA	0	1.7129	NA	NA
+isl000005	9475	No terminal repeats	7	11	0.9373	NA	0	1.7129	NA	NA
+isl000038	9475	No terminal repeats	7	11	0.9323	NA	0	1.7129	NA	NA
+isl000030	9588	No terminal repeats	7	11	0.9316	NA	0	1.7129	NA	NA
+isl000025	9531	No terminal repeats	7	11	0.9307	NA	0	1.7129	NA	NA
+isl000012	9565	No terminal repeats	7	11	0.9192	NA	0	1.7129	NA	NA
+isl000035	9565	No terminal repeats	7	11	0.9097	NA	0	1.7129	NA	NA
+isl000014	9512	No terminal repeats	7	11	0.9093	NA	0	1.7129	NA	NA
+isl000042	9512	No terminal repeats	7	11	0.9068	NA	0	1.7129	NA	NA
+isl000046	9512	No terminal repeats	7	11	0.9066	NA	0	1.7129	NA	NA
+isl000021	9578	No terminal repeats	7	11	0.9004	NA	0	1.7129	NA	NA
+isl000002	9575	No terminal repeats	8	11	0.9004	NA	0	1.7129	NA	NA
+isl000068	9575	No terminal repeats	8	11	0.9004	NA	0	1.7129	NA	NA
+isl000029	9575	No terminal repeats	8	11	0.8950	NA	0	1.7129	NA	NA
+isl000013	9575	No terminal repeats	8	11	0.8950	NA	0	1.7129	NA	NA
+isl000044	9575	No terminal repeats	8	11	0.8950	NA	0	1.7129	NA	NA
+isl000024	9478	No terminal repeats	8	11	0.8842	NA	0	1.7129	NA	NA
+isl000053	11611	No terminal repeats	8	11	0.8564	NA	0	1.7129	NA	NA
+isl000047	9876	No terminal repeats	9	11	0.7636	NA	0	1.5785	NA	NA
+isl000064	9011	No terminal repeats	8	11	0.7201	NA	0	0.3563	NA	NA
+isl000074	9011	No terminal repeats	8	11	0.7201	NA	0	0.3563	NA	NA

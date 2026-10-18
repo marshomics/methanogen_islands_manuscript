@@ -1,0 +1,11 @@
+factor	category	group	islands_with_cat	islands_in_group	odds_ratio	p	q_BH
+species	toxin_antitoxin	intestini	0	2	0.0	1.0	1.0
+species	toxin_antitoxin	smithii	2	6	inf	1.0	1.0
+species	heavy_metal_resistance	intestini	1	2	2.0	1.0	1.0
+species	heavy_metal_resistance	smithii	2	6	0.5	1.0	1.0
+species	hydrogenase	intestini	1	2	5.0	0.46428571428571425	0.7738095238095237
+species	hydrogenase	smithii	1	6	0.2	0.46428571428571425	0.7738095238095237
+species	cobalamin_corrinoid	intestini	1	2	5.0	0.46428571428571425	0.7738095238095237
+species	cobalamin_corrinoid	smithii	1	6	0.2	0.46428571428571425	0.7738095238095237
+species	transporter	intestini	2	2	inf	0.03571428571428571	0.17857142857142855
+species	transporter	smithii	0	6	0.0	0.03571428571428571	0.17857142857142855

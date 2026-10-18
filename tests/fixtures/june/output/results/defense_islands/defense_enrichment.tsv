@@ -1,0 +1,4 @@
+set	on_island	off_island	frac_on_island
+defense_genes	137	651	0.1739
+other_genes	2399	99245	0.0236
+Fisher defense-vs-other x on/off island			OR=8.71 p=2.18e-72

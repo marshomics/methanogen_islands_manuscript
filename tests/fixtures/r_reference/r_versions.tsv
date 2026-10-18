@@ -1,0 +1,6 @@
+package	version
+R	R version 4.5.3 (2026-03-11)
+stats	4.5.3
+MASS	7.3.66
+vegan	2.7.5
+permute	0.9.10

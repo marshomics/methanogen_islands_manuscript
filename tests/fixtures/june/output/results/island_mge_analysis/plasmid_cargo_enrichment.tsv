@@ -1,0 +1,4 @@
+category	plasmid_islands_with	plasmid_islands_total	other_islands_with	odds_ratio	p	q_BH
+restriction-modification	22	24	7	70.714	4.537696204511356e-11	1.361308861353407e-10
+transposase	2	24	2	2.273	0.5865858648843507	0.8798787973265261
+integrase	24	24	52		1.0	1.0

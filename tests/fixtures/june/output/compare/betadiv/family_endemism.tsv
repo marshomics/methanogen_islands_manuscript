@@ -1,0 +1,20 @@
+family_id	n_locations	locations	category
+fam_00001	3	gabon;germany;vietnam	core(all sites)
+fam_00002	2	gabon;vietnam	shared(2 sites)
+fam_00003	2	gabon;vietnam	shared(2 sites)
+fam_00004	2	gabon;vietnam	shared(2 sites)
+fam_00005	2	gabon;vietnam	shared(2 sites)
+fam_00006	1	germany	private
+fam_00007	1	vietnam	private
+fam_00008	1	vietnam	private
+fam_00009	1	gabon	private
+fam_00010	1	germany	private
+fam_00011	1	vietnam	private
+fam_00012	1	gabon	private
+fam_00013	1	gabon	private
+fam_00014	1	germany	private
+fam_00015	1	vietnam	private
+fam_00016	1	gabon	private
+fam_00017	1	vietnam	private
+fam_00018	1	gabon	private
+fam_00019	1	vietnam	private

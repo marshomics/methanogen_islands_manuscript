@@ -1,0 +1,4 @@
+seq_name	source_seq	start	end	length	n_genes	v_vs_c_score	in_seq_edge	integrases
+isl000056|provirus_338_47978	isl000056	338	47978	47641	60	17.5986	True	NA
+isl000058|provirus_1_47650	isl000058	1	47650	47650	62	37.2835	True	isl000058|provirus_1_47650_1
+isl000061|provirus_1_35652	isl000061	1	35652	35652	41	34.3665	True	isl000061|provirus_1_35652_1

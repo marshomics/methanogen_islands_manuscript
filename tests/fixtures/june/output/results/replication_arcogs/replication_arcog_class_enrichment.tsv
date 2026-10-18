@@ -1,0 +1,13 @@
+arCOG	subsystem	tier	mge_class	n_carry_in_class	n_class	prevalence	odds_ratio	p	q_BH
+arCOG04281	Primase bacterial-type (DnaG)	associated	virus	0	17	0.0	1.1142857142857143	1.0	1.0
+arCOG04281	Primase bacterial-type (DnaG)	associated	phage_plasmid	0	12	0.0	1.6933333333333334	1.0	1.0
+arCOG04281	Primase bacterial-type (DnaG)	associated	plasmid	0	24	0.0	0.7006802721088435	1.0	1.0
+arCOG04281	Primase bacterial-type (DnaG)	associated	other	1	23	0.0435	7.133333333333334	0.3026315789473684	1.0
+arCOG00472	Initiation (Orc1/Cdc6)	core	virus	2	17	0.1176	19.193548387096776	0.04771929824561402	0.28631578947368413
+arCOG00472	Initiation (Orc1/Cdc6)	core	phage_plasmid	0	12	0.0	1.0	1.0	1.0
+arCOG00472	Initiation (Orc1/Cdc6)	core	plasmid	0	24	0.0	0.4122448979591837	1.0	1.0
+arCOG00472	Initiation (Orc1/Cdc6)	core	other	0	23	0.0	0.43829787234042555	1.0	1.0
+arCOG00488	Sliding clamp (PCNA)	core	virus	2	17	0.1176	19.193548387096776	0.04771929824561402	0.28631578947368413
+arCOG00488	Sliding clamp (PCNA)	core	phage_plasmid	0	12	0.0	1.0	1.0	1.0
+arCOG00488	Sliding clamp (PCNA)	core	plasmid	0	24	0.0	0.4122448979591837	1.0	1.0
+arCOG00488	Sliding clamp (PCNA)	core	other	0	23	0.0	0.43829787234042555	1.0	1.0

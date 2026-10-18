@@ -1,0 +1,4 @@
+factor	source_class	group	in_group	odds_ratio	p	q_BH
+location	TIGER	gabon	46		1.0	1.0
+location	TIGER	germany	9		1.0	1.0
+location	TIGER	vietnam	21		1.0	1.0

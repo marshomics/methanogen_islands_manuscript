@@ -1,0 +1,9 @@
+factor	mge_class	group	n_in_group	odds_ratio	p	q_BH
+species	other	intestini	3	0.156	0.004131359073850976	0.008262718147701952
+species	other	smithii	20	6.42	0.004131359073850976	0.008262718147701952
+species	phage_plasmid	intestini	5	1.19	1.0	1.0
+species	phage_plasmid	smithii	7	0.84	1.0	1.0
+species	plasmid	intestini	18	11.182	1.1152747628190362e-05	4.461099051276145e-05
+species	plasmid	smithii	6	0.089	1.1152747628190362e-05	4.461099051276145e-05
+species	virus	intestini	3	0.272	0.054008392806452865	0.07201119040860382
+species	virus	smithii	14	3.677	0.05400839280645286	0.07201119040860382

@@ -1,0 +1,77 @@
+contig_id	contig_length	provirus	proviral_length	gene_count	viral_genes	host_genes	checkv_quality	miuvig_quality	completeness	completeness_method	contamination	kmer_freq	warnings
+isl000001	7535	No	NA	13	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000002	9575	No	NA	8	0	2	Low-quality	Genome-fragment	9.96	AAI-based (medium-confidence)	0.0	1.06	no viral genes detected
+isl000003	55915	No	NA	68	8	4	High-quality	High-quality	100.0	AAI-based (high-confidence)	0.0	1.03	
+isl000004	8250	No	NA	5	0	2	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000005	9475	No	NA	7	0	2	Low-quality	Genome-fragment	9.85	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000006	38910	No	NA	48	9	1	High-quality	High-quality	100.0	AAI-based (high-confidence)	0.0	1.0	
+isl000007	17511	No	NA	21	2	3	Low-quality	Genome-fragment	30.65	HMM-based (lower-bound)	0.0	1.0	
+isl000008	38910	No	NA	48	9	1	High-quality	High-quality	100.0	AAI-based (high-confidence)	0.0	1.0	
+isl000009	57122	No	NA	70	4	3	High-quality	High-quality	98.99	AAI-based (high-confidence)	0.0	1.0	
+isl000010	52939	No	NA	66	8	2	High-quality	High-quality	99.51	AAI-based (high-confidence)	0.0	1.0	
+isl000011	9578	No	NA	10	0	2	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000012	9565	No	NA	7	0	2	Low-quality	Genome-fragment	9.94	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000013	9575	No	NA	8	0	2	Low-quality	Genome-fragment	9.96	AAI-based (medium-confidence)	0.0	1.06	no viral genes detected
+isl000014	9512	No	NA	7	0	2	Low-quality	Genome-fragment	9.89	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000015	19444	No	NA	18	0	3	Low-quality	Genome-fragment	44.22	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000016	55915	No	NA	68	8	4	High-quality	High-quality	100.0	AAI-based (high-confidence)	0.0	1.03	
+isl000017	8249	No	NA	5	0	2	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000018	37107	No	NA	46	9	0	High-quality	High-quality	97.41	AAI-based (high-confidence)	0.0	1.0	
+isl000019	50081	No	NA	61	9	3	High-quality	High-quality	94.14	AAI-based (medium-confidence)	0.0	1.0	
+isl000020	52858	No	NA	67	8	3	High-quality	High-quality	99.36	AAI-based (high-confidence)	0.0	1.0	
+isl000021	9578	No	NA	7	0	2	Low-quality	Genome-fragment	9.96	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000022	17504	No	NA	19	1	3	Low-quality	Genome-fragment	30.64	HMM-based (lower-bound)	0.0	1.0	
+isl000023	18748	No	NA	25	0	3	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000024	9478	No	NA	8	0	2	Low-quality	Genome-fragment	9.85	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000025	9531	No	NA	7	0	2	Low-quality	Genome-fragment	9.91	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000026	46526	No	NA	66	9	1	Medium-quality	Genome-fragment	87.45	AAI-based (medium-confidence)	0.0	1.0	
+isl000027	9596	No	NA	7	0	2	Low-quality	Genome-fragment	9.97	AAI-based (medium-confidence)	0.0	1.02	no viral genes detected
+isl000028	52555	No	NA	69	8	2	High-quality	High-quality	98.79	AAI-based (high-confidence)	0.0	1.0	
+isl000029	9575	No	NA	8	0	2	Low-quality	Genome-fragment	9.96	AAI-based (medium-confidence)	0.0	1.06	no viral genes detected
+isl000030	9588	No	NA	7	0	3	Low-quality	Genome-fragment	9.97	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000031	51554	No	NA	75	8	1	High-quality	High-quality	96.91	AAI-based (high-confidence)	0.0	1.0	
+isl000032	52939	No	NA	66	8	2	High-quality	High-quality	99.51	AAI-based (high-confidence)	0.0	1.0	
+isl000033	57122	No	NA	70	4	3	High-quality	High-quality	98.99	AAI-based (high-confidence)	0.0	1.0	
+isl000034	9578	No	NA	10	0	2	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000035	9565	No	NA	7	0	2	Low-quality	Genome-fragment	9.94	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000036	18730	No	NA	20	0	3	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000037	9475	No	NA	7	0	2	Low-quality	Genome-fragment	9.85	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000038	9475	No	NA	7	0	2	Low-quality	Genome-fragment	9.85	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000039	52874	No	NA	68	8	1	High-quality	High-quality	99.39	AAI-based (high-confidence)	0.0	1.0	
+isl000040	20228	No	NA	22	0	4	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000041	6228	No	NA	5	0	0	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000042	9512	No	NA	7	0	2	Low-quality	Genome-fragment	9.89	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000043	52107	No	NA	67	10	1	High-quality	High-quality	97.95	AAI-based (medium-confidence)	0.0	1.0	
+isl000044	9575	No	NA	8	0	2	Low-quality	Genome-fragment	9.96	AAI-based (medium-confidence)	0.0	1.06	no viral genes detected
+isl000045	53111	No	NA	70	8	1	High-quality	High-quality	99.83	AAI-based (high-confidence)	0.0	1.0	
+isl000046	9512	No	NA	7	0	2	Low-quality	Genome-fragment	9.89	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000047	9876	No	NA	9	0	0	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000048	18719	No	NA	24	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000049	28330	No	NA	18	0	5	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000050	28330	No	NA	18	0	5	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000051	10563	No	NA	10	0	3	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000052	18733	No	NA	22	0	3	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000053	11611	No	NA	8	0	2	Low-quality	Genome-fragment	12.2	AAI-based (medium-confidence)	0.0	1.0	no viral genes detected
+isl000054	170648	No	NA	170	0	95	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000055	38825	No	NA	54	8	1	High-quality	High-quality	100.0	AAI-based (high-confidence)	0.0	1.0	
+isl000056	52644	Yes	45474	66	8	4	Medium-quality	Genome-fragment	85.48	AAI-based (high-confidence)	13.62	1.0	
+isl000057	48419	No	NA	44	5	3	Low-quality	Genome-fragment	46.09	HMM-based (lower-bound)	0.0	1.0	
+isl000058	51441	Yes	48475	68	10	3	High-quality	High-quality	91.12	AAI-based (medium-confidence)	5.77	1.0	
+isl000059	10281	No	NA	18	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000060	18743	No	NA	22	0	3	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000061	38618	Yes	35652	45	9	2	High-quality	High-quality	93.63	AAI-based (high-confidence)	7.68	1.0	
+isl000062	10614	No	NA	13	0	3	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000063	54677	No	NA	66	9	3	High-quality	High-quality	100.0	AAI-based (medium-confidence)	0.0	1.0	
+isl000064	9011	No	NA	8	0	0	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000065	78829	No	NA	80	0	54	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000066	7535	No	NA	13	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000067	38485	No	NA	46	10	0	High-quality	High-quality	100.0	AAI-based (high-confidence)	0.0	1.0	
+isl000068	9575	No	NA	8	0	2	Low-quality	Genome-fragment	9.96	AAI-based (medium-confidence)	0.0	1.06	no viral genes detected
+isl000069	39704	No	NA	46	9	1	High-quality	High-quality	100.0	AAI-based (high-confidence)	0.0	1.0	
+isl000070	21151	No	NA	21	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000071	9128	No	NA	13	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000072	39704	No	NA	46	9	1	High-quality	High-quality	100.0	AAI-based (high-confidence)	0.0	1.0	
+isl000073	53732	No	NA	74	10	4	High-quality	High-quality	100.0	AAI-based (medium-confidence)	0.0	1.1	
+isl000074	9011	No	NA	8	0	0	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000075	39369	No	NA	50	7	0	High-quality	High-quality	100.0	AAI-based (high-confidence)	0.0	1.0	
+isl000076	51629	No	NA	68	8	2	High-quality	High-quality	97.05	AAI-based (high-confidence)	0.0	1.0	

@@ -1,0 +1,4 @@
+arCOG	subsystem	tier	category	n_islands_carrying	n_virus	prev_virus	n_phage_plasmid	prev_phage_plasmid	n_plasmid	prev_plasmid	n_other	prev_other
+arCOG00472	Initiation (Orc1/Cdc6)	core	L	2	2	0.1176	0	0.0	0	0.0	0	0.0
+arCOG00488	Sliding clamp (PCNA)	core	L	2	2	0.1176	0	0.0	0	0.0	0	0.0
+arCOG04281	Primase bacterial-type (DnaG)	associated	L	1	0	0.0	0	0.0	0	0.0	1	0.0435

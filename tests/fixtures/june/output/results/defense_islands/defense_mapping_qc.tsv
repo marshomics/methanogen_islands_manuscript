@@ -1,0 +1,9 @@
+metric	n
+defense_proteins	1673
+defense_proteins_mapped_to_GFF	1673
+systems_total	511
+systems_with_coords	511
+systems_on_island	57
+genomes_defensefinder	73
+genomes_shared_with_islands	57
+gff_contigs_remapped_to_island_names	200
