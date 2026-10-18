@@ -1,0 +1,821 @@
+{
+ "leaf": "defense",
+ "contract_revision": 1,
+ "records": [
+  {
+   "id": "DC-00",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "Every CDS is indexed under all of its aliases within its own genome (ID-type aliases first, then Name/gene; an alias matching several CDS is left unmapped). Gene-level membership is decided per CDS, and on + off is asserted equal to the number of distinct mapped defense CDS.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_every_alias_of_a_cds_is_matched",
+    "tests/defense/test_defense_june.py::test_june_every_defense_cds_is_counted"
+   ],
+   "verification": "test_every_alias_of_a_cds_is_matched fails on the baseline (8 + 6 of 24 defense CDS counted) and passes on the fix (baseline_check.txt). June: 126 on + 1,180 off = 1,306 of 1,306 distinct defense CDS in the 57 genomes with islands (baseline 137 + 651 = 788 for 1,673 DefenseFinder proteins); 1,673/1,673 proteins mapped.",
+   "rationale": "Count CDS objects, not identifiers: GFF aliases are many-to-one.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Aliases that match several CDS of one genome stay unmapped and are counted in the QC table (0 in June).",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-01",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "The gene-level table is descriptive (no p-value). Inference is system-level: observed island-borne systems vs the expectation when each system is placed uniformly at random on its own genome (gene layout kept, both orientations, same island rule), with an exact Poisson-binomial p and a genome-cluster bootstrap CI (defense_system_enrichment.tsv).",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_system_level_test_replaces_gene_level_p",
+    "tests/defense/test_defense_islands.py::test_placement_probability_matches_enumeration",
+    "tests/defense/test_defense_stats.py::test_poisson_binomial_test_matches_enumeration",
+    "tests/defense/test_defense_stats.py::test_poisson_binomial_reduces_to_binomial"
+   ],
+   "verification": "Placement probabilities equal brute-force enumeration and the Poisson-binomial p equals enumeration of all outcomes (test_defense_stats.py). June: 43 observed vs 7.63 expected island-borne systems, O/E 5.63 (95% CI 4.15-7.66), p = 5.1e-20; any-gene rule 46 vs 8.74.",
+   "rationale": "The system is the unit that is acquired; random placement on the own genome keeps genome size, contig structure and system length; the genome bootstrap carries within-genome dependence.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "The null places systems uniformly along replicons; insertion hot spots (e.g. tRNA genes) are not modelled.",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-02",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "DefenseFinder 'activity' decides defense vs anti-defense (type prefix 'Anti_' only when the column is absent). Anti-defense systems go to antidefense_* tables and fig_def_11; defense_systems_annotated.tsv and every defense test hold Defense systems only.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_antidefense_systems_are_not_defense",
+    "tests/defense/test_defense_islands.py::test_antidefense_reported_separately",
+    "tests/defense/test_defense_june.py::test_june_antidefense_is_reported_separately",
+    "tests/defense/test_defense_june.py::test_june_phage_plasmid_defense_was_anticrispr_only",
+    "tests/defense/test_defense_june.py::test_june_majority_rule_counts"
+   ],
+   "verification": "test_antidefense_systems_are_not_defense fails on the baseline and passes (baseline_check.txt). June: 11 of 12 acriii1 anti-CRISPRs on islands, all phage_plasmid, now reported separately; phage_plasmid islands with a defense system 11/12 -> 0/12; island-borne systems 57 -> 43 (majority rule; 46 with any gene).",
+   "rationale": "DefenseFinder's activity field is authoritative; the prefix fallback keeps older tables usable.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Anti-defense families outside the AntiDefenseFinder models are not detected.",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-03",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "fig_def_07 colours by direction and significance: red = enriched (q < 0.05, OR > 1), blue = depleted (q < 0.05, OR < 1), grey = not significant, with a legend for each, zero-fraction markers and the direction in the table.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_fig07_colours_follow_the_direction_of_the_effect",
+    "tests/defense/test_defense_islands.py::test_fig07_depleted_subtypes_have_their_own_colour"
+   ],
+   "verification": "test_fig07_colours_follow_the_direction_of_the_effect fails on the baseline (RM_Type_IV_1, q = 1.2e-4, OR 0, drawn red) and passes (baseline_check.txt). June: depleted RM_Type_IV_1 (0/42) and Prometheus (1/58) are blue; RM_Type_I and PD-T4-7 red.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-04",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "The per-genome island-borne defense load covers every analysed genome with a GFF and metadata, zero-load genomes included (defense_per_genome.tsv); load is modelled with stats.count_glm (log genome-length offset, all grouping factors jointly, drop-one LR tests); fig_def_08 shows one point per genome.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_load_comparison_includes_zero_load_genomes",
+    "tests/defense/test_defense_islands.py::test_load_model_uses_all_analysed_genomes",
+    "tests/defense/test_defense_islands.py::test_cli_contract_options_and_exit_codes"
+   ],
+   "verification": "test_load_comparison_includes_zero_load_genomes fails on the baseline (4 of 6 genomes plotted) and passes (baseline_check.txt). June: n = 72 genomes in the load model (Poisson, dispersion 0.67); species RR 0.66 (0.33-1.30), p = 0.23; location p = 0.49.",
+   "rationale": "Genome is the unit (contract section 5); zeros are informative.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-05",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "Group composition is computed and tested on the full subtype table; the top-N selection is used only for plotting (fig_def_09 adds an 'other subtypes' remainder); carriage per subtype is tested at genome level on all genomes.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_group_composition_uses_the_full_table",
+    "tests/defense/test_defense_islands.py::test_composition_plot_proportions_are_of_the_full_table"
+   ],
+   "verification": "test_group_composition_uses_the_full_table fails on the baseline (13th subtype dropped) and passes (baseline_check.txt). June: every island-borne subtype is reported in defense_by_group_<factor>.tsv (tested or 'fewer than 3 carrier genomes').",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-06",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "Species is tested within location strata (exact conditional test, R mantelhaen.test(exact=TRUE)) and location within species (permutation of labels within strata for > 2 levels); one row per subtype; nested factors are not used as strata.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_species_test_is_conditional_on_location",
+    "tests/defense/test_defense_islands.py::test_species_and_location_tables_have_one_row_per_subtype",
+    "tests/defense/test_defense_stats.py::test_exact_stratified_test_matches_r_mantelhaen_exact",
+    "tests/defense/test_defense_stats.py::test_exact_stratified_test_matches_enumeration",
+    "tests/defense/test_defense_stats.py::test_uninformative_strata_do_not_change_the_test"
+   ],
+   "verification": "exact_cmh reproduces R 4.5.3 mantelhaen.test(exact=TRUE)/fisher.test (tests/defense/data/r_exact_cmh_reference.tsv) and enumeration. June: RM_Type_I carriage intestini 15/24 vs smithii 6/48, location-stratified OR 7.5 (1.8-35.8), p = 0.0021, q = 0.010; location within species p = 0.042, q = 0.21.",
+   "rationale": "Conditioning on the other factor removes the species-location confounding; exact tests because cells are small.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Strata containing one species are uninformative (e.g. vietnam: 1 intestini genome).",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-07",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "Subtype enrichment counts acquisitions: with --families, on-island systems are collapsed to distinct (island family, subtype) pairs (Fisher); without families an exact test stratified by genome is used; n_families_on_island and p_within_genome are reported.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_families_collapse_homologous_island_copies",
+    "tests/defense/test_defense_stats.py::test_exact_stratified_test_matches_r_mantelhaen_exact"
+   ],
+   "verification": "test_families_collapse_homologous_island_copies: 12 copies of one family = 1 acquisition. June (no usable families table): RM_Type_I 21/48 on islands, within-genome OR 18.2 (6.9-56.4), q = 2.6e-10.",
+   "rationale": "Family collapsing is the direct remedy when families exist; genome stratification is the conservative fallback.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "The June island_families.tsv cannot be keyed (76 rows, 35 distinct keys), so the family-level test was verified on synthetic data only; genome stratification does not merge copies shared between genomes.",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-08",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "Only --group-cols (default species,location) are grouping factors; numeric columns named there become covariates of the load model and get no group table.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_numeric_metadata_columns_are_not_groups",
+    "tests/defense/test_defense_islands.py::test_cli_contract_options_and_exit_codes"
+   ],
+   "verification": "test_numeric_metadata_columns_are_not_groups. June: no defense_by_group_{gc,cds,genome_size}.tsv (the baseline wrote one test per distinct numeric value).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-09",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "Geography columns of the DefenseFinder table are kept as df_country/df_location and never merged with the metadata factors.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_defensefinder_geography_is_not_merged_with_metadata"
+   ],
+   "verification": "test_defensefinder_geography_is_not_merged_with_metadata. June: location levels are gabon/germany/vietnam from the metadata.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-10",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "GFF contigs map one-to-one to island replicons of the same genome by explicit map, then identical name, then identical sequence (MD5; --genome-list assemblies or GFF ##FASTA), then an exact ##sequence-region length unique on both sides; anything else is unresolved/ambiguous; defense_contig_map.tsv lists every contig with its method.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_contig_map_is_one_to_one_and_refuses_ambiguity",
+    "tests/defense/test_defense_june.py::test_june_draft_contigs_map_one_to_one"
+   ],
+   "verification": "test_contig_map_is_one_to_one_and_refuses_ambiguity; June extract: the 107 contig_N contigs of G0115_i2 map one-to-one (contig_10 -> G0115_i2_c2). Full June run: 197/197 contigs mapped by sequence, 0 ambiguous.",
+   "rationale": "Sequence identity is unambiguous; length is used only when unique.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Without --genome-list or ##FASTA, equal-length contigs remain unmapped and their systems NA.",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-11",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "Systems without coordinates or on unresolved contigs get on_island = NA, are excluded from all tests and counted (QC table, defense_per_genome.tsv); the run fails when fewer than --min-mapped-fraction (0.9) of the systems can be placed.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_unplaced_systems_are_na_and_excluded",
+    "tests/defense/test_defense_june.py::test_june_draft_contigs_map_one_to_one"
+   ],
+   "verification": "test_unplaced_systems_are_na_and_excluded. June: 511/511 systems placed.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-12",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "Protein ids are keyed by (genome, id): each system's proteins are looked up in its own genome's GFF; a table without a genome column assigns each system to the single GFF containing its proteins and aborts when several do. Islands are keyed by island_uid (contract section 1); '|' ids are refused, and legacy tables are converted only in tests with the collect_islands safe_island_id rule.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_protein_ids_are_keyed_by_genome",
+    "tests/defense/test_defense_june.py::test_june_every_defense_cds_is_counted",
+    "tests/defense/test_defense_june.py::test_legacy_june_island_ids_follow_the_collect_islands_rule"
+   ],
+   "verification": "test_protein_ids_are_keyed_by_genome (genome_00001 in two GFFs); test_legacy_june_island_ids_follow_the_collect_islands_rule (28 of 76 June ids rewritten, island_uid unique). June: 1,673/1,673 proteins mapped, 0 ambiguous.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Relies on collect_islands.py writing island_uid (Aggregation leaf).",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-13",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "The forest-plot reference is labelled 'pooled rate across all defense systems', and each subtype's rest-of-systems rate (leave-one-out) is reported next to the pooled rate.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_forest_reference_is_labelled_pooled_and_leave_one_out"
+   ],
+   "verification": "test_forest_reference_is_labelled_pooled_and_leave_one_out. June: pooled rate 0.1075.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-14",
+   "status": "fixed",
+   "files": [
+    "bin/defense_islands.py"
+   ],
+   "summary": "Default --island-rule majority (more than half of a system's mapped genes inside islands); 'any' and 'all' are selectable; on_island_any and the placement (full/partial/none) are always reported, and the system-level test is given for both rules.",
+   "tests": [
+    "tests/defense/test_defense_islands.py::test_majority_rule_for_island_borne_systems",
+    "tests/defense/test_defense_june.py::test_june_majority_rule_counts",
+    "tests/defense/test_defense_june.py::test_june_partial_system_is_not_island_borne"
+   ],
+   "verification": "test_majority_rule_for_island_borne_systems; June: G0120_i2_RM_Type_I_7 (2 of 5 genes inside) is partial, not island-borne. Island-borne systems 43 (majority) vs 46 (any); RM_Type_I 24 -> 21; 6 partial placements.",
+   "rationale": "A system split by an island boundary is not carried by the island.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_defense_islands.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-15",
+   "status": "fixed",
+   "files": [
+    "bin/island_replication_arcogs.py"
+   ],
+   "summary": "All profiles of --hmm-db compete (default --competition all): a protein is assigned to a panel arCOG only if it is its best-scoring profile; one profile per protein; runner-up and margin are recorded; outscored or tied panel hits are listed as candidates. --domain B/M/G exits 3 (archaeal panel).",
+   "tests": [
+    "tests/defense/test_defense_replication.py::test_panel_hit_outscored_by_another_profile_is_not_assigned",
+    "tests/defense/test_defense_replication.py::test_one_profile_per_protein_with_runner_up",
+    "tests/defense/test_defense_replication.py::test_bacterial_domain_is_not_applicable",
+    "tests/defense/test_defense_replication_hmm.py::test_paralog_is_outscored_in_full_database_search",
+    "tests/defense/test_defense_replication_hmm.py::test_panel_only_search_reproduces_the_paralog_false_positive"
+   ],
+   "verification": "test_panel_hit_outscored_by_another_profile_is_not_assigned; pyhmmer test: a paralog is accepted by panel-only search and rejected under full competition. June: the baseline's two Orc1/Cdc6 (arCOG00472, 22.5 bits) calls on G0055 islands are outscored by arCOG03169 (218.7 bits); accepted hits 5 -> 3.",
+   "rationale": "arCOG families are paralogous; only the best hit in the full database is a family assignment.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_replication_arcogs.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-16",
+   "status": "fixed",
+   "files": [
+    "bin/island_replication_arcogs.py"
+   ],
+   "summary": "E-values use a fixed search space: E = P x Z with Z = the genome's proteome size (or --Z); Z is written per hit.",
+   "tests": [
+    "tests/defense/test_defense_replication.py::test_evalue_is_on_the_genome_proteome_scale",
+    "tests/defense/test_defense_replication.py::test_proteome_size_is_z",
+    "tests/defense/test_defense_replication_hmm.py::test_evalues_do_not_depend_on_the_searched_set"
+   ],
+   "verification": "test_evalue_is_on_the_genome_proteome_scale; pyhmmer test: 2 vs 2,000 extra searched proteins give identical E-values. June: Z = 1,770-1,944.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_replication_arcogs.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-17",
+   "status": "fixed",
+   "files": [
+    "bin/island_replication_arcogs.py"
+   ],
+   "summary": "Coverage is the union of the HMM intervals of all domains passing --dom-evalue, divided by the model length; E and coverage refer to the same accepted domains.",
+   "tests": [
+    "tests/defense/test_defense_replication.py::test_coverage_is_the_union_of_accepted_domains",
+    "tests/defense/test_defense_replication_hmm.py::test_evalues_do_not_depend_on_the_searched_set"
+   ],
+   "verification": "test_coverage_is_the_union_of_accepted_domains (split hit 0.3 + 0.3 = 0.6 accepted; weak domain ignored).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_replication_arcogs.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-18",
+   "status": "fixed",
+   "files": [
+    "bin/island_replication_arcogs.py"
+   ],
+   "summary": "Carriers are collapsed into copy groups (island families with --families, else identical hit protein sequences); a profile is tested only with >= --min-carriers (5) copy groups, otherwise reported as not testable with the minimum attainable p.",
+   "tests": [
+    "tests/defense/test_defense_replication.py::test_copies_of_one_element_count_once",
+    "tests/defense/test_defense_replication.py::test_families_are_the_unit_when_given",
+    "tests/defense/test_defense_replication.py::test_min_attainable_p_is_the_most_extreme_table"
+   ],
+   "verification": "test_copies_of_one_element_count_once; test_min_attainable_p_is_the_most_extreme_table. June: the two PCNA carriers (G0065_i2, G0363_i4) are one copy group, so they are not testable (baseline: Fisher 2/17 vs 0/59, p = 0.048).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_replication_arcogs.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-19",
+   "status": "fixed_guard",
+   "files": [
+    "bin/island_replication_arcogs.py"
+   ],
+   "summary": "plasmid/viral-tier profiles are not tested against plasmid or phage_plasmid (classes whose call can rest on replication genes); those cells are flagged 'circular' with the class-call replication evidence when available.",
+   "tests": [
+    "tests/defense/test_defense_replication.py::test_replication_defined_classes_are_flagged_circular"
+   ],
+   "verification": "test_replication_defined_classes_are_flagged_circular.",
+   "rationale": "Testing a class against the evidence that defines it cannot be informative.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Replication evidence per island is read only when the classification table provides it; otherwise 'unknown'.",
+   "evidence": [
+    "tests/defense/evidence/june_replication_arcogs.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-20",
+   "status": "fixed",
+   "files": [
+    "bin/island_replication_arcogs.py"
+   ],
+   "summary": "The odds ratio is the conditional MLE with the exact CI of the same Fisher test (mi_common.stats.fisher_2x2); no Haldane correction.",
+   "tests": [
+    "tests/defense/test_defense_replication.py::test_odds_ratio_is_the_conditional_mle",
+    "tests/defense/test_defense_stats.py::test_single_stratum_equals_contract_fisher"
+   ],
+   "verification": "test_odds_ratio_is_the_conditional_mle (2/17 vs 0/59 gives OR = inf, not 19.19).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_replication_arcogs.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-21",
+   "status": "fixed",
+   "files": [
+    "bin/island_replication_arcogs.py"
+   ],
+   "summary": "The universe is the islands of analysed genomes with >= 1 searched protein; islands without a proteome or searched proteins are reported and excluded; islands without a class are 'unclassified'; panel HMMs missing from the database are listed.",
+   "tests": [
+    "tests/defense/test_defense_replication.py::test_unsearched_islands_are_excluded_and_unclassified_is_kept",
+    "tests/defense/test_defense_replication_hmm.py::test_missing_panel_hmms_are_listed"
+   ],
+   "verification": "test_unsearched_islands_are_excluded_and_unclassified_is_kept; test_missing_panel_hmms_are_listed. June: 76/76 islands searched, 0 missing HMMs.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_replication_arcogs.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-22",
+   "status": "fixed",
+   "files": [
+    "bin/adaptive_cargo.py",
+    "hmms/adaptive_cargo_panel.tsv",
+    "hmms/adaptive_cargo_labelled_set.tsv"
+   ],
+   "summary": "The panel matches Pfam by exact accession/name, product terms on word boundaries (mi_common.match) and gene symbols case-sensitively, with exclusions; ambiguous families are excluded; precision is validated on 70 labelled examples; functional_tags is never scanned; --domain B/M/G exits 3.",
+   "tests": [
+    "tests/defense/test_defense_adaptive_cargo.py::test_panel_terms_match_whole_words_only",
+    "tests/defense/test_defense_adaptive_cargo.py::test_panel_validation_on_labelled_examples",
+    "tests/defense/test_defense_adaptive_cargo.py::test_non_archaeal_domain_is_not_applicable",
+    "tests/defense/test_defense_adaptive_cargo.py::test_collect_islands_gene_table_format"
+   ],
+   "verification": "test_panel_terms_match_whole_words_only fails on the baseline (dehydrogenase -> hydrogenase) and passes (baseline_check.txt); panel precision 1.0 for all 13 categories. June tagged genes, baseline -> fixed: hydrogenase 5 -> 1, heavy_metal_resistance 3 -> 1, cobalamin_corrinoid 6 -> 4.",
+   "rationale": "Anchored, evidence-typed rules with a labelled set replace substring keywords.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Transporter recall is 0.7 on the labelled set (precision first).",
+   "evidence": [
+    "tests/defense/evidence/june_adaptive_cargo.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-23",
+   "status": "fixed",
+   "files": [
+    "bin/adaptive_cargo.py",
+    "hmms/adaptive_cargo_panel.tsv"
+   ],
+   "summary": "Genes are tagged from Pfam (pfam and pfam_all, 'name(accession)' tokens) as well as products, including Type-1 restriction enzyme names; curated evidence from annotate_cargo.sh (--curated-cargo) and defense_islands.py (--defense-islands-dir) is merged per island_uid.",
+   "tests": [
+    "tests/defense/test_defense_adaptive_cargo.py::test_restriction_modification_found_from_pfam_and_type1_names",
+    "tests/defense/test_defense_adaptive_cargo.py::test_curated_tool_evidence_is_merged_by_island_uid",
+    "tests/defense/test_defense_adaptive_cargo.py::test_collect_islands_gene_table_format"
+   ],
+   "verification": "test_restriction_modification_found_from_pfam_and_type1_names fails on the baseline (1 of 5) and passes (baseline_check.txt). June: restriction_modification genes 0 -> 126 (Methylase_S, N6_Mtase, EcoR124_C, HSDR_N, ...); 31 islands with RM.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_adaptive_cargo.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-24",
+   "status": "fixed",
+   "files": [
+    "bin/adaptive_cargo.py"
+   ],
+   "summary": "Denominators are all islands (from --island-calls) and all analysed genomes of each group, including those without any panel hit; fraction_islands and fraction_genomes use them.",
+   "tests": [
+    "tests/defense/test_defense_adaptive_cargo.py::test_denominators_are_all_islands_of_the_group",
+    "tests/defense/test_defense_adaptive_cargo.py::test_heatmap_fraction_uses_all_islands"
+   ],
+   "verification": "test_denominators_are_all_islands_of_the_group fails on the baseline (smithii 3, intestini 4 instead of 8 and 6) and passes (baseline_check.txt). June: 76 islands, 72 genomes with metadata.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_adaptive_cargo.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-25",
+   "status": "fixed",
+   "files": [
+    "bin/adaptive_cargo.py"
+   ],
+   "summary": "Group tests are genome-level carriage tests (exact conditional stratified by the other factor; permutation within strata for > 2 levels), one row per category; with --families the number of distinct island families carrying each category is reported.",
+   "tests": [
+    "tests/defense/test_defense_adaptive_cargo.py::test_group_tests_are_genome_level_and_stratified",
+    "tests/defense/test_defense_adaptive_cargo.py::test_families_report_distinct_elements"
+   ],
+   "verification": "test_group_tests_are_genome_level_and_stratified. June: RM carriage intestini 17/24 vs smithii 13/48, location-stratified OR 4.5 (1.3-17.6), q = 0.043; location within species p = 0.13.",
+   "rationale": "Same design as DC-06.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_adaptive_cargo.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-26",
+   "status": "fixed",
+   "files": [
+    "bin/adaptive_cargo.py",
+    "hmms/adaptive_cargo_panel.tsv"
+   ],
+   "summary": "Counts tables are rectangular TSVs with LF line ends, written atomically; the docstring lists the outputs actually written; stale outputs are removed; methyl-coenzyme M reductase is methanogenesis_core.",
+   "tests": [
+    "tests/defense/test_defense_adaptive_cargo.py::test_counts_table_is_rectangular_with_lf_and_mcr_is_core",
+    "tests/defense/test_defense_adaptive_cargo.py::test_outputs_documented_and_stale_outputs_removed"
+   ],
+   "verification": "test_counts_table_is_rectangular_with_lf_and_mcr_is_core fails on the baseline (CRLF, ragged header) and passes (baseline_check.txt).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_adaptive_cargo.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-27",
+   "status": "fixed",
+   "files": [
+    "bin/annotate_cargo.sh"
+   ],
+   "summary": "The DefenseFinder systems table is parsed by column name (protein_in_syst, subtype, type, activity); every parsed island must be a sequence of the island FASTA, and the table is written atomically with island_uid.",
+   "tests": [
+    "tests/defense/test_defense_annotate_cargo.py::test_defensefinder_hits_keep_their_island_accession",
+    "tests/defense/test_defense_annotate_cargo.py::test_antidefense_systems_are_labelled"
+   ],
+   "verification": "test_defensefinder_hits_keep_their_island_accession fails on the baseline (accession 'island_proteins') and passes (baseline_check.txt). June (DefenseFinder 3.0.0): 57 rows in 53 islands, all on island FASTA sequences.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_annotate_cargo.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-28",
+   "status": "fixed",
+   "files": [
+    "bin/annotate_cargo.sh"
+   ],
+   "summary": "DefenseFinder runs with --db-type gembase (one replicon per island) and -a; systems spanning islands are rejected; --defense-islands-dir reuses the genome-level calls placed by defense_islands.py.",
+   "tests": [
+    "tests/defense/test_defense_annotate_cargo.py::test_defensefinder_runs_one_replicon_per_island",
+    "tests/defense/test_defense_annotate_cargo.py::test_defense_islands_calls_are_reused"
+   ],
+   "verification": "test_defensefinder_runs_one_replicon_per_island fails on the baseline (one system across two islands) and passes (baseline_check.txt). June: 46 DefenseFinder + 11 AntiDefenseFinder systems, each within one island; reuse path 43 + 11.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_annotate_cargo.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-29",
+   "status": "fixed",
+   "files": [
+    "bin/annotate_cargo.sh"
+   ],
+   "summary": "AMRFinderPlus runs with --plus (AMR, STRESS incl. metal/biocide, VIRULENCE); system = Type:Subtype:Class, detail = element symbol; the islands' own Prokka proteins are used with --island-genes/--outbase.",
+   "tests": [
+    "tests/defense/test_defense_annotate_cargo.py::test_amrfinder_runs_with_plus_and_records_the_class",
+    "tests/defense/test_defense_annotate_cargo.py::test_prokka_proteins_are_used_when_given",
+    "tests/defense/test_defense_annotate_cargo.py::test_pre_contract_assembly_named_genome_dirs_resolve"
+   ],
+   "verification": "test_amrfinder_runs_with_plus_and_records_the_class fails on the baseline and passes (baseline_check.txt). June (AMRFinderPlus 4.2.7, db 2026-05-15.1): 2,536 island proteins searched, 0 elements.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "AMRFinderPlus is bacteria-centred; archaeal islands are expected to give few hits.",
+   "evidence": [
+    "tests/defense/evidence/june_annotate_cargo.txt",
+    "tests/defense/evidence/baseline_check.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  },
+  {
+   "id": "DC-30",
+   "status": "fixed",
+   "files": [
+    "bin/annotate_cargo.sh"
+   ],
+   "summary": "Each tool's version, status, exit code, runtime and record count go to cargo_raw/tools_run.tsv and stderr to cargo_raw/logs; a failing tool gives exit 1 without curated_cargo.tsv; no tool or an empty FASTA gives exit 3; stale outputs are removed.",
+   "tests": [
+    "tests/defense/test_defense_annotate_cargo.py::test_tool_failure_is_an_error_not_no_hits",
+    "tests/defense/test_defense_annotate_cargo.py::test_amrfinder_failure_and_stale_outputs",
+    "tests/defense/test_defense_annotate_cargo.py::test_no_tool_or_no_islands_is_not_applicable"
+   ],
+   "verification": "test_tool_failure_is_an_error_not_no_hits; June forced failure (nonexistent AMRFinder DB): exit 1, status failed, no curated table.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/defense/evidence/june_annotate_cargo.txt"
+   ],
+   "docs": [
+    "docs/fixes/defense.md"
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "to": "calling",
+   "file": "run_pipeline.sh",
+   "request": "defense_islands.py: add --genome-table results/island_summary_per_genome.tsv (now required), --genome-list logs/genomes.list (contig mapping by sequence, DC-10), --families results/families/island_families.tsv when clustering ran, and pass --group-cols / --allow-missing-metadata; replace '|| true' by exit-code handling (0 ok, 3 not applicable: note and continue, otherwise a recorded failure).",
+   "findings": [
+    "DC-04",
+    "DC-07",
+    "DC-10"
+   ]
+  },
+  {
+   "to": "calling",
+   "file": "run_pipeline.sh",
+   "request": "island_replication_arcogs.py: add --genome-table (required), --island-classification results/island_mge_analysis/island_mge_classification.tsv when present, --families, --domain; handle exit 3 (non-archaeal domain) instead of '|| true'.",
+   "findings": [
+    "DC-18",
+    "DC-19",
+    "DC-21"
+   ]
+  },
+  {
+   "to": "calling",
+   "file": "run_pipeline.sh",
+   "request": "annotate_cargo.sh: add --island-genes results/island_genes.tsv --outbase <per_genome dir> (Prokka proteins, DC-29), --defense-islands-dir results/defense_islands when defense_islands.py ran (DC-28), --domain, optional --defensefinder-models/--amrfinder-db pass-through; handle exit 1 (tool failed) and 3 (no tool) instead of '|| true'.",
+   "findings": [
+    "DC-28",
+    "DC-29",
+    "DC-30"
+   ]
+  },
+  {
+   "to": "calling",
+   "file": "run_pipeline.sh",
+   "request": "adaptive_cargo.py: add --genome-table (required), --island-calls results/island_calls.tsv (DC-24), --curated-cargo results/curated_cargo.tsv when present, --defense-islands-dir results/defense_islands when present, --families, --group-cols, --allow-missing-metadata, --domain; handle exit 3.",
+   "findings": [
+    "DC-23",
+    "DC-24",
+    "DC-25"
+   ]
+  },
+  {
+   "to": "calling",
+   "file": "environment-annotation.yml",
+   "request": "List defense-finder >= 2 (3.0.0 tested; models via 'defense-finder update --models-dir DIR'), ncbi-amrfinderplus >= 4 (4.2.7 tested) with a database, and prodigal; ISEScan optional.",
+   "findings": [
+    "DC-28",
+    "DC-29"
+   ]
+  },
+  {
+   "to": "foundation",
+   "file": "bin/mi_common/stats.py",
+   "request": "Adopt defense_islands.exact_cmh (exact conditional test of a common odds ratio = R mantelhaen.test(exact=TRUE), with reference values in tests/defense/data/r_exact_cmh_reference.tsv) and poisson_binomial_test into mi_common.stats; adaptive_cargo.py and island_replication_arcogs.py import them from defense_islands.py meanwhile.",
+   "findings": [
+    "DC-06",
+    "DC-25"
+   ]
+  },
+  {
+   "to": "lead",
+   "file": "bin/island_defense_synthesis.py",
+   "request": "Unowned script: give it defense_systems_annotated.tsv (Defense systems only since DC-02) or filter activity == Defense; with the raw DefenseFinder table it still counts Anti_CRISPR as defense.",
+   "findings": [
+    "DC-02"
+   ]
+  }
+ ]
+}
