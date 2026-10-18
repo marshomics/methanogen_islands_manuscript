@@ -328,7 +328,8 @@ def qsub(script):
 
 
 def running_ids():
-    r = sh(["qstat", "-u", os.environ.get("USER", "")])
+    import getpass
+    r = sh(["qstat", "-u", os.environ.get("USER") or getpass.getuser()])
     if r.returncode != 0:
         return None
     return {ln.split()[0] for ln in r.stdout.splitlines()[2:] if ln.strip()}
