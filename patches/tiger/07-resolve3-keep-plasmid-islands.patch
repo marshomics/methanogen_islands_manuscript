@@ -1,0 +1,29 @@
+meth_islands TIGER patch 07-resolve3-keep-plasmid-islands.patch
+Findings: CC-34, L05
+
+resolve3.pl silently skipped every Islander and TIGER island on a replicon typed 'Plm'. Plasmid-borne islands
+are now kept; the replicon type is still recorded in genome.stats for the per-replicon tables.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/resolve3.pl
++++ b/bin/resolve3.pl
+@@ -955,7 +955,7 @@
+ sub Islander {
+  warn "Islander input $_[0]\n" if $verbose; 
+  for (@{ReadFile($_[0])}) {
+-  next if /replicon=Plm/;
++  # meth_islands patch 07 (CC-34): upstream skipped every island on a replicon typed 'Plm' here
+   chomp;
+   my @f = split "\t"; 
+   my %l = (dna => $f[0], source => 'Islander',  L => $f[3], R => $f[4], score => $f[5], orient => $f[6], trnaSide => 'L',
+@@ -1015,7 +1015,7 @@
+  warn "TIGER input $_[0]\n" if $verbose;
+  MAIN: for (@{ReadFile($_[0])}) {
+   # SHRK01000017.1  TIGER   island  1       23989   148     -       .       ID=Blo220.60.L;brief=60.L;coord=SHRK01000017.1/23989-1+SHRK01000018.1/1-36385;compose=cross;len=60372;context=L;flanks=nudF<>pdtaR;flip=1;bitsum=30981;gnm=Blo292/CP026999.1;crossover=34;int=Y-Int.2:36068-34704;mid=35386;side=R3849;end0=SHRK01000017.1,-1,23972..24005;end1=SHRK01000018.1,-1,36368..36403;OL=23972-24005;OR=36368-36401;OU=841539-841572;mobQ1=;mobQ2=;IS=;ISoverlap=;transposon=;ISidentical=;q1=99.971:1-14018(SHRK01000018.1:50385-36368)>855554-841539;q2=99.856:218-3000>SHRK01000017.1:23972-26754;q1identity=99.971;q2identity=99.856;isleLseq=CTTTGGCACGCCCTCGTATCCCAATTGGTAGAGGAAGCAGCCTCAAAATCtgcgcagtgtgggttcgagtcccaccgagggcacCCAAAAGTCCGGGTCATACGGCATCACGATGGCGCGGGGCGAATTGTTCG;unintSeq=CTTTGGCACGCCCTCGTATCCCAATTGGTAGAGGAAGCAGCCTCAAAATCtgcgcagtgtgggttcgagtcccaccgagggcacTTTAGTTAGGAGTTCGCTGAAATTATTGTGAACCCCATTGTTGGGTAATT;isleRseq=TGAGTCAGAAGCGATTCCTGACAAGGAATTGCCCTCAGCTCGGCAGGGTAtgcgaaggtggtgggttcgagtcccaccgagggcACTTTAGTTAGGAGTTCGCTGAAATTATTGTGAACCCCATTGTTGGGTAA;mean=25095.1397849462;SD=5715.70233239129;deltaint=1;foreign=2.13980503894524;housekeep=2.4576843064147;hypoth=0.578389830508475;delta_GC=0.05835;dinuc=0.076675;islrScore=3.33601552941834e-06;compScore=1.86220330389706e-06;project=genome;division=;phylum=;order=;class=;family=;genus=;species=;org=;taxid=gencode=11;replicon=Scf;qlen=15000;refannot=;ints=Y-Int.2;reject=;positive=true;status=nonoverlap;
+-  next if /replicon=Plm/;
++  # meth_islands patch 07 (CC-34): upstream skipped every island on a replicon typed 'Plm' here
+   chomp;
+   my $coord;
+   $coord = $1 if /coord=([^;]+);/;
