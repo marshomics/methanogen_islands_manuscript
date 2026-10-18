@@ -1,5 +1,7 @@
 # meth_islands fix contract (revision 1)
 
+_Revision 1 was finalised before any leaf was dispatched._
+
 This contract fixes the shared conventions for implementing all 162 findings of the October 2026 audit
 (`audit/findings.json`: problem, measurement, fix and location of every finding; report `audit/meth_islands_AUDIT.md`). Every leaf codes against it. A change to
 anything here is a contract revision: the driver (lead) makes it, increments the revision number, and
@@ -42,6 +44,11 @@ Baseline: commit `ff6896083f8d` (pipeline as audited, code as of 2026-06-19).
   truncates at the first dot) to both islander.pl and tiger.pl, so new island_ids look like
   `G0010_i1.7.K`. Consumers must still not parse the genome out of `island_id`.
 - Protein and contig identifiers are also only unique within a genome: key them as `(accession, id)`.
+- Contigs in the combined reference BLAST DB built by `run_pipeline.sh` are renamed `<accession>__<contig_id>`
+  (same separator), and `refdb_genomes.tsv` next to the DB lists accession, source file, sha256 and contig count;
+  the DB is rebuilt when that list differs from the current input (CC-02). Consumers (`island_reblast.py`,
+  `family_occupancy.py`) map BLAST subjects to genomes with `mi_common.keys.split_uid()` and fail on subjects they
+  cannot resolve (CC-20, CS-13).
 
 ## 2. Genome universe and per-genome status (C2; findings L01, L02, CC-07, DC-04, DC-24, MC-12, MC-15, CS-04, CS-12, CS-24)
 
@@ -170,6 +177,7 @@ New or changed `run_pipeline.sh` options (names are fixed by this contract):
 | `--assembly-info FILE` | per-contig table: `accession, contig, circular (Y/N)[, replicon_type]`; drives TIGER mode and replicon typing (L05, L06, CC-34) |
 | `--tiger-mode auto|intact|circleOrigin|cross` | default `auto`: circleOrigin when every contig of the genome is circular per --assembly-info, cross for multi-contig drafts, intact otherwise |
 | `--reblast-threads N` | threads per blastn in island_reblast.py, default 1 (L13); `-j` keeps meaning genomes in parallel |
+| `--rda-env-cols LIST` | environment columns for island_rda.py; no default: without it the environment fraction is not fitted (L07) |
 
 The driver passes these script options (each consuming script implements them):
 
@@ -179,6 +187,10 @@ The driver passes these script options (each consuming script implements them):
 | `--domain A|B|M|G` | classify_and_analyze_islands.py, adaptive_cargo.py, island_replication_arcogs.py, island_marker_sensitivity.py, island_genome_ecology.py, island_mge_cooccurrence.py, island_phylo_signal.py, plot_islands.py |
 | `--families results/families/island_families.tsv` (when clustering ran) | defense_islands.py, adaptive_cargo.py, classify_and_analyze_islands.py, island_replication_arcogs.py, crispr_match.py (via run_crispr.sh) |
 | `--allow-missing-metadata` (when given) | every script with a metadata option |
+| `--genome-list logs/genomes.list` | collect_islands.py (aggregate only the input genomes; CC-14) |
+| `--assembly-info FILE` (when given) | collect_islands.py (replicon typing in replicon_summary; L05, CC-34) |
+| `--design FILE` (the `--compare` table, when given) | island_genome_ecology.py, island_mge_cooccurrence.py, island_marker_sensitivity.py, island_phylo_signal.py (species/location strata or covariates; EA-08, EA-16, EA-24) |
+| `--env-cols LIST` (from `--rda-env-cols`) | island_rda.py |
 
 Scripts must accept these options with exactly these spellings. A script may ignore `--domain` when it is
 genuinely domain-neutral, but must accept it.

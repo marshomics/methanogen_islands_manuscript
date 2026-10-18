@@ -28,13 +28,17 @@ FAM = ["defense_islands.py", "adaptive_cargo.py", "classify_and_analyze_islands.
 GRP = ["compare_groups.py", "defense_islands.py", "adaptive_cargo.py", "classify_and_analyze_islands.py",
        "island_betadiv.py", "island_rda.py"]
 DRIVER_OPTS = ["--ref-meta", "--gtdb-meta", "--allow-missing-metadata", "--group-cols", "--assembly-info",
-               "--tiger-mode", "--reblast-threads"]
-WIRED = {"--genome-table": GT, "--domain": DOM, "--group-cols": GRP}  # crispr_match gets --families via run_crispr.sh
+               "--tiger-mode", "--reblast-threads", "--rda-env-cols"]
+DESIGN = ["island_genome_ecology.py", "island_mge_cooccurrence.py", "island_marker_sensitivity.py", "island_phylo_signal.py"]
+WIRED = {"--genome-table": GT, "--domain": DOM, "--group-cols": GRP, "--genome-list": ["collect_islands.py"],
+         "--design": DESIGN, "--env-cols": ["island_rda.py"]}  # crispr_match gets --families via run_crispr.sh
 
 
 def required():
     req = {}
-    for opt, scripts in (("--genome-table", GT), ("--domain", DOM), ("--families", FAM), ("--group-cols", GRP)):
+    for opt, scripts in (("--genome-table", GT), ("--domain", DOM), ("--families", FAM), ("--group-cols", GRP),
+                         ("--genome-list", ["collect_islands.py"]), ("--assembly-info", ["collect_islands.py"]),
+                         ("--design", DESIGN), ("--env-cols", ["island_rda.py"])):
         for s in scripts:
             req.setdefault(s, set()).add(opt)
     return req
