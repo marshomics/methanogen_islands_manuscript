@@ -873,23 +873,23 @@ if [ "$EXTRA" = 1 ]; then
   fresh_outputs "$EX"
   # contract 7: genome table, domain, design, grouping and metadata options for all four; GTDB metadata (--meta)
   # only for the marker-sensitivity survey (required) and genome ecology (optional); never --legacy-island-ids
-  EX_OPT=("${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${GRP_OPT[@]}" "${AMM_OPT[@]}")
+  # (the component arrays are expanded at each call, not nested, so tools/check_interfaces.py can see them)
   GE_META=(); [ -n "$GTDB_META" ] && GE_META=(--meta "$GTDB_META")
   if step_ok classify_mge && [ -s "$CLS" ]; then
     if [ -n "$GTDB_META" ]; then
       py_step marker_sensitivity "$BIN/island_marker_sensitivity.py" --class-tsv "$CLS" --meta "$GTDB_META" \
-        --outdir "$EX/marker_sensitivity" "${EX_OPT[@]}"
+        --outdir "$EX/marker_sensitivity" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${GRP_OPT[@]}" "${AMM_OPT[@]}"
     else
       skip_step marker_sensitivity "input missing: --gtdb-meta not given (GTDB metadata of the marker-sensitivity survey)"
     fi
     if [ -s "$PGCC" ]; then
       py_step genome_ecology "$BIN/island_genome_ecology.py" --counts "$PGCC" "${GE_META[@]}" \
-        --outdir "$EX/genome_ecology" "${EX_OPT[@]}"
+        --outdir "$EX/genome_ecology" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${GRP_OPT[@]}" "${AMM_OPT[@]}"
       py_step mge_cooccurrence "$BIN/island_mge_cooccurrence.py" --counts "$PGCC" \
-        --outdir "$EX/mge_cooccurrence" "${EX_OPT[@]}"
+        --outdir "$EX/mge_cooccurrence" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${GRP_OPT[@]}" "${AMM_OPT[@]}"
       if [ -n "$PHYLO_TREE" ]; then
         py_step phylo_signal "$BIN/island_phylo_signal.py" --tree "$PHYLO_TREE" --counts "$PGCC" \
-          --outdir "$EX/phylo_signal" "${EX_OPT[@]}"
+          --outdir "$EX/phylo_signal" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${DESIGN_OPT[@]}" "${GRP_OPT[@]}" "${AMM_OPT[@]}"
       fi
     else
       for an in genome_ecology mge_cooccurrence; do skip_step "$an" "input missing: classify_mge wrote no per_genome_class_counts.tsv"; done
