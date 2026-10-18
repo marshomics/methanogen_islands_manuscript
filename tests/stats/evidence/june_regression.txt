@@ -1,0 +1,54 @@
+pipeline_commit=1179840c6cf06d0d6c61fb24d7201eb6035a7d6e
+base_commit=7e09a8fce30f3c93fe83c0a128ad20897509ed32
+worktree_clean_for_bin_and_tests_stats=yes
+permutations=999	seed=0
+python=3.12.15	numpy=2.5.4	pandas=2.3.3
+before=June 2026 run tables (tests/fixtures/june/output), scripts of base_commit on the bundled families
+after=scripts of pipeline_commit on contract-format June inputs (tests/stats/stats_june_inputs.py)
+
+finding	quantity	before	after	source
+L02	genomes in the species load test (zero-island genomes)	60 (zeros dropped)	72 (15 zero-island)	load_tests.tsv
+L03	species test of island load	Kruskal-Wallis on islands/Mb p=0.000117 (on n_islands p=0.684)	count GLM LR p=0.874; smithii vs intestini: 0.959 [0.572, 1.61]	load_tests.tsv
+L03	location test of island load (conditional on species)	Kruskal-Wallis / MWU per level	LR p=0.708; germany vs gabon: 0.747 [0.361, 1.54]; vietnam vs gabon: 0.885 [0.498, 1.58]	load_tests.tsv
+CS-05	count model	NB with alpha fixed at 1; species coef 0.0131 p=0.974, no SE	poisson (Pearson dispersion 0.604, NB vs Poisson p=1), offset log(genome_length_bp)	load_negbinom_glm.tsv -> load_tests.tsv
+L08	analysed genomes / without metadata / in design	genomes without metadata dropped silently (inner join; G0315_i2)	73 / 1 (G0315_i2) / 72	analysis_universe.tsv, metadata_join_report.tsv
+CS-00	island-carrying genomes without any family in the family matrix	29 of 57	0 of 57 (76 islands in 19 families; provisional island-id families)	family_presence_absence.tsv
+CS-00	June bundled matrix read by family_matrix_for()	used as is	rejected: family matrix: 29 genome(s) have islands but no island family, which a complete clustering cannot produce (every island is in a family, singletons included); th	cluster_islands.py
+CS-03	PERMANOVA species	F=1.65 p=0.099 (one factor at a time, unrestricted permutations; 57 genomes, 29 of them empty through CS-00)	species | location: F=5.06 p=0.001 (marginal SS, permuted within location; n=57)	family_permanova.tsv
+CS-03	PERMANOVA location	F=3.62 p=0.001 (one factor at a time, unrestricted permutations; 57 genomes, 29 of them empty through CS-00)	location | species: F=1.46 p=0.134 (marginal SS, permuted within species; n=57)	family_permanova.tsv
+CS-04	genomes without families in distance analyses	two empty genomes at D=0 (406 of 1596 pairs); island-free genomes absent from the matrix	excluded and counted: 15	family_permanova.tsv
+CS-03	PERMDISP species	not run	F=18.1 p=0.001 (intestini: 0.467; smithii: 0.648)	family_permdisp.tsv
+CS-06	MGE class 'other' smithii vs intestini	island-level Fisher OR=6.42 p=0.00413 (2 mirrored rows)	genome-level carriers 20/36 vs 3/21, OR_MH=8.37 p=0.008 (1 row)	mge_class_enrichment_by_species.tsv
+CS-06	MGE class 'plasmid' smithii vs intestini	island-level Fisher OR=0.0894 p=1.12e-05 (2 mirrored rows)	genome-level carriers 6/36 vs 18/21, OR_MH=0.0363 p=0.001 (1 row)	mge_class_enrichment_by_species.tsv
+CS-07	caller-source enrichment	2 rows tested (one category: TIGER)	not tested: source_class has a single category ['TIGER'] (76 islands): no enrichment test (CS-07)	notes.tsv
+CS-08	families: cross-species / single-species / singleton	3 / 16 / (singletons counted as single-species)	5 / 8 / 6; null mean cross 8.24, two-sided p=0.06	family_sharing_classification.tsv, family_sharing_null.tsv
+CS-10	distance-decay Mantel	two-sided whenever lat/lon exist; not run (no lat/lon)	no lat/lon columns in the metadata: distance-decay Mantel not run (location is tested by the PERMANOVA term; CS-10)	notes.tsv
+CS-24	within-species turnover / nestedness	0.229 / 0.511	0.757 / 0.0487 (n=57, 15 empty genomes excluded)	betadiversity_by_group.tsv
+CS-24	within-location turnover / nestedness	0.191 / 0.409	0.719 / 0.0637	betadiversity_by_group.tsv
+CS-23	species turnover test	pairwise MWU p=0.139	genome-label permutation within location p=0.001 (one-sided); between-within 0.118 jackknife 95% CI [-0.00555, 0.241]	betadiversity_tests.tsv
+CS-25	endemism classes	private 14; shared(2 sites) 4; core(all sites) 1	private 6; singleton (1 genome) 6; shared (2 sites) 4; core (all sites) 3; site null p: gabon 0.377, germany 0.133, vietnam 0.264	family_endemism.tsv, endemism_by_site.tsv
+CS-26	family co-occurrence	prevalence window [9,48] left 0 families: no file, no message	3 pairs, 3 testable, 0 q<0.05	family_cooccurrence.tsv
+L07	environment predictor set	default gc;cds (adj R2 0.0089)	only with --env-cols (here gc,cds)	rda_tests.tsv
+CS-20	unique fraction species	unique_species adj R2 -0.0111, untested	partial db-RDA F=0.468 p=0.86 adj R2 -0.00843 (| location (location=germany;location=vietnam)+environment (gc;cds))	rda_tests.tsv
+CS-20	unique fraction location	unique_geography adj R2 0.0833, untested	partial db-RDA F=1.66 p=0.017 adj R2 0.0205 (| species (species=smithii)+environment (gc;cds))	rda_tests.tsv
+CS-20	unique fraction environment	unique_environment adj R2 -0.009, untested	partial db-RDA F=3.29 p=0.001 adj R2 0.0711 (| species (species=smithii)+location (location=germany;location=vietnam))	rda_tests.tsv
+CS-21	negative eigenvalue mass (plain Jaccard / sqrt-Jaccard)	Jaccard only; not reported (audit: 0.2% on the bundled matrix)	1.26% / 4.83e-14%	rda_variance_partition.tsv
+CS-22	genomes excluded from db-RDA	missing covariates mean-imputed silently (gc, cds complete in June)	{'no island family': 15}	rda_genomes.tsv
+CS-11	true (family, genome) carriage pairs labelled present	35 of 76	76 of 76	family_genome_occupancy_long.tsv
+CS-11	interrupted sites: same / other / unknown occupant	all 'occupied_by_other' (unchecked)	422 / 275 / 148	site_occupants.tsv
+CS-12	fam_00001 smithii vs intestini carriage	present 1 / absent 42 vs 4 / 20; Fisher p=0.0517	present 4 / empty-site absent 27 vs 15 / 7; OR_MH=0.202 p=0.045 (within location)	family_carriage_by_group.tsv
+CS-12	carriage rows / tested / q<0.05	79 / 79 / 0 (mirrored rows)	76 / 49 / 0	family_carriage_by_group.tsv
+CS-13	re-BLAST subjects resolved to genomes	last-file-wins contig map	124 subjects via --contig-map; duplicate contig ids are an error (none in June)	family_occupancy.py --legacy-status
+CS-14	spacer hits without a family	1087 of 2479	0 of 2479	crispr_spacer_island_hits.tsv
+CS-16	fam_00002 targeting	470 hits, 48 hosts	980 spacer-island pairs, 249 distinct spacers, 51 hosts	crispr_targeting_summary.tsv
+CS-01	June measurement	n/a	n/a	island sequences are not in the bundle (skani not rerun); see test_stats_cluster.py
+CS-02	June measurement	n/a	n/a	skani ran in June; failure path tested in test_stats_cluster.py
+CS-09	June measurement	n/a	n/a	June within_family_ani.tsv has thresholded edges keyed by bare ids; refused, see tests
+CS-15	June measurement	n/a	n/a	no raw BLAST table in the bundle; see test_stats_crispr.py
+CS-17	June measurement	n/a	n/a	no island CRISPR arrays in the bundle; see test_stats_crispr.py
+CS-18	June measurement	n/a	n/a	run_crispr.sh not rerun on June genomes; end-to-end test with minced+BLAST
+CS-19	June measurement	n/a	n/a	as CS-18
+CS-27	June measurement	n/a	n/a	no host tree in the bundle; see test_stats_phylo.py
+CS-28	June measurement	n/a	n/a	as CS-27
+CS-29	June measurement	n/a	n/a	as CS-27
+CS-30	June measurement	n/a	n/a	genome_distance.py was not run in June; see test_stats_genome_distance.py
