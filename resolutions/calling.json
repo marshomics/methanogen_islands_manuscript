@@ -234,7 +234,9 @@
     "tests/calling/test_calling_driver.py::test_not_applicable_steps_and_zero_islands",
     "tests/calling/test_calling_driver.py::test_usage_errors_exit_2",
     "tests/calling/test_calling_driver.py::test_script_interface_skew_is_refused_by_default",
-    "tests/calling/test_calling_driver.py::test_aggregation_and_plot_interfaces_are_wired"
+    "tests/calling/test_calling_driver.py::test_aggregation_and_plot_interfaces_are_wired",
+    "tests/calling/test_calling_driver.py::test_mge_interfaces_and_not_applicable_propagation",
+    "tests/calling/test_calling_driver.py::test_stats_interfaces_and_not_applicable_clustering"
    ],
    "verification": "Driver tests with stub scripts: a failing cluster step is FAILED, its consumers SKIPPED with 'input missing', the run exits 1; exit 3 becomes NOT_APPLICABLE with the script's reason.",
    "rationale": "",
@@ -594,7 +596,8 @@
    "summary": "Each extra analysis is its own recorded step (OK/FAILED/NOT_APPLICABLE/SKIPPED with reason) and a failure makes the run exit 1; they run only after --classify-mge succeeded in the same run.",
    "tests": [
     "tests/calling/test_calling_driver.py::test_extra_analyses_get_design_metadata_and_status",
-    "tests/calling/test_calling_driver.py::test_step_ledger_records_failures_and_skips"
+    "tests/calling/test_calling_driver.py::test_step_ledger_records_failures_and_skips",
+    "tests/calling/test_calling_driver.py::test_mge_interfaces_and_not_applicable_propagation"
    ],
    "verification": "Driver test: a failing genome_ecology is FAILED, exit 3 of mge_cooccurrence is NOT_APPLICABLE, the run exits 1.",
    "rationale": "Decoupled from -m (L09) rather than validating -m against the extra analyses.",
@@ -669,16 +672,6 @@
     "L13"
    ],
    "request": "Add a timeout around each blastn call so a stalled call fails loudly; run_pipeline.sh passes --threads $REBLAST_THREADS (default 1) and --jobs $JOBS."
-  },
-  {
-   "to": "stats",
-   "files": [
-    "bin/run_crispr.sh"
-   ],
-   "findings": [
-    "CC-01"
-   ],
-   "request": "Keep accepting --island-families (run_pipeline.sh passes the family table under that spelling) and forward it to crispr_match.py as --families."
   },
   {
    "to": "extra",

@@ -66,8 +66,15 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
   `island_reblast.py --threads $REBLAST_THREADS --jobs $JOBS --genome-table ... [--assembly-info]
   [--metadata <--compare file> --species-col species [--allow-missing-metadata]]` (all reference DBs the driver
   uses name subjects `<accession>__<contig>`, so `--subject-map-from-outbase` is never needed);
-  `plot_islands.py --genome-table --domain [--allow-missing-metadata] [--families results/families/island_families.tsv]`.
-  Exit 3 from any script is NOT_APPLICABLE, any other non-zero exit FAILED.
+  `plot_islands.py --genome-table --domain [--allow-missing-metadata] [--families results/families/island_families.tsv]`;
+  `run_mge_screen.sh ... [--conjscan-profiles DIR]` (`--conjscan-profiles` or `CONJSCAN_PROFILES`);
+  `classify_and_analyze_islands.py --island-sequences --domain --genome-table [--families] --group-cols
+  [--metadata [--allow-missing-metadata]]`; `cluster_islands.py` and `family_occupancy.py --island-calls` (no
+  `--genome-dir`); `compare_groups.py --families`; `island_phylo.py`, `island_rda.py`, `island_betadiv.py` the
+  genome table; `run_crispr.sh --families` (Java for minced is checked; `environment-mge.yml` carries openjdk);
+  `--allow-missing-metadata` wherever metadata is joined. Exit 3 from any script is NOT_APPLICABLE, any other
+  non-zero exit FAILED; a NOT_APPLICABLE MGE screen or clustering makes the steps that need its output
+  NOT_APPLICABLE, a failed one makes them SKIPPED (input missing).
 * **EA-25.** The note names the actual missing input (`besthits_with_confidence.tsv`).
 * `MI_ALLOW_SCRIPT_SKEW=1` (pre-merge testing only) drops contract options a script does not yet accept and says
   so in the step reason; without it such a script stops the preflight.
