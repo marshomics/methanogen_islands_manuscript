@@ -1,0 +1,616 @@
+{
+ "leaf": "extra",
+ "contract_revision": 1,
+ "records": [
+  {
+   "id": "EA-00",
+   "status": "fixed",
+   "files": [
+    "bin/island_marker_sensitivity.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Detection is estimated on a reference set defined without the markers: every analysed island with geNomad plasmid score >= --score-threshold (0.7), whatever its class or decision rule. Rep/Par is the primary outcome, Rep/Par/hallmark and relaxase are secondary, and the classifier's R3/R6 split is reported separately as classifier composition (plasmid_call_composition.tsv); fig_ms_04 compares geNomad scores of all analysed islands with and without markers, without a fixed claim. With the fixed MGE classifier, score-only calls are the provisional class plasmid_score_only: they enter the reference set through their score, and the composition table reports them (and legacy score-only R6 'plasmid' calls) on their own rows, never merged into plasmid.",
+   "tests": [
+    "tests/extra/test_marker_sensitivity.py::test_ea00_ea01_selftest_passes",
+    "tests/extra/test_marker_sensitivity.py::test_ea00_june_reference_set_and_composition",
+    "tests/extra/test_marker_sensitivity.py::test_ea00_reference_set_is_defined_without_the_markers",
+    "tests/extra/test_mge_interface.py::test_ea00_ea02_marker_sensitivity_on_fixed_classifier_table",
+    "tests/extra/test_mge_interface.py::test_ea00_legacy_score_only_plasmid_calls_are_named",
+    "tests/extra/test_marker_sensitivity.py::test_ea00_baseline_rate_is_the_r3_share"
+   ],
+   "verification": "test_ea00_baseline_rate_is_the_r3_share reproduces the symptom: the baseline 'detection rate' is the R3 share of plasmid calls (30/50 = 60% in both host groups). On the same synthetic data the fixed rate is 10/30, the marker share of the score-defined reference set (test_ea00_reference_set_is_defined_without_the_markers). On the June classification the reference set is the 23 R6 islands (geNomad 0.72-0.95), none with a Rep/Par/hallmark marker, and the single R3 call (score 0.069) is not in it (test_ea00_june_reference_set_and_composition). The self-test recovers a simulated detection gap with a rule-independent reference set (test_ea00_ea01_selftest_passes). On the fixed classifier's June table, the reference set is the same 23 islands, all plasmid_score_only, on their own composition row (test_ea00_ea02_marker_sensitivity_on_fixed_classifier_table). On the legacy table, the 23 R6 'plasmid' calls are named as score-only calls (test_ea00_legacy_score_only_plasmid_calls_are_named). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 5 of the 6 cited tests fail; passing: test_ea00_baseline_rate_is_the_r3_share (run tests/extra/baseline_scripts and assert the audit's symptom).",
+   "rationale": "The finding offered a reference set from the geNomad score alone or from homology to known archaeal plasmids/replicons. The score-only set is implemented because it is built from the pipeline's own outputs and can be tested here; no curated archaeal plasmid homology set exists in the repository or the run environment. The hallmark outcome is kept as secondary and labelled as not independent, because geNomad hallmarks feed its score.",
+   "behaviour_change": true,
+   "depends_on": [
+    "MC-00",
+    "MC-06"
+   ],
+   "residual_risk": "The reference set inherits geNomad's score calibration; the Rep/Par flags come from the MGE classifier and change with MC-00."
+  },
+  {
+   "id": "EA-01",
+   "status": "fixed",
+   "files": [
+    "bin/island_marker_sensitivity.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "The hard-coded console FINDING and the fixed figure claims are removed. The console and the titles report the computed rates, the source-minus-other difference with its genome-cluster bootstrap CI and the genome-permutation P, or the reason a contrast was not tested.",
+   "tests": [
+    "tests/extra/test_marker_sensitivity.py::test_ea00_ea01_selftest_passes",
+    "tests/extra/test_marker_sensitivity.py::test_ea01_no_hardcoded_finding_and_titles_report_estimates",
+    "tests/extra/test_marker_sensitivity.py::test_ea01_baseline_prints_fixed_finding"
+   ],
+   "verification": "test_ea01_baseline_prints_fixed_finding shows the baseline printing the FINDING when both groups have identical rates. test_ea01_no_hardcoded_finding_and_titles_report_estimates asserts no FINDING line, rates, CI and P on the console and in the fig_ms_03 title, and islands, genomes and host species per group; the self-test output has no FINDING line (test_ea00_ea01_selftest_passes). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 2 of the 3 cited tests fail; passing: test_ea01_baseline_prints_fixed_finding (run tests/extra/baseline_scripts and assert the audit's symptom).",
+   "rationale": "The finding offered deriving the statement from a test or deleting it: the contrast is tested (genome-level permutation and genome-cluster bootstrap, because islands are nested in genomes) and only estimates are reported, with no verbal conclusion.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-02",
+   "status": "fixed",
+   "files": [
+    "bin/island_marker_sensitivity.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Hosts are joined on the pipeline genome id (exact, then GTDB RS_/GB_ prefix removed, then GCA/GCF accession twin) through the contract metadata join. Hosts without metadata stop the run unless --allow-missing-metadata is given, and are then reported as 'unmapped' in every table (is_source = NaN), never as 'other'. Fewer than --min-match-fraction matched, including zero coverage, is a clear error (exit 1). Islands are keyed by island_uid = accession__island_id (keys.island_uid; an island_uid column must agree); raw TIGER ids of tables written before the collect_islands fix ('|') are refused unless --legacy-island-ids converts them with collect_islands' safe_island_id rule, keeping the raw id in tiger_island_id.",
+   "tests": [
+    "tests/extra/test_marker_sensitivity.py::test_ea02_unmapped_hosts_are_reported_never_other",
+    "tests/extra/test_marker_sensitivity.py::test_ea02_zero_coverage_is_a_clear_error",
+    "tests/extra/test_mge_interface.py::test_ea00_ea02_marker_sensitivity_on_fixed_classifier_table",
+    "tests/extra/test_shared_helpers.py::test_ea02_ea06_ea12_ea18_contract_options_in_help",
+    "tests/extra/test_shared_helpers.py::test_ea02_island_uid_built_per_row_and_checked",
+    "tests/extra/test_shared_helpers.py::test_ea02_june_legacy_ids_need_the_explicit_flag",
+    "tests/extra/test_shared_helpers.py::test_ea02_safe_island_id_is_collect_islands_rule",
+    "tests/extra/test_shared_helpers.py::test_ea06_ea02_meta_join_and_tree_helpers_identical",
+    "tests/extra/test_marker_sensitivity.py::test_ea02_baseline_unmapped_counted_as_other_and_crash",
+    "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
+   ],
+   "verification": "test_ea02_baseline_unmapped_counted_as_other_and_crash reproduces both symptoms (unmapped hosts in 'other archaea', n = 25; AttributeError when no host maps). test_ea02_unmapped_hosts_are_reported_never_other and test_ea02_zero_coverage_is_a_clear_error show the fixed behaviour (exit 1 with 'only 0 of 60 host genome(s)', no traceback). The tests in test_shared_helpers.py check that the join and uid helpers are identical where duplicated and that the contract options exist; test_ea02_island_uid_built_per_row_and_checked and test_ea02_june_legacy_ids_need_the_explicit_flag show that the June table (28 of 76 ids with '|') stops the run without --legacy-island-ids and with it gets unique island_uids (e.g. NoNick.56.HYP|DUF11 -> NoNick.56.HYP_DUF11). test_ea02_safe_island_id_is_collect_islands_rule compares the rule with collect_islands.safe_island_id after the merge (skipped before it; run against the returned Aggregation bundle's collect_islands.py, it passes on edge cases and all 76 June ids). On the GTDB ar53 metadata (22,343 rows, CRLF) all 127 island hosts match (76 by GTDB prefix, 51 by assembly twin) and the join report lists the unused rows (evidence file). Merge simulation with the returned Aggregation and MGE bundles: the fixed classifier's real June outputs (island_uid keys) are read by all four scripts, and tests/extra plus tests/common pass in the merged tree, including the direct safe_island_id comparison. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 8 of the 9 cited tests fail; passing: test_ea02_baseline_unmapped_counted_as_other_and_crash (run tests/extra/baseline_scripts and assert the audit's symptom); test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "rationale": "The finding offered a join on the pipeline genome id with an optional accession column. The genome id is the primary key, with GTDB-prefix and assembly-accession fallbacks, so GTDB tables and GTDB/NCBI-named genomes join without a mapping file; ambiguous matches are errors.",
+   "behaviour_change": true,
+   "depends_on": [
+    "L09"
+   ],
+   "residual_risk": "safe_island_id duplicates the collect_islands.py rule until it moves into mi_common.keys (request to Foundation); the post-merge test guards the copy.",
+   "evidence": [
+    "tests/extra/evidence/gtdb_ar53_realistic.txt"
+   ]
+  },
+  {
+   "id": "EA-03",
+   "status": "fixed",
+   "files": [
+    "bin/island_marker_sensitivity.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Source clades are a parameter (--source-clades, validated GTDB rank tokens) with a documented archaeal default (c__Halobacteria,o__Sulfolobales) and no default for bacterial domains (exit 3 without the option). Host GC is no longer used: divergence is the patristic distance from each host to the nearest source-clade tip of --tree. Without a source-clade host or a tree, the analysis is NOT_APPLICABLE (exit 3) with the reason.",
+   "tests": [
+    "tests/extra/test_marker_sensitivity.py::test_ea03_june_is_not_applicable_with_reason",
+    "tests/extra/test_marker_sensitivity.py::test_ea03_source_clades_are_a_parameter_and_domain_guarded",
+    "tests/extra/test_shared_helpers.py::test_ea03_ea15_stale_outputs_removed_on_not_applicable",
+    "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
+   ],
+   "verification": "test_ea03_source_clades_are_a_parameter_and_domain_guarded (option, validation, domain guard, no GC proxy); test_ea03_june_is_not_applicable_with_reason (June: no source-clade host and no tree, exit 3 with the reason); test_ea03_ea15_stale_outputs_removed_on_not_applicable (the old fig_ms_02_detection_vs_hostGC cannot survive a run). On the GTDB ar53 tree (10,122 tips, 1,161 in the source clades) all hosts are placed and the distance-based model is fitted (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 3 of the 3 cited tests fail; test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "rationale": "The finding offered tree patristic distance or AAI to the nearest marker-source genome. Patristic distance is implemented because a GTDB or GTDB-Tk tree with hosts and source clades is a standard input and can be tested here; AAI needs proteome comparisons the pipeline does not compute. The default clades follow the origin of the archaeal replicon and MOB markers (haloarchaeal pNRC100/pHV; Sulfolobales pRN and conjugative pNOB8/pKEF).",
+   "behaviour_change": true,
+   "depends_on": [
+    "L09"
+   ],
+   "residual_risk": "The divergence contrast needs a tree containing source-clade genomes; the pipeline's host-only --phylo tree does not qualify (request to Calling).",
+   "evidence": [
+    "tests/extra/evidence/gtdb_ar53_realistic.txt"
+   ]
+  },
+  {
+   "id": "EA-04",
+   "status": "fixed",
+   "files": [
+    "bin/island_marker_sensitivity.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "The divergence model is an island-level logistic regression on divergence and log10 island length with cluster-robust SEs (cluster = host GTDB species, else design species, else genome) and a t(G - 1) reference; it reports n islands, n genomes and n clusters and needs >= --min-clusters (10). The source-vs-other contrast uses a genome-level permutation test and genome-cluster bootstrap CIs.",
+   "tests": [
+    "tests/extra/test_marker_sensitivity.py::test_ea01_no_hardcoded_finding_and_titles_report_estimates",
+    "tests/extra/test_marker_sensitivity.py::test_ea04_cluster_robust_se_matches_sandwich",
+    "tests/extra/test_marker_sensitivity.py::test_ea04_divergence_model_is_cluster_robust_and_reports_n",
+    "tests/extra/test_marker_sensitivity.py::test_ea04_nearest_source_distance",
+    "tests/extra/test_marker_sensitivity.py::test_ea04_too_few_clusters_not_tested",
+    "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
+   ],
+   "verification": "test_ea04_cluster_robust_se_matches_sandwich (coefficients within 1e-6 and SEs within 1e-5 relative of R sandwich::vcovCL, HC1); test_ea04_divergence_model_is_cluster_robust_and_reports_n (a true decline is detected, n reported); test_ea04_too_few_clusters_not_tested; test_ea04_nearest_source_distance; test_ea01_no_hardcoded_finding_and_titles_report_estimates. On GTDB ar53 hosts with a simulated decline: OR 0.25 per SD of divergence [0.14, 0.44], P = 4.7e-6, from 113 islands in 89 genomes and 89 GTDB species (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 5 of the 5 cited tests fail; test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "rationale": "The finding offered genome- or species-clustered robust SEs, a GLMM with host-taxon random intercepts, or phylogenetic logistic regression. Cluster-robust SEs by host species are implemented: they are available in statsmodels 0.15 and validated against R here, while no GLMM or phylogenetic logistic model is available in the pinned environment.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Clustering by species does not model relatedness between species; with few clusters the t(G - 1) reference is approximate.",
+   "evidence": [
+    "tests/extra/evidence/gtdb_ar53_realistic.txt"
+   ]
+  },
+  {
+   "id": "EA-05",
+   "status": "fixed",
+   "files": [
+    "bin/island_marker_sensitivity.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "detection_by_phylum.tsv and fig_ms_01 group by phylum x source status (plus unmapped), so a mixed phylum is split into source-clade and other rows; no group-level flag is taken from the first row.",
+   "tests": [
+    "tests/extra/test_marker_sensitivity.py::test_ea05_mixed_phylum_split_by_source_status",
+    "tests/extra/test_marker_sensitivity.py::test_ea05_baseline_flag_depends_on_row_order"
+   ],
+   "verification": "test_ea05_baseline_flag_depends_on_row_order reproduces the symptom (is_source 1 or 0 depending on row order); test_ea05_mixed_phylum_split_by_source_status gives the same two rows (Halobacteria / Methanosarcinia hosts of p__Halobacteriota) for both row orders. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 1 of the 2 cited tests fail; passing: test_ea05_baseline_flag_depends_on_row_order (run tests/extra/baseline_scripts and assert the audit's symptom).",
+   "rationale": "The finding offered grouping by phylum x is_source or plotting at class/order level: phylum x source status keeps the phylum overview and makes the split explicit.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-06",
+   "status": "fixed",
+   "files": [
+    "bin/island_genome_ecology.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Genome traits are joined on the pipeline genome id through the contract metadata join (load_metadata validation; exact id, then GTDB prefix, then assembly twin; ambiguity is an error; --min-match-fraction 0.5). Each genome receives its own row, analysed genomes without metadata stop the run unless --allow-missing-metadata, and the join report lists matched, missing and unused rows.",
+   "tests": [
+    "tests/extra/test_genome_ecology.py::test_ea06_ea11_unmatched_or_missing_metadata_fails_loudly",
+    "tests/extra/test_genome_ecology.py::test_ea06_each_genome_gets_its_own_metadata_row",
+    "tests/extra/test_genome_ecology.py::test_ea06_gtdb_and_assembly_accessions_resolve",
+    "tests/extra/test_genome_ecology.py::test_ea06_join_report_lists_unused_metadata_rows",
+    "tests/extra/test_shared_helpers.py::test_ea02_ea06_ea12_ea18_contract_options_in_help",
+    "tests/extra/test_shared_helpers.py::test_ea06_ea02_meta_join_and_tree_helpers_identical",
+    "tests/extra/test_shared_helpers.py::test_ea06_ea18_resolve_ids_copies_identical_and_correct",
+    "tests/extra/test_genome_ecology.py::test_ea06_baseline_metadata_collapses_onto_one_row",
+    "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
+   ],
+   "verification": "test_ea06_baseline_metadata_collapses_onto_one_row reproduces the symptom (57 rows with G0010_i1's genome size 1,859,729 and GC 31.1, then a crash). test_ea06_each_genome_gets_its_own_metadata_row, test_ea06_gtdb_and_assembly_accessions_resolve, test_ea06_ea11_unmatched_or_missing_metadata_fails_loudly and test_ea06_join_report_lists_unused_metadata_rows show the fixed join (June: 72 genomes matched, G0315_i2 reported without metadata; extra metadata rows listed as unused); the shared-helper tests keep the join code identical across scripts. On the GTDB ar53 metadata, all 300 genomes get their own GTDB traits (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 8 cited tests fail; passing: test_ea06_baseline_metadata_collapses_onto_one_row (run tests/extra/baseline_scripts and assert the audit's symptom); test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "rationale": "The finding offered dropna on the key before de-duplication, or a join on the pipeline genome id. The genome-id join is implemented, with GTDB and assembly fallbacks, because a dropna fix would still leave every locally named genome without traits.",
+   "behaviour_change": true,
+   "depends_on": [
+    "L09"
+   ],
+   "residual_risk": "",
+   "evidence": [
+    "tests/extra/evidence/gtdb_ar53_realistic.txt"
+   ]
+  },
+  {
+   "id": "EA-07",
+   "status": "fixed",
+   "files": [
+    "bin/island_genome_ecology.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "The universe is every analysed genome of the genome table (status ok/no_islands), zero-island genomes included; n_islands comes from the genome table and per-class counts are zero-filled for analysed genomes. Counts are modelled with mi_common.stats.count_glm (Poisson with log genome-length offset, dispersion estimated, NB only when the boundary-corrected LR test supports it); there is no 1e-3 alpha floor.",
+   "tests": [
+    "tests/extra/test_genome_ecology.py::test_ea07_all_analysed_genomes_including_zeros",
+    "tests/extra/test_mge_interface.py::test_ea07_ea08_ecology_on_fixed_classifier_counts",
+    "tests/extra/test_shared_helpers.py::test_ea07_ea19_baseline_genome_table_is_refused_cleanly"
+   ],
+   "verification": "test_ea07_all_analysed_genomes_including_zeros (June, statuses as the fixed collect_islands assigns them: 73 = 57 carriers + 16 zero-island genomes; model n = 72, G0315_i2 without metadata counted as excluded; Poisson chosen, dispersion reported); test_ea07_ea19_baseline_genome_table_is_refused_cleanly (a pre-contract genome table is refused with a one-line error, exit 1; a missing --genome-table is exit 2); test_ea07_ea08_ecology_on_fixed_classifier_counts (the fixed classifier's counts table with zero-island genomes, status and n_islands). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 3 of the 3 cited tests fail.",
+   "rationale": "The finding offered all surveyed genomes with a Poisson/NB or hurdle model, or a zero-truncated model for carriers. All analysed genomes (status ok/no_islands) with the contract count model (C5.3) are used; failed and not_run genomes are excluded per contract 2 because their island count is unknown, not zero. In the June run the 13 genomes recorded as MISSING_islesFinal completed without islands (no_islands in the regenerated table) and enter as zeros.",
+   "behaviour_change": true,
+   "depends_on": [
+    "L01",
+    "CC-14"
+   ],
+   "residual_risk": "Needs the contract genome table (status ok/no_islands/failed/not_run); legacy June values missing for the 13 former MISSING_islesFinal genomes (genome length, replicon count) are only available in the regenerated table."
+  },
+  {
+   "id": "EA-08",
+   "status": "fixed",
+   "files": [
+    "bin/island_genome_ecology.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "With --design, species and location (--group-cols) enter the count model as categorical covariates (most frequent level as reference; factors with more than max(2, n/5) levels are reported and not used) and are tested by LR tests. Traits whose multiple correlation with species exceeds --max-taxon-r (0.8) are not fitted, with the reason in trait_screen.tsv, on stderr and in the figure. When no trait is estimable the run is NOT_APPLICABLE; without --design, a warning says species and location are not adjusted for.",
+   "tests": [
+    "tests/extra/test_genome_ecology.py::test_ea08_most_frequent_level_is_the_reference",
+    "tests/extra/test_genome_ecology.py::test_ea08_not_applicable_when_no_trait_is_estimable",
+    "tests/extra/test_genome_ecology.py::test_ea08_saturated_design_factor_not_used_as_fixed_effect",
+    "tests/extra/test_genome_ecology.py::test_ea08_species_markers_refused_and_design_adjusted",
+    "tests/extra/test_genome_ecology.py::test_ea08_without_design_species_is_flagged",
+    "tests/extra/test_mge_interface.py::test_ea07_ea08_ecology_on_fixed_classifier_counts"
+   ],
+   "verification": "test_ea08_species_markers_refused_and_design_adjusted (June: genome size R = 0.90 and GC R = 0.96 refused; species and location tested); test_ea08_most_frequent_level_is_the_reference; test_ea08_saturated_design_factor_not_used_as_fixed_effect; test_ea08_not_applicable_when_no_trait_is_estimable; test_ea08_without_design_species_is_flagged; test_ea07_ea08_ecology_on_fixed_classifier_counts (per-class models on the fixed classifier's classes, plasmid_score_only flagged provisional in count_glm_fits.tsv). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 6 of the 6 cited tests fail.",
+   "rationale": "The finding offered covariates or strata, species/clade random effects or a phylogenetic GLMM, and a refusal for traits collinear with taxon. Fixed-effect covariates with the |R| > 0.8 refusal are implemented, because mi_common.stats.count_glm is the contract count model and no GLMM is available in the pinned environment.",
+   "behaviour_change": true,
+   "depends_on": [
+    "EA-24"
+   ],
+   "residual_risk": "Fixed effects do not model relatedness within species (near-clonal strains)."
+  },
+  {
+   "id": "EA-09",
+   "status": "fixed",
+   "files": [
+    "bin/island_genome_ecology.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Spearman correlations are BH-adjusted over the table (q_BH) and labelled descriptive and marginal; islands per Mb is no longer a response (no ratio-against-denominator test), and density is modelled with the log genome-size offset.",
+   "tests": [
+    "tests/extra/test_genome_ecology.py::test_ea09_spearman_bh_and_no_ratio_against_denominator"
+   ],
+   "verification": "test_ea09_spearman_bh_and_no_ratio_against_denominator. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 1 of the 1 cited tests fail.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-10",
+   "status": "fixed",
+   "files": [
+    "bin/island_genome_ecology.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Zero-variance and unavailable traits are dropped with a warning before fitting; the main and per-class fits are guarded, and a failed fit is reported in count_glm_fits.tsv and analysis_status.tsv after the descriptive outputs are written, followed by exit 1 (not swallowed).",
+   "tests": [
+    "tests/extra/test_genome_ecology.py::test_ea10_ea11_zero_variance_predictor_is_dropped",
+    "tests/extra/test_genome_ecology.py::test_ea10_failed_fit_is_reported_and_exits_1",
+    "tests/extra/test_genome_ecology.py::test_ea10_baseline_constant_predictor_crashes"
+   ],
+   "verification": "test_ea10_baseline_constant_predictor_crashes reproduces the MissingDataError with checkm2_completeness = 100; test_ea10_ea11_zero_variance_predictor_is_dropped (dropped with a warning, model fitted, exit 0); test_ea10_failed_fit_is_reported_and_exits_1. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 2 of the 3 cited tests fail; passing: test_ea10_baseline_constant_predictor_crashes (run tests/extra/baseline_scripts and assert the audit's symptom).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [
+    "EA-23"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-11",
+   "status": "fixed",
+   "files": [
+    "bin/island_genome_ecology.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "The self-test simulates a detectable effect (no clipping of the mean, no added noise counts) and asserts that the 95% CIs of the genome-size and contig-count rate ratios exclude 1; tests also cover a zero-variance predictor and metadata that matches no genome.",
+   "tests": [
+    "tests/extra/test_genome_ecology.py::test_ea06_ea11_unmatched_or_missing_metadata_fails_loudly",
+    "tests/extra/test_genome_ecology.py::test_ea10_ea11_zero_variance_predictor_is_dropped",
+    "tests/extra/test_genome_ecology.py::test_ea11_selftest_passes",
+    "tests/extra/test_genome_ecology.py::test_ea11_simulated_effects_are_recovered"
+   ],
+   "verification": "test_ea11_simulated_effects_are_recovered (seeds 1-3: both CIs exclude 1); test_ea11_selftest_passes (both simulated effects detected with LR P < 1e-3; the baseline self-test passes with IRR 1.034, P = 0.12 and 1.008, P = 0.70); test_ea10_ea11_zero_variance_predictor_is_dropped; test_ea06_ea11_unmatched_or_missing_metadata_fails_loudly. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 4 of the 4 cited tests fail.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-12",
+   "status": "fixed",
+   "files": [
+    "bin/island_mge_cooccurrence.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Genomes are joined through the genome table and the design on the pipeline genome id. Genome size is no longer used: the strata are design cells, checked to cover every tested genome, and genomes without design rows stop the run unless --allow-missing-metadata. --meta is accepted and ignored with a deprecation warning.",
+   "tests": [
+    "tests/extra/test_cooccurrence.py::test_ea12_ea16_not_applicable_exit_code",
+    "tests/extra/test_cooccurrence.py::test_ea12_june_ids_join_on_genome_table_and_null_varies",
+    "tests/extra/test_cooccurrence.py::test_ea12_meta_is_ignored_with_deprecation_warning",
+    "tests/extra/test_cooccurrence.py::test_ea12_missing_design_rows_stop_the_run_unless_allowed",
+    "tests/extra/test_mge_interface.py::test_ea12_ea17_cooccurrence_on_fixed_classifier_counts",
+    "tests/extra/test_mge_interface.py::test_ea12_legacy_counts_table_is_named",
+    "tests/extra/test_shared_helpers.py::test_ea02_ea06_ea12_ea18_contract_options_in_help",
+    "tests/extra/test_shared_helpers.py::test_ea06_ea18_resolve_ids_copies_identical_and_correct",
+    "tests/extra/test_shared_helpers.py::test_ea12_ea17_class_columns_skip_ids_and_totals",
+    "tests/extra/test_cooccurrence.py::test_ea12_baseline_null_never_permuted"
+   ],
+   "verification": "test_ea12_baseline_null_never_permuted reproduces the symptom (every genome inherits one genome size, NaN strata, observed == expected for all pairs, exit 0). test_ea12_june_ids_join_on_genome_table_and_null_varies (June ids joined, strata cover every tested genome, null permuted); test_ea12_meta_is_ignored_with_deprecation_warning; test_ea12_missing_design_rows_stop_the_run_unless_allowed (also the real June case: nanopore_metadata_cds.txt has no row for G0315_i2, so the run stops unless --allow-missing-metadata); test_ea12_ea16_not_applicable_exit_code; test_ea12_ea17_cooccurrence_on_fixed_classifier_counts (fixed classifier's counts: status, status_source and n_islands are not classes) and test_ea12_legacy_counts_table_is_named (a counts table without n_islands is named as legacy). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 9 of the 10 cited tests fail; passing: test_ea12_baseline_null_never_permuted (run tests/extra/baseline_scripts and assert the audit's symptom).",
+   "rationale": "The finding offered dropna on the key or a genome-id join, a minimum match fraction and a strata-coverage check. The genome-id join is implemented and the size strata are replaced by design strata (EA-13, EA-16), so no genome-size join remains.",
+   "behaviour_change": true,
+   "depends_on": [
+    "EA-24"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-13",
+   "status": "fixed",
+   "files": [
+    "bin/island_mge_cooccurrence.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "The null holds each genome's island count fixed: class labels are permuted among the islands of genomes with >= --min-islands (2) classified islands, within species x location strata, and only those genomes are tested. The logistic cross-check is removed.",
+   "tests": [
+    "tests/extra/test_cooccurrence.py::test_ea13_default_june_run_reports_no_exclusion",
+    "tests/extra/test_cooccurrence.py::test_ea13_ea17_logistic_with_island_count_covariate_is_biased",
+    "tests/extra/test_cooccurrence.py::test_ea13_no_spurious_exclusion_under_independent_labels",
+    "tests/extra/test_cooccurrence.py::test_ea13_reproduces_audit_count_null_on_june",
+    "tests/extra/test_cooccurrence.py::test_ea13_selftest_passes",
+    "tests/extra/test_cooccurrence.py::test_ea13_shuffle_keeps_island_counts_and_stratum_composition",
+    "tests/extra/test_cooccurrence.py::test_ea13_baseline_size_null_manufactures_exclusion"
+   ],
+   "verification": "test_ea13_baseline_size_null_manufactures_exclusion reproduces spurious exclusion under independent labels; test_ea13_no_spurious_exclusion_under_independent_labels shows none with the fixed null; test_ea13_reproduces_audit_count_null_on_june reproduces the audit's count-null expectations (2.84, 2.09, 3.73, 1.52, 2.74, 2.00); test_ea13_default_june_run_reports_no_exclusion; test_ea13_shuffle_keeps_island_counts_and_stratum_composition; test_ea13_selftest_passes. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 5 of the 7 cited tests fail; passing: test_ea13_baseline_size_null_manufactures_exclusion (run tests/extra/baseline_scripts and assert the audit's symptom); test_ea13_ea17_logistic_with_island_count_covariate_is_biased (method test of the rejected alternative, independent of the scripts).",
+   "rationale": "The finding offered label permutation within strata, a fixed-margin swap/curveball null, and island count as a logistic covariate. Label permutation among islands within strata is implemented: it fixes each genome's island count and each stratum's class totals exactly. The logistic model with island count as a covariate was tested and is still biased towards exclusion under random labels (OR < 0.6, P < 1e-10; test_ea13_ea17_logistic_with_island_count_covariate_is_biased), so it was removed rather than adjusted.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "With 14 informative genomes the June test has low power."
+  },
+  {
+   "id": "EA-14",
+   "status": "fixed",
+   "files": [
+    "bin/island_mge_cooccurrence.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "q_BH is the Benjamini-Hochberg step-up adjustment (mi_common.stats.bh) over all tested pairs; tied P values share one q and q is monotone in P.",
+   "tests": [
+    "tests/extra/test_cooccurrence.py::test_ea14_q_values_are_bh_step_up",
+    "tests/extra/test_cooccurrence.py::test_ea14_baseline_q_not_bh"
+   ],
+   "verification": "test_ea14_baseline_q_not_bh reproduces the baseline q = p*m/rank (tied p get different q); test_ea14_q_values_are_bh_step_up checks equality with mi_common.stats.bh, which tests/common validates against R p.adjust. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 1 of the 2 cited tests fail; passing: test_ea14_baseline_q_not_bh (run tests/extra/baseline_scripts and assert the audit's symptom).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-15",
+   "status": "fixed",
+   "files": [
+    "bin/island_mge_cooccurrence.py",
+    "bin/island_genome_ecology.py",
+    "bin/island_phylo_signal.py",
+    "bin/island_marker_sensitivity.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Figure titles are built from the data and the domain: the heatmap lists the omitted classes with their n and states the --min-class-genomes threshold, and the genome-size trend claim is gone (fig_co_03_prevalence shows prevalence by island count and by stratum). Outputs of earlier runs are removed at start.",
+   "tests": [
+    "tests/extra/test_cooccurrence.py::test_ea15_titles_are_built_from_the_data",
+    "tests/extra/test_shared_helpers.py::test_ea03_ea15_stale_outputs_removed_on_not_applicable",
+    "tests/extra/test_shared_helpers.py::test_ea15_titles_name_the_domain",
+    "tests/extra/test_cooccurrence.py::test_ea15_baseline_titles_hardcoded"
+   ],
+   "verification": "test_ea15_baseline_titles_hardcoded reproduces 'phage_plasmid omitted, n=8' and the size-trend claim; test_ea15_titles_are_built_from_the_data; test_ea15_titles_name_the_domain (all four scripts); test_ea03_ea15_stale_outputs_removed_on_not_applicable. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 3 of the 4 cited tests fail; passing: test_ea15_baseline_titles_hardcoded (run tests/extra/baseline_scripts and assert the audit's symptom).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-16",
+   "status": "fixed",
+   "files": [
+    "bin/island_mge_cooccurrence.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Labels are permuted within strata of the design factors (--group-cols, default species x location, from --design); strata.tsv reports genomes and islands per stratum and which strata can exchange labels; with no exchangeable stratum the analysis is NOT_APPLICABLE.",
+   "tests": [
+    "tests/extra/test_cooccurrence.py::test_ea12_ea16_not_applicable_exit_code",
+    "tests/extra/test_cooccurrence.py::test_ea13_selftest_passes",
+    "tests/extra/test_cooccurrence.py::test_ea13_shuffle_keeps_island_counts_and_stratum_composition",
+    "tests/extra/test_cooccurrence.py::test_ea16_june_strata_reported",
+    "tests/extra/test_cooccurrence.py::test_ea16_population_structure_is_not_called_exclusion"
+   ],
+   "verification": "test_ea16_population_structure_is_not_called_exclusion (two populations with different class mixes: exclusion without strata, none within strata); test_ea16_june_strata_reported (the six June cells, e.g. intestini/Gabon 20 analysed genomes); test_ea13_shuffle_keeps_island_counts_and_stratum_composition; test_ea12_ea16_not_applicable_exit_code; test_ea13_selftest_passes. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 5 of the 5 cited tests fail.",
+   "rationale": "The finding offered species x location strata, clade bins from the host tree, or a phylogenetically structured null. Species x location strata are implemented because the design table is a contract input (--design), whereas a host tree is optional.",
+   "behaviour_change": true,
+   "depends_on": [
+    "EA-24"
+   ],
+   "residual_risk": "Relatedness within a stratum (shared descent) is not modelled; a tree-structured null is not implemented."
+  },
+  {
+   "id": "EA-17",
+   "status": "fixed",
+   "files": [
+    "bin/island_mge_cooccurrence.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Classes that are absent or carried by fewer than --min-class-genomes (3) tested genomes are listed as omitted with their counts and never enter a pair. Every tested pair carries the null 95% interval, one- and two-sided P and BH q. The logistic OR table and figure are removed, and stale copies are deleted.",
+   "tests": [
+    "tests/extra/test_cooccurrence.py::test_ea13_ea17_logistic_with_island_count_covariate_is_biased",
+    "tests/extra/test_cooccurrence.py::test_ea17_absent_and_rare_classes_never_enter_pairs",
+    "tests/extra/test_cooccurrence.py::test_ea17_effect_intervals_and_bh_are_saved",
+    "tests/extra/test_mge_interface.py::test_ea12_ea17_cooccurrence_on_fixed_classifier_counts",
+    "tests/extra/test_shared_helpers.py::test_ea12_ea17_class_columns_skip_ids_and_totals"
+   ],
+   "verification": "test_ea17_absent_and_rare_classes_never_enter_pairs (an all-zero ICE class is omitted; a stale pairwise_logistic_OR.tsv is removed); test_ea17_effect_intervals_and_bh_are_saved; test_ea12_ea17_class_columns_skip_ids_and_totals; test_ea13_ea17_logistic_with_island_count_covariate_is_biased; test_ea12_ea17_cooccurrence_on_fixed_classifier_counts (June with the fixed classifier: plasmid, phage_plasmid, ICE and IME have no carrier and are omitted with their counts; plasmid_score_only is tested as its own provisional class and flagged in every pair that contains it). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 4 of the 5 cited tests fail; passing: test_ea13_ea17_logistic_with_island_count_covariate_is_biased (method test of the rejected alternative, independent of the scripts).",
+   "rationale": "The finding asked for OR CIs and BH-adjusted P from the logistic model. That model is removed (EA-13); the permutation test's null interval, P and BH q take its place.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-18",
+   "status": "fixed",
+   "files": [
+    "bin/island_phylo_signal.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "Tips are matched to genome ids exactly, then with the GTDB prefix removed, then by GCA/GCF accession twin (tip_match_report.tsv). Fewer than --min-tip-match (0.8) matched is an error naming the unmatched genomes (exit 1); fewer than --min-tips (10) is NOT_APPLICABLE (exit 3).",
+   "tests": [
+    "tests/extra/test_phylo_signal.py::test_ea18_gtdb_and_assembly_accession_tips",
+    "tests/extra/test_phylo_signal.py::test_ea18_not_applicable_below_min_tips",
+    "tests/extra/test_phylo_signal.py::test_ea18_tips_matched_by_genome_id",
+    "tests/extra/test_phylo_signal.py::test_ea18_too_few_matches_is_an_error",
+    "tests/extra/test_shared_helpers.py::test_ea02_ea06_ea12_ea18_contract_options_in_help",
+    "tests/extra/test_shared_helpers.py::test_ea06_ea02_meta_join_and_tree_helpers_identical",
+    "tests/extra/test_shared_helpers.py::test_ea06_ea18_resolve_ids_copies_identical_and_correct",
+    "tests/extra/test_phylo_signal.py::test_ea18_baseline_matches_no_tip",
+    "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
+   ],
+   "verification": "test_ea18_baseline_matches_no_tip reproduces the symptom (0 matches, 'no traits with variance', empty table, exit 0). test_ea18_tips_matched_by_genome_id (June-id tree: 73 of 73 analysed genomes matched exactly, statistics computed); test_ea18_gtdb_and_assembly_accession_tips; test_ea18_too_few_matches_is_an_error; test_ea18_not_applicable_below_min_tips. On the GTDB ar53 tree, 300 of 300 genomes match (200 by GTDB prefix, 100 by assembly twin; evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 8 cited tests fail; passing: test_ea18_baseline_matches_no_tip (run tests/extra/baseline_scripts and assert the audit's symptom); test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/extra/evidence/gtdb_ar53_realistic.txt"
+   ]
+  },
+  {
+   "id": "EA-19",
+   "status": "fixed",
+   "files": [
+    "bin/island_phylo_signal.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "All analysed genomes enter, zero-island genomes included. Carriage traits (any island; each class with >= --min-carriers carriers and non-carriers) are tested with Fritz & Purvis' D (caper::phylo.d algorithm), island counts with K and lambda on log1p counts, and q_BH is computed over every test in the table.",
+   "tests": [
+    "tests/extra/test_mge_interface.py::test_ea19_phylo_signal_on_fixed_classifier_counts",
+    "tests/extra/test_phylo_signal.py::test_ea19_d_separates_clade_and_random_traits",
+    "tests/extra/test_phylo_signal.py::test_ea19_fritz_purvis_d_matches_caper",
+    "tests/extra/test_phylo_signal.py::test_ea19_selftest_passes",
+    "tests/extra/test_phylo_signal.py::test_ea19_zero_island_genomes_and_binary_traits",
+    "tests/extra/test_shared_helpers.py::test_ea12_ea17_class_columns_skip_ids_and_totals",
+    "tests/extra/test_shared_helpers.py::test_ea07_ea19_baseline_genome_table_is_refused_cleanly"
+   ],
+   "verification": "test_ea19_zero_island_genomes_and_binary_traits (June: 73 genomes, 16 without islands); test_ea19_d_separates_clade_and_random_traits; test_ea19_fritz_purvis_d_matches_caper (observed sums equal caper::phylo.d on trees 1-3, including polytomies); test_ea19_selftest_passes (zero-island genomes and D for the binary traits in the self-test output); test_ea07_ea19_baseline_genome_table_is_refused_cleanly; test_ea12_ea17_class_columns_skip_ids_and_totals; test_ea19_phylo_signal_on_fixed_classifier_counts (carries_plasmid_score_only tested as its own provisional trait, flagged in the table and figure). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 7 of the 7 cited tests fail.",
+   "rationale": "The finding offered D, a threshold model or an Mk-model LRT for binary traits, and a phylogenetic GLMM for counts. D is implemented and validated against caper. No phylogenetic GLMM is available in the pinned environment, so counts use Brownian K and lambda on log1p counts as an approximation, stated in the output.",
+   "behaviour_change": true,
+   "depends_on": [
+    "L01",
+    "CC-14"
+   ],
+   "residual_risk": "Island counts are tested with Brownian statistics on log1p counts, an approximation."
+  },
+  {
+   "id": "EA-20",
+   "status": "fixed",
+   "files": [
+    "bin/island_phylo_signal.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "No ridge is added. For K and lambda, genomes within --collapse-tol x tree height (1e-6) are merged into one tip carrying their mean trait; the condition number of the covariance matrix is reported (warning above 1e10) and K is always reported with lambda.",
+   "tests": [
+    "tests/extra/test_phylo_signal.py::test_ea20_ea22_k_and_lambda_match_phytools",
+    "tests/extra/test_phylo_signal.py::test_ea20_identical_genomes_merged_k_not_set_by_ridge",
+    "tests/extra/test_phylo_signal.py::test_ea20_baseline_k_set_by_ridge"
+   ],
+   "verification": "test_ea20_baseline_k_set_by_ridge reproduces K ~ 5e-6 set by the 1e-6 ridge on the 16-tip tree of zero-length sister pairs. test_ea20_identical_genomes_merged_k_not_set_by_ridge (8 merged tips; K identical for tolerances 1e-9 to 1e-4 and equal to K of the explicitly collapsed tree); test_ea20_ea22_k_and_lambda_match_phytools (K within 1e-9 of phytools on trees 1-3). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 2 of the 3 cited tests fail; passing: test_ea20_baseline_k_set_by_ridge (run tests/extra/baseline_scripts and assert the audit's symptom).",
+   "rationale": "The finding offered collapsing identical genomes or a documented minimum branch length. Collapsing is implemented because it removes the singularity without inventing branch lengths; a minimum branch length would again let an arbitrary constant set K.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-21",
+   "status": "fixed",
+   "files": [
+    "bin/island_phylo_signal.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "The tree is pruned to the matched genomes before any matrix is built, with covariances measured from the root of the pruned tree (as ape::vcv after drop.tip). Above --max-tips (5000), K and lambda are skipped with a message while D is computed on the tree directly.",
+   "tests": [
+    "tests/extra/test_phylo_signal.py::test_ea21_pruned_covariance_matches_ape",
+    "tests/extra/test_phylo_signal.py::test_ea21_tree_pruned_before_covariance",
+    "tests/extra/test_shared_helpers.py::test_ea06_ea02_meta_join_and_tree_helpers_identical",
+    "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
+   ],
+   "verification": "test_ea21_tree_pruned_before_covariance (3000-tip tree, 40 genomes: the matrix is built for the 40 matched tips only); test_ea21_pruned_covariance_matches_ape (within 1e-12 of ape::vcv(drop.tip(...))). On the GTDB ar53 tree (10,122 tips) the step prunes to 300 tips and runs in under 5 s (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 3 of the 3 cited tests fail; test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "rationale": "The finding's fix (prune first, then compute C on the pruned tree) is implemented as stated.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "",
+   "evidence": [
+    "tests/extra/evidence/gtdb_ar53_realistic.txt"
+   ]
+  },
+  {
+   "id": "EA-22",
+   "status": "fixed",
+   "files": [
+    "bin/island_phylo_signal.py",
+    "docs/fixes/extra.md"
+   ],
+   "summary": "The lambda LR test uses the 50:50 mixture of chi2(0) and chi2(1) (P = 0.5 * P(chi2_1 >= LR) when LR > 0). --meta, never read, is accepted with a deprecation warning and ignored.",
+   "tests": [
+    "tests/extra/test_phylo_signal.py::test_ea19_selftest_passes",
+    "tests/extra/test_phylo_signal.py::test_ea20_ea22_k_and_lambda_match_phytools",
+    "tests/extra/test_phylo_signal.py::test_ea22_lambda_boundary_mixture_and_meta_deprecated"
+   ],
+   "verification": "test_ea22_lambda_boundary_mixture_and_meta_deprecated; test_ea20_ea22_k_and_lambda_match_phytools (the mixture P is half of phytools' chi2(1) P; logL at lambda = 0 identical); test_ea19_selftest_passes. Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 3 of the 3 cited tests fail.",
+   "rationale": "The finding offered dropping --meta or implementing the per-Mb trait. --meta is deprecated (kept working, as contract rule 0.4 requires) because islands per Mb has genome size in its denominator (EA-09). The mixture reference is used instead of a parametric bootstrap because it is the exact asymptotic null at the boundary and costs nothing.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  }
+ ],
+ "requests": [
+  {
+   "to": "calling",
+   "related": [
+    "EA-23",
+    "EA-24",
+    "L09"
+   ],
+   "request": "Pass --genome-table results/island_summary_per_genome.tsv and --domain <-t> to island_marker_sensitivity.py, island_genome_ecology.py, island_mge_cooccurrence.py and island_phylo_signal.py; pass --design <--compare table>, --group-cols and --allow-missing-metadata when given (contract 7)."
+  },
+  {
+   "to": "calling",
+   "related": [
+    "L09"
+   ],
+   "request": "Pass --gtdb-meta FILE as --meta FILE to island_marker_sensitivity.py and island_genome_ecology.py only. Stop passing --meta to island_mge_cooccurrence.py and island_phylo_signal.py (deprecated and ignored), and do not require GTDB metadata for those two or for genome ecology."
+  },
+  {
+   "to": "calling",
+   "related": [
+    "EA-23"
+   ],
+   "request": "Record exit 3 of the extra analyses as NOT_APPLICABLE in logs/steps.tsv with the 'NOT_APPLICABLE:' reason, not as FAILED; remove '|| true' (contract 6). On the June data island_marker_sensitivity.py is expected to exit 3 (no source-clade host, no tree with source clades)."
+  },
+  {
+   "to": "calling",
+   "related": [
+    "EA-02"
+   ],
+   "request": "Never pass --legacy-island-ids from run_pipeline.sh: the driver's tables come from the fixed collect_islands.py and MGE classifier. The option is for tables written before those fixes (e.g. re-analysing the June outputs without regenerating them)."
+  },
+  {
+   "to": "calling",
+   "related": [
+    "EA-08",
+    "EA-12",
+    "EA-16"
+   ],
+   "request": "June design: nanopore_metadata_cds.txt has no row for G0315_i2 (status no_islands after regeneration). Add the row, or pass --allow-missing-metadata; otherwise every extra analysis that joins --design stops with exit 1 naming G0315_i2 (contract 3)."
+  },
+  {
+   "to": "calling",
+   "related": [
+    "EA-03",
+    "EA-18"
+   ],
+   "request": "Run island_phylo_signal.py only with --phylo TREE (passed as --tree). Do not pass the host-only --phylo tree to island_marker_sensitivity.py --tree: it has no source-clade tips. If a tree containing the source clades is supplied (e.g. GTDB-Tk or GTDB ar53), pass that one; contract 7 has no driver option for it yet."
+  },
+  {
+   "to": "foundation",
+   "related": [
+    "CS-00",
+    "EA-02"
+   ],
+   "request": "Move safe_island_id (bin/collect_islands.py: strip, '|' -> '_', whitespace runs -> '_', runs of '_' -> '_') into mi_common.keys, so that collect_islands.py and island_marker_sensitivity.py (--legacy-island-ids) share one implementation; test_ea02_safe_island_id_is_collect_islands_rule guards the copy until then."
+  },
+  {
+   "to": "foundation",
+   "related": [
+    "EA-02",
+    "EA-06",
+    "EA-18"
+   ],
+   "request": "Move the helpers duplicated in the four extra scripts into mi_common: resolve_ids/asm_key (genome id, then GTDB prefix, then assembly twin), load_meta_resolved (resolution plus contract join), class_columns, and read_tree/tree_arrays. tests/extra/test_shared_helpers.py keeps the copies identical until then."
+  },
+  {
+   "to": "mge",
+   "related": [
+    "MC-00",
+    "MC-06"
+   ],
+   "request": "Keep the island_mge_classification.tsv columns used by island_marker_sensitivity.py (accession, island_id in collect_islands' safe form, island_uid = accession__island_id, mge_class, decision_rule, genomad_plasmid_score, rep_gene, par_gene, plasmid_hallmark (count > 0 = detected), relaxase, length_bp), and per_genome_class_counts.tsv as written now (accession, status, the eight classes, n_islands). The extra analyses treat plasmid_score_only as a provisional class of its own (never merged into plasmid); a renamed class would need --provisional-classes. An island_uid that disagrees with accession/island_id is an error."
+  },
+  {
+   "to": "aggregation",
+   "related": [
+    "CC-14",
+    "L01"
+   ],
+   "request": "The extra analyses read accession, status (ok/no_islands analysed; failed/not_run excluded), n_islands, genome_length_bp, n_contigs (fallback n_replicons) and n50_bp from results/island_summary_per_genome.tsv (contract 2.2); genome_length_bp and n_contigs are needed for every analysed genome, including no_islands genomes."
+  }
+ ]
+}
