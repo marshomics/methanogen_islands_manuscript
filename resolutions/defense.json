@@ -188,6 +188,7 @@
    "summary": "Subtype enrichment counts acquisitions: with --families, on-island systems are collapsed to distinct (island family, subtype) pairs (Fisher); without families an exact test stratified by genome is used; n_families_on_island and p_within_genome are reported.",
    "tests": [
     "tests/defense/test_defense_islands.py::test_families_collapse_homologous_island_copies",
+    "tests/defense/test_defense_june.py::test_families_tables_are_keyed_by_island_uid",
     "tests/defense/test_defense_stats.py::test_exact_stratified_test_matches_r_mantelhaen_exact"
    ],
    "verification": "test_families_collapse_homologous_island_copies: 12 copies of one family = 1 acquisition. June (no usable families table): RM_Type_I 21/48 on islands, within-genome OR 18.2 (6.9-56.4), q = 2.6e-10.",
@@ -444,6 +445,7 @@
    ],
    "summary": "Carriers are collapsed into copy groups (island families with --families, else identical hit protein sequences); a profile is tested only with >= --min-carriers (5) copy groups, otherwise reported as not testable with the minimum attainable p.",
    "tests": [
+    "tests/defense/test_defense_june.py::test_families_tables_are_keyed_by_island_uid",
     "tests/defense/test_defense_replication.py::test_copies_of_one_element_count_once",
     "tests/defense/test_defense_replication.py::test_families_are_the_unit_when_given",
     "tests/defense/test_defense_replication.py::test_min_attainable_p_is_the_most_extreme_table"
@@ -616,7 +618,8 @@
    "summary": "Group tests are genome-level carriage tests (exact conditional stratified by the other factor; permutation within strata for > 2 levels), one row per category; with --families the number of distinct island families carrying each category is reported.",
    "tests": [
     "tests/defense/test_defense_adaptive_cargo.py::test_group_tests_are_genome_level_and_stratified",
-    "tests/defense/test_defense_adaptive_cargo.py::test_families_report_distinct_elements"
+    "tests/defense/test_defense_adaptive_cargo.py::test_families_report_distinct_elements",
+    "tests/defense/test_defense_june.py::test_families_tables_are_keyed_by_island_uid"
    ],
    "verification": "test_group_tests_are_genome_level_and_stratified. June: RM carriage intestini 17/24 vs smithii 13/48, location-stratified OR 4.5 (1.3-17.6), q = 0.043; location within species p = 0.13.",
    "rationale": "Same design as DC-06.",

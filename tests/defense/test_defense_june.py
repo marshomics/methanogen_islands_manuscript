@@ -125,3 +125,29 @@ def test_legacy_june_island_ids_follow_the_collect_islands_rule():
     raw = pd.read_csv(os.path.join(J.RESULTS, "island_calls.tsv"), sep="\t", dtype=str)
     with pytest.raises(ValueError, match="collect_islands"):
         di.with_uid(raw, "legacy island_calls.tsv")
+
+
+def test_families_tables_are_keyed_by_island_uid(tmp_path):
+    """DC-07, DC-18, DC-25: --families tables (cluster_islands.py: island_uid, accession, island_id, family_id,
+    family_size, ...) are read by island_uid; duplicated keys and island_uid values that disagree with
+    accession/island_id are refused, so the June island_families.tsv (76 rows, 35 distinct islands) is never used."""
+    from mi_common import keys
+    isl = J.island_table("island_calls.tsv")[["accession", "island_id", "island_uid"]]
+    new = isl.assign(family_id=[f"F{i // 2}" for i in range(len(isl))], family_size=2, family_n_genomes=2, length_bp=1000)
+    p = str(tmp_path / "fam.tsv")
+    new.to_csv(p, sep="\t", index=False)
+    fam, n_missing = di.load_families(p, isl)
+    assert n_missing == 0 and fam["G0120_i2__NoNick.56.HYP_DUF11"] == new.set_index("island_uid").loc[
+        "G0120_i2__NoNick.56.HYP_DUF11", "family_id"]
+    legacy = J.island_table(os.path.join("families", "island_families.tsv"))
+    assert len(legacy) == 76 and legacy["island_uid"].nunique() == 35
+    q = str(tmp_path / "legacy.tsv")
+    legacy.to_csv(q, sep="\t", index=False)
+    with pytest.raises(keys.DuplicateKeyError):
+        di.load_families(q, isl)
+    bad = new.copy()
+    bad.loc[1, "island_uid"] = bad.loc[0, "island_uid"]
+    r = str(tmp_path / "bad.tsv")
+    bad.to_csv(r, sep="\t", index=False)
+    with pytest.raises(ValueError, match="disagree"):
+        di.load_families(r, isl)

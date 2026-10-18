@@ -114,6 +114,9 @@ or no defense systems.
   (DefenseFinder, AMRFinderPlus) and `defense_islands.py` are domain-neutral.
 * Legacy June tables are converted only in tests (`tests/defense/defense_june_inputs.py`, using the collect_islands
   `safe_island_id` rule). The scripts refuse `|` in island ids.
+* `--families` tables (cluster_islands.py: island_uid, accession, island_id, family_id, family_size, ...) are read
+  by island_uid in all three scripts; duplicated keys and island_uid values that disagree with accession/island_id
+  are refused. The June island_families.tsv (41 duplicated keys) is therefore not read.
 * MGE classes (classify_and_analyze_islands.py) are used as given. The classification table takes precedence over an
   `mge_class` column of island_calls. `plasmid_score_only` (geNomad plasmid score without hallmark/module support),
   `IME` and `unclassified` are strata of their own in `defense_by_island_class.tsv`, `antidefense_by_island_class.tsv`,
