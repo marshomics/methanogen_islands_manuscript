@@ -55,7 +55,8 @@ def records(all_findings):
 
 
 def pytest(tree, tests):
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg")
+    # COLUMNS: pytest truncates short-summary lines to the terminal width, which would hide the exception type
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg", COLUMNS="4000")
     env.pop("GIT_DIR", None)
     env.pop("GIT_WORK_TREE", None)
     args = [sys.executable, "-m", "pytest", "-q", "-rfE", "--tb=line", "-p", "no:cacheprovider", "-m", "not morty", *tests]
