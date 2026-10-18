@@ -19,7 +19,8 @@ Checks per run
   genomes     logs/genomes.list = the expected genome set; one done marker per genome with the contract keys in
               order, the run's pipeline_commit, outcome ok|no_islands, all rc 0, n_islands consistent with the
               outcome; genome table one row per listed genome, status = marker outcome, contract columns present,
-              n_islands = marker n_islands = rows in results/island_calls.tsv
+              n_islands + n_rejected = marker n_islands (islesFinal rows), QC-passing island_calls rows =
+              n_islands; marker 'ok' with table 'no_islands' only when every island was rejected
   islands     (controls) every reference island in tools/run_expectations/controls_islands.tsv overlapped by a
               called island on the same contig with reciprocal overlap >= its threshold; recall of all baseline
               calls is printed for the manual review
@@ -244,17 +245,29 @@ def check_genomes(spec, d, info):
     calls = read_tsv(ic)[1] if os.path.exists(ic) else []
     per = {}
     for r in calls:
-        per[r.get("genome")] = per.get(r.get("genome"), 0) + 1
+        if str(r.get("qc_pass", "1")).strip() in ("1", "True", "true", "yes", ""):
+            per[r.get("genome")] = per.get(r.get("genome"), 0) + 1
     for gid, m in markers.items():
         r = by.get(gid, {})
-        if r.get("status") != m.get("outcome"):
-            errs.append(f"{gid}: genome table status {r.get('status')!r} != marker outcome {m.get('outcome')!r}")
-        if str(r.get("n_islands", "")).split(".")[0] not in (m.get("n_islands"),) and not (
-                m.get("n_islands") == "0" and r.get("n_islands") in ("", "0")):
-            errs.append(f"{gid}: genome table n_islands {r.get('n_islands')!r} != marker {m.get('n_islands')}")
-        if str(per.get(gid, 0)) != m.get("n_islands"):
-            errs.append(f"{gid}: {per.get(gid, 0)} rows in island_calls.tsv != marker n_islands {m.get('n_islands')}")
+        n_marker = int(m["n_islands"]) if str(m.get("n_islands", "")).isdigit() else None
+        n_tab = _intish(r.get("n_islands")) or 0
+        n_rej = _intish(r.get("n_rejected")) or 0
+        st, oc = r.get("status"), m.get("outcome")
+        # marker n_islands counts islesFinal.gff rows (rejects included); the genome table counts QC-passing islands
+        if not (st == oc or (oc == "ok" and st == "no_islands" and n_tab == 0 and n_rej > 0)):
+            errs.append(f"{gid}: genome table status {st!r} vs marker outcome {oc!r} (n_islands {n_tab}, rejected {n_rej})")
+        if n_marker is not None and n_tab + n_rej != n_marker:
+            errs.append(f"{gid}: genome table n_islands {n_tab} + n_rejected {n_rej} != marker n_islands {n_marker}")
+        if per.get(gid, 0) != n_tab:
+            errs.append(f"{gid}: {per.get(gid, 0)} QC-passing rows in island_calls.tsv != genome table n_islands {n_tab}")
     return errs
+
+
+def _intish(v):
+    try:
+        return int(float(str(v).strip()))
+    except (TypeError, ValueError):
+        return None
 
 
 def overlap(a0, a1, b0, b1):
