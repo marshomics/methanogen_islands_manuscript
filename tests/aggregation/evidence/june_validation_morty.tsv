@@ -1,0 +1,56 @@
+# pipeline_commit: 2697016760ae806f01260d7322c8c763d9756d4c
+# run: tests/aggregation/june_validation_job.sh on node516 (SGE job 6251067, 2 slots); BLAST+ 2.16.0+; exit codes {'collect': '0', 'reblast': '0', 'plots': '0', 'pytest': '0'}
+# inputs: June per-genome output (read-only) /ebio/abt3_scratch/jmarsh/software/meth_islands/output/per_genome
+# compared with: tests/fixtures/june/output/results (tables written by the baseline scripts in June)
+finding	metric	june	fixed	note
+CC-14	genomes in genome table	73	73	one row per logs/genomes.list entry
+CC-14	status counts	{'completed': 60, 'MISSING_islesFinal': 13}	{'ok': 57, 'no_islands': 16}	
+CC-14	June MISSING_islesFinal genomes, new status	13	{'no_islands': 13}	from run.log completion records
+CC-14	status_source		{'run.log': 73}	
+CC-14	resubmit list (failed/not_run)	13 (MISSING_islesFinal)	0	
+CC-14	n_islands equal per genome		73/73	total 76 vs 76
+CC-14	genome_length_bp equal (June-completed genomes)		60/60	
+CC-14	n_replicons equal (June-completed genomes)		60/60	
+CC-14	total_island_bp equal (June-completed genomes)		60/60	
+CC-14	n_rejected equal (June-completed genomes)		60/60	
+CC-13	replicon_summary rows	200	382	rows for every analysed genome
+CC-13	replicon rows with blank GC	3	0	
+CC-16	islands matched by island_id ('|' -> '_')	76	76 of 76	
+CC-16	island ids containing '|' (June) / in new island_id	28	0	
+regression	start equal		76/76	
+regression	end equal		76/76	
+regression	strand equal		76/76	
+regression	length_bp equal		76/76	
+regression	coord equal		76/76	
+regression	type_class equal		76/76	
+regression	source_class equal		76/76	
+CC-16	site_class equal		76/76	
+regression	supp equal		76/76	
+regression	score equal		76/76	
+regression	delta_GC equal		76/76	
+regression	foreign equal		76/76	
+regression	n_cds equal		76/76	
+regression	n_integrase equal		76/76	
+CC-11	column 8 name	pct_support	supp_pct_of_genome_max	
+CC-12	gene rows (June/new/matched)	2555	2555/2555	
+CC-12	category counts	{'hypothetical': 2269, 'other': 125, 'restriction-modification': 80, 'integrase': 76, 'transposase': 4, 'replication/partition': 1}	{'hypothetical': 2195, 'RM': 127, 'other': 125, 'integrase': 76, 'TA': 19, 'transposase': 10, 'CAS': 2, 'PAR': 1}	
+CC-12	June 'hypothetical' genes now categorised		74	evidence {'pfam': 74}; categories {'RM': 49, 'TA': 17, 'transposase': 6, 'CAS': 2}
+CC-12	genes newly 'hypothetical'		0	
+CC-15	n_hypothetical change explained by newly categorised genes		True (39 islands, 74 genes)	
+CC-20	status rows (June: per contig; new: per reference genome)	5265	5472	
+CC-20	(island, reference genome) pairs unique		True	
+CC-18	status counts	{'island_absent': 2330, 'one_flank_only(R)': 1167, 'one_flank_only(L)': 914, 'interrupted': 845, 'inverted': 9}	{'island_absent': 2330, 'one_flank_only(L)': 1298, 'one_flank_only(R)': 610, 'interrupted_same_size': 505, 'other_insertion': 335, 'no_hit': 305, 'split_by_contig_break': 75, 'inverted': 8, 'rearranged': 6}	
+CC-21	summary status		{'ok': 76}	
+CC-20	reference genomes per DB (min-max)		72-72	
+CC-20	self hits dropped		0	
+CC-17	island_absent total; equal per island	2330	2330; 76/76 islands equal	
+CC-18	June 'interrupted' split	845	same_size 505, other_insertion 335, rearranged 6	
+CC-20	one_flank_only (June per contig) -> one_flank_only + split_by_contig_break (per genome)	2081	1908 + 75	
+CC-20	islands with more one_flank_only references than reference genomes		0	
+CC-17	origin-spanning pairs vs G0174_i2_c1 (no --assembly-info)	interrupted:2047605;interrupted:2047605	rearranged;rearranged	notes: flank order inconsistent with strand; would be a 10403-bp gap across the origin if G0174_i2_c1 is circular (circularity unknown: pass --assembly-info)
+CC-22	longest island_absent_refs list (entries); '...' present		71; False	
+CC-19	grid points; island_absent range over grid		54; 1138-2727	min at ['95.0', '0.8', '250', '200']; max at ['85.0', '0.3', '2000', '200']
+CC-19	flank identity (all): n, q05, median, frac below cut-off 90.0		8906, 89.69, 98.0, 0.0539	
+CC-31	plot_islands summary line		figures: 17 attempted, 16 made, 1 skipped, 0 failed	
+CC-28	bio_10 GLM (family, n, rate ratio per doubling [95% CI], LR p)		poisson, 73, 11 [0.908, 132], 0.0565	16 analysed genomes with 0 islands included
+tests	pytest tests/aggregation tests/common -m 'not morty' on morty		143 passed in 184.63s (0:03:04)	
