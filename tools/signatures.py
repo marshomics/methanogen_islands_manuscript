@@ -206,35 +206,46 @@ def d_L02(m):
     if ref is None:
         return unmeasurable("genome table or metadata missing")
     want = len(ref)
-    if m.has("compare/stats/load_tests.tsv") and "metric" in m.tsv("compare/stats/load_tests.tsv").columns:
+    rel = "compare/stats/load_tests.tsv"
+    if not m.has(rel):
+        return unmeasurable("no load-test table")
+    lt = m.tsv(rel)
+    if "metric" in lt.columns:                                   # legacy (June) format
         n = _load_n_legacy(m)
-    elif m.has("compare/stats/load_count_glm.tsv"):
-        t = m.tsv("compare/stats/load_count_glm.tsv")
-        n = int(num(t["n_genomes"]).max())
+    elif "n_genomes" in lt.columns:                              # fixed format: one LR test per factor
+        n = int(num(lt["n_genomes"]).min())
     else:
-        return unmeasurable("no load-test table in a known format")
+        return unmeasurable("load-test table in an unknown format")
     if n < want:
         return detected(f"load tests use n={n} of {want} analysed genomes with metadata", n_test=n, n_expected=want)
-    return absent(f"load tests use n={n} = {want} analysed genomes with metadata", n_test=n, n_expected=want)
+    zero = int(num(lt["n_zero_island_genomes"]).min()) if "n_zero_island_genomes" in lt.columns else None
+    return absent(f"load tests use n={n} = {want} analysed genomes with metadata"
+                  + (f" ({zero} without islands)" if zero is not None else ""), n_test=n, n_expected=want)
 
 
 def d_L03(m):
     """Rank tests on islands per Mb presented as the island-load test instead of a count model with a log
     genome-size offset."""
-    if m.has("compare/stats/load_tests.tsv"):
-        lt = m.tsv("compare/stats/load_tests.tsv")
-        if "metric" in lt.columns:
-            r = lt[(lt["metric"] == "islands_per_Mb") & lt["test"].str.contains("Kruskal|MWU", regex=True)]
-            prim = "role" not in lt.columns or (r.get("role", pd.Series(dtype=str)) == "primary").any()
-            if len(r) and prim:
-                return detected(f"{len(r)} rank test(s) on islands_per_Mb reported as load tests "
-                                f"(species KW p={r.iloc[0]['p']})", n_rank=len(r))
-    if m.has("compare/stats/load_count_glm.tsv"):
-        t = m.tsv("compare/stats/load_count_glm.tsv")
-        if "offset" in t.columns and (t["offset"].str.contains("log", case=False)).all():
-            return absent(f"count GLM with offset {t['offset'].iloc[0]!r}, family {sorted(set(t.get('family', ['?'])))}")
-        return detected("count model without a log genome-size offset")
-    return unmeasurable("no load-test table in a known format")
+    rel = "compare/stats/load_tests.tsv"
+    if not m.has(rel):
+        return unmeasurable("no load-test table")
+    lt = m.tsv(rel)
+    if "metric" in lt.columns:
+        r = lt[(lt["metric"] == "islands_per_Mb") & lt["test"].str.contains("Kruskal|MWU", regex=True)]
+        if len(r):
+            return detected(f"{len(r)} rank test(s) on islands_per_Mb reported as load tests "
+                            f"(species KW p={r.iloc[0]['p']})", n_rank=len(r))
+    if {"test", "offset"} <= set(lt.columns):
+        rank = lt["test"].str.contains("Kruskal|Mann|MWU|Wilcoxon", case=False, regex=True)
+        glm = lt["test"].str.contains("GLM", case=False) & lt["offset"].str.contains(r"log\(", regex=True)
+        if rank.any():
+            return detected(f"{int(rank.sum())} rank test row(s) in the load-test table")
+        if glm.all():
+            fam = sorted(set(lt.get("family", pd.Series(["?"]))))
+            sp = lt[lt["factor"] == "species"]["rate_ratios_95CI"].tolist() if "rate_ratios_95CI" in lt.columns else []
+            return absent(f"count GLM with offset {lt['offset'].iloc[0]} ({'/'.join(fam)}); species {sp[:1]}")
+        return detected("load tests without a log genome-size offset")
+    return unmeasurable("load-test table in an unknown format")
 
 
 def d_CS00(m):
@@ -344,16 +355,21 @@ def d_CS03(m):
 
 def d_CS23(m):
     """Within- vs between-group turnover tested with Mann-Whitney over non-independent genome pairs."""
-    rel = "compare/betadiv/betadiversity_by_group.tsv"
-    if not m.has(rel):
-        return unmeasurable("no betadiversity table")
-    t = m.tsv(rel)
-    mw = [c for c in t.columns if re.search(r"MWU|mann", c, re.I)]
+    rel, trel = "compare/betadiv/betadiversity_by_group.tsv", "compare/betadiv/betadiversity_tests.tsv"
+    if not m.has(rel) and not m.has(trel):
+        return unmeasurable("no betadiversity tables")
+    cols = list(m.tsv(rel).columns) if m.has(rel) else []
+    mw = [c for c in cols if re.search(r"MWU|mann", c, re.I)]
+    if m.has(trel):
+        tt = m.tsv(trel)
+        mw += [c for c in tt.columns if re.search(r"MWU|mann", c, re.I)]
     if mw:
         return detected(f"pairwise Mann-Whitney column(s) {mw}")
-    meth = " ".join(t.get("test", pd.Series(dtype=str)).tolist() + t.get("method", pd.Series(dtype=str)).tolist())
-    if re.search(r"permut", meth, re.I):
-        return absent(f"genome-label permutation test ({meth[:80]})")
+    if m.has(trel):
+        unit = " ".join(tt.get("unit", pd.Series(dtype=str)).tolist() + tt.get("test", pd.Series(dtype=str)).tolist())
+        if re.search(r"permut", unit, re.I):
+            return absent(f"genome-label permutation test ({tt['unit'].iloc[0] if 'unit' in tt.columns else unit[:60]}); "
+                          f"strata {sorted(set(tt.get('strata', pd.Series(['?']))))}")
     return unmeasurable("betadiversity test method not identifiable")
 
 
@@ -364,17 +380,28 @@ def d_CS24(m):
         return unmeasurable("betadiversity table or family matrix missing")
     t = m.tsv(rel)
     pa = m.tsv(pa_rel).set_index("family_id")
-    cols = [c for c in pa.columns]
+    cols = list(pa.columns)
     nonempty = [c for c in cols if (num(pa[c]).fillna(0) > 0).any()]
-    sp = t[t["comparison"].str.contains("species")]
-    n_pairs = int(num(sp["n_pairs"]).sum())
-    all_pairs, ne_pairs = math.comb(len(cols), 2), math.comb(len(nonempty), 2)
+    ne_pairs = math.comb(len(nonempty), 2)
+    if "comparison" in t.columns:                                 # legacy format
+        sp = t[t["comparison"].str.contains("species")]
+        n_pairs = int(num(sp["n_pairs"]).sum())
+    elif {"factor", "n_pairs_within", "n_pairs_between", "n_genomes"} <= set(t.columns):
+        sp = t[t["factor"] == "species"].iloc[0]
+        n_pairs = int(num(pd.Series([sp["n_pairs_within"]])).iloc[0] + num(pd.Series([sp["n_pairs_between"]])).iloc[0])
+        n_gen = int(float(sp["n_genomes"]))
+        if n_pairs != math.comb(n_gen, 2):
+            return detected(f"{n_pairs} species pairs for {n_gen} genomes (expected {math.comb(n_gen, 2)})")
+    else:
+        return unmeasurable("betadiversity table in an unknown format")
     if len(nonempty) < len(cols) and n_pairs > ne_pairs:
         return detected(f"{n_pairs} species pairs = all {len(cols)} genomes paired, {len(cols) - len(nonempty)} of "
                         f"them without families (non-empty pairs would be {ne_pairs})",
                         n_pairs=n_pairs, n_empty=len(cols) - len(nonempty))
-    if "n_genomes_empty_excluded" in t.columns or n_pairs <= ne_pairs:
-        return absent(f"{n_pairs} species pairs <= {ne_pairs} pairs of non-empty genomes")
+    if n_pairs <= ne_pairs:
+        excl = t["n_excluded_no_family"].iloc[0] if "n_excluded_no_family" in t.columns else "?"
+        return absent(f"{n_pairs} species pairs <= {ne_pairs} pairs of the {len(nonempty)} genomes with families "
+                      f"({excl} genomes without families excluded)")
     return unmeasurable("pair count not interpretable")
 
 
