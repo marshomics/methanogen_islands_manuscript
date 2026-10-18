@@ -24,7 +24,7 @@ def june_run(tmp_path_factory):
     meta = gtdb_meta_local(d / "meta.tsv")
     out = d / "out"
     p = run_script(SCRIPT, ["--genome-table", gt, "--counts", JUNE_COUNTS, "--meta", meta, "--design", JUNE_DESIGN,
-                            "--domain", "A", "--outdir", out])
+                            "--domain", "A", "--outdir", out, "--allow-missing-metadata"])   # G0315_i2: no metadata
     return {"p": p, "out": out, "meta": meta, "gt": gt, "dir": d}
 
 
@@ -36,9 +36,9 @@ def test_ea06_each_genome_gets_its_own_metadata_row(june_run):
     assert p.returncode == 0, p.stderr
     tr = read_tsv(out / "per_genome_traits.tsv").set_index("accession")
     meta = read_tsv(june_run["meta"]).set_index("accession")
-    assert len(tr) == 60 and tr.index.is_unique
+    assert len(tr) == 73 and tr.index.is_unique                 # every analysed genome, one row each
     common = tr.index.intersection(meta.index)
-    assert len(common) == 60
+    assert len(common) == 72 and "G0315_i2" not in meta.index   # G0315_i2: no metadata row (reported, not imputed)
     assert np.allclose(tr.loc[common, "gc_percentage_raw"], meta.loc[common, "gc_percentage"])
     assert np.allclose(tr.loc[common, "coding_density_raw"], meta.loc[common, "coding_density"])
     assert tr["gc_percentage_raw"].nunique() > 1 and tr["genome_size_raw"].nunique() > 50
@@ -97,15 +97,16 @@ def test_ea06_ea11_unmatched_or_missing_metadata_fails_loudly(tmp_path):
 
 # ------------------------------------------------------------------------------------------------ EA-07
 def test_ea07_all_analysed_genomes_including_zeros(june_run):
-    """EA-07: the universe is every analysed genome of the genome table (60 = 57 carriers + 3 zero-island genomes),
-    not the carriers-only class-count table; the count model estimates dispersion (Poisson chosen because the
-    NB-vs-Poisson LR test does not support NB), with no 1e-3 alpha floor."""
+    """EA-07: the universe is every analysed genome of the genome table (73 = 57 carriers + 16 zero-island genomes),
+    not the carriers-only class-count table; the model uses the 72 with metadata (G0315_i2 has none and is counted as
+    excluded) and estimates dispersion (Poisson chosen because the NB-vs-Poisson LR test does not support NB), with
+    no 1e-3 alpha floor."""
     out = june_run["out"]
     tr = read_tsv(out / "per_genome_traits.tsv")
-    assert len(tr) == 60 and int((tr["n_islands"] == 0).sum()) == 3
+    assert len(tr) == 73 and int((tr["n_islands"] == 0).sum()) == 16
     fits = read_tsv(out / "count_glm_fits.tsv").set_index("response")
     f = fits.loc["n_islands"]
-    assert f["status"] == "fitted" and int(f["n"]) == 60
+    assert f["status"] == "fitted" and int(f["n"]) == 72 and int(f["excluded_missing"]) == 1
     assert f["family"] == "poisson" and f["nb_vs_poisson_p"] > 0.05
     assert float(f["alpha"]) == 0.0 and f["pearson_dispersion_poisson"] < 1
     assert f["offset"] == "log(genome_size_bp)"
@@ -127,14 +128,24 @@ def test_ea08_species_markers_refused_and_design_adjusted(june_run):
     assert "genome_size_z" not in main and "gc_percentage_z" not in main
 
 
-def test_ea06_join_report_lists_unused_metadata_rows(june_run):
-    """EA-06: the --meta join report covers the whole metadata table (contract section 3): 60 analysed genomes
-    matched and the 12 metadata rows of genomes outside the analysed set listed as unused, as on stderr."""
+def test_ea06_join_report_lists_unused_metadata_rows(june_run, tmp_path):
+    """EA-06: the --meta join report covers the whole metadata table (contract section 3): analysed genomes matched
+    (June: 72) or without metadata (G0315_i2), and metadata rows of genomes outside the analysed set listed as unused,
+    as on stderr."""
     rep = read_tsv(june_run["out"] / "metadata_join_report_meta.tsv")
     cnt = rep.groupby(["in_universe", "in_metadata", "used"]).size().to_dict()
-    assert cnt == {("yes", "yes", "yes"): 60, ("no", "yes", "no"): 12}
-    assert "60 matched, 0 analysed genome(s) without metadata, 12 metadata row(s) not in the analysed set" \
-        in june_run["p"].stderr
+    assert cnt == {("yes", "yes", "yes"): 72, ("yes", "no", "no"): 1}
+    assert rep.set_index("accession").loc["G0315_i2", "in_metadata"] == "no"
+    m = read_tsv(june_run["meta"])
+    extra = m.head(12).assign(accession=[f"OTHER{i:02d}_i1" for i in range(12)])
+    meta2 = write_tsv(pd.concat([m, extra], ignore_index=True), tmp_path / "meta2.tsv")
+    p = run_script(SCRIPT, ["--genome-table", june_run["gt"], "--counts", JUNE_COUNTS, "--meta", meta2, "--design",
+                            JUNE_DESIGN, "--outdir", tmp_path / "o", "--allow-missing-metadata"])
+    assert p.returncode == 0, p.stderr
+    cnt = read_tsv(tmp_path / "o" / "metadata_join_report_meta.tsv").groupby(
+        ["in_universe", "in_metadata", "used"]).size().to_dict()
+    assert cnt == {("yes", "yes", "yes"): 72, ("yes", "no", "no"): 1, ("no", "yes", "no"): 12}
+    assert "72 matched, 1 analysed genome(s) without metadata, 12 metadata row(s) not in the analysed set" in p.stderr
 
 
 def test_ea08_most_frequent_level_is_the_reference(june_run):
@@ -275,6 +286,7 @@ def test_ea08_not_applicable_when_no_trait_is_estimable(tmp_path):
     with the per-trait reasons, rather than reporting a species contrast as a genome-trait effect."""
     gt = june_genome_table(tmp_path / "gt.tsv")
     p = run_script(SCRIPT, ["--genome-table", gt, "--counts", JUNE_COUNTS, "--design", JUNE_DESIGN, "--traits",
-                            "genome_size,gc_percentage,coding_density", "--outdir", tmp_path / "o"])
+                            "genome_size,gc_percentage,coding_density", "--outdir", tmp_path / "o",
+                            "--allow-missing-metadata"])
     assert p.returncode == 3, p.stderr
     assert "NOT_APPLICABLE:" in p.stderr and "collinear with species" in p.stderr

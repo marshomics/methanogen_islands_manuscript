@@ -24,7 +24,7 @@ def _june_run(tmp_path, *extra, nperm=999):
     gt = june_genome_table(tmp_path / "gt.tsv")
     out = tmp_path / "out"
     p = run_script(SCRIPT, ["--counts", JUNE_COUNTS, "--genome-table", gt, "--design", JUNE_DESIGN, "--domain", "A",
-                            "--outdir", out, "--nperm", nperm, *extra])
+                            "--outdir", out, "--nperm", nperm, "--allow-missing-metadata", *extra])   # G0315_i2: no row
     return p, out
 
 
@@ -40,7 +40,8 @@ def test_ea12_june_ids_join_on_genome_table_and_null_varies(tmp_path):
     p, out = _june_run(tmp_path)
     assert p.returncode == 0, p.stderr
     gi = read_tsv(out / "genome_inputs.tsv")
-    assert len(gi) == 60 and gi["accession"].is_unique                     # 60 analysed genomes, one row each
+    assert len(gi) == 73 and gi["accession"].is_unique                     # 73 analysed genomes, one row each
+    assert gi.set_index("accession").loc["G0315_i2", "used"] == "no"       # no design row (--allow-missing-metadata)
     used = gi[gi["used"] == "yes"]
     assert len(used) == 14 and used["stratum"].notna().all()               # 14 genomes with >= 2 islands
     oe = read_tsv(out / "cooccurrence_observed_expected.tsv")
@@ -57,7 +58,7 @@ def test_ea12_meta_is_ignored_with_deprecation_warning(tmp_path):
     gt = june_genome_table(tmp_path / "gt2.tsv")
     out2 = tmp_path / "b"
     p2 = run_script(SCRIPT, ["--counts", JUNE_COUNTS, "--genome-table", gt, "--design", JUNE_DESIGN, "--meta", meta,
-                             "--outdir", out2, "--nperm", 999])
+                             "--outdir", out2, "--nperm", 999, "--allow-missing-metadata"])
     assert p1.returncode == 0 and p2.returncode == 0
     assert "--meta is deprecated" in p2.stderr
     pd.testing.assert_frame_equal(read_tsv(out1 / "cooccurrence_observed_expected.tsv"),
@@ -273,12 +274,13 @@ def test_ea16_population_structure_is_not_called_exclusion(tmp_path):
 
 def test_ea16_june_strata_reported(tmp_path):
     """EA-16: the June run is stratified by species x location; strata.tsv lists the six cells with their genome
-    counts (e.g. intestini/Gabon 19 analysed genomes) and which strata can exchange labels."""
+    counts (e.g. intestini/Gabon 20 analysed genomes, zero-island genomes included) and which strata can exchange
+    labels."""
     p, out = _june_run(tmp_path)
     assert p.returncode == 0
     st = read_tsv(out / "strata.tsv").set_index("stratum")
-    assert len(st) == 6 and st["genomes_analysed"].sum() == 60
-    assert st.loc["species=intestini|location=gabon", "genomes_analysed"] == 19
+    assert len(st) == 6 and st["genomes_analysed"].sum() == 72        # 73 analysed, G0315_i2 has no design row
+    assert st.loc["species=intestini|location=gabon", "genomes_analysed"] == 20
     assert (st["informative"] == "yes").sum() == 3
 
 

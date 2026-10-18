@@ -91,7 +91,8 @@ def test_ea00_june_reference_set_and_composition(tmp_path):
     gt = june_genome_table(tmp_path / "gt.tsv")
     meta = gtdb_meta_local(tmp_path / "meta.tsv")
     out = tmp_path / "o"
-    p = run_script(SCRIPT, ["--class-tsv", JUNE_CLASS, "--genome-table", gt, "--meta", meta, "--domain", "A",
+    p = run_script(SCRIPT, ["--class-tsv", JUNE_CLASS, "--legacy-island-ids", "--genome-table", gt, "--meta", meta,
+                            "--domain", "A",
                             "--outdir", out])
     assert p.returncode == 3, p.stderr                      # no source-clade host, no tree: not applicable
     ri = read_tsv(out / "reference_islands.tsv")
@@ -201,7 +202,8 @@ def test_ea03_june_is_not_applicable_with_reason(tmp_path):
     analysis is NOT_APPLICABLE (exit 3) and says why."""
     gt = june_genome_table(tmp_path / "gt.tsv")
     meta = gtdb_meta_local(tmp_path / "meta.tsv")
-    p = run_script(SCRIPT, ["--class-tsv", JUNE_CLASS, "--genome-table", gt, "--meta", meta, "--outdir",
+    p = run_script(SCRIPT, ["--class-tsv", JUNE_CLASS, "--legacy-island-ids", "--genome-table", gt, "--meta", meta,
+                            "--outdir",
                             tmp_path / "o"])
     assert p.returncode == 3
     assert "NOT_APPLICABLE:" in p.stderr and "0 source-clade" in p.stderr and "no --tree" in p.stderr

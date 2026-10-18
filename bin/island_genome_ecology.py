@@ -646,10 +646,11 @@ def _spearman_note(sp, resp, trait):
 
 def _scatter_groups(ax, g, x, scale, color_by, max_levels=7):
     if color_by:
-        freq = g[color_by].astype(object).value_counts()
+        vals = g[color_by].astype(object)
+        freq = vals.value_counts()                      # NaN (genome without a design value) is not a level
         top = list(freq.index[:max_levels])
-        grp = g[color_by].astype(object).where(g[color_by].astype(object).isin(top),
-                                                f"other ({max(len(freq) - len(top), 0)} levels)")
+        grp = vals.where(vals.isin(top), f"other ({max(len(freq) - len(top), 0)} levels)")
+        grp = grp.where(vals.notna(), f"no {color_by} value")
         for i, lv in enumerate(top + [v for v in grp.unique() if v not in top]):
             sub = g[grp == lv]
             if len(sub):
@@ -668,6 +669,10 @@ def _fig_scatter(g, x, scale, xlabel, name, trait, sp, color_by, dom, outdir, lo
     _scatter_groups(ax, g, x, scale, color_by)
     if logx:
         ax.set_xscale("log")
+        fmt = matplotlib.ticker.FuncFormatter(lambda v, _pos: f"{v:g}")
+        ax.xaxis.set_major_formatter(fmt)
+        ax.xaxis.set_minor_formatter(fmt)
+        ax.tick_params(axis="x", which="minor", labelsize=6)
     ax.set_xlabel(xlabel)
     ax.set_ylabel("islands per genome")
     ax.set_title(f"Islands per genome vs {TRAITS[trait][2]} ({int(g[x].notna().sum())} {dom} genomes, zeros "
@@ -682,7 +687,8 @@ def _fig_composition(g, comp, sp, color_by, dom, outdir):
         ax.set_xlabel(TRAITS[t][2])
         ax.set_ylabel("islands per genome")
         ax.set_title(_spearman_note(sp, "n_islands", t), fontsize=7.5)
-    fig.suptitle(f"Islands per genome vs host composition ({len(g)} {dom} genomes)", fontsize=9)
+    fig.suptitle(f"Islands per genome vs host composition ({len(g)} analysed {dom} genomes; n per panel = genomes "
+                 "with a value)", fontsize=9)
     save_fig(fig, outdir, "fig_ge_02_islands_vs_composition")
 
 

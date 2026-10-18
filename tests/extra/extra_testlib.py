@@ -41,11 +41,18 @@ def read_tsv(path):
 
 
 def june_genome_table(path):
-    """Contract-format genome table (status ok / no_islands / failed) built from the June run's table, whose baseline
-    statuses were 'completed' and 'MISSING_islesFinal'."""
+    """Explicit legacy path: contract-format genome table (contract 2.2) from the June run's table, written before the
+    collect_islands fix with statuses 'completed' and 'MISSING_islesFinal'. Statuses follow what the fixed
+    collect_islands.py assigns to the June run from its run.log completion records (Aggregation evidence
+    tests/aggregation/evidence/june_validation_morty.tsv, CC-14: 57 ok, 16 no_islands): 'completed' with islands ->
+    ok, 'completed' without -> no_islands, 'MISSING_islesFinal' (13 runs that completed with zero islands, L01) ->
+    no_islands with n_islands = 0. Values the June table does not have (genome length and replicon count of those 13)
+    stay empty; G0315_i2, one of them, has no row in the June design table."""
     gt = pd.read_csv(JUNE_GT, sep="\t", dtype=str, keep_default_na=False)
+    gt.loc[gt["status"] == "MISSING_islesFinal", "n_islands"] = "0"
     n = pd.to_numeric(gt["n_islands"], errors="coerce").fillna(0)
-    gt["status"] = np.where(gt["status"] == "MISSING_islesFinal", "failed", np.where(n > 0, "ok", "no_islands"))
+    gt["status"] = np.where(n > 0, "ok", "no_islands")
+    gt["status_source"] = "run.log"
     return write_tsv(gt, path)
 
 

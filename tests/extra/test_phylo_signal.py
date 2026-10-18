@@ -62,10 +62,10 @@ def test_ea18_tips_matched_by_genome_id(june_run):
     p, out = june_run["p"], june_run["out"]
     assert p.returncode == 0, p.stderr
     rep = read_tsv(out / "tip_match_report.tsv")
-    assert len(rep) == 60 and (rep["match_method"] == "exact").all()
+    assert len(rep) == 73 and (rep["match_method"] == "exact").all()
     stt = read_tsv(out / "phylo_signal_stats.tsv")
     assert stt["p"].notna().sum() >= 3
-    assert "60 of 60 analysed genomes matched a tip" in p.stderr
+    assert "73 of 73 analysed genomes matched a tip" in p.stderr
 
 
 def test_ea18_baseline_matches_no_tip(june_tree, tmp_path):
@@ -109,25 +109,25 @@ def test_ea18_too_few_matches_is_an_error(june_tree, tmp_path):
     tp = tmp_path / "t.nwk"
     tree.write(path=str(tp), schema="newick", suppress_rooting=True)
     p = run_script(SCRIPT, ["--tree", tp, "--genome-table", june_tree["gt"], "--outdir", tmp_path / "o1"])
-    assert p.returncode == 1 and "30 of 60 analysed genomes matched" in p.stderr and ana[45] in p.stderr
+    assert p.returncode == 1 and "30 of 73 analysed genomes matched" in p.stderr and ana[45] in p.stderr
     p = run_script(SCRIPT, ["--tree", tp, "--genome-table", june_tree["gt"], "--outdir", tmp_path / "o2",
                             "--min-tip-match", 0.4, "--nperm", 99, "--nsim", 99])
     assert p.returncode == 0, p.stderr
-    assert "30 analysed genome(s) are not in the tree" in p.stderr
+    assert "43 analysed genome(s) are not in the tree" in p.stderr      # 73 analysed, 30 tips
 
 
 # ------------------------------------------------------------------------------------------------ EA-19
 def test_ea19_zero_island_genomes_and_binary_traits(june_run):
-    """EA-19: all analysed genomes enter (the 3 zero-island genomes included); carriage traits are tested with a
+    """EA-19: all analysed genomes enter (the 16 zero-island genomes included); carriage traits are tested with a
     binary-trait statistic (Fritz & Purvis D) and q_BH is the BH adjustment over every test in the table."""
     out = june_run["out"]
     tt = read_tsv(out / "per_tip_traits.tsv")
-    assert len(tt) == 60 and int((tt["n_islands"] == 0).sum()) == 3
+    assert len(tt) == 73 and int((tt["n_islands"] == 0).sum()) == 16
     stt = read_tsv(out / "phylo_signal_stats.tsv")
     d = stt[stt["statistic"] == "fritz_purvis_D"].set_index("trait")
     assert {"carries_any_island", "carries_plasmid", "carries_virus", "carries_other",
             "carries_phage_plasmid"} <= set(d.index)
-    assert d.loc["carries_any_island", "n_present"] == 57 and d.loc["carries_any_island", "n_genomes"] == 60
+    assert d.loc["carries_any_island", "n_present"] == 57 and d.loc["carries_any_island", "n_genomes"] == 73
     assert (d["trait_type"] == "binary").all()
     ok = stt["p"].notna()
     assert np.allclose(stt.loc[ok, "q_BH"], stats.bh(stt.loc[ok, "p"].values))

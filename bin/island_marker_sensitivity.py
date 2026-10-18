@@ -32,6 +32,9 @@ per-phylum table groups by phylum and source status, so mixed phyla are split, n
 
 Inputs: --class-tsv island_mge_classification.tsv  --genome-table GT  --meta GTDB-format host metadata (taxonomy;
         gtdb_taxonomy or classification column)  [--tree host/GTDB tree with source-clade tips]
+        Islands are keyed by island_uid = accession__island_id. Tables written before the collect_islands fix carry
+        raw TIGER ids ('|'); they are refused unless --legacy-island-ids converts them with collect_islands'
+        safe_island_id rule (raw id kept in tiger_island_id).
 Outputs (--outdir): reference_islands.tsv, plasmid_call_composition.tsv, detection_by_phylum.tsv,
         detection_source_vs_divergent.tsv, logistic_fit.tsv, genomad_score_by_gene_detection.tsv,
         metadata_join_report_meta.tsv, meta_id_matches.tsv, analysis_status.tsv, fig_ms_01..04
@@ -147,33 +150,52 @@ def wilson(k, n):
     return stats.wilson(k, n)
 
 
-def ensure_uid(df, what):
-    """Check that (accession, island_id) is unique and provide island_uid (contract section 1).
+def safe_island_id(tiger_id):
+    """island_id rule of the fixed collect_islands.py (same code as collect_islands.safe_island_id): TIGER's id with
+    '|' replaced by '_', whitespace runs by '_', and runs of '_' collapsed to one ('__' separates the island_uid)."""
+    s = (tiger_id or "").strip().replace("|", "_")
+    s = re.sub(r"\s+", "_", s)
+    return re.sub(r"_{2,}", "_", s)
 
-    An existing island_uid column is kept (checked for uniqueness and consistency by keys.add_uid). Tables written by
-    the baseline pipeline lack it and are upgraded with keys.add_uid(); baseline TIGER ids can contain '|' (e.g.
-    'NoNick.56.HYP|DUF11'), which island_uid() rejects, so for such legacy tables the column is left empty with a
-    warning. No island-level join depends on it here."""
-    keys.assert_unique(list(zip(df["accession"], df["island_id"])), f"(accession, island_id) in {what}")
-    built = []
-    for a, i in zip(df["accession"], df["island_id"]):
-        try:
-            built.append(keys.island_uid(a, i))
-        except ValueError:
-            built.append(None)
+
+def ensure_uid(df, what, legacy=False):
+    """Key every island by island_uid = accession__island_id (contract section 1).
+
+    Tables written by the fixed collect_islands.py and MGE classifier carry island_id in its safe form, usually with
+    island_uid; an island_uid column must equal keys.island_uid(accession, island_id) and be unique. Legacy tables
+    (e.g. the June run) carry TIGER's raw ids, which can contain '|' (28 of the 76 June islands, e.g.
+    'NoNick.56.HYP|DUF11'). They are refused unless legacy (--legacy-island-ids) is set; then island_id is converted
+    with collect_islands' safe_island_id rule, the raw id is kept in tiger_island_id, and island_uid is built from the
+    converted id. Islands are never joined on island_id alone."""
     out = df.copy()
-    if "island_uid" in df.columns and (df["island_uid"].astype(str).str.len() > 0).all():
-        bad = [(u, b) for u, b in zip(df["island_uid"].astype(str), built) if b is not None and u != b]
+    ids = out["island_id"].astype(str)
+    conv = ids.map(safe_island_id)
+    raw = ids != conv
+    if raw.any():
+        ex = list(ids[raw].head(3))
+        if not legacy:
+            raise SystemExit(f"ERROR: {what}: {int(raw.sum())} island id(s) are raw TIGER ids that an island_uid "
+                             f"cannot hold (e.g. {ex}); regenerate the table with the fixed collect_islands.py and "
+                             "MGE classifier, or pass --legacy-island-ids to convert them with collect_islands' "
+                             "safe_island_id rule")
+        if "tiger_island_id" not in out.columns:
+            out["tiger_island_id"] = ids
+        out["island_id"] = conv
+        status.warn(f"{what}: --legacy-island-ids: {int(raw.sum())} legacy island id(s) converted with collect_islands' "
+                    f"safe_island_id rule (e.g. {ex[0]} -> {safe_island_id(ex[0])}); the raw ids are kept in "
+                    "tiger_island_id")
+    try:
+        built = [keys.island_uid(a, i) for a, i in zip(out["accession"], out["island_id"])]
+    except ValueError as e:
+        raise SystemExit(f"ERROR: {what}: {e}")
+    keys.assert_unique(built, f"island_uid in {what}")
+    if "island_uid" in out.columns:
+        given = out["island_uid"].astype(str)
+        bad = [(u, b) for u, b in zip(given, built) if u not in ("", "nan") and u != b]
         if bad:
             raise SystemExit(f"ERROR: {what}: {len(bad)} island_uid value(s) disagree with accession/island_id, "
                              f"e.g. {bad[:3]}")
-        keys.assert_unique(df["island_uid"], f"island_uid in {what}")
-        return out
-    n_bad = sum(b is None for b in built)
-    if n_bad:
-        status.warn(f"{what}: {n_bad} island id(s) cannot form an island_uid (e.g. baseline TIGER ids containing "
-                    "'|'); their island_uid is left empty and they are identified by (accession, island_id)")
-    out["island_uid"] = [b or "" for b in built]
+    out["island_uid"] = built
     return out
 
 
@@ -427,7 +449,7 @@ def run(args):
     if miss:
         raise SystemExit(f"ERROR: {args.class_tsv}: missing column(s) {miss}")
     cls["accession"] = cls["accession"].map(mio.norm_acc)
-    cls = ensure_uid(cls, os.path.basename(args.class_tsv))
+    cls = ensure_uid(cls, os.path.basename(args.class_tsv), legacy=args.legacy_island_ids)
     uni = set(ana["accession"])
     out_uni = ~cls["accession"].isin(uni)
     if out_uni.any():
@@ -689,9 +711,9 @@ def run(args):
     if not testable_b:
         na_reasons.append(f"divergence model not testable: {why_b or 'no outcome estimable'}")
 
-    keep_cols = ["island_uid", "accession", "island_id", "mge_class", "decision_rule", "score", "in_reference_set",
-                 "reppar", "maint", "mob", "length_bp", "host_mapped", "host_phylum", "host_class", "host_order",
-                 "host_species", "is_source"]
+    keep_cols = (["island_uid", "accession", "island_id"] + (["tiger_island_id"] if "tiger_island_id" in isl else [])
+                 + ["mge_class", "decision_rule", "score", "in_reference_set", "reppar", "maint", "mob", "length_bp",
+                    "host_mapped", "host_phylum", "host_class", "host_order", "host_species", "is_source"])
     out_isl = isl[keep_cols].rename(columns={"score": "genomad_plasmid_score"})
     out_isl["divergence"] = ref["divergence"].reindex(isl.index)   # ref is a row subset of isl (same index)
     mio.write_tsv_atomic(out_isl, os.path.join(outdir, "reference_islands.tsv"))
@@ -884,6 +906,9 @@ def selftest():
 def build_parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--class-tsv", help="island_mge_classification.tsv (one row per island)")
+    ap.add_argument("--legacy-island-ids", action="store_true",
+                    help="convert raw TIGER island ids of tables written before the collect_islands fix (e.g. the "
+                         "June run; ids with '|') with collect_islands' safe_island_id rule")
     ap.add_argument("--genome-table", help="results/island_summary_per_genome.tsv (contract 2.2); required")
     ap.add_argument("--meta", help="GTDB-format host metadata with a taxonomy column (gtdb_taxonomy/classification)")
     ap.add_argument("--gtdb-meta", dest="meta", help="alias of --meta")
