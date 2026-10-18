@@ -1,0 +1,252 @@
+# source	/ebio/abt3_scratch/jmarsh/software/meth_islands/TIGER/db/Pfam-A.hmm
+# md5	3aa7a68c6094ec453ac951ea0b379647
+# n_families	12273
+category	name	panel_accession	pfam_acc_version	check	description
+integrase	Phage_integ_N	PF09003	PF09003.4	OK	Bacteriophage lambda integrase, N-terminal domain
+integrase	Integrase_DNA	PF02920	PF02920.9	OK	DNA binding domain of tn916 integrase
+integrase	Integrase_1	PF12835	PF12835.1	OK	Integrase
+integrase	Integrase_l_N	PF12834	PF12834.1	OK	Phage integrase, N-terminal
+integrase	DUF3701	PF12482	PF12482.2	OK	Phage integrase protein
+recombinase	Phage_integrase	PF00589	PF00589.16	OK	Phage integrase family
+recombinase	Phage_integr_N	PF02899	PF02899.11	OK	Phage integrase, N-terminal SAM-like domain
+recombinase	Recombinase	PF07508	PF07508.7	OK	Recombinase
+recombinase	Resolvase	PF00239	PF00239.15	OK	Resolvase, N terminal domain
+recombinase	HTH_7	PF02796	PF02796.9	OK	Helix-turn-helix domain of resolvase
+recombinase	SpecificRecomb	PF10136	PF10136.3	OK	Site-specific recombinase
+recombinase	Flp_C	PF05202	PF05202.6	OK	Recombinase Flp protein
+recombinase	Flp_N	PF03930	PF03930.8	OK	Recombinase Flp protein N-terminus
+transposase	DDE_2	PF02914	PF02914.9	OK	Bacteriophage Mu transposase
+transposase	DDE_Tnp_1	PF01609	PF01609.15	OK	Transposase DDE domain
+transposase	DDE_Tnp_2	PF04693	PF04693.6	OK	Archaeal putative transposase ISC1217
+transposase	DDE_Tnp_IS1595	PF12762	PF12762.1	OK	ISXO2-like transposase domain
+transposase	DDE_Tnp_IS1	PF03400	PF03400.7	OK	IS1 transposase
+transposase	DDE_Tnp_IS66	PF03050	PF03050.8	OK	Transposase IS66 family
+transposase	DDE_Tnp_ISAZ013	PF07592	PF07592.5	OK	Rhodopirellula transposase
+transposase	DDE_Tnp_ISL3	PF01610	PF01610.11	OK	Transposase
+transposase	DDE_Tnp_Tn3	PF01526	PF01526.11	OK	Tn3 transposase DDE domain
+transposase	DEDD_Tnp_IS110	PF01548	PF01548.11	OK	Transposase
+transposase	Dimer_Tnp_Tn5	PF02281	PF02281.10	OK	Transposase Tn5 dimerisation domain
+transposase	DUF772	PF05598	PF05598.5	OK	Transposase domain (DUF772)
+transposase	HTH_OrfB_IS605	PF12323	PF12323.2	OK	Helix-turn-helix domain
+transposase	HTH_Tnp_1	PF01527	PF01527.14	OK	Transposase
+transposase	HTH_Tnp_IS1	PF12759	PF12759.1	OK	InsA C-terminal domain
+transposase	HTH_Tnp_IS630	PF01710	PF01710.10	OK	Transposase
+transposase	HTH_Tnp_IS66	PF13005	PF13005.1	OK	putative Helix-turn-helix domain of transposase IS66
+transposase	HTH_Tnp_Tc3_1	PF11427	PF11427.2	OK	Tc3 transposase
+transposase	HTH_Tnp_Tc3_2	PF01498	PF01498.12	OK	Transposase
+transposase	HTH_Tnp_Tc5	PF03221	PF03221.10	OK	Tc5 transposase DNA-binding domain
+transposase	DBD_Tnp_Hermes	PF10683	PF10683.3	OK	Hermes transposase DNA-binding domain
+transposase	DBD_Tnp_Mut	PF03108	PF03108.9	OK	MuDR family transposase
+transposase	IstB_IS21	PF01695	PF01695.11	OK	IstB-like ATP binding protein
+transposase	IstB_IS21_ATP	PF08483	PF08483.5	OK	IstB-like ATP binding N-terminal
+transposase	LZ_Tnp_IS66	PF13007	PF13007.1	OK	Transposase C of IS166 homeodomain
+transposase	MULE	PF10551	PF10551.3	OK	MULE transposase domain
+transposase	Mu-transpos_C	PF09299	PF09299.5	OK	Mu transposase, C-terminal
+transposase	Nterm_IS4	PF13006	PF13006.1	OK	Insertion element 4 transposase N-terminal
+transposase	OrfB_IS605	PF01385	PF01385.13	OK	Probable transposase
+transposase	OrfB_Zn_ribbon	PF07282	PF07282.5	OK	Putative transposase DNA-binding domain
+transposase	PDDEXK_2	PF12784	PF12784.1	OK	PD-(D/E)XK nuclease family transposase
+transposase	TnpB_IS66	PF05717	PF05717.7	OK	IS66 Orf2 like protein
+transposase	Tnp_P_element	PF12017	PF12017.2	OK	Transposase protein
+transposase	Tnp_P_element_C	PF12596	PF12596.2	OK	87kDa Transposase
+transposase	Transposase_1	PF01359	PF01359.12	OK	Transposase
+transposase	Transposase_20	PF02371	PF02371.10	OK	Transposase IS116/IS110/IS902 family
+transposase	Transposase_21	PF02992	PF02992.8	OK	Transposase family tnp2
+transposase	Transposase_23	PF03017	PF03017.8	OK	TNP1/EN/SPM transposase
+transposase	Transposase_24	PF03004	PF03004.8	OK	Plant transposase (Ptta/En/Spm family)
+transposase	Transposase_30	PF04740	PF04740.6	OK	Bacillus transposase protein
+transposase	Transposase_31	PF04754	PF04754.6	OK	Putative transposase, YhgA-like
+transposase	Transposase_mut	PF00872	PF00872.12	OK	Transposase, Mutator family
+transposase	Transp_Tc5_C	PF04236	PF04236.9	OK	Tc5 transposase C-terminal domain
+transposase	Y1_Tnp	PF01797	PF01797.10	OK	Transposase IS200 like
+transposase	Y2_Tnp	PF04986	PF04986.7	OK	Putative transposase
+transposase	Zn_Tnp_IS1595	PF12760	PF12760.1	OK	Transposase zinc-ribbon domain
+transposase	Zn_Tnp_IS1	PF03811	PF03811.7	OK	InsA N-terminal domain
+transposase	rve	PF00665	PF00665.20	OK	Integrase core domain
+RM	HSDR_N	PF04313	PF04313.8	OK	Type I restriction enzyme R protein N terminus (HSDR_N)
+RM	EcoR124_C	PF12008	PF12008.2	OK	Type I restriction and modification enzyme - subunit R C terminal
+RM	Methylase_S	PF01420	PF01420.13	OK	Type I restriction modification DNA specificity domain
+RM	HsdM_N	PF12161	PF12161.2	OK	HsdM N-terminal domain
+RM	N6_Mtase	PF02384	PF02384.10	OK	N-6 DNA Methylase
+RM	N6_N4_Mtase	PF01555	PF01555.12	OK	DNA methylase
+RM	DNA_methylase	PF00145	PF00145.11	OK	C-5 cytosine-specific DNA methylase
+RM	MethyltransfD12	PF02086	PF02086.9	OK	D12 class N6 adenine-specific DNA methyltransferase
+RM	Eco57I	PF07669	PF07669.5	OK	Eco57I restriction-modification methylase
+RM	TypeIII_RM_meth	PF12564	PF12564.2	OK	Type III restriction/modification enzyme methylation subunit
+RM	Mrr_cat	PF04471	PF04471.6	OK	Restriction endonuclease
+RM	McrBC	PF10117	PF10117.3	OK	McrBC 5-methylcytosine restriction system component
+RM	BamHI	PF02923	PF02923.9	OK	Restriction endonuclease BamHI
+RM	BpuJI_N	PF11564	PF11564.2	OK	Restriction endonuclease BpuJI - N terminal
+RM	Bse634I	PF07832	PF07832.5	OK	Cfr10I/Bse634I restriction endonuclease
+RM	BsuBI_PstI_RE	PF06616	PF06616.5	OK	BsuBI/PstI restriction endonuclease C-terminus
+RM	DpnII	PF04556	PF04556.6	OK	DpnII restriction endonuclease
+RM	EcoRII-N	PF09217	PF09217.4	OK	Restriction endonuclease EcoRII, N-terminal
+RM	EcoRI	PF02963	PF02963.10	OK	Restriction endonuclease EcoRI
+RM	Endonuc-BglII	PF09195	PF09195.5	OK	Restriction endonuclease BglII
+RM	Endonuc-BsobI	PF09194	PF09194.4	OK	Restriction endonuclease BsobI
+RM	Endonuc-EcoRV	PF09233	PF09233.1	OK	Restriction endonuclease EcoRV
+RM	Endonuc-FokI_C	PF09254	PF09254.5	OK	Restriction endonuclease FokI, C terminal
+RM	Endonuc-HincII	PF09226	PF09226.5	OK	Restriction endonuclease HincII
+RM	Endonuc-MspI	PF09208	PF09208.4	OK	Restriction endonuclease MspI
+RM	Endonuc-PvuII	PF09225	PF09225.4	OK	Restriction endonuclease PvuII
+RM	FokI_C	PF02980	PF02980.10	OK	Restriction endonuclease FokI, catalytic domain
+RM	FokI_N	PF02981	PF02981.9	OK	Restriction endonuclease FokI, recognition domain
+RM	NaeI	PF09126	PF09126.4	OK	Restriction endonuclease NaeI
+RM	NgoMIV_restric	PF09015	PF09015.4	OK	NgoMIV restriction enzyme
+RM	NotI	PF12183	PF12183.2	OK	Restriction endonuclease NotI
+RM	RE_AccI	PF09545	PF09545.4	OK	AccI restriction endonuclease
+RM	RE_Alw26IDE	PF09665	PF09665.4	OK	Type II restriction endonuclease (RE_Alw26IDE)
+RM	RE_AlwI	PF09491	PF09491.4	OK	AlwI restriction endonuclease
+RM	RE_ApaLI	PF09499	PF09499.4	OK	ApaLI-like restriction endonuclease
+RM	RE_Bpu10I	PF09549	PF09549.4	OK	Bpu10I restriction endonuclease
+RM	RE_Bsp6I	PF09504	PF09504.4	OK	Bsp6I restriction endonuclease
+RM	RE_BstXI	PF09552	PF09552.4	OK	BstXI restriction endonuclease
+RM	RE_CfrBI	PF09516	PF09516.4	OK	CfrBI restriction endonuclease
+RM	RE_Eco29kI	PF09517	PF09517.4	OK	Eco29kI restriction endonuclease
+RM	RE_Eco47II	PF09553	PF09553.4	OK	Eco47II restriction endonuclease
+RM	RE_HaeIII	PF09556	PF09556.4	OK	HaeIII restriction endonuclease
+RM	RE_HaeII	PF09554	PF09554.4	OK	HaeII restriction endonuclease
+RM	RE_HindIII	PF09518	PF09518.4	OK	HindIII restriction endonuclease
+RM	RE_HindVP	PF09519	PF09519.4	OK	HindVP restriction endonuclease
+RM	RE_HpaII	PF09561	PF09561.4	OK	HpaII restriction endonuclease
+RM	RE_LlaJI	PF09563	PF09563.4	OK	LlaJI restriction endonuclease
+RM	RE_LlaMI	PF09562	PF09562.4	OK	LlaMI restriction endonuclease
+RM	RE_MamI	PF09567	PF09567.4	OK	MamI restriction endonuclease
+RM	RE_MjaII	PF09520	PF09520.4	OK	MjaII restriction endonuclease
+RM	RE_MjaI	PF09568	PF09568.4	OK	MjaI restriction endonuclease
+RM	RE_NgoBV	PF09564	PF09564.4	OK	NgoBV restriction endonuclease
+RM	RE_NgoFVII	PF09565	PF09565.4	OK	NgoFVII restriction endonuclease
+RM	RE_NgoPII	PF09521	PF09521.4	OK	NgoPII restriction endonuclease
+RM	RE_R_Pab1	PF09522	PF09522.4	OK	R.Pab1 restriction endonuclease
+RM	RE_SacI	PF09566	PF09566.4	OK	SacI restriction endonuclease
+RM	RE_ScaI	PF09569	PF09569.4	OK	ScaI restriction endonuclease
+RM	RE_SinI	PF09570	PF09570.4	OK	SinI restriction endonuclease
+RM	RE_TaqI	PF09573	PF09573.4	OK	TaqI restriction endonuclease
+RM	RE_XamI	PF09572	PF09572.4	OK	XamI restriction endonuclease
+RM	RE_XcyI	PF09571	PF09571.4	OK	XcyI restriction endonuclease
+RM	RestrictionMunI	PF11407	PF11407.2	OK	Type II restriction enzyme MunI
+RM	RestrictionSfiI	PF11487	PF11487.2	OK	Type II restriction enzyme SfiI
+RM	R-HINP1I	PF11463	PF11463.2	OK	R.HinP1I restriction endonuclease
+RM	TaqI_C	PF12950	PF12950.1	OK	TaqI-like C-terminal specificity domain
+RM	Tsp45I	PF06300	PF06300.6	OK	Tsp45I type II restriction enzyme
+RM	XhoI	PF04555	PF04555.7	OK	Restriction endonuclease XhoI
+TA	PIN	PF01850	PF01850.15	OK	PIN domain
+TA	PemK	PF02452	PF02452.11	OK	PemK-like protein
+TA	Plasmid_stabil	PF05016	PF05016.8	OK	Plasmid stabilisation system protein
+TA	Plasmid_Txe	PF06769	PF06769.7	OK	Plasmid encoded toxin Txe
+TA	CcdB	PF01845	PF01845.11	OK	CcdB protein
+TA	Zeta_toxin	PF06414	PF06414.6	OK	Zeta toxin
+TA	Toxin_YhaV	PF11663	PF11663.2	OK	Toxin with endonuclease activity YhaV
+TA	plasmid_Toxin	PF12703	PF12703.1	OK	Toxin of toxin-antitoxin type 1 system
+TA	PhdYeFM	PF02604	PF02604.13	OK	Phd_YefM
+TA	RelB	PF04221	PF04221.6	OK	RelB antitoxin
+TA	RelB_N	PF12910	PF12910.1	OK	Antitoxin of toxin-antitoxin stability system N-terminal
+TA	ParD	PF09386	PF09386.4	OK	Antitoxin ParD
+TA	CcdA	PF07362	PF07362.6	OK	Post-segregation antitoxin CcdA
+TA	HicB	PF05534	PF05534.6	OK	HicB family
+TA	Epsilon_antitox	PF08998	PF08998.5	OK	Bacterial epsilon antitoxin
+TA	Unstab_antitox	PF09720	PF09720.4	OK	Putative addiction module component
+TA	YcfA	PF07927	PF07927.6	OK	YcfA-like protein
+TA	Gp49	PF05973	PF05973.8	OK	Phage derived protein Gp49-like (DUF891)
+CAS	Cas6	PF09559	PF09559.4	OK	Cas6 Crispr
+CAS	Cas_APE2256	PF09651	PF09651.4	OK	CRISPR-associated protein (Cas_APE2256)
+CAS	Cas_Cas02710	PF09670	PF09670.4	OK	CRISPR-associated protein (Cas_Cas02710)
+CAS	Cas_Cas1	PF01867	PF01867.10	OK	CRISPR associated protein Cas1
+CAS	Cas_Cas2CT1978	PF09707	PF09707.4	OK	CRISPR-associated protein (Cas_Cas2CT1978)
+CAS	Cas_Cas4	PF01930	PF01930.11	OK	Domain of unknown function DUF83
+CAS	Cas_Cas5d	PF09704	PF09704.4	OK	CRISPR-associated protein (Cas_Cas5)
+CAS	Cas_Cas6	PF01881	PF01881.10	OK	CRISPR associated protein Cas6
+CAS	Cas_Cmr3	PF09700	PF09700.4	OK	CRISPR-associated protein (Cas_Cmr3)
+CAS	Cas_Cmr5	PF09701	PF09701.4	OK	CRISPR-associated protein (Cas_Cmr5)
+CAS	Cas_Csa4	PF09703	PF09703.4	OK	CRISPR-associated protein (Cas_Csa4)
+CAS	Cas_Csa5	PF09702	PF09702.4	OK	CRISPR-associated protein (Cas_Csa5)
+CAS	Cas_Csd1	PF09709	PF09709.4	OK	CRISPR-associated protein (Cas_Csd1)
+CAS	Cas_Csm6	PF09659	PF09659.4	OK	CRISPR-associated protein (Cas_Csm6)
+CAS	Cas_Csn2	PF09711	PF09711.4	OK	CRISPR-associated protein (Cas_Csn2)
+CAS	Cas_csx3	PF09620	PF09620.4	OK	CRISPR-associated protein (Cas_csx3)
+CAS	Cas_Csx8	PF09657	PF09657.4	OK	CRISPR-associated protein Csx8 (Cas_Csx8)
+CAS	Cas_Csx9	PF09658	PF09658.4	OK	CRISPR-associated protein (Cas_Csx9)
+CAS	Cas_Csy1	PF09611	PF09611.4	OK	CRISPR-associated protein (Cas_Csy1)
+CAS	Cas_Csy2	PF09614	PF09614.4	OK	CRISPR-associated protein (Cas_Csy2)
+CAS	Cas_Csy3	PF09615	PF09615.4	OK	CRISPR-associated protein (Cas_Csy3)
+CAS	Cas_Csy4	PF09618	PF09618.4	OK	CRISPR-associated protein (Cas_Csy4)
+CAS	Cas_CT1975	PF09344	PF09344.4	OK	CT1975-like protein
+CAS	Cas_CXXC_CXXC	PF09706	PF09706.4	OK	CRISPR-associated protein (Cas_CXXC_CXXC)
+CAS	Cas_DxTHG	PF09455	PF09455.4	OK	CRISPR-associated (Cas) DxTHG family
+CAS	Cas_GSU0053	PF09617	PF09617.4	OK	CRISPR-associated protein GSU0053 (Cas_GSU0053)
+CAS	Cas_GSU0054	PF09609	PF09609.4	OK	CRISPR-associated protein, GSU0054 family (Cas_GSU0054)
+CAS	Cas_NE0113	PF09623	PF09623.4	OK	CRISPR-associated protein NE0113 (Cas_NE0113)
+CAS	Cas_TM1802	PF09484	PF09484.4	OK	CRISPR-associated protein TM1802 (cas_TM1802)
+CAS	Cas_VVA1548	PF09652	PF09652.4	OK	Putative CRISPR-associated protein (Cas_VVA1548)
+CAS	CRISPR_assoc	PF08798	PF08798.5	OK	CRISPR associated protein
+CAS	CRISPR_Cas2	PF09827	PF09827.3	OK	CRISPR associated protein Cas2
+CAS	CRISPR_Cse1	PF09481	PF09481.4	OK	CRISPR-associated protein Cse1 (CRISPR_cse1)
+CAS	CRISPR_Cse2	PF09485	PF09485.4	OK	CRISPR-associated protein Cse2 (CRISPR_cse2)
+CAS	DevR	PF01905	PF01905.10	OK	CRISPR-associated negative autoregulator DevR/Csa2
+CAS	DUF3692	PF12469	PF12469.2	OK	CRISPR-associated protein
+CAS	RAMPs	PF03787	PF03787.9	OK	RAMP superfamily
+CONJ	CagE_TrbE_VirB	PF03135	PF03135.8	OK	CagE, TrbE, VirB family, component of type IV transporter system
+CONJ	CagX	PF03524	PF03524.9	OK	Conjugal transfer protein
+CONJ	T4SS-DNA_transf	PF02534	PF02534.8	OK	Type IV secretory system Conjugative DNA transfer
+CONJ	T4SS	PF07996	PF07996.5	OK	Type IV secretion system proteins
+CONJ	TraD	PF06412	PF06412.5	OK	Conjugal transfer protein TraD
+CONJ	TraG-D_C	PF12696	PF12696.1	OK	TraM recognition site of TraD and TraG
+CONJ	TraG_N	PF07916	PF07916.5	OK	TraG-like protein, N-terminal region
+CONJ	TraH	PF06122	PF06122.5	OK	Conjugative relaxosome accessory transposon protein
+CONJ	TraO	PF10626	PF10626.3	OK	Conjugative transposon protein TraO
+CONJ	TraQ	PF09679	PF09679.4	OK	Type-F conjugative transfer system pilin chaperone (TraQ)
+CONJ	TraS	PF10624	PF10624.3	OK	Plasmid conjugative transfer entry exclusion protein TraS
+CONJ	TraV	PF09676	PF09676.4	OK	Type IV conjugative transfer system lipoprotein (TraV)
+CONJ	TrbC_Ftype	PF09673	PF09673.4	OK	Type-F conjugative transfer system pilin assembly protein
+CONJ	TrbC	PF04956	PF04956.7	OK	TrbC/VIRB2 family
+CONJ	TrbE	PF11100	PF11100.2	OK	Conjugal transfer protein TrbE
+CONJ	TrbH	PF07283	PF07283.5	OK	Conjugal transfer protein TrbH
+CONJ	TrbI_Ftype	PF09677	PF09677.4	OK	Type-F conjugative transfer system protein (TrbI_Ftype)
+CONJ	TrbI	PF03743	PF03743.8	OK	Bacterial conjugation TrbI-like protein
+CONJ	TrbL	PF04610	PF04610.8	OK	TrbL/VirB6 plasmid conjugal transfer protein
+CONJ	TrwB_AAD_bind	PF10412	PF10412.3	OK	Type IV secretion-system coupling protein DNA-binding domain
+CONJ	VirB3	PF05101	PF05101.7	OK	Type IV secretory pathway, VirB3-like protein
+CONJ	VirB8	PF04335	PF04335.7	OK	VirB8 protein
+CONJ	PilI	PF10623	PF10623.3	OK	Plasmid conjugative transfer protein PilI
+CONJ	CtnDOT_TraJ	PF07863	PF07863.5	OK	Homologues of TraJ from Bacteroides conjugative transposon
+CONJ	TpcC	PF12642	PF12642.1	OK	Conjugative transposon protein TcpC
+MOB	Relaxase	PF03432	PF03432.8	OK	Relaxase/Mobilisation nuclease domain
+MOB	TrwC	PF08751	PF08751.5	OK	TrwC relaxase
+MOB	MobC	PF05713	PF05713.5	OK	Bacterial mobilisation protein (MobC)
+REP	Rep_1	PF01446	PF01446.11	OK	Replication protein
+REP	Rep_2	PF01719	PF01719.11	OK	Plasmid replication protein
+REP	Rep_3	PF01051	PF01051.15	OK	Initiator Replication protein
+REP	RepA_C	PF04796	PF04796.6	OK	Plasmid encoded RepA protein
+REP	RepA_N	PF06970	PF06970.5	OK	Replication initiator protein A (RepA) N-terminus
+REP	Replicase	PF03090	PF03090.11	OK	Replicase family
+REP	RepL	PF05732	PF05732.5	OK	Firmicute plasmid replication protein (RepL)
+REP	Rep_N	PF08724	PF08724.4	OK	Rep protein catalytic domain like
+REP	Rep_trans	PF02486	PF02486.13	OK	Replication initiation factor
+REP	IncFII_repA	PF02387	PF02387.9	OK	IncFII RepA protein family
+REP	L_lactis_RepB_C	PF06430	PF06430.6	OK	Lactococcus lactis RepB C-terminus
+REP	KfrA_N	PF11740	PF11740.2	OK	Plasmid replication region DNA-binding N-term
+REP	RPA	PF10134	PF10134.3	OK	Replication initiator protein A
+REP	Phage_rep_O	PF04492	PF04492.7	OK	Bacteriophage replication protein O
+REP	Phage_rep_org_N	PF09681	PF09681.4	OK	N-terminal phage replisome organiser (Phage_rep_org_N)
+REP	Rep_Org_C	PF06926	PF06926.5	OK	Putative replisome organiser protein C-terminus
+PAR	ParA	PF10609	PF10609.3	OK	ParA/MinD ATPase like
+PAR	ParBc	PF02195	PF02195.12	OK	ParB-like nuclease domain
+PAR	ParBc_2	PF08857	PF08857.5	OK	Putative ParB-like nuclease
+PAR	ParB	PF08775	PF08775.4	OK	ParB family
+PAR	Plasmid_parti	PF01672	PF01672.10	OK	Putative plasmid partition protein
+PAR	RepB	PF07506	PF07506.5	OK	RepB plasmid partitioning protein
+PAR	StbA	PF06406	PF06406.5	OK	StbA protein
+PAR	KorB	PF08535	PF08535.4	OK	KorB domain
+PAR	KorB_C	PF06613	PF06613.5	OK	KorB C-terminal beta-barrel domain
+TA_conditional	SpoVT_AbrB	PF04014	PF04014.12	OK	SpoVT / AbrB like domain
+excluded	ResIII		PF04851.9	EXCLUDED	Type III restriction enzyme, res subunit
+excluded	Methyltransf_11		PF08241.6	EXCLUDED	Methyltransferase domain
+excluded	SpoU_methylase		PF00588.13	EXCLUDED	SpoU rRNA Methylase family
+excluded	UPF0020		PF01170.12	EXCLUDED	Putative RNA methylase family UPF0020
+excluded	Fic		PF02661.12	EXCLUDED	Fic/DOC family
+excluded	CbiA		PF01656.17	EXCLUDED	CobQ/CobB/MinD/ParA nucleotide binding domain
+excluded	Cas1p		PF07779.6	EXCLUDED	Cas1p-like protein
+excluded	CAS_CSE1		PF03378.9	EXCLUDED	CAS/CSE protein, C-terminus
+excluded	RAMP		PF04901.7	EXCLUDED	Receptor activity modifying family
+excluded	PIN_2		PF10130.3	EXCLUDED	Predicted nucleotide-binding protein, containing PIN domain
+excluded	MutH		PF02976.9	EXCLUDED	DNA mismatch repair enzyme MutH
