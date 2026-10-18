@@ -137,7 +137,7 @@ def main(argv=None):
         fo, _ = fixed.get(node, ("absent", ""))
         bo, bm = baseline.get(node, ("absent", ""))
         demo = "yes" if fo == "passed" and bo in ("failed", "error") else "no"
-        rows.append([node, ";".join(ids.get(node, [])), fo, bo, demo, bm])
+        rows.append([node, ";".join(ids.get(node.split("[", 1)[0], [])), fo, bo, demo, bm])
     with open(os.path.join(EVID, "baseline_vs_fixed.tsv"), "w") as fh:
         fh.write("\n".join(hdr) + "\n")
         fh.write("\t".join(["test", "finding_ids", "fixed", "baseline", "fails_on_baseline_passes_fixed",

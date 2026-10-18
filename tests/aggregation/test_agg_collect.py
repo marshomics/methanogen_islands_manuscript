@@ -102,7 +102,8 @@ def test_runlog_fallback_never_guesses_completion(tmp_path, log, expect):
     make_genome(str(ob), "G9", contigs={"G9_c1": rand_seq(5000, 3)}, log=log)
     _, out = collect(str(ob), str(tmp_path), genome_list=_list(str(tmp_path / "gl"), ["G9"]))
     r = read_table(out["summary"]).iloc[0]
-    assert r["status"] == expect and r["status_source"] == "run.log", (r["status"], r["status_reason"])
+    assert r["status"] == expect, (r["status"], r.get("status_reason"))
+    assert r["status_source"] == "run.log"
 
 
 def test_genome_table_assembly_columns_and_load_genome_table(tmp_path):
@@ -212,9 +213,10 @@ def test_rna_counts_and_reject_tallies(tmp_path):
            gff_line("GR_c1", 10001, 11000, "g2", product="Ribokinase", pfams=["PfkB"])]
     make_genome(str(ob), "GR", contigs={"GR_c1": seq}, isles=isles, gff=gff, marker={"n_islands": "2"})
     _, out = collect(str(ob), str(tmp_path), "--include-rejects", genome_list=_list(str(tmp_path / "gl"), ["GR"]))
-    c = read_table(out["table"]).set_index("tiger_island_id")
+    c = read_table(out["table"]).set_index("island_id")
     r = c.loc["GR.10.K"]
-    assert (r["n_trna_genes"], r["n_rrna_genes"], r["n_cds"], r["n_genes"], r["n_hypothetical"]) == ("1", "1", "2", "4", "1")
+    assert r["n_trna_genes"] == "1"                       # baseline: 2 (the rRNA was counted as a tRNA)
+    assert (r["n_rrna_genes"], r["n_cds"], r["n_genes"], r["n_hypothetical"]) == ("1", "2", "4", "1")
     rep = read_table(out["replicons"]).iloc[0]
     assert (rep["n_islands"], rep["island_bp"], rep["n_rejected"]) == ("1", "10000", "1")
 

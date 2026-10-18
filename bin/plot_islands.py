@@ -25,8 +25,9 @@ a log(genome length) offset (mi_common.stats.count_glm), never a regression of i
 family (--families), and is not shown when only non-independent island-level values exist (CC-29).
 
 Every figure is attempted; skipped figures (inputs absent) and failed figures (exceptions) are listed at the
-end with their reasons. Exit code 1 if any figure failed (--allow-figure-errors: 0), and with --strict also
-if any was skipped (CC-31).
+end with their reasons, and a figure's files from a previous run are removed before it is drawn, so a skipped
+or failed figure leaves nothing that looks current. Exit code 1 if any figure failed (--allow-figure-errors:
+0), and with --strict also if any was skipped (CC-31).
 
 Usage:
   python3 plot_islands.py --results OUTDIR/results --outdir OUTDIR/plots
@@ -573,6 +574,16 @@ def fig_coding_density(calls, outdir, dl=""):
     return save(fig, outdir, "bio_12_coding_density")
 
 
+def _remove_previous(outdir, outputs):
+    """Delete a figure's files from a previous run (<stem>.png/.svg, or a named table) before drawing it."""
+    for name in outputs:
+        paths = [name] if "." in name else [name + ".png", name + ".svg"]
+        for f in paths:
+            fp = os.path.join(outdir, f)
+            if os.path.isfile(fp):
+                os.remove(fp)
+
+
 # --------------------------------------------------------------------- main
 def build_parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -615,28 +626,34 @@ def main(argv=None):
     genes = read_tsv(os.path.join(args.results, "island_genes.tsv"))
     replicons = read_tsv(os.path.join(args.results, "replicon_summary.tsv"))
     o = args.outdir
+    # (label, draw, output files the figure writes: removed first, so a failed or skipped figure never leaves
+    # a previous run's file that looks current; contract 6). bio_11_amelioration is the baseline name of bio_11.
     jobs = [
-        ("pipeline QC", lambda: fig_qc(genomes, calls, o, dl)),
-        ("island length", lambda: fig_length(calls, o, dl)),
-        ("confidence", lambda: fig_conf(calls, o, dl)),
-        ("crossover", lambda: fig_crossover(calls, o, dl)),
-        ("source", lambda: fig_source(calls, o, dl)),
-        ("island type", lambda: fig_type(calls, o, dl)),
-        ("integration sites", lambda: fig_site(calls, o, dl)),
-        ("island load", lambda: fig_load(uni, o, dl)),
-        ("% genome in islands", lambda: fig_pct_genome(uni, o, dl)),
-        ("cargo categories", lambda: fig_cargo(calls, genes, o, dl)),
-        ("replicon load", lambda: fig_replicon(replicons, o, dl)),
-        ("size by type", lambda: fig_size_by_type(calls, o, dl)),
-        ("load by taxon", lambda: fig_taxonomy(uni, args.taxonomy, args.allow_missing_metadata, o, dl)),
-        ("size ECDF", lambda: fig_size_ecdf(calls, args.families, o, dl)),
-        ("island count vs genome size", lambda: fig_load_vs_size(uni, o, dl)),
-        ("GC deviation vs Pfam foreign-enrichment", lambda: fig_gc_vs_foreign(calls, o, dl)),
-        ("coding density", lambda: fig_coding_density(calls, o, dl)),
+        ("pipeline QC", lambda: fig_qc(genomes, calls, o, dl), ["diag_01_pipeline_qc"]),
+        ("island length", lambda: fig_length(calls, o, dl), ["diag_02_island_length"]),
+        ("confidence", lambda: fig_conf(calls, o, dl), ["diag_03_confidence"]),
+        ("crossover", lambda: fig_crossover(calls, o, dl), ["diag_04_crossover"]),
+        ("source", lambda: fig_source(calls, o, dl), ["diag_05_source"]),
+        ("island type", lambda: fig_type(calls, o, dl), ["bio_01_island_type"]),
+        ("integration sites", lambda: fig_site(calls, o, dl), ["bio_02_integration_sites"]),
+        ("island load", lambda: fig_load(uni, o, dl), ["bio_03_island_load"]),
+        ("% genome in islands", lambda: fig_pct_genome(uni, o, dl), ["bio_04_pct_genome_in_islands"]),
+        ("cargo categories", lambda: fig_cargo(calls, genes, o, dl), ["bio_05_cargo_categories"]),
+        ("replicon load", lambda: fig_replicon(replicons, o, dl), ["bio_06_replicon_load"]),
+        ("size by type", lambda: fig_size_by_type(calls, o, dl), ["bio_07_size_by_type"]),
+        ("load by taxon", lambda: fig_taxonomy(uni, args.taxonomy, args.allow_missing_metadata, o, dl),
+         ["bio_08_load_by_taxon", "metadata_join_report.tsv"]),
+        ("size ECDF", lambda: fig_size_ecdf(calls, args.families, o, dl), ["bio_09_size_ecdf"]),
+        ("island count vs genome size", lambda: fig_load_vs_size(uni, o, dl),
+         ["bio_10_load_vs_genome_size", "bio_10_load_vs_genome_size_glm.tsv"]),
+        ("GC deviation vs Pfam foreign-enrichment", lambda: fig_gc_vs_foreign(calls, o, dl),
+         ["bio_11_gc_vs_pfam_foreign", "bio_11_amelioration"]),
+        ("coding density", lambda: fig_coding_density(calls, o, dl), ["bio_12_coding_density"]),
     ]
     print("Writing figures to %s (PNG + editable-text SVG)" % o)
     made, skipped, failed = [], [], []
-    for label, fn in jobs:
+    for label, fn, outputs in jobs:
+        _remove_previous(o, outputs)
         try:
             fn()
             made.append(label)

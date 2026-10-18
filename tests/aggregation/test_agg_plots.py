@@ -200,6 +200,27 @@ def test_figure_failures_are_counted_and_set_the_exit_code(tmp_path):
     assert p.returncode == 0 and "FAILED" in p.stderr
 
 
+def test_failed_figure_leaves_no_stale_file(tmp_path):
+    """CC-31 (contract 6): re-running into the same directory, a figure that now fails or is skipped does not
+    leave the previous run's PNG/SVG behind (it would look current), and the baseline's bio_11_amelioration
+    files are removed with the renamed figure."""
+    out = str(tmp_path / "out")
+    res = make_results(str(tmp_path / "results"))
+    plots(res, out, check=True)
+    assert os.path.isfile(os.path.join(out, "bio_06_replicon_load.png"))
+    open(os.path.join(out, "bio_11_amelioration.svg"), "w").write("<svg/>")
+    res2 = make_results(str(tmp_path / "results2"), replicon_pct=False)
+    os.remove(os.path.join(res2, "island_genes.tsv"))
+    c = read_table(os.path.join(res2, "island_calls.tsv")).drop(columns=["functional_tags"])
+    c.to_csv(os.path.join(res2, "island_calls.tsv"), sep="\t", index=False)
+    p = plots(res2, out)
+    assert p.returncode == 1
+    for stem in ("bio_06_replicon_load", "bio_05_cargo_categories", "bio_11_amelioration"):
+        for ext in (".png", ".svg"):
+            assert not os.path.exists(os.path.join(out, stem + ext)), stem + ext
+    assert os.path.isfile(os.path.join(out, "bio_11_gc_vs_pfam_foreign.svg"))
+
+
 def test_skipped_figures_are_reported_and_strict_fails(tmp_path):
     """CC-31: a figure whose input is absent (no island_genes.tsv and no functional_tags) is 'skipped' with the
     reason (exit 0), and --strict turns skips into exit 1."""
