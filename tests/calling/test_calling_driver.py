@@ -123,9 +123,11 @@ def gtdb_meta(pipe, gids):
 
 
 def test_m_is_a_deprecated_alias_of_ref_meta(tmp_path):
-    """L09: -m keeps working as the reference-DB metadata (--ref-meta) with a deprecation warning, and no longer
-    feeds --extra-analyses: without --gtdb-meta no extra analysis gets the -m table, and the marker-sensitivity
-    survey (the one that needs GTDB metadata) is skipped with that reason."""
+    """L09, CC-24: -m keeps working as the reference-DB metadata (--ref-meta) with a deprecation warning; the
+    per-genome reference_db.tsv records the DB source, level and reference count (CC-24: genus level and 3
+    references, the query excluded, for a genus of 4 genomes). -m no longer feeds --extra-analyses: without
+    --gtdb-meta no extra analysis gets the -m table, and the marker-sensitivity survey (the one that needs GTDB
+    metadata) is skipped with that reason."""
     pipe = Pipe(tmp_path)
     gids = ["G0001_i1", "G0002_i1", "G0003_i1", "G0004_i1"]
     for i, g in enumerate(gids):
