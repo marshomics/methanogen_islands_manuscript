@@ -67,8 +67,17 @@ COL = {"blue": "#0072B2", "green": "#009E73", "orange": "#D55E00", "grey": "#999
 PALETTE = [COL[k] for k in ("blue", "orange", "green", "purple", "amber", "sky", "pink", "dark")]
 TAG = "[cooccurrence]"
 DOMAIN_ADJ = {"A": "archaeal", "B": "bacterial", "M": "bacterial (code 4)", "G": "bacterial (code 25)"}
+# MGE classifier class 'plasmid_score_only': geNomad plasmid score without plasmid replication/hallmark support. It is a
+# provisional class of its own: tested like any class, flagged in every table and figure, never merged into 'plasmid'.
+PROVISIONAL_DEFAULT = "plasmid_score_only"
+_PROV = set()
+
+
+def disp(c):
+    """Class name for figures: provisional classes are marked."""
+    return f"{c} (provisional)" if c in _PROV else c
 NON_CLASS_COLS = {"accession", "genome", "genome_id", "total", "n_islands", "islands", "n_total", "island_uid",
-                  "island_id"}
+                  "island_id", "status", "status_source"}
 MISSING_TOKENS = {"", "NA", "N/A", "na", "n/a", "nan", "NaN", "None", "none", "null", "NULL"}
 OUTPUT_FILES = ["class_prevalence.tsv", "strata.tsv", "genome_inputs.tsv", "cooccurrence_observed_expected.tsv",
                 "metadata_join_report.tsv", "analysis_status.tsv",
@@ -166,6 +175,9 @@ def load_class_counts(path, exclude):
     labels = class_columns(ct, path)
     if not labels:
         raise SystemExit(f"ERROR: {path}: no numeric class-count columns found")
+    if "n_islands" not in ct.columns:
+        log(f"{os.path.basename(path)} has no n_islands column (written before the MGE classifier fix): class labels "
+            "are used as given; in such tables 'plasmid' can include geNomad-score-only calls (MC-06)")
     for c in labels:
         v = pd.to_numeric(ct[c].replace("", np.nan), errors="coerce")
         if v.isna().any():
@@ -341,6 +353,8 @@ def run(args):
         raise SystemExit("ERROR: --min-class-genomes must be >= 1")
     rng = np.random.default_rng(args.seed)
     exclude = parse_list(args.exclude_classes)
+    global _PROV
+    _PROV = set(parse_list(getattr(args, "provisional_classes", PROVISIONAL_DEFAULT) or ""))
     info = {"script": "island_mge_cooccurrence.py", "status": "", "reason": "", "domain": f"{args.domain} ({dom})"}
 
     gt, ana = load_universe(args.genome_table)
@@ -384,6 +398,7 @@ def run(args):
         "" if t == "yes" else ("excluded by --exclude-classes" if c in exclude
                                else f"carried by {n} < {args.min_class_genomes} tested genomes (--min-class-genomes)")
         for c, t, n in zip(prev["class"], prev["tested"], prev["genomes_present_tested"])]
+    prev["provisional"] = ["yes" if c in _PROV else "no" for c in prev["class"]]
     mio.write_tsv_atomic(prev, os.path.join(outdir, "class_prevalence.tsv"))
 
     # strata table
@@ -432,6 +447,9 @@ def run(args):
     null = cooccurrence_null(island_genome, island_label, island_stratum, len(tg), len(labels), tidx,
                              args.nperm, rng)
     oe = pair_table(obs, null, tested, len(tg), int(counts.sum()), strata_desc, n_inf, args.nperm, args.alpha)
+    if len(oe):
+        oe["provisional_classes"] = [",".join(c for c in (a, b) if c in _PROV)
+                                     for a, b in zip(oe["class_a"], oe["class_b"])]
     mio.write_tsv_atomic(oe, os.path.join(outdir, "cooccurrence_observed_expected.tsv"))
 
     # ---- figures (titles are built from the data)
@@ -448,6 +466,9 @@ def run(args):
     print("== MGE co-occurrence (island counts fixed; strata: %s) ==" % strata_desc)
     print(f"genomes analysed: {int(usable.sum())}; tested (>= {args.min_islands} islands): {len(tg)}; "
           f"classes tested: {', '.join(tested)}; {omitted_text(prev)}")
+    prov_t = [c for c in tested if c in _PROV]
+    if prov_t:
+        print(f"provisional class(es) tested as their own class, never merged into 'plasmid': {', '.join(prov_t)}")
     show = oe[["class_a", "class_b", "observed", "expected", "null_q025", "null_q975", "p_two_sided", "q_BH",
                "direction"]]
     print(show.to_string(index=False))
@@ -470,9 +491,9 @@ def _fig_heatmap(oe, tested, prev, subtitle, args, outdir):
     fig, ax = plt.subplots(figsize=(1.2 * K + 2.8, 1.0 * K + 2.2))
     im = ax.imshow(M.values, cmap="RdBu_r", vmin=-vmax, vmax=vmax)
     ax.set_xticks(range(K))
-    ax.set_xticklabels(tested, rotation=40, ha="right")
+    ax.set_xticklabels([disp(c) for c in tested], rotation=40, ha="right")
     ax.set_yticks(range(K))
-    ax.set_yticklabels(tested)
+    ax.set_yticklabels([disp(c) for c in tested])
     for i in range(K):
         for j in range(K):
             if i == j:
@@ -490,7 +511,7 @@ def _fig_heatmap(oe, tested, prev, subtitle, args, outdir):
 
 
 def _fig_obs_vs_null(oe, subtitle, outdir):
-    lab = [f"{a} - {b}" for a, b in zip(oe["class_a"], oe["class_b"])]
+    lab = [f"{disp(a)} - {disp(b)}" for a, b in zip(oe["class_a"], oe["class_b"])]
     yp = np.arange(len(oe))[::-1]
     fig, ax = plt.subplots(figsize=(6.2, 0.42 * len(oe) + 1.6))
     ax.hlines(yp, oe["null_q025"], oe["null_q975"], color=COL["grey"], lw=4, alpha=0.6,
@@ -519,7 +540,7 @@ def _fig_prevalence(ga, tested, strata_desc, dom, outdir):
     nb = ga["bin"].value_counts()
     for k, c in enumerate(tested):
         pr = [(ga.loc[ga["bin"] == b, c] > 0).mean() for b in bins]
-        ax.plot(range(len(bins)), pr, "-o", ms=4, color=PALETTE[k % len(PALETTE)], label=c)
+        ax.plot(range(len(bins)), pr, "-o", ms=4, color=PALETTE[k % len(PALETTE)], label=disp(c))
     ax.set_xticks(range(len(bins)))
     ax.set_xticklabels([f"{b}\n(n={int(nb.get(b, 0))})" for b in bins])
     ax.set_xlabel("classified islands per genome")
@@ -534,7 +555,7 @@ def _fig_prevalence(ga, tested, strata_desc, dom, outdir):
     for k, c in enumerate(tested):
         pr = [(ga.loc[ga["stratum"] == s, c] > 0).mean() for s in strata]
         ax.bar(np.arange(len(strata)) + (k - (len(tested) - 1) / 2) * w, pr, w,
-               color=PALETTE[k % len(PALETTE)], label=c)
+               color=PALETTE[k % len(PALETTE)], label=disp(c))
     ax.set_xticks(range(len(strata)))
     ax.set_xticklabels([" / ".join(v.split("=", 1)[-1] for v in s.split("|")) + f" (n={int(ns.get(s, 0))})"
                         for s in strata], fontsize=6.5, rotation=35, ha="right")
@@ -579,7 +600,8 @@ def selftest():
     ns = argparse.Namespace(counts=paths["counts"], genome_table=paths["gt"], design=paths["design"],
                             group_cols="species,location", allow_missing_metadata=False, domain="A",
                             outdir=os.path.join(d, "out"), nperm=999, seed=1, min_islands=2, min_class_genomes=3,
-                            exclude_classes="unclassified", alpha=0.05, meta=None)
+                            exclude_classes="unclassified", alpha=0.05, meta=None,
+                            provisional_classes=PROVISIONAL_DEFAULT)
     oe = run(ns).set_index(["class_a", "class_b"])
     assert oe.loc[("plasmid", "virus"), "direction"] == "co-occur", oe.loc[("plasmid", "virus")]
     # without the injected pairing, the population structure must not create exclusion under the stratified null
@@ -613,6 +635,10 @@ def build_parser():
                     help="test a class only if at least this many tested genomes carry it (default 3)")
     ap.add_argument("--exclude-classes", default="unclassified",
                     help="classes kept in the label pool but never tested (default unclassified)")
+    ap.add_argument("--provisional-classes", default=PROVISIONAL_DEFAULT,
+                    help="classes tested as their own provisional class and flagged in tables and figures, never "
+                         "merged into another class (default plasmid_score_only: geNomad plasmid score without "
+                         "plasmid marker support)")
     ap.add_argument("--alpha", type=float, default=0.05, help="BH q threshold for the direction label")
     ap.add_argument("--meta", help="deprecated and ignored (genome size is no longer used)")
     ap.add_argument("--selftest", action="store_true", help="run the built-in simulation check and exit")

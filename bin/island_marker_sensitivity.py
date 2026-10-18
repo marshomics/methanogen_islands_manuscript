@@ -5,14 +5,18 @@ island_marker_sensitivity.py
 Are plasmid replication/partition (Rep/Par), plasmid-hallmark and relaxase (MOB) markers detected less often on
 plasmid-like islands of hosts that are phylogenetically far from the clades the marker sets were built from?
 
-Reference set (EA-00). The MGE classifier calls an island 'plasmid' either because a plasmid module (Rep/Par/hallmark)
-was found or, without one, because geNomad's plasmid score is high, so the share of plasmid calls carrying a marker is
-a property of the decision rules, not a detection rate. The reference set here is defined without the markers: every
-analysed island whose geNomad plasmid score is >= --score-threshold (default 0.7), whatever class the pipeline gave it.
-The detection rate is the share of reference islands with a marker. Rep/Par (from the island annotation) is the
-primary outcome; Rep/Par/hallmark and relaxase are secondary (geNomad hallmarks also feed geNomad's score, so the
-hallmark outcome is not independent of the reference definition). plasmid_call_composition.tsv reports how the
-classifier's calls split by decision rule and marker status, labelled as classifier composition.
+Reference set (EA-00). The baseline MGE classifier called an island 'plasmid' either because a plasmid module
+(Rep/Par/hallmark) was found (R3) or, without one, because geNomad's plasmid score was high (R6), so the share of
+plasmid calls carrying a marker is a property of the decision rules, not a detection rate. The fixed classifier keeps
+the two apart: 'plasmid' needs a plasmid replication module, and score-only calls are the provisional class
+'plasmid_score_only'. Either way, the class decides nothing here: the reference set is defined without the markers,
+as every analysed island whose geNomad plasmid score is >= --score-threshold (default 0.7), whatever class the
+pipeline gave it. Score-only islands therefore belong to it by definition, and no class is merged into another. The
+detection rate is the share of reference islands with a marker. Rep/Par (from the island annotation) is the primary
+outcome; Rep/Par/hallmark and relaxase are secondary (geNomad hallmarks also feed geNomad's score, so the hallmark
+outcome is not independent of the reference definition). plasmid_call_composition.tsv reports how the classifier's
+calls split by class, decision rule and marker status, labelled as classifier composition, with plasmid and
+plasmid_score_only (or, in legacy tables, R3 and R6 'plasmid' calls) on separate rows.
 
 Marker-source clades (EA-03) are a parameter (--source-clades, GTDB rank tokens). For archaea (--domain A) the default
 is c__Halobacteria,o__Sulfolobales: the archaeal plasmid replicons and mobilisation genes behind current replicon and
@@ -485,6 +489,19 @@ def run(args):
             .reset_index())
     comp["note"] = ("classifier composition: how calls split by decision rule and marker status; "
                     "not a marker-sensitivity estimate")
+    legacy_so = (comp["mge_class"] == "plasmid") & comp["decision_rule"].astype(str).str.startswith("R6")
+    comp["class_note"] = np.select(
+        [comp["mge_class"] == "plasmid_score_only", legacy_so],
+        ["provisional class: geNomad plasmid score without plasmid marker support; reported on its own rows, "
+         "never merged into plasmid",
+         "legacy classification: score-only 'plasmid' call (rule R6); the fixed classifier calls it "
+         "plasmid_score_only"], "")
+    n_legacy = int(comp.loc[legacy_so, "n_islands"].sum())
+    if n_legacy:
+        status.warn(f"{os.path.basename(args.class_tsv)}: {n_legacy} 'plasmid' call(s) rest on the geNomad score alone "
+                    "(rule R6; table written before the MGE classifier fix, which calls them plasmid_score_only); "
+                    "they are reported as such in plasmid_call_composition.tsv, and the reference set does not use "
+                    "classes")
     mio.write_tsv_atomic(comp, os.path.join(outdir, "plasmid_call_composition.tsv"))
 
     # ---- fig 4: geNomad score by marker status over all analysed islands (descriptive)
@@ -874,9 +891,11 @@ def simulate(n_src=40, n_oth=60, seed=0):
         for j in range(n_isl):
             score = float(rng.uniform(0.75, 0.99)) if rng.random() < 0.7 else float(rng.uniform(0.0, 0.6))
             det = rng.random() < (0.8 if src else 0.3)
-            rows.append({"accession": acc, "island_id": f"NoNick.{j}.X", "mge_class": "plasmid" if det or score >= 0.7
-                         else "other", "decision_rule": "R3 plasmid_module" if det else
-                         ("R6 genomad_plasmid_no_module" if score >= 0.7 else "R7 no_mge_module"),
+            # fixed MGE classifier semantics: 'plasmid' needs a marker (R3); score-only calls are plasmid_score_only
+            rows.append({"accession": acc, "island_id": f"NoNick.{j}.X",
+                         "mge_class": "plasmid" if det else ("plasmid_score_only" if score >= 0.7 else "other"),
+                         "decision_rule": "R3 plasmid_replication_module" if det else
+                         ("R6 genomad_plasmid_score_only" if score >= 0.7 else "R7 no_mge_module"),
                          "rep_gene": int(det), "par_gene": 0, "relaxase": 0, "plasmid_hallmark": 0,
                          "genomad_plasmid_score": round(score, 3), "length_bp": int(rng.uniform(5e3, 6e4))})
         gt.append({"genome": acc, "accession": acc, "status": "ok", "n_islands": n_isl})
@@ -896,9 +915,10 @@ def selftest():
     sv = res["source_vs_other"].set_index("outcome")
     assert sv.loc["reppar", "p_perm_genomes"] < 0.01 and sv.loc["reppar", "difference_source_minus_other"] > 0.2
     ri = res["islands"]
-    # the reference set ignores the classifier's decision rule
-    assert set(ri.loc[ri.in_reference_set == 1, "decision_rule"]) >= {"R3 plasmid_module",
-                                                                       "R6 genomad_plasmid_no_module"}
+    # the reference set ignores the classifier's class and decision rule (score-only calls belong to it)
+    assert set(ri.loc[ri.in_reference_set == 1, "mge_class"]) >= {"plasmid", "plasmid_score_only"}
+    assert set(ri.loc[ri.in_reference_set == 1, "decision_rule"]) >= {"R3 plasmid_replication_module",
+                                                                       "R6 genomad_plasmid_score_only"}
     print("SELFTEST PASS")
 
 

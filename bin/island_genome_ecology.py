@@ -70,8 +70,11 @@ COL = {"blue": "#0072B2", "green": "#009E73", "orange": "#D55E00", "amber": "#E6
 PALETTE = ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#56B4E9", "#7E57C2", "#999999"]
 TAG = "[genome ecology]"
 DOMAIN_ADJ = {"A": "archaeal", "B": "bacterial", "M": "bacterial (code 4)", "G": "bacterial (code 25)"}
+# MGE classifier class 'plasmid_score_only': geNomad plasmid score without plasmid replication/hallmark support. It is a
+# provisional class of its own: modelled like any class, flagged in count_glm_fits.tsv, never merged into 'plasmid'.
+PROVISIONAL_DEFAULT = "plasmid_score_only"
 NON_CLASS_COLS = {"accession", "genome", "genome_id", "total", "n_islands", "islands", "n_total", "island_uid",
-                  "island_id"}
+                  "island_id", "status", "status_source"}
 MISSING_TOKENS = {"", "NA", "N/A", "na", "n/a", "nan", "NaN", "None", "none", "null", "NULL"}
 
 # canonical trait -> (candidate sources in order of preference, transform, label)
@@ -292,6 +295,9 @@ def load_class_counts(path, universe, n_islands, exclude):
     ct["accession"] = ct["accession"].map(mio.norm_acc)
     keys.assert_unique(ct["accession"], f"genome accession in {os.path.basename(path)}")
     labels = class_columns(ct, path)
+    if "n_islands" not in ct.columns:
+        log(f"{os.path.basename(path)} has no n_islands column (written before the MGE classifier fix): class labels "
+            "are used as given; in such tables 'plasmid' can include geNomad-score-only calls (MC-06)")
     for c in labels:
         ct[c] = to_num(ct[c])
     extra = sorted(set(ct["accession"]) - set(universe))
@@ -571,6 +577,13 @@ def run(args):
                              "status": f"not fitted: {ncar} carriers / {nnon} non-carriers "
                                        f"(need >= {args.min_class_genomes} each)"})
     fit_df = pd.DataFrame(fits)
+    if len(fit_df):
+        prov = set(parse_list(getattr(args, "provisional_classes", PROVISIONAL_DEFAULT) or ""))
+        fit_df["provisional"] = ["yes" if r in prov else "no" for r in fit_df["response"]]
+        prov_fit = sorted(set(fit_df.loc[fit_df["provisional"] == "yes", "response"]))
+        if prov_fit:
+            log(f"provisional class(es) modelled as their own response, never merged into 'plasmid': "
+                f"{', '.join(prov_fit)}")
     mio.write_tsv_atomic(fit_df, os.path.join(outdir, "count_glm_fits.tsv"))
     cf_df = pd.concat(coefs, ignore_index=True) if coefs else pd.DataFrame(
         columns=["response", "term", "estimate", "se", "z", "p", "rate_ratio", "rr_ci_low", "rr_ci_high"])
@@ -812,6 +825,9 @@ def build_parser():
     ap.add_argument("--min-class-genomes", type=int, default=5,
                     help="per-class models need this many carriers and non-carriers (default 5)")
     ap.add_argument("--exclude-classes", default="unclassified", help="classes never modelled (default unclassified)")
+    ap.add_argument("--provisional-classes", default=PROVISIONAL_DEFAULT,
+                    help="classes modelled as their own provisional response and flagged in count_glm_fits.tsv, never "
+                         "merged into another class (default plasmid_score_only)")
     ap.add_argument("--outdir", default="results/extra_analyses/genome_ecology")
     ap.add_argument("--selftest", action="store_true", help="run the built-in simulation check and exit")
     return ap

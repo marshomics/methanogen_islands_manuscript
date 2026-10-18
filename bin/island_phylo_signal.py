@@ -62,8 +62,12 @@ COL = {"blue": "#0072B2", "orange": "#D55E00", "green": "#009E73", "purple": "#7
        "dark": "#222222"}
 TAG = "[phylo signal]"
 DOMAIN_ADJ = {"A": "archaeal", "B": "bacterial", "M": "bacterial (code 4)", "G": "bacterial (code 25)"}
+# MGE classifier class 'plasmid_score_only': geNomad plasmid score without plasmid replication/hallmark support. It is a
+# provisional class of its own: tested like any carriage trait, flagged in the table and figure, never merged into
+# 'plasmid'.
+PROVISIONAL_DEFAULT = "plasmid_score_only"
 NON_CLASS_COLS = {"accession", "genome", "genome_id", "total", "n_islands", "islands", "n_total", "island_uid",
-                  "island_id"}
+                  "island_id", "status", "status_source"}
 OUTPUT_FILES = ["phylo_signal_stats.tsv", "per_tip_traits.tsv", "tip_match_report.tsv", "analysis_status.tsv",
                 "per_tip_load.tsv"]
 OUTPUT_FIGS = ["fig_ps_01_signal_by_trait", "fig_ps_01_signal_by_class"]
@@ -418,6 +422,9 @@ def class_presence(path, universe, n_islands, exclude):
     ct["accession"] = ct["accession"].map(mio.norm_acc)
     keys.assert_unique(ct["accession"], f"genome accession in {os.path.basename(path)}")
     labels = [c for c in class_columns(ct, path) if c not in exclude]
+    if "n_islands" not in ct.columns:
+        log(f"{os.path.basename(path)} has no n_islands column (written before the MGE classifier fix): class labels "
+            "are used as given; in such tables 'plasmid' can include geNomad-score-only calls (MC-06)")
     for c in labels:
         ct[c] = pd.to_numeric(ct[c].replace("", np.nan), errors="coerce")
     out = pd.DataFrame({"accession": list(universe)}).merge(ct[["accession"] + labels], on="accession", how="left")
@@ -566,12 +573,14 @@ def run(args):
 
     # binary traits: Fritz & Purvis D on the full pruned tree
     binary = ["any_island"] + classes
+    prov = set(str(getattr(args, "provisional_classes", PROVISIONAL_DEFAULT) or "").replace(" ", "").split(",")) - {""}
     for b in binary:
         v = t[b].to_numpy(dtype=float)
         ok = np.isfinite(v)
         k, n = int(v[ok].sum()), int(ok.sum())
         base = {"trait": f"carries_{b}" if b != "any_island" else "carries_any_island", "trait_type": "binary",
-                "statistic": "fritz_purvis_D", "n_genomes": n, "n_tips": n, "n_present": k}
+                "statistic": "fritz_purvis_D", "n_genomes": n, "n_tips": n, "n_present": k,
+                "provisional": "yes" if b in prov else "no"}
         if n < n_tips:
             rows.append({**base, "estimate": np.nan, "p": np.nan,
                          "note": "not tested: class counts missing for some genomes"})
@@ -584,9 +593,11 @@ def run(args):
         rows.append({**base, "estimate": r["D"], "p": r["p_random"], "p_test": "random permutations: sum <= observed",
                      "p_brownian": r["p_brownian"], "sum_observed": r["obs"], "mean_random": r["mean_random"],
                      "mean_brownian": r["mean_brownian"], "permutations": args.nsim,
-                     "note": "D = 1 random, D = 0 Brownian threshold"})
+                     "note": ("provisional class (geNomad plasmid score without plasmid marker support); "
+                              if b in prov else "") + "D = 1 random, D = 0 Brownian threshold"})
 
     stt = pd.DataFrame(rows)
+    stt["provisional"] = stt["provisional"].fillna("no") if "provisional" in stt.columns else "no"
     for c in ("p_test", "p_brownian", "permutations", "logL", "logL_lambda0", "LR", "sum_observed", "mean_random",
               "mean_brownian", "condition_number", "note"):
         if c not in stt.columns:
@@ -594,7 +605,7 @@ def run(args):
     stt["q_BH"] = stats.bh(stt["p"].values)
     cols = ["trait", "trait_type", "statistic", "estimate", "p", "q_BH", "p_test", "n_genomes", "n_tips", "n_present",
             "p_brownian", "sum_observed", "mean_random", "mean_brownian", "logL", "logL_lambda0", "LR",
-            "condition_number", "permutations", "note"]
+            "condition_number", "permutations", "note", "provisional"]
     stt = stt[cols]
     mio.write_tsv_atomic(stt, os.path.join(outdir, "phylo_signal_stats.tsv"))
     tested = stt[stt["p"].notna()]
@@ -635,7 +646,8 @@ def _figure(stt, n_tips, dom, outdir):
     ax.axvline(0, ls=":", color=COL["grey"])
     ax.axvline(1, ls="--", color=COL["grey"])
     ax.set_yticks(yp)
-    ax.set_yticklabels([f"{r.trait} ({int(r.n_present)}/{int(r.n_genomes)})" for r in d.itertuples()], fontsize=7)
+    ax.set_yticklabels([f"{r.trait}{' (provisional)' if r.provisional == 'yes' else ''} "
+                        f"({int(r.n_present)}/{int(r.n_genomes)})" for r in d.itertuples()], fontsize=7)
     ax.set_xlabel("Fritz & Purvis D (0 = Brownian threshold, 1 = random)")
     ax.set_title("Binary carriage traits (blue: BH q < 0.05 vs random)", fontsize=8)
     ax = axes[1]
@@ -721,6 +733,9 @@ def build_parser():
     ap.add_argument("--nsim", type=int, default=1000, help="permutations/simulations for D (default 1000)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--exclude-classes", default="unclassified", help="classes not tested (default unclassified)")
+    ap.add_argument("--provisional-classes", default=PROVISIONAL_DEFAULT,
+                    help="classes tested as their own provisional carriage trait and flagged in the table and figure, "
+                         "never merged into another class (default plasmid_score_only)")
     ap.add_argument("--meta", help="deprecated and ignored (never used by this analysis)")
     ap.add_argument("--outdir", default="results/extra_analyses/phylo_signal")
     ap.add_argument("--selftest", action="store_true", help="run the built-in simulation check and exit")

@@ -18,6 +18,8 @@ JUNE_COUNTS = os.path.join(JUNE, "results", "island_mge_analysis", "per_genome_c
 JUNE_CLASS = os.path.join(JUNE, "results", "island_mge_analysis", "island_mge_classification.tsv")
 JUNE_GT = os.path.join(JUNE, "results", "island_summary_per_genome.tsv")
 JUNE_DESIGN = os.path.join(FIX, "june_design.tsv")   # byte copy of nanopore_metadata_cds.txt (CRLF, species/location)
+JUNE_MGE_FIXED = os.path.join(FIX, "june_mge_fixed_classification.tsv")   # MGE leaf evidence (fixtures/README.md)
+MGE_CLASS_ORDER = ["virus", "phage_plasmid", "ICE", "IME", "plasmid", "plasmid_score_only", "other", "unclassified"]
 
 if BIN not in sys.path:
     sys.path.insert(0, BIN)
@@ -54,6 +56,47 @@ def june_genome_table(path):
     gt["status"] = np.where(n > 0, "ok", "no_islands")
     gt["status_source"] = "run.log"
     return write_tsv(gt, path)
+
+
+def june_fixed_class_table(path):
+    """June island_mge_classification.tsv in the post-merge format: the June islands as the fixed MGE classifier calls
+    them (fixtures/june_mge_fixed_classification.tsv). island_id in collect_islands' safe form with the raw TIGER id in
+    tiger_island_id, island_uid = accession__island_id, mge_class / decision_rule / mge_confidence of the fixed
+    classifier, rep_gene / par_gene from its typed Rep and Par genes, plasmid_hallmark = number of hallmark genes;
+    geNomad score, relaxase (0 for every June island) and length_bp from the June table; 'conjugation' and 't4ss' are
+    replaced by conj_full."""
+    from island_marker_sensitivity import safe_island_id
+    leg = pd.read_csv(JUNE_CLASS, sep="\t", dtype=str, keep_default_na=False)
+    new = pd.read_csv(JUNE_MGE_FIXED, sep="\t", dtype=str, keep_default_na=False)
+    leg["tiger_island_id"] = leg["island_id"]
+    leg["island_id"] = leg["island_id"].map(safe_island_id)
+    leg["island_uid"] = leg["accession"] + "__" + leg["island_id"]
+    leg = leg.drop(columns=[c for c in ("mge_class", "decision_rule", "mge_confidence", "conjugation", "t4ss")
+                            if c in leg.columns])
+    m = leg.merge(new[["island_uid", "mge_class", "decision_rule", "mge_confidence", "rep_genes", "par_genes",
+                       "plasmid_hallmark_annotations"]], on="island_uid", how="left", validate="one_to_one")
+    assert m["mge_class"].notna().all() and len(m) == 76
+    m["rep_gene"] = (m["rep_genes"] != "").astype(int)
+    m["par_gene"] = (m["par_genes"] != "").astype(int)
+    m["plasmid_hallmark"] = [len([x for x in str(a).split(";") if x]) for a in m["plasmid_hallmark_annotations"]]
+    m["conj_full"] = 0
+    m = m.drop(columns=["rep_genes", "par_genes", "plasmid_hallmark_annotations"])
+    lead = ["island_uid", "accession", "island_id", "tiger_island_id"]
+    return write_tsv(m[lead + [c for c in m.columns if c not in lead]], path)
+
+
+def june_fixed_counts(path, genome_table_path):
+    """June per_genome_class_counts.tsv in the post-merge format (classify_and_analyze_islands.per_genome_counts): one
+    row per analysed genome, zero-island genomes included, with status, the fixed classifier's eight classes and
+    n_islands."""
+    gt = pd.read_csv(genome_table_path, sep="\t", dtype=str, keep_default_na=False)
+    out = gt.loc[gt["status"].isin(["ok", "no_islands"]), ["accession", "status"]].reset_index(drop=True)
+    new = pd.read_csv(JUNE_MGE_FIXED, sep="\t", dtype=str, keep_default_na=False)
+    ct = pd.crosstab(new["accession"], new["mge_class"])
+    for c in MGE_CLASS_ORDER:
+        out[c] = out["accession"].map(ct[c]).fillna(0).astype(int) if c in ct.columns else 0
+    out["n_islands"] = out[MGE_CLASS_ORDER].sum(axis=1).astype(int)
+    return write_tsv(out, path)
 
 
 def june_design():
