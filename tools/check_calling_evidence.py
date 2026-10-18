@@ -52,10 +52,9 @@ SCENARIOS = {
         "rc_islander != 0, genome outcome 'failed', driver exit != 0",
         [("rc_islander", "!= 0", lambda v: _int(v) not in (None, 0)), ("outcome", "== failed", lambda v: v == "failed"),
          ("run_rc", "!= 0", lambda v: _int(v) not in (None, 0))]),
-    "S06_zero_island_genome": (["L01"], "a genome without islands completes as no_islands, with an empty islesFinal.gff, "
-        "and is skipped on restart",
+    "S06_zero_island_genome": (["L01"], "a genome without islands completes with done-marker outcome no_islands and an "
+        "empty islesFinal.gff, and is skipped on restart (the genome-table side is checked in the integration runs)",
         [("outcome", "== no_islands", lambda v: v == "no_islands"), ("islesFinal_rows", "== 0", lambda v: _int(v) == 0),
-         ("genome_table_status", "== no_islands", lambda v: v == "no_islands"),
          ("restart_skipped", "== yes", lambda v: v == "yes")]),
     "S07_gz_input_leave_one_out": (["L04"], "with gzipped inputs the query genome is excluded from its own reference DB",
         [("query_excluded_from_db", "== yes", lambda v: v == "yes"), ("n_db_members", "> 0", lambda v: (_int(v) or 0) > 0)]),
