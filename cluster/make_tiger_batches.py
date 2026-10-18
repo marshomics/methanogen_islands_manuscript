@@ -3,142 +3,107 @@
 make_tiger_batches.py
 =====================
 
-Generate SGE batch-submission scripts that run Islander + TIGER2
-(https://github.com/sandialabs/TIGER) over a directory of GTDB archaeal
-assemblies, split into batches of N genomes.
+Write SGE job scripts that run the pipeline's per-genome runner, bin/run_one_genome.sh (the same code path as
+run_pipeline.sh: done marker, leave-one-out, TIGER mode, resolve3 + typing for TIGER-only calls), over many
+genomes in batches, followed by one aggregation job.
 
-Reference DBs (one of):
-  --genome-to-db FILE  per-genome reference DB from build_tiger_dbs.py
-                       (genome_to_db.tsv). Each query uses its species DB.
-  --tiger-db PREFIX    a single reference DB (fallback if no per-genome lookup).
+  <jobdir>/batches/batch_<NNN>.list     genome paths of each batch
+  <jobdir>/submit/tiger_b<NNN>.sh       one SGE job per batch: <genomes-per-job> genomes at a time; every genome's
+                                        exit status goes to <jobdir>/failed/batch_<NNN>.exit_codes.tsv and the
+                                        failed ones to <jobdir>/failed/batch_<NNN>.list; the job exits 1 if any
+                                        genome failed
+  <jobdir>/submit/collect.sh            held until every batch job ended: collect_islands.py over exactly the
+                                        submitted genomes (--genome-list) into <results-dir>, plus failed.list
+  <jobdir>/submit_all.sh                qsub every batch, then the collect job with -hold_jid on their job ids
 
-Leave-one-out:
-  --leave-one-out      exclude each query genome's own sequences from its
-                       reference DB (alias via blastdb_aliastool, no rebuild),
-                       so a genome is never its own reference.
+Reference DB (one is required):
+  --genome-to-db FILE   genome_to_db.tsv from build_tiger_dbs.py (a per-taxon DB for each genome)
+  --tiger-db PREFIX     one reference DB for all genomes (e.g. run_pipeline.sh's OUTDIR/refdb/all_genomes,
+                        contigs named <genome>__<contig>)
+Paths have no site defaults (--assemblies-dir or --genome-list, --jobdir, --outbase are required); no e-mail is
+sent unless --email is given; the job environment is the submitting shell's (qsub -V) unless --activate CMD.
 
-For each batch it writes:
-  <jobdir>/batches/batch_<NNN>.list   - the genome paths in the batch
-  <jobdir>/submit/tiger_b<NNN>.sh      - an SGE script (qsub-ready)
-Plus once: <jobdir>/run_tiger_islander.sh and <jobdir>/submit_all.sh.
-
-Usage
------
-  python3 make_tiger_batches.py \
-      --assemblies-dir .../gtdb_archaea/seqs \
-      --jobdir .../gtdb_archaea/tiger_jobs \
-      --outbase .../gtdb_archaea/tiger_out \
-      --tiger-bin .../TIGER/bin \
-      --genome-to-db .../gtdb_archaea/tiger_dbs/genome_to_db.tsv \
-      --leave-one-out
-  bash <jobdir>/submit_all.sh
+Example
+-------
+  python3 cluster/make_tiger_batches.py --assemblies-dir genomes/ --jobdir jobs/ --outbase out/per_genome \\
+      --tiger-db out/refdb/all_genomes --leave-one-out --tax A --genomes-per-job 4
+  bash jobs/submit_all.sh
 """
 
 import argparse
 import glob
 import math
 import os
+import shlex
 import stat
+import subprocess
+import sys
 
-RUNNER = r"""#!/bin/bash
-# Islander + TIGER2 (+ resolve + typing) for ONE genome, with per-genome
-# reference-DB selection and optional leave-one-out.
-# Env: OUTBASE (req), TAX (def A), CPU (def 1), GENOME_TO_DB, TIGER_DB, LEAVE_ONE_OUT
-set -uo pipefail
-fna="${1:?usage: run_tiger_islander.sh <genome.fna>}"
-: "${OUTBASE:?set OUTBASE}"
-TAX="${TAX:-A}"; CPU="${CPU:-1}"; LOO="${LEAVE_ONE_OUT:-0}"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "bin"))
+from mi_common import io as mio  # noqa: E402
 
-gid="$(basename "$fna")"; gid="${gid%.gz}"; gid="${gid%.fna}"; gid="${gid%.fa}"
-acc="$(printf '%s' "$gid" | grep -oE 'GC[AF]_[0-9]+\.[0-9]+' | head -1)"; acc="${acc:-$gid}"
-wd="$OUTBASE/$gid"
-[ -s "$wd/islesFinal.gff" ] && { echo "[skip] $gid"; exit 0; }   # already finished
-rm -rf "$wd"; mkdir -p "$wd"; log="$wd/run.log"                   # fresh start: TIGER skips steps whose output exists, so reuse of stale partials must be prevented
+DEFAULT_PATTERNS = ["*.fna", "*.fa", "*.fasta", "*.fas", "*.fna.gz", "*.fa.gz", "*.fasta.gz", "*.fas.gz"]
 
-# resolve the reference DB (genome_to_db.tsv col5 = db_prefix), else TIGER_DB
-db=""
-if [ -n "${GENOME_TO_DB:-}" ] && [ -f "${GENOME_TO_DB:-/dev/null}" ]; then
-  db="$(awk -F'\t' -v a="$acc" '$1==a{print $5; exit}' "$GENOME_TO_DB")"
-fi
-[ -z "$db" ] && db="${TIGER_DB:-}"
-if [ -z "$db" ]; then echo "[$gid] ERROR: no reference DB for $acc" >>"$log"; exit 1; fi
-
-# stage genome as a REAL file named exactly 'genome.fa' (TIGER hardcodes this
-# name in tfind.pl/resolve/typing; any other name -> "genome.fa: No such file").
-fa="$wd/genome.fa"
-case "$fna" in
-  *.gz) zcat -- "$fna" > "$fa" ;;
-  *)    cp -f -- "$fna" "$fa" ;;
-esac
-if [ ! -s "$fa" ]; then echo "[$gid] ERROR: staged genome empty ($fna)" >>"$log"; exit 1; fi
-
-# leave-one-out: alias the reference DB to drop THIS genome's own sequence IDs
-refdb="$db"
-if [ "$LOO" = "1" ]; then
-  grep '^>' "$fna" | sed 's/^>//; s/[[:space:]].*//' | sort -u > "$wd/query.sids"
-  if blastdbcmd -db "$db" -entry all -outfmt '%a' 2>/dev/null | sort -u > "$wd/db.sids"; then
-    comm -23 "$wd/db.sids" "$wd/query.sids" > "$wd/loo.sids"
-    if [ -s "$wd/loo.sids" ] && [ "$(wc -l < "$wd/loo.sids")" -lt "$(wc -l < "$wd/db.sids")" ]; then
-      if blastdb_aliastool -seqid_file_in "$wd/loo.sids" -seqid_file_out "$wd/loo.bsl" >>"$log" 2>&1 \
-         && blastdb_aliastool -db "$db" -dbtype nucl -seqidlist "$wd/loo.bsl" \
-              -out "$wd/loo_db" -title "loo_$gid" >>"$log" 2>&1; then
-        refdb="$wd/loo_db"
-      fi
-    elif [ ! -s "$wd/loo.sids" ]; then
-      echo "[$gid] WARN: leave-one-out would empty the DB; using full DB" >>"$log"
-    fi
-  fi
-  [ "$refdb" = "$db" ] && echo "[$gid] NOTE: using full DB (alias not built)" >>"$log"
-fi
-
-cd "$wd" || exit 1
-{
-  echo "=== $gid  start $(date)  refdb=$refdb ==="
-  echo "--- islander ---"; islander.pl -verbose -tax "$TAX" -cpu "$CPU" genome.fa
-  echo "--- tiger ---";    tiger.pl   -verbose -tax "$TAX" -cpu "$CPU" -db "$refdb" -fasta genome.fa
-  merge="$(ls *island.merge.gff 2>/dev/null | head -1)"
-  if [ -n "$merge" ] && [ -s islander.gff ]; then
-    echo "--- resolve + typing ---"
-    resolve3.pl mixed lenient genome "$merge" islander.gff
-    typing.pl resolve3.gff
-  else
-    echo "WARN: missing TIGER merge ('$merge') or islander.gff; skipped resolve/typing"
-  fi
-  echo "=== $gid  done $(date) ==="
-} >>"$log" 2>&1
-"""
-
-SUBMIT = """#!/bin/bash
-#$ -N tiger_b@@NNN@@
-#$ -pe parallel @@CORES@@
-#$ -o @@LOGDIR@@/tiger_b@@NNN@@.out
-#$ -j y
-#$ -cwd
+BATCH = """#!/bin/bash
+#$ -N @@NAME@@
+#$ -pe @@PE@@ @@SLOTS@@
 #$ -l h_rt=@@HRT@@
 #$ -l h_vmem=@@HVMEM@@
-#$ -m eab
-#$ -e @@LOGDIR@@/tiger_b@@NNN@@.err
-#$ -M @@EMAIL@@
+#$ -o @@LOGDIR@@/@@NAME@@.out
+#$ -j y
+#$ -cwd
+#$ -V
+@@MAIL@@
+# Generated by cluster/make_tiger_batches.py: runs bin/run_one_genome.sh on every genome of one batch.
+set -uo pipefail
+@@ACTIVATE@@
+export OUTBASE=@@OUTBASE@@ TAX=@@TAX@@ CPU=@@CPU@@ LEAVE_ONE_OUT=@@LOO@@ TIGER_MODE=@@MODE@@
+export RESOLVE_LOGIC=@@LOGIC@@ TIGER_BIN=@@TIGERBIN@@ TIGER_DB=@@TIGERDB@@ GENOME_TO_DB=@@G2D@@
+export ASSEMBLY_INFO=@@AINFO@@ MI_PIPELINE_COMMIT=@@COMMIT@@
+RUNNER=@@RUNNER@@
+LIST=@@LIST@@
+LEDGER=@@LEDGER@@
+FAILED=@@FAILED@@
+mkdir -p "$OUTBASE" "$(dirname "$LEDGER")"
+: > "$LEDGER"
+tr '\\n' '\\0' < "$LIST" | xargs -0 -n 1 -P @@GPJ@@ bash -c \\
+  'bash "$1" "$3"; printf "%s\\t%s\\n" "$?" "$3" >> "$2"' _ "$RUNNER" "$LEDGER"
+awk -F'\\t' '$1 != 0 {print $2}' "$LEDGER" > "$FAILED"
+n_all=$(grep -c . "$LIST"); n_run=$(grep -c . "$LEDGER"); n_fail=$(grep -c . "$FAILED")
+echo "@@NAME@@: $n_run of $n_all genome(s) run, $n_fail failed (failed genomes: $FAILED)"
+[ "$n_run" -eq "$n_all" ] && [ "$n_fail" -eq 0 ]
+"""
 
-# First, source ~/.bashrc (assuming that conda has already been setup)
-. ~/.bashrc
-
-# Next, activate the conda environment
-mamba activate @@ENV@@
-
-# Make the TIGER/Islander executables available and set the pipeline env
-export PATH="@@TIGERBIN@@:$PATH"
-export OUTBASE="@@OUTBASE@@"
-export TIGER_DB="@@TIGERDB@@"
-export GENOME_TO_DB="@@GENOME_TO_DB@@"
-export LEAVE_ONE_OUT="@@LOO@@"
-export TAX="@@TAX@@"
-export CPU=1
-
-mkdir -p "$OUTBASE"
-# run @@CORES@@ genomes at once (one cpu each) to fill the 20-slot job
-xargs -a "@@JOBDIR@@/batches/batch_@@NNN@@.list" -P @@CORES@@ -I GENOME \\
-    bash "@@JOBDIR@@/run_tiger_islander.sh" GENOME
+COLLECT = """#!/bin/bash
+#$ -N @@NAME@@
+#$ -l h_rt=@@HRT@@
+#$ -l h_vmem=@@HVMEM@@
+#$ -o @@LOGDIR@@/@@NAME@@.out
+#$ -j y
+#$ -cwd
+#$ -V
+@@MAIL@@
+# Generated by cluster/make_tiger_batches.py: aggregates the submitted genomes once every batch job ended.
+set -uo pipefail
+@@ACTIVATE@@
+JOBDIR=@@JOBDIR@@
+RESULTS=@@RESULTS@@
+mkdir -p "$RESULTS"
+cat "$JOBDIR"/batches/batch_*.list > "$JOBDIR/genomes.list"
+printf 'genome_file\\texit_status\\n' > "$JOBDIR/failed.list"
+cat "$JOBDIR"/failed/batch_*.exit_codes.tsv 2>/dev/null | awk -F'\\t' '$1 != 0 {print $2 "\\t" $1}' >> "$JOBDIR/failed.list"
+n_fail=$(($(wc -l < "$JOBDIR/failed.list") - 1))
+n_run=$(cat "$JOBDIR"/failed/batch_*.exit_codes.tsv 2>/dev/null | grep -c .)
+n_all=$(grep -c . "$JOBDIR/genomes.list")
+echo "genomes: $n_all submitted, $n_run run, $n_fail failed ($JOBDIR/failed.list)"
+python3 @@COLLECT_PY@@ --outbase @@OUTBASE@@ --genome-list "$JOBDIR/genomes.list" @@AINFO_OPT@@\\
+  --out-table "$RESULTS/island_calls.tsv" --out-summary "$RESULTS/island_summary_per_genome.tsv" \\
+  --out-genes "$RESULTS/island_genes.tsv" --out-replicons "$RESULTS/replicon_summary.tsv" \\
+  --out-missing "$RESULTS/genomes_without_islesFinal.txt" --fasta "$RESULTS/island_sequences.fna"
+rc=$?
+echo "collect_islands.py exit $rc"
+[ "$rc" -eq 0 ] && [ "$n_fail" -eq 0 ] && [ "$n_run" -eq "$n_all" ]
 """
 
 
@@ -146,76 +111,144 @@ def chmodx(path):
     os.chmod(path, os.stat(path).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--assemblies-dir", default="/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/gtdb_archaea/seqs")
-    ap.add_argument("--pattern", default="*.fna")
-    ap.add_argument("--jobdir", default="/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/gtdb_archaea/tiger_jobs")
-    ap.add_argument("--outbase", default="/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/gtdb_archaea/tiger_out")
-    ap.add_argument("--tiger-bin", default="/ebio/abt3_scratch/jmarsh/bin/TIGER/bin")
-    ap.add_argument("--tiger-db", default="", help="single reference DB (fallback if --genome-to-db unset)")
-    ap.add_argument("--genome-to-db", default="", help="genome_to_db.tsv from build_tiger_dbs.py (per-genome DB)")
-    ap.add_argument("--leave-one-out", action="store_true", help="exclude each query from its own reference DB")
-    ap.add_argument("--batch-size", type=int, default=250)
-    ap.add_argument("--cores", type=int, default=20)
-    ap.add_argument("--tax", default="A")
-    ap.add_argument("--env", default="tiger")
-    ap.add_argument("--logdir", default="")
-    ap.add_argument("--email", default="james.marsh@tuebingen.mpg.de")
-    ap.add_argument("--h-rt", default="400:0:0")
-    ap.add_argument("--h-vmem", default="20G")
-    args = ap.parse_args()
+def q(x):
+    return shlex.quote(str(x))
 
-    logdir = args.logdir or os.path.join(args.jobdir, "stdout")
-    for d in (args.jobdir, os.path.join(args.jobdir, "batches"),
-              os.path.join(args.jobdir, "submit"), logdir):
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--assemblies-dir", help="directory of genome assemblies")
+    src.add_argument("--genome-list", help="file with one genome path per line (instead of --assemblies-dir)")
+    ap.add_argument("--pattern", action="append", default=None,
+                    help="file glob in --assemblies-dir (repeatable; default: %s)" % " ".join(DEFAULT_PATTERNS))
+    ap.add_argument("--jobdir", required=True, help="directory for batch lists, job scripts and logs")
+    ap.add_argument("--outbase", required=True, help="per-genome output base (OUTBASE of run_one_genome.sh)")
+    ap.add_argument("--results-dir", default="", help="aggregated tables (default: <jobdir>/results)")
+    ap.add_argument("--tiger-bin", default=os.path.join(REPO, "TIGER", "bin"))
+    db = ap.add_mutually_exclusive_group(required=True)
+    db.add_argument("--tiger-db", help="one reference BLAST DB prefix for every genome")
+    db.add_argument("--genome-to-db", help="genome_to_db.tsv from build_tiger_dbs.py")
+    ap.add_argument("--leave-one-out", action="store_true", help="exclude each genome from its own reference DB")
+    ap.add_argument("--tax", default="A", choices=["A", "B", "M", "G"])
+    ap.add_argument("--tiger-mode", default="auto", choices=["auto", "intact", "circleOrigin", "cross"])
+    ap.add_argument("--assembly-info", default="", help="per-contig accession, contig, circular[, replicon_type]")
+    ap.add_argument("--resolve-logic", default="lenient", choices=["lenient", "strict"])
+    ap.add_argument("--batch-size", type=int, default=250, help="genomes per SGE job")
+    ap.add_argument("--genomes-per-job", type=int, default=4, help="genomes run in parallel inside one job")
+    ap.add_argument("--cpu", type=int, default=1, help="CPUs per genome (run_one_genome.sh CPU)")
+    ap.add_argument("--pe", default="parallel", help="SGE parallel environment name")
+    ap.add_argument("--h-rt", default="48:0:0")
+    ap.add_argument("--h-vmem", default="8G", help="memory per slot")
+    ap.add_argument("--email", default="", help="send SGE begin/end/abort mail to this address (default: none)")
+    ap.add_argument("--activate", default="", help="shell command run first in every job, e.g. "
+                    "'source ~/miniconda3/etc/profile.d/conda.sh && conda activate tiger_islander'")
+    ap.add_argument("--name", default="", help="job-name prefix (default: from the jobdir name)")
+    ap.add_argument("--logdir", default="")
+    a = ap.parse_args(argv)
+
+    if a.batch_size < 1 or a.genomes_per_job < 1 or a.cpu < 1:
+        ap.error("--batch-size, --genomes-per-job and --cpu must be positive")
+    jobdir, outbase = os.path.abspath(a.jobdir), os.path.abspath(a.outbase)
+    results = os.path.abspath(a.results_dir) if a.results_dir else os.path.join(jobdir, "results")
+    logdir = os.path.abspath(a.logdir) if a.logdir else os.path.join(jobdir, "stdout")
+    tiger_bin = os.path.abspath(a.tiger_bin)
+    runner = os.path.join(REPO, "bin", "run_one_genome.sh")
+    if not os.path.isfile(os.path.join(tiger_bin, "tiger.pl")):
+        ap.error("TIGER not found in --tiger-bin %s" % tiger_bin)
+    tiger_db = os.path.abspath(a.tiger_db) if a.tiger_db else ""
+    g2d = os.path.abspath(a.genome_to_db) if a.genome_to_db else ""
+    if tiger_db and not any(os.path.exists(tiger_db + e) for e in (".nal", ".nsq", ".00.nsq", ".nin")):
+        ap.error("--tiger-db %s is not a BLAST nucleotide DB" % tiger_db)
+    if g2d and not os.path.isfile(g2d):
+        ap.error("--genome-to-db %s not found" % g2d)
+    ainfo = os.path.abspath(a.assembly_info) if a.assembly_info else ""
+    if ainfo and not os.path.isfile(ainfo):
+        ap.error("--assembly-info %s not found" % ainfo)
+
+    if a.genome_list:
+        genomes = [os.path.abspath(l.strip()) for l in open(a.genome_list) if l.strip()]
+    else:
+        genomes = sorted({os.path.abspath(p) for pat in (a.pattern or DEFAULT_PATTERNS)
+                          for p in glob.glob(os.path.join(a.assemblies_dir, pat)) if os.path.isfile(p)})
+    if not genomes:
+        sys.exit("ERROR: no genome files found")
+    missing = [g for g in genomes if not os.path.isfile(g)]
+    if missing:
+        sys.exit("ERROR: %d listed genome file(s) do not exist, e.g. %s" % (len(missing), missing[0]))
+    by_gid = {}
+    for g in genomes:   # contract 2.3 (CC-09): the genome id is the file name minus .gz and the extension
+        by_gid.setdefault(mio.norm_acc(g), []).append(g)
+    dups = {k: v for k, v in by_gid.items() if len(v) > 1}
+    if dups:
+        k = sorted(dups)[0]
+        sys.exit("ERROR: %d genome id(s) come from more than one file, e.g. %s: %s" % (len(dups), k, ", ".join(dups[k])))
+
+    try:
+        commit = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True,
+                                check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        commit = "unknown"
+    name = a.name or ("tiger_" + "".join(ch if ch.isalnum() else "_" for ch in os.path.basename(jobdir)))[:40]
+    mail = "#$ -m eab\n#$ -M %s" % a.email if a.email else "# (no e-mail: pass --email ADDRESS to get SGE mail)"
+    activate = a.activate if a.activate else "# (environment inherited from the submitting shell via -V; or pass --activate CMD)"
+    for d in (jobdir, os.path.join(jobdir, "batches"), os.path.join(jobdir, "submit"), os.path.join(jobdir, "failed"), logdir):
         os.makedirs(d, exist_ok=True)
 
-    genomes = sorted(glob.glob(os.path.join(args.assemblies_dir, args.pattern)))
-    if not genomes:
-        raise SystemExit("no files matching %s in %s" % (args.pattern, args.assemblies_dir))
-    n_batches = math.ceil(len(genomes) / args.batch_size)
+    n_batches = math.ceil(len(genomes) / a.batch_size)
     width = max(3, len(str(n_batches)))
-
-    runner_path = os.path.join(args.jobdir, "run_tiger_islander.sh")
-    with open(runner_path, "w") as f:
-        f.write(RUNNER)
-    chmodx(runner_path)
-
-    loo = "1" if args.leave_one_out else "0"
-    submit_paths = []
+    submit = []
     for i in range(n_batches):
         nnn = str(i + 1).zfill(width)
-        batch = genomes[i * args.batch_size:(i + 1) * args.batch_size]
-        with open(os.path.join(args.jobdir, "batches", "batch_%s.list" % nnn), "w") as f:
-            f.write("\n".join(batch) + "\n")
-        script = (SUBMIT
-                  .replace("@@NNN@@", nnn).replace("@@CORES@@", str(args.cores))
-                  .replace("@@LOGDIR@@", logdir).replace("@@HRT@@", args.h_rt)
-                  .replace("@@HVMEM@@", args.h_vmem).replace("@@EMAIL@@", args.email)
-                  .replace("@@ENV@@", args.env).replace("@@TIGERBIN@@", args.tiger_bin)
-                  .replace("@@OUTBASE@@", args.outbase).replace("@@TIGERDB@@", args.tiger_db)
-                  .replace("@@GENOME_TO_DB@@", args.genome_to_db).replace("@@LOO@@", loo)
-                  .replace("@@TAX@@", args.tax).replace("@@JOBDIR@@", args.jobdir))
-        sp = os.path.join(args.jobdir, "submit", "tiger_b%s.sh" % nnn)
-        with open(sp, "w") as f:
-            f.write(script)
+        batch = genomes[i * a.batch_size:(i + 1) * a.batch_size]
+        lst = os.path.join(jobdir, "batches", "batch_%s.list" % nnn)
+        with open(lst, "w") as fh:
+            fh.write("\n".join(batch) + "\n")
+        subs = {"NAME": "%s_b%s" % (name, nnn), "PE": a.pe, "SLOTS": a.genomes_per_job * a.cpu, "HRT": a.h_rt,
+                "HVMEM": a.h_vmem, "LOGDIR": logdir, "MAIL": mail, "ACTIVATE": activate, "OUTBASE": q(outbase),
+                "TAX": a.tax, "CPU": a.cpu, "LOO": "1" if a.leave_one_out else "0", "MODE": a.tiger_mode,
+                "LOGIC": a.resolve_logic, "TIGERBIN": q(tiger_bin), "TIGERDB": q(tiger_db), "G2D": q(g2d),
+                "AINFO": q(ainfo), "COMMIT": q(commit), "RUNNER": q(runner), "LIST": q(lst),
+                "LEDGER": q(os.path.join(jobdir, "failed", "batch_%s.exit_codes.tsv" % nnn)),
+                "FAILED": q(os.path.join(jobdir, "failed", "batch_%s.list" % nnn)), "GPJ": a.genomes_per_job}
+        script = BATCH
+        for k, v in subs.items():
+            script = script.replace("@@%s@@" % k, str(v))
+        sp = os.path.join(jobdir, "submit", "tiger_b%s.sh" % nnn)
+        with open(sp, "w") as fh:
+            fh.write(script)
         chmodx(sp)
-        submit_paths.append(sp)
+        submit.append(sp)
 
-    all_path = os.path.join(args.jobdir, "submit_all.sh")
-    with open(all_path, "w") as f:
-        f.write("#!/bin/bash\n# qsub every batch\nset -e\n")
-        for sp in submit_paths:
-            f.write('qsub "%s"\n' % sp)
+    csubs = {"NAME": "%s_collect" % name, "HRT": a.h_rt, "HVMEM": a.h_vmem, "LOGDIR": logdir, "MAIL": mail,
+             "ACTIVATE": activate, "JOBDIR": q(jobdir), "RESULTS": q(results),
+             "COLLECT_PY": q(os.path.join(REPO, "bin", "collect_islands.py")), "OUTBASE": q(outbase),
+             "AINFO_OPT": ("--assembly-info %s " % q(ainfo)) if ainfo else ""}
+    cscript = COLLECT
+    for k, v in csubs.items():
+        cscript = cscript.replace("@@%s@@" % k, str(v))
+    cpath = os.path.join(jobdir, "submit", "collect.sh")
+    with open(cpath, "w") as fh:
+        fh.write(cscript)
+    chmodx(cpath)
+
+    all_path = os.path.join(jobdir, "submit_all.sh")
+    with open(all_path, "w") as fh:
+        fh.write("#!/bin/bash\n# qsub every batch, then the aggregation job held until all of them ended\nset -euo pipefail\n")
+        fh.write("ids=()\n")
+        for sp in submit:
+            fh.write('ids+=("$(qsub -terse %s)")\n' % q(sp))
+        fh.write('hold=$(IFS=,; echo "${ids[*]}")\n')
+        fh.write('echo "batch jobs: $hold"\n')
+        fh.write('qsub -terse -hold_jid "$hold" %s\n' % q(cpath))
     chmodx(all_path)
 
-    print("genomes: %d | batch size: %d | batches: %d" % (len(genomes), args.batch_size, n_batches))
-    print("leave-one-out: %s | per-genome DB: %s" % (loo == "1", bool(args.genome_to_db)))
-    print("run all: bash %s" % all_path)
-    if not args.genome_to_db and not args.tiger_db:
-        print("\n!! set --genome-to-db (from build_tiger_dbs.py) or --tiger-db, or TIGER will have no reference DB.")
+    print("genomes: %d | batches: %d (batch size %d, %d genomes in parallel per job, %d CPU each)"
+          % (len(genomes), n_batches, a.batch_size, a.genomes_per_job, a.cpu))
+    print("reference DB: %s | leave-one-out: %s | TIGER mode: %s" % (tiger_db or g2d, a.leave_one_out, a.tiger_mode))
+    print("submit: bash %s" % all_path)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
