@@ -1,4 +1,4 @@
-pipeline_commit: 6f3433a9f61c4aead8110c7cc8fe21207bafc5b7
+pipeline_commit: 0a6502ca0896383d072e982ae62a51cf344bb814
 meta_sha256: 1ea838781efe91adffe0ca0a5cd8f04741c6db5f13769b228e6a9ff8ae9623b3
 tree_sha256: e55e24b4c3b0b62b45ff351ed0257ed6d7067c7e7c4aa25fff486efdfe00ef79
 meta_source: /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/ar53_metadata.tsv (copy)
@@ -14,7 +14,7 @@ python: 3.12.15
  },
  "island_marker_sensitivity": {
   "exit": 0,
-  "seconds": 12.8,
+  "seconds": 10.8,
   "stderr_tail": [
    "metadata join: 127 matched, 0 analysed genome(s) without metadata, 22216 metadata row(s) not in the analysed set",
    "[marker sensitivity] --meta: 127 of 127 host genome(s) matched in ../gtdb/ar53_metadata.tsv (22216 metadata row(s) unused)",
@@ -50,8 +50,7 @@ python: 3.12.15
   "seconds": 3.7,
   "stderr_tail": [
    "[phylo signal] genome table: 300 genome(s); 300 analysed (status ok/no_islands), 0 excluded by status",
-   "[phylo signal] tree tips 10122; 300 of 300 analysed genomes matched a tip (gtdb_prefix: 200, assembly_accession: 100)",
-   "[phylo signal] per_genome_class_counts.tsv has no n_islands column (written before the MGE classifier fix): class labels are used as given; in such tables 'plasmid' can include geNomad-score-only calls (MC-06)"
+   "[phylo signal] tree tips 10122; 300 of 300 analysed genomes matched a tip (gtdb_prefix: 200, assembly_accession: 100)"
   ],
   "tip_match_methods": {
    "gtdb_prefix": 200,
@@ -63,7 +62,7 @@ python: 3.12.15
     "statistic": "blomberg_K",
     "estimate": 0.1090746807200303,
     "p": 0.224,
-    "q_BH": 0.224,
+    "q_BH": 0.2613333333333333,
     "n_tips": 300,
     "condition_number": 19892.8740210241
    },
@@ -72,7 +71,7 @@ python: 3.12.15
     "statistic": "pagel_lambda",
     "estimate": 0.1651124768757214,
     "p": 1.3153647354347634e-05,
-    "q_BH": 7.89218841260858e-05,
+    "q_BH": 9.207553148043344e-05,
     "n_tips": 300,
     "condition_number": 19892.8740210241
    },
@@ -81,34 +80,70 @@ python: 3.12.15
     "statistic": "fritz_purvis_D",
     "estimate": 0.7694527820954237,
     "p": 0.008,
-    "q_BH": 0.024,
-    "n_tips": 300,
-    "condition_number": null
-   },
-   {
-    "trait": "carries_plasmid",
-    "statistic": "fritz_purvis_D",
-    "estimate": 0.7941583937740403,
-    "p": 0.012,
-    "q_BH": 0.024,
+    "q_BH": 0.0186666666666666,
     "n_tips": 300,
     "condition_number": null
    },
    {
     "trait": "carries_virus",
     "statistic": "fritz_purvis_D",
-    "estimate": 0.8133325588913289,
-    "p": 0.054,
-    "q_BH": 0.0648,
+    "estimate": 0.8029709898277905,
+    "p": 0.082,
+    "q_BH": 0.1148,
+    "n_tips": 300,
+    "condition_number": null
+   },
+   {
+    "trait": "carries_phage_plasmid",
+    "statistic": "fritz_purvis_D",
+    "estimate": null,
+    "p": null,
+    "q_BH": null,
+    "n_tips": 300,
+    "condition_number": null
+   },
+   {
+    "trait": "carries_ICE",
+    "statistic": "fritz_purvis_D",
+    "estimate": null,
+    "p": null,
+    "q_BH": null,
+    "n_tips": 300,
+    "condition_number": null
+   },
+   {
+    "trait": "carries_IME",
+    "statistic": "fritz_purvis_D",
+    "estimate": null,
+    "p": null,
+    "q_BH": null,
+    "n_tips": 300,
+    "condition_number": null
+   },
+   {
+    "trait": "carries_plasmid",
+    "statistic": "fritz_purvis_D",
+    "estimate": 0.576583800696307,
+    "p": 0.002,
+    "q_BH": 0.007,
+    "n_tips": 300,
+    "condition_number": null
+   },
+   {
+    "trait": "carries_plasmid_score_only",
+    "statistic": "fritz_purvis_D",
+    "estimate": 0.98023100407222,
+    "p": 0.424,
+    "q_BH": 0.424,
     "n_tips": 300,
     "condition_number": null
    },
    {
     "trait": "carries_other",
     "statistic": "fritz_purvis_D",
-    "estimate": 0.7786711173214128,
-    "p": 0.026,
-    "q_BH": 0.039,
+    "estimate": 0.7736544927540396,
+    "p": 0.038,
+    "q_BH": 0.0665,
     "n_tips": 300,
     "condition_number": null
    }
@@ -116,11 +151,11 @@ python: 3.12.15
  },
  "island_genome_ecology": {
   "exit": 0,
-  "seconds": 4.2,
+  "seconds": 3.9,
   "stderr_tail": [
-   "[genome ecology] per_genome_class_counts.tsv has no n_islands column (written before the MGE classifier fix): class labels are used as given; in such tables 'plasmid' can include geNomad-score-only calls (MC-06)",
    "[genome ecology] 300 analysed genome(s) (173 without islands); traits available: genome_size, gc_percentage, coding_density, contig_count, completeness, n50",
-   "WARNING: trait genome_size is not fitted: collinear with species (R = 0.80 > 0.8): a species marker in this design"
+   "WARNING: trait genome_size is not fitted: collinear with species (R = 0.80 > 0.8): a species marker in this design",
+   "[genome ecology] provisional class(es) modelled as their own response, never merged into 'plasmid': plasmid_score_only"
   ],
   "trait_sources": {
    "genome_size": "genome_table:genome_length_bp",
@@ -144,35 +179,59 @@ python: 3.12.15
  },
  "island_mge_cooccurrence": {
   "exit": 0,
-  "seconds": 2.3,
+  "seconds": 2.2,
   "stderr_tail": [
-   "[cooccurrence] --exclude-classes ['unclassified'] not present in the counts table (nothing to exclude)",
+   "[cooccurrence] genome table: 300 genome(s); 300 analysed (status ok/no_islands), 0 excluded by status",
    "metadata join: 300 matched, 0 analysed genome(s) without metadata, 0 metadata row(s) not in the analysed set",
    "[cooccurrence] 35 genome(s) with >= 2 classified islands in 14 stratum/strata (9 with >= 2 tested genomes); strata: species x location"
   ],
   "pairs": [
    {
-    "class_a": "plasmid",
-    "class_b": "virus",
-    "observed": 7,
-    "expected": 7.4732,
+    "class_a": "virus",
+    "class_b": "plasmid",
+    "observed": 5,
+    "expected": 5.0765,
     "q_BH": 1.0,
     "direction": "none"
    },
    {
-    "class_a": "plasmid",
-    "class_b": "other",
-    "observed": 9,
-    "expected": 9.1466,
-    "q_BH": 1.0,
+    "class_a": "virus",
+    "class_b": "plasmid_score_only",
+    "observed": 3,
+    "expected": 4.0755,
+    "q_BH": 0.9168,
     "direction": "none"
    },
    {
     "class_a": "virus",
     "class_b": "other",
     "observed": 3,
-    "expected": 2.2286,
-    "q_BH": 1.0,
+    "expected": 2.2471,
+    "q_BH": 0.9168,
+    "direction": "none"
+   },
+   {
+    "class_a": "plasmid",
+    "class_b": "plasmid_score_only",
+    "observed": 6,
+    "expected": 8.6593,
+    "q_BH": 0.9168,
+    "direction": "none"
+   },
+   {
+    "class_a": "plasmid",
+    "class_b": "other",
+    "observed": 5,
+    "expected": 6.1641,
+    "q_BH": 0.9168,
+    "direction": "none"
+   },
+   {
+    "class_a": "plasmid_score_only",
+    "class_b": "other",
+    "observed": 5,
+    "expected": 3.6558,
+    "q_BH": 0.9168,
     "direction": "none"
    }
   ]
