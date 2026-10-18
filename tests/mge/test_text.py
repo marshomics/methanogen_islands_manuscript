@@ -78,7 +78,7 @@ def test_criteria_text_follows_domain(june_run, tmp_path):
 def test_domain_default_is_announced(june_ws, tmp_path):
     """MC-09: without --domain the classifier says that it assumes archaea (run_pipeline.sh should pass -t)."""
     args = [sys.executable, CLASSIFIER, "--island-calls", june_ws["calls"], "--genomad-dir", june_ws["mge"],
-            "--island-genes", june_ws["genes"], "--outdir", str(tmp_path / "o"), "--no-figures"]
+            "--island-genes", june_ws["genes"], "--outdir", str(tmp_path / "o"), "--no-figures", "--legacy-island-ids"]
     p = subprocess.run(args, capture_output=True, text=True, cwd=REPO)
     assert p.returncode == 0, p.stderr[-2000:]
     assert "--domain not given" in p.stderr and "archaea" in p.stderr

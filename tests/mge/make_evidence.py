@@ -89,7 +89,7 @@ def june(args):
                              "--allow-missing-metadata", "--permutations", "9999"])
     new = tsv(os.path.join(out, "island_mge_classification.tsv"))
     old = tsv(ws["june_classification"])
-    old["island_id"] = old["island_id"].str.replace("|", "+", regex=False)
+    old["island_id"] = old["island_id"].map(caa.legacy_island_id)
     m = new.merge(old, on=["accession", "island_id"], suffixes=("", "_june"))
     m["june"] = m["mge_class_june"] + " / " + m["mge_confidence_june"] + " / " + m["decision_rule_june"].str.split().str[0]
     m["fixed"] = m["mge_class"] + " / " + m["mge_confidence"] + " / " + m["decision_rule"].str.split().str[0]
@@ -133,8 +133,9 @@ def june(args):
     L = ["# Leaf 'mge': June 2026 run re-classified, must-fix tests on baseline and fix", "",
          "pipeline_commit: %s" % commit, "baseline_commit: %s" % args.base,
          "generated: %s (UTC)" % datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "environment: %s" % versions(), "",
-         "Inputs: tests/fixtures/june/output (76 islands, 73 genomes). Island ids with '|' (28/76) rewritten with '+' in "
-         "island_calls, island_genes and island_seq_map (contract section 1); genome table derived from the June "
+         "Inputs: tests/fixtures/june/output (76 islands, 73 genomes), read through --legacy-island-ids (28/76 June "
+         "island ids contain '|'; collect_islands.py's safe_island_id rule gives e.g. NoNick.56.HYP_DUF11); genome "
+         "table derived from the June "
          "island_summary_per_genome.tsv as in tests/mge/conftest.py; metadata nanopore_metadata_cds.txt with "
          "--allow-missing-metadata (G0315_i2 has no metadata).", "",
          "## 1. Must-fix tests against the baseline scripts (%s)" % args.base[:10], "",
@@ -202,7 +203,7 @@ def morty(args):
     L = ["# Leaf 'mge': end-to-end run with the real tools on morty", "",
          "pipeline_commit: %s" % commit, "generated: %s (UTC)" % datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
          "", "Job script: tests/mge/evidence/morty_job/run_e2e.sh (inputs prepared by prep_inputs.py). June island "
-         "sequences (76; '|' in ids rewritten with '+'), geNomad 1.13.0 + DB 1.9, CheckV 1.1.1 + DB 1.5, CONJScan 2.1 "
+         "sequences (76, read with --legacy-island-ids: '|' -> '_' by the safe_island_id rule), geNomad 1.13.0 + DB 1.9, CheckV 1.1.1 + DB 1.5, CONJScan 2.1 "
          "profiles (hmmsearch --cut_ga); VirSorter2 skipped (--skip-vs2: not initialised in that environment).", "",
          "## Run info", "", "```", info.strip(), "```", "", "## 1. Screen (run_mge_screen.sh)", "", "```",
          rd("screen.log", 25), "```", "", md_table(man), "",

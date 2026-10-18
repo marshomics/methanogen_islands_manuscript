@@ -20,17 +20,23 @@
 # Usage:
 #   bash run_mge_screen.sh -f results/island_sequences.fna -o results/mge -t 8 [--genomad-db DIR]
 #        [--checkv-db DIR] [--vs2-db DIR] [--skip-checkv] [--skip-vs2] [--min-len 1500] [--genomad-calibrate]
-#        [--conjscan-profiles DIR] [--skip-conjscan]
+#        [--conjscan-profiles DIR] [--skip-conjscan] [--legacy-island-ids]
 # Databases may also come from GENOMAD_DB, CHECKVDB, VIRSORTER_DB and CONJSCAN_PROFILES.
+#
+# Keys: FASTA headers are island_uid (<accession>__<island_id>, as collect_islands.py writes them). geNomad, CheckV,
+# VirSorter2 and the CONJscan search see positional ids isl000001 ...; island_seq_map.tsv maps each to its
+# island_uid and length, and every classifier output is keyed by island_uid. --legacy-island-ids accepts headers
+# written before collect_islands.py's safe ids (June 2026): the island_id part is rewritten with its safe_island_id
+# rule ('|' and whitespace runs -> '_', '__' -> '_').
 # =============================================================================
 set -euo pipefail
 
 usage() { echo "usage: run_mge_screen.sh -f island_sequences.fna -o OUTDIR [-t N] [--genomad-db DIR] [--checkv-db DIR]" \
                "[--vs2-db DIR] [--skip-checkv] [--skip-vs2] [--min-len N] [--genomad-calibrate]" \
-               "[--conjscan-profiles DIR] [--skip-conjscan]" >&2; }
+               "[--conjscan-profiles DIR] [--skip-conjscan] [--legacy-island-ids]" >&2; }
 
 FASTA=""; OUT=""; THREADS=4; GDB="${GENOMAD_DB:-}"; CVDB="${CHECKVDB:-}"; VS2DB="${VIRSORTER_DB:-}"
-CJDIR="${CONJSCAN_PROFILES:-}"; SKIP_CHECKV=0; SKIP_VS2=0; SKIP_CJ=0; MINLEN=1500; CALIBRATE=0
+CJDIR="${CONJSCAN_PROFILES:-}"; SKIP_CHECKV=0; SKIP_VS2=0; SKIP_CJ=0; MINLEN=1500; CALIBRATE=0; LEGACY_IDS=0
 while [ $# -gt 0 ]; do
   case "$1" in
     -f) FASTA="${2:-}"; shift 2;;
@@ -45,6 +51,7 @@ while [ $# -gt 0 ]; do
     --skip-conjscan) SKIP_CJ=1; shift;;
     --min-len) MINLEN="${2:-}"; shift 2;;
     --genomad-calibrate) CALIBRATE=1; shift;;
+    --legacy-island-ids) LEGACY_IDS=1; shift;;
     -h|--help) usage; exit 0;;
     *) echo "ERROR: unknown argument: $1" >&2; usage; exit 2;;
   esac
@@ -74,9 +81,14 @@ VER_genomad=""; VER_checkv=""; VER_vs2=""; VER_conjscan=""
 FAILED=0
 
 # ---- 1. rename headers to safe ids + map (island_uid checked) ------------------------------------------------
-python3 - "$FASTA" "$REN" "$MAP" <<'PY'
-import hashlib, sys
-src, ren, mp = sys.argv[1:4]
+python3 - "$FASTA" "$REN" "$MAP" "$LEGACY_IDS" <<'PY'
+import re, sys
+src, ren, mp, legacy = sys.argv[1:5]
+def safe_island_id(s):   # collect_islands.py rule, for headers written before it (--legacy-island-ids)
+    s = re.sub(r"\s+", "_", s.replace("|", "_"))
+    while "__" in s:
+        s = s.replace("__", "_")
+    return s
 seen, rows, n, name, ln = set(), [], 0, None, 0
 def done():
     if name is not None:
@@ -87,6 +99,9 @@ with open(src) as fi, open(ren, "w") as fo:
             done()
             hid = line[1:].split()[0] if line[1:].split() else ""
             acc, sep, isl = hid.partition("__")
+            if legacy == "1" and sep:
+                isl = safe_island_id(isl)
+                hid = acc + "__" + isl
             if not sep or not acc or not isl or "__" in isl or "|" in hid:
                 sys.exit("ERROR: FASTA header %r is not an island key <accession>__<island_id> (no '|', one '__')" % hid)
             if hid in seen:
@@ -212,7 +227,7 @@ TMP=$(mktemp "$OUT/.manifest.XXXXXX")
     printf '%s_status\t%s\n%s_rc\t%s\n%s_reason\t%s\n%s_version\t%s\n' "$t" "$(get ST "$t")" "$t" "$(get RC "$t")" \
            "$t" "$(get RS "$t")" "$t" "$(get VER "$t")"
   done
-  printf 'genomad_db\t%s\ngenomad_calibration\t%s\n' "$GDB" "$CALIB"
+  printf 'genomad_db\t%s\ngenomad_calibration\t%s\nlegacy_island_ids\t%s\n' "$GDB" "$CALIB" "$LEGACY_IDS"
   printf 'conjscan_profiles\t%s\nconjscan_n_profiles\t%s\nconjscan_hits\t%s\n' "$CJDIR" "$NPROF" "$CJHITS"
   printf 'finished_at\t%s\npipeline_commit\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$COMMIT"
 } > "$TMP"

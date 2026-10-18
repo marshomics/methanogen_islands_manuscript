@@ -12,6 +12,7 @@ import sys
 import pandas as pd
 import pytest
 
+import classify_and_analyze_islands as caa
 from conftest import BIN, REPO, build_june_workspace, run_classifier
 
 SCREEN = os.path.join(BIN, "run_mge_screen.sh")
@@ -314,16 +315,32 @@ def test_lengths_must_match(june_copy, tmp_path):
         p.stderr[-2000:]
 
 
-def test_island_ids_with_pipe_are_refused(tmp_path):
-    """MC-19: island ids with '|' (28 of the 76 June ids) are not contract island keys; the classifier stops with
-    an explanation instead of mis-joining them."""
-    ws = build_june_workspace(str(tmp_path / "ws"))
-    from conftest import JUNE
-    calls = _tsv(os.path.join(JUNE, "results", "island_calls.tsv"))
-    calls.to_csv(ws["calls"], sep="\t", index=False)
-    p = run_classifier(ws, tmp_path / "out", check=False)
+def test_island_ids_with_pipe_are_refused(june_ws, tmp_path):
+    """MC-19: island ids with '|' (28 of the 76 June ids) are not contract island keys; without the explicit
+    --legacy-island-ids path the classifier stops with an explanation instead of mis-joining them."""
+    p = run_classifier(june_ws, tmp_path / "out", check=False, legacy=False)
     assert p.returncode == 1 and "cannot build island keys" in p.stderr, p.stderr[-2000:]
     assert "'|' is not allowed in identifiers" in p.stderr and "NoNick.56.HYP|DUF11" in p.stderr
+    assert "--legacy-island-ids" in p.stderr
+
+
+def test_legacy_island_id_rule(june_ws, tmp_path):
+    """MC-19: --legacy-island-ids applies exactly collect_islands.py's safe_island_id rule ('|' and whitespace runs
+    -> '_', '__' -> '_'), keeps the TIGER id in tiger_island_id, and maps the 76 June islands to 76 distinct keys."""
+    from conftest import JUNE
+    assert caa.legacy_island_id("NoNick.56.HYP|DUF11") == "NoNick.56.HYP_DUF11"
+    assert [caa.legacy_island_id(x) for x in ("a |b", "x||y", "x\t y", "a_|b", "NoNick.8.CMD")] == \
+        ["a_b", "x_y", "x_y", "a_b", "NoNick.8.CMD"]
+    calls = _tsv(os.path.join(JUNE, "results", "island_calls.tsv"))
+    conv = caa.apply_legacy_ids(calls, "island_calls")
+    assert (conv["island_id"] != calls["island_id"]).sum() == 28
+    assert list(conv["tiger_island_id"]) == list(calls["island_id"])
+    assert len(set(zip(conv["accession"], conv["island_id"]))) == 76
+    out = run_classifier(june_ws, tmp_path / "o")
+    cls = _tsv(tmp_path / "o" / "island_mge_classification.tsv")
+    assert "G0038_i2__NoNick.56.HYP_DUF11" in set(cls["island_uid"]) and not cls["island_uid"].str.contains("|", regex=False).any()
+    assert cls.set_index("island_uid").at["G0038_i2__NoNick.56.HYP_DUF11", "tiger_island_id"] == "NoNick.56.HYP|DUF11"
+    assert "28 island_id value(s) in island_calls.tsv rewritten" in out.stdout + out.stderr
 
 
 def test_no_genomad_requires_explicit_fallback(june_ws, tmp_path):
@@ -331,7 +348,7 @@ def test_no_genomad_requires_explicit_fallback(june_ws, tmp_path):
     fallback calls are all provisional (rules F1-F6), documented as such, and the composition figure names the
     method."""
     base = [sys.executable, CLASSIFIER, "--island-calls", june_ws["calls"], "--island-genes", june_ws["genes"],
-            "--domain", "A"]
+            "--domain", "A", "--legacy-island-ids"]
     p = subprocess.run(base + ["--outdir", str(tmp_path / "a"), "--no-figures"], capture_output=True, text=True, cwd=REPO)
     assert p.returncode == 1 and "no geNomad classification available" in p.stderr
     q = subprocess.run(base + ["--outdir", str(tmp_path / "b"), "--annotation-fallback"], capture_output=True,
@@ -399,3 +416,41 @@ def test_screen_conjscan_search_feeds_the_classifier(screen_env):
     assert "CONJscan HMM search (2 proteins with hits)" in ga["conjugation_search"]
     assert ga["mobility"] == "MPF without relaxase"
     assert cls.loc["GB__i1", "mge_class"] == "other"
+
+
+def test_screen_legacy_island_ids(screen_env):
+    """MC-23, MC-19: run_mge_screen.sh --legacy-island-ids rewrites June-era headers with the safe_island_id rule
+    (map and manifest record it); without the option such headers are refused (test_screen_input_validation)."""
+    fa = screen_env["tmp"] / "june_style.fna"
+    fa.write_text(">GA__NoNick.56.HYP|DUF11\n" + "ACGT" * 750 + "\n>GB__i1\n" + "ACGT" * 500 + "\n")
+    p = screen(screen_env, "--legacy-island-ids", fa=fa)
+    assert p.returncode == 0, p.stderr
+    mp = _tsv(os.path.join(screen_env["out"], "island_seq_map.tsv"))
+    assert list(mp["island_uid"]) == ["GA__NoNick.56.HYP_DUF11", "GB__i1"]
+    assert manifest(screen_env)["legacy_island_ids"] == "1"
+
+
+def test_category_codes_are_not_module_evidence(screen_env):
+    """MC-00, MC-02, MC-06: island_genes category codes (collect_islands.py) are cargo only: REP/PAR are not plasmid
+    evidence and MOB/CONJ are not relaxase/MPF evidence, in the geNomad path and in --annotation-fallback; only
+    'integrase' is used, to locate the island integrase."""
+    assert screen(screen_env).returncode == 0
+    cp, gp = synthetic_calls(screen_env)
+    g = _tsv(gp)
+    extra = pd.DataFrame({"accession": ["GA"] * 4, "island_id": ["i1"] * 4, "gene_id": ["c1", "c2", "c3", "c4"],
+                          "replicon": ["c1"] * 4, "gene_start": ["1001", "1501", "2001", "2501"],
+                          "gene_end": ["1400", "1900", "2400", "2900"], "category": ["REP", "PAR", "MOB", "CONJ"],
+                          "product": ["hypothetical protein"] * 4})
+    pd.concat([g, extra]).to_csv(gp, sep="\t", index=False)
+    for extra_args, rule in (([], "R7"), (["--annotation-fallback"], "F")):
+        out = screen_env["tmp"] / ("codes_" + rule)
+        args = [sys.executable, CLASSIFIER, "--island-calls", cp, "--island-genes", gp, "--outdir", str(out),
+                "--no-figures", "--domain", "A"] + (["--genomad-dir", str(screen_env["out"])] if not extra_args else extra_args)
+        p = subprocess.run(args, capture_output=True, text=True, cwd=REPO, env=screen_env["env"])
+        assert p.returncode == 0, p.stderr[-2000:]
+        ga = _tsv(out / "island_mge_classification.tsv").set_index("island_uid").loc["GA__i1"]
+        assert (ga["rep_gene"], ga["par_gene"], ga["relaxase"], ga["n_mpf_components"]) == ("0", "0", "0", "0")
+        assert ga["mge_class"] in ("other", "virus") and ga["decision_rule"].startswith(rule)
+    cargo = caa.island_cargo(pd.DataFrame({"island_uid": ["GA__i1"]}), caa.uid_table(_tsv(gp), "genes"))
+    assert cargo["GA__i1"] == {"REP", "PAR", "MOB", "CONJ"}
+    assert caa.cargo_label("RM") == "restriction-modification (RM)"

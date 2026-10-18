@@ -10,7 +10,7 @@ import sys
 import pandas as pd
 import pytest
 
-from conftest import LEGACY, REPO, supports
+from conftest import LEGACY, REPO, june_seq_names, supports
 
 
 def _tsv(p):
@@ -25,12 +25,12 @@ def legacy_run(june_ws, tmp_path_factory):
             "--virsorter", june_ws["vs2"], "--island-calls", june_ws["calls"], "--out", str(out)]
     if supports(LEGACY, "--island-genes"):
         args += ["--island-genes", june_ws["genes"], "--domain", "A"]
+    if supports(LEGACY, "--legacy-island-ids"):
+        args.append("--legacy-island-ids")
     p = subprocess.run(args, capture_output=True, text=True, cwd=REPO)
     assert p.returncode == 0, p.stderr[-3000:]
     tab = _tsv(out)
-    mp = _tsv(os.path.join(june_ws["mge"], "island_seq_map.tsv"))
-    sid = {(a, i): s for s, a, i in zip(mp["new_id"], mp["accession"], mp["island_id"])}
-    tab["seq"] = [sid[(a, i)] for a, i in zip(tab["accession"], tab["island_id"])]
+    tab["seq"] = june_seq_names(tab, june_ws)
     return {"tab": tab, "proc": p}
 
 

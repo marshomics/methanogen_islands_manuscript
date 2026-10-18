@@ -10,8 +10,9 @@
     "bin/classify_islands.py",
     "tests/mge/data/panel_accessions_verified.tsv"
    ],
-   "summary": "Module components are typed from verified Pfam/TIGRFAM/COG accessions in geNomad's annotation_accessions, geNomad plasmid/virus hallmark flags and CONJscan names (mi_common.match); word-boundary terms only for genes without any accession; negative controls (Rad3/XPD, RPA, DnaA/B/C, SMC/MukB, Spo0J/ParB-like nuclease, ...) veto hits and Rad3/RPA/BREX/SMC-identity plasmid hallmarks are not counted. The legacy classify_islands.py imports the same code.",
+   "summary": "Module components are typed from verified Pfam/TIGRFAM/COG accessions in geNomad's annotation_accessions, geNomad plasmid/virus hallmark flags and CONJscan names (mi_common.match); word-boundary terms only for genes without any accession; negative controls (Rad3/XPD, RPA, DnaA/B/C, SMC/MukB, Spo0J/ParB-like nuclease, ...) veto hits and Rad3/RPA/BREX/SMC-identity plasmid hallmarks are not counted. The legacy classify_islands.py imports the same code. island_genes category codes are cargo only: REP/PAR are gene-family calls, not plasmid evidence, and MOB/CONJ are not relaxase/MPF evidence (only 'integrase' is used, to locate the island integrase).",
    "tests": [
+    "tests/mge/test_ingest.py::test_category_codes_are_not_module_evidence",
     "tests/mge/test_june_regression.py::test_june_reclassification_counts",
     "tests/mge/test_june_regression.py::test_no_phage_plasmid_call_rests_on_rad3_or_parb",
     "tests/mge/test_legacy.py::test_legacy_has_no_substring_lexicon",
@@ -67,6 +68,7 @@
    ],
    "summary": "Relaxase and MPF components come from CONJscan profile names (geNomad annotation_conjscan and the new optional CONJscan HMM search of run_mge_screen.sh) and verified relaxase/T4CP/VirB accessions; MobA molybdenum-cofactor guanylyltransferase, T2SS/pilus and archaellum ATPases are negative controls; text words only without accessions.",
    "tests": [
+    "tests/mge/test_ingest.py::test_category_codes_are_not_module_evidence",
     "tests/mge/test_ingest.py::test_screen_conjscan_search_feeds_the_classifier",
     "tests/mge/test_panels.py::test_every_conjscan_profile_has_a_role",
     "tests/mge/test_panels.py::test_every_panel_accession_is_verified",
@@ -152,14 +154,16 @@
    ],
    "summary": "'plasmid' needs a plasmid replication module; geNomad-score-only calls are the class plasmid_score_only ('plasmid-like (score only)', R6, always provisional), kept out of the plasmid block, plasmid figures and islands_plasmid.fna. The island integrase never counts as plasmid evidence (its geNomad plasmid-specific marker is reported in n_plasmid_markers_integrase); BREX/Rad3/SMC/RPA-identity hallmarks are not counted; geNomad n_hallmarks, marker_enrichment and FDR are carried into the table.",
    "tests": [
+    "tests/mge/test_ingest.py::test_category_codes_are_not_module_evidence",
     "tests/mge/test_june_regression.py::test_june_reclassification_counts",
     "tests/mge/test_june_regression.py::test_score_only_marker_is_the_integrase",
     "tests/mge/test_june_regression.py::test_score_only_plasmid_calls_are_not_plasmid",
     "tests/mge/test_panels.py::test_brex_and_rad3_hallmarks_do_not_count",
+    "tests/mge/test_rules.py::test_legacy_fasta_headers_match_legacy_keys",
     "tests/mge/test_rules.py::test_score_only_islands_are_not_exported_as_plasmids",
     "tests/mge/test_rules.py::test_score_only_plasmid_is_labelled_and_not_plasmid"
    ],
-   "verification": "Must-fix test tests/mge/test_june_regression.py::test_score_only_plasmid_calls_are_not_plasmid (23 June islands with plasmid score >= 0.7 and no hallmark/Rep gene in the geNomad gene table must not be 'plasmid') FAILS on the baseline script ({'plasmid': 23}) and PASSES on this branch (tests/mge/evidence/june_before_after.md). test_score_only_marker_is_the_integrase: in 20/23 the only plasmid-specific marker lies on the island integrase; test_brex_and_rad3_hallmarks_do_not_count: T262_i2's BrxC/D hallmark is reported but not counted (T262_i2 -> other); test_score_only_islands_are_not_exported_as_plasmids. June: plasmid 24 -> 0, plasmid_score_only 23.",
+   "verification": "Must-fix test tests/mge/test_june_regression.py::test_score_only_plasmid_calls_are_not_plasmid (23 June islands with plasmid score >= 0.7 and no hallmark/Rep gene in the geNomad gene table must not be 'plasmid') FAILS on the baseline script ({'plasmid': 23}) and PASSES on this branch (tests/mge/evidence/june_before_after.md). test_score_only_marker_is_the_integrase: in 20/23 the only plasmid-specific marker lies on the island integrase; test_brex_and_rad3_hallmarks_do_not_count: T262_i2's BrxC/D hallmark is reported but not counted (T262_i2 -> other); test_score_only_islands_are_not_exported_as_plasmids. June: plasmid 24 -> 0, plasmid_score_only 23. test_category_codes_are_not_module_evidence: REP/PAR category codes never make a replication module.",
    "rationale": "The audit offered a hallmark requirement or a marker-enrichment floor. 20/23 score-only islands have marker enrichment 1.7129, contributed by their integrase, which passes geNomad's conservative floor (1.5); a replication-gene requirement is not fooled by the integrase. Score-only calls stay visible as their own provisional class.",
    "behaviour_change": true,
    "depends_on": [
@@ -430,23 +434,26 @@
     "bin/classify_and_analyze_islands.py",
     "bin/classify_islands.py"
    ],
-   "summary": "Ingest refuses (exit 1) a missing aggregated table, zero or several geNomad runs, map/geNomad sequence-set mismatches, gene/CheckV/VS2 sequences outside the map, length mismatches, non-contract island ids, and a missing geNomad configuration without --annotation-fallback.",
+   "summary": "Ingest refuses (exit 1) a missing aggregated table, zero or several geNomad runs, map/geNomad sequence-set mismatches, gene/CheckV/VS2 sequences outside the map, length mismatches, non-contract island ids and a missing geNomad configuration without --annotation-fallback. Tables written before collect_islands.py's safe island ids are read only through the explicit --legacy-island-ids path (its safe_island_id rule; TIGER id kept in tiger_island_id).",
    "tests": [
     "tests/mge/test_ingest.py::test_classifier_run_tools_here_cleans_and_fails_loudly",
     "tests/mge/test_ingest.py::test_island_ids_with_pipe_are_refused",
+    "tests/mge/test_ingest.py::test_legacy_island_id_rule",
     "tests/mge/test_ingest.py::test_lengths_must_match",
     "tests/mge/test_ingest.py::test_map_and_genomad_must_match",
     "tests/mge/test_ingest.py::test_missing_aggregated_table_is_an_error",
     "tests/mge/test_ingest.py::test_no_genomad_requires_explicit_fallback",
     "tests/mge/test_ingest.py::test_screen_end_to_end_manifest_is_accepted",
     "tests/mge/test_ingest.py::test_screen_genomad_failure_is_fatal",
-    "tests/mge/test_ingest.py::test_two_genomad_runs_are_ambiguous"
+    "tests/mge/test_ingest.py::test_screen_legacy_island_ids",
+    "tests/mge/test_ingest.py::test_two_genomad_runs_are_ambiguous",
+    "tests/mge/test_rules.py::test_legacy_fasta_headers_match_legacy_keys"
    ],
-   "verification": "test_missing_aggregated_table_is_an_error, test_two_genomad_runs_are_ambiguous, test_map_and_genomad_must_match, test_lengths_must_match (swapped map entries detected from CheckV lengths), test_island_ids_with_pipe_are_refused, test_no_genomad_requires_explicit_fallback, test_screen_end_to_end_manifest_is_accepted, test_classifier_run_tools_here_cleans_and_fails_loudly. June: 76 map ids = 76 geNomad sequences; length checks CheckV 76, VirSorter2 input 76, geNomad summaries 23 + 26.",
+   "verification": "test_missing_aggregated_table_is_an_error, test_two_genomad_runs_are_ambiguous, test_map_and_genomad_must_match, test_lengths_must_match (swapped map entries detected from CheckV lengths), test_island_ids_with_pipe_are_refused (refused without --legacy-island-ids), test_legacy_island_id_rule (28 June ids rewritten, 76 distinct keys, e.g. NoNick.56.HYP_DUF11), test_screen_legacy_island_ids, test_no_genomad_requires_explicit_fallback, test_screen_end_to_end_manifest_is_accepted, test_classifier_run_tools_here_cleans_and_fails_loudly. June: 76 map ids = 76 geNomad sequences; length checks CheckV 76, VirSorter2 input 76, geNomad summaries 23 + 26.",
    "rationale": "Refusing is the only safe behaviour: the outputs cannot be repaired by the classifier.",
    "behaviour_change": true,
    "depends_on": [],
-   "residual_risk": "The June outputs need the '|'-free island ids (request to the producer) before the fixed classifier accepts them.",
+   "residual_risk": "legacy_island_id() reproduces collect_islands.py's safe_island_id rule instead of importing it (request to the foundation to move it into mi_common.keys); it is pinned by tests on the June ids.",
    "evidence": [
     "tests/mge/evidence/morty_e2e.md"
    ]
@@ -519,6 +526,7 @@
     "tests/mge/test_ingest.py::test_screen_end_to_end_manifest_is_accepted",
     "tests/mge/test_ingest.py::test_screen_genomad_failure_is_fatal",
     "tests/mge/test_ingest.py::test_screen_input_validation",
+    "tests/mge/test_ingest.py::test_screen_legacy_island_ids",
     "tests/mge/test_ingest.py::test_screen_removes_stale_outputs"
    ],
    "verification": "test_screen_removes_stale_outputs, test_screen_genomad_failure_is_fatal, test_screen_input_validation, test_classifier_refuses_changed_map, test_lengths_must_match, test_screen_end_to_end_manifest_is_accepted, test_classifier_run_tools_here_cleans_and_fails_loudly, test_screen_conjscan_search_feeds_the_classifier; on morty a failed re-run with changed input removed every previous output, exited 1, and the classifier refused the directory (tests/mge/evidence/morty_e2e.md).",
@@ -560,8 +568,8 @@
  ],
  "requests": [
   "calling (run_pipeline.sh): pass --domain (from -t), --genome-table results/island_summary_per_genome.tsv, --families results/families/island_families.tsv (when present), --group-cols and --island-sequences to classify_and_analyze_islands.py; drop '|| true' after run_mge_screen.sh and the classifier, stop on exit 1 and treat exit 3 as not applicable; pass --conjscan-profiles to run_mge_screen.sh when CONJScan profiles are configured.",
-  "aggregation/producer of island ids (collect_islands.py): island ids must not contain '|' (contract section 1); 28 of the 76 June ids do (e.g. G0038_i2 'NoNick.56.HYP|DUF11'); the fixed classifier and screen refuse them.",
+  "foundation (bin/mi_common): provide collect_islands.py's safe_island_id in mi_common.keys so that collect_islands.py and the MGE legacy path (--legacy-island-ids, legacy_island_id() in classify_and_analyze_islands.py) share one implementation.",
   "families owner: results/families/island_families.tsv must have one row per island key; the June table has 76 rows with 41 duplicated accession+island_id keys and is refused by the classifier (--families).",
-  "consumers of island_mge_classification.tsv / per_genome_class_counts.tsv (defense, extra, reporting): new class values IME, plasmid_score_only, unclassified; genomad_call blank unless confident (use genomad_argmax); 'conjugation'/'t4ss' replaced by conj_full and relaxase; per-genome counts include zero-island genomes and n_islands."
+  "consumers of island_mge_classification.tsv / per_genome_class_counts.tsv (defense, extra, reporting): new class values IME, plasmid_score_only, unclassified; genomad_call blank unless confident (use genomad_argmax); 'conjugation'/'t4ss' replaced by conj_full and relaxase; per-genome counts include zero-island genomes and n_islands; every table is keyed by island_uid."
  ]
 }

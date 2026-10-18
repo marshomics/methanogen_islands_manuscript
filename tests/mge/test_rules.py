@@ -150,3 +150,12 @@ def test_score_only_islands_are_not_exported_as_plasmids(tmp_path):
     so = open(tmp_path / "sequences" / "islands_plasmid_score_only.fna").read()
     assert ">G1__a " in pl and "G2__b" not in pl
     assert ">G2__b mge_class=plasmid_score_only confidence=provisional rule=R6" in so
+
+
+def test_legacy_fasta_headers_match_legacy_keys(tmp_path):
+    """MC-06, MC-19: with --legacy-island-ids, June-era FASTA headers ('|' in the island id) are keyed with the same
+    safe_island_id rule as the tables, so the per-class FASTA export finds every island."""
+    fa = tmp_path / "isl.fna"
+    fa.write_text(">G0038_i2__NoNick.56.HYP|DUF11 replicon=x\nACGT\nAC\n>G1__a\nGG\n")
+    assert caa.read_island_seqs(str(fa), legacy=True) == {"G0038_i2__NoNick.56.HYP_DUF11": "ACGTAC", "G1__a": "GG"}
+    assert "G0038_i2__NoNick.56.HYP|DUF11" in caa.read_island_seqs(str(fa))

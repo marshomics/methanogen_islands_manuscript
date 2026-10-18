@@ -169,7 +169,6 @@ def test_june_families_table_with_duplicate_keys_is_refused(june_ws, tmp_path):
     """MC-13: the June island_families.tsv (76 rows, 41 duplicated accession+island_id keys) cannot define family
     units; the classifier refuses it instead of silently counting islands."""
     fam = _tsv(os.path.join(JUNE, "results", "families", "island_families.tsv"))
-    fam["island_id"] = fam["island_id"].str.replace("|", "+", regex=False)
     assert fam.duplicated(["accession", "island_id"]).sum() == 41
     path = tmp_path / "island_families.tsv"
     fam.to_csv(path, sep="\t", index=False)
@@ -206,7 +205,7 @@ def test_plasmid_and_ice_blocks_use_genome_denominators(june_run, june_ws, tmp_p
     design, factors, _n = caa.prepare_design(counts, uni, meta, ["species", "location"])
     classes = [c for c in caa.TESTED_CLASSES if counts[c].sum() > 0]
     glm = caa.glm_by_group(design, classes, factors)
-    genes = caa.uid_table(mio.read_tsv(june_ws["genes"]), "island_genes")
+    genes = caa.uid_table(caa.apply_legacy_ids(mio.read_tsv(june_ws["genes"]), "island_genes"), "island_genes")
     cargo = caa.island_cargo(cls, genes)
     enr = caa.cargo_enrichment(cls, cargo, None, 99, 0)
     caa.set_style()

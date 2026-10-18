@@ -61,14 +61,18 @@ def run(args):
     genes, scores, psum, vsum, prov = caa.load_genomad_tables(rn)
     map_path = args.map or (caa.find_unique(root, "island_seq_map.tsv", "island map", required=False) if root else None)
     if map_path:
-        map_uid = caa.load_map(map_path)
+        map_uid = caa.load_map(map_path, legacy=args.legacy_island_ids)
     else:
         try:
             map_uid = {s: keys.island_uid(*keys.split_uid(s)) for s in scores}
         except ValueError:
             raise caa.IngestError("no --map and the geNomad sequence names are not island keys (accession__island_id)")
     if args.island_calls:
-        calls = caa.uid_table(mio.read_tsv(args.island_calls), args.island_calls)
+        calls = mio.read_tsv(args.island_calls)
+        if args.legacy_island_ids:
+            calls = caa.apply_legacy_ids(calls.drop(columns=[c for c in ("island_uid",) if c in calls.columns]),
+                                         os.path.basename(args.island_calls))
+        calls = caa.uid_table(calls, args.island_calls)
         if "qc_pass" in calls.columns:
             calls = calls[~calls["qc_pass"].str.lower().isin(("0", "false", "no", "fail", "reject", "rejected"))]
     else:
@@ -76,7 +80,12 @@ def run(args):
         calls = keys.add_uid(mio.pd.DataFrame(rows))
     if calls.empty:
         raise status.NotApplicable("no islands to classify")
-    genes_df = caa.uid_table(mio.read_tsv(args.island_genes), args.island_genes) if args.island_genes else None
+    genes_df = mio.read_tsv(args.island_genes) if args.island_genes else None
+    if genes_df is not None:
+        if args.legacy_island_ids:
+            genes_df = caa.apply_legacy_ids(genes_df.drop(columns=[c for c in ("island_uid",) if c in genes_df.columns]),
+                                            os.path.basename(args.island_genes))
+        genes_df = caa.uid_table(genes_df, args.island_genes)
     checkv, vs2 = caa.load_checkv(args.checkv), caa.load_vs2(args.virsorter)
     manifest = caa.read_manifest(caa.find_unique(root, "mge_screen_manifest.tsv", "MGE screen manifest",
                                                  required=False) if root else None)
@@ -132,6 +141,9 @@ def main(argv=None):
     ap.add_argument("--island-calls", help="island_calls.tsv (tiger_type, coordinates; --update-calls)")
     ap.add_argument("--island-genes", help="island_genes.tsv (integrase coordinates)")
     ap.add_argument("--domain", choices=sorted(caa.DOMAIN_TEXT), default="A")
+    ap.add_argument("--legacy-island-ids", action="store_true",
+                    help="tables written before collect_islands.py wrote safe island ids: rewrite island_id with its "
+                         "safe_island_id rule before keying (as classify_and_analyze_islands.py --legacy-island-ids)")
     ap.add_argument("--out", default="island_mge_classification.tsv")
     ap.add_argument("--update-calls", action="store_true", help="add mge_class columns to --island-calls")
     ap.add_argument("--selftest", action="store_true")

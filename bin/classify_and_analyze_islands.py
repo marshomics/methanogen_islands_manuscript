@@ -673,7 +673,34 @@ def uid_table(df, what):
         out = keys.add_uid(df)
     except ValueError as e:
         raise IngestError("%s: cannot build island keys (%s). Island ids must not contain '|' or '__' (contract "
-                          "section 1); regenerate the table with this pipeline version." % (what, e))
+                          "section 1): regenerate the table with this pipeline version, or pass --legacy-island-ids "
+                          "for tables written before collect_islands.py wrote safe island ids (e.g. the June 2026 run)."
+                          % (what, e))
+    return out
+
+
+def legacy_island_id(island_id):
+    """The safe island id rule of collect_islands.py (safe_island_id), for tables written before it existed:
+    '|' -> '_', whitespace runs -> '_', then '__' collapsed to '_'. Exactly that rule; no other rewriting."""
+    s = str(island_id).replace("|", "_")
+    s = re.sub(r"\s+", "_", s)
+    while "__" in s:
+        s = s.replace("__", "_")
+    return s
+
+
+def apply_legacy_ids(df, what):
+    """--legacy-island-ids: rewrite island_id with legacy_island_id() (original kept in tiger_island_id)."""
+    if df is None or "island_id" not in df.columns:
+        return df
+    out = df.copy()
+    new = out["island_id"].map(legacy_island_id)
+    n = int((new != out["island_id"]).sum())
+    if "tiger_island_id" not in out.columns:
+        out["tiger_island_id"] = out["island_id"]
+    out["island_id"] = new
+    if n:
+        note("--legacy-island-ids: %d island_id value(s) in %s rewritten with the safe_island_id rule" % (n, what))
     return out
 
 
@@ -744,9 +771,11 @@ def locate_genomad_run(root):
     return run
 
 
-def load_map(path):
+def load_map(path, legacy=False):
     """island_seq_map.tsv -> {new_id: island_uid}; columns new_id, accession, island_id (island_uid optional)."""
     df = mio.read_tsv(path)
+    if legacy:
+        df = apply_legacy_ids(df.drop(columns=[c for c in ("island_uid",) if c in df.columns]), os.path.basename(path))
     if not {"new_id", "accession", "island_id"} <= set(df.columns):
         raise IngestError("%s: expected columns new_id, accession, island_id; found %s" % (path, list(df.columns)))
     keys.assert_unique(df["new_id"], "new_id in %s" % os.path.basename(path))
@@ -1281,7 +1310,7 @@ def build_classification(calls, gnm, map_uid, checkv, vs2, conj_hits, genes_df, 
         n_pm_int = len(ev["plasmid_markers_integrase"])
         row = {
             "island_uid": uid, "accession": cr.get("accession", ""), "island_id": cr.get("island_id", ""),
-            "genome": cr.get("genome", ""), "replicon": cr.get("replicon", ""), "length_bp": cr.get("length_bp", ""),
+            "tiger_island_id": cr.get("tiger_island_id", cr.get("island_id", "")), "genome": cr.get("genome", ""), "replicon": cr.get("replicon", ""), "length_bp": cr.get("length_bp", ""),
             "tiger_type": tiger, "source_class": cr.get("source_class", cr.get("source", "")),
             "site_class": cr.get("site_class", ""), "site": cr.get("site", ""),
             "has_genomad": int(bool(sc)) if gnm is not None else "",
@@ -1563,6 +1592,26 @@ def carriage_by_group(d, classes, factors):
 
 # ===================================================================================== cargo enrichment
 EXCLUDED_CARGO = ("", "hypothetical", "other", "nan", "integrase")   # integrase: universal by island definition
+# island_genes 'category' codes (collect_islands.py; evidence in category_evidence) and how this script uses them.
+# Only 'integrase' enters the classification (it locates the island integrase, which is excluded from all module
+# evidence). Every other code is a cargo category only: REP/PAR are gene-family calls of a curated Pfam panel, not
+# plasmid evidence by themselves, and MOB/CONJ carry no component identity, so relaxase/MPF evidence comes from
+# geNomad accessions and CONJscan profiles, never from these codes. Older free-text categories pass through as cargo.
+CATEGORY_CODES = {
+    "integrase": ("island integrase locator; not cargo", "integrase"),
+    "integron-integrase": ("cargo", "integron integrase"), "transposase": ("cargo", "transposase"),
+    "recombinase": ("cargo", "recombinase"), "RM": ("cargo", "restriction-modification (RM)"),
+    "TA": ("cargo", "toxin-antitoxin (TA)"), "CAS": ("cargo", "CRISPR-Cas (CAS)"),
+    "CONJ": ("cargo; not MPF evidence", "conjugation gene family (CONJ)"),
+    "MOB": ("cargo; not relaxase evidence", "mobilization gene family (MOB)"),
+    "REP": ("cargo; not plasmid evidence", "replication gene family (REP)"),
+    "PAR": ("cargo; not plasmid evidence", "partition gene family (PAR)"),
+}
+
+
+def cargo_label(category):
+    """Figure label of a cargo category code (tables keep the code)."""
+    return CATEGORY_CODES.get(str(category), ("", str(category)))[1]
 
 
 def island_cargo(cls, genes_df):
@@ -1577,11 +1626,13 @@ def island_cargo(cls, genes_df):
     return out
 
 
-def load_families(path, cls):
+def load_families(path, cls, legacy=False):
     """island_families.tsv -> {island_uid: family_id}; duplicated island keys are an error (CS-00 tables)."""
     fam = mio.read_tsv(path)
     if "family_id" not in fam.columns:
         raise IngestError("%s: no family_id column" % path)
+    if legacy:
+        fam = apply_legacy_ids(fam, os.path.basename(path))
     fam = uid_table(fam, path)
     keys.assert_unique(fam["island_uid"], "island_uid in families table %s" % os.path.basename(path))
     m = dict(zip(fam["island_uid"], fam["family_id"]))
@@ -1828,7 +1879,7 @@ def plot_cargo_by_class(cls, cargo, outdir):
     fig, ax = plt.subplots(figsize=(1.1 * len(classes) + 3, 0.34 * len(cats) + 1.8))
     im = ax.imshow(M, aspect="auto", cmap="magma", vmin=0, vmax=1)
     ax.set_xticks(range(len(classes))); ax.set_xticklabels([CLASS_LABEL.get(c, c) for c in classes], rotation=20, ha="right")
-    ax.set_yticks(range(len(cats))); ax.set_yticklabels(cats, fontsize=7)
+    ax.set_yticks(range(len(cats))); ax.set_yticklabels([cargo_label(c) for c in cats], fontsize=7)
     fig.colorbar(im, ax=ax, label="fraction of islands")
     ax.set_title("Cargo functional categories by MGE class (integrase excluded: present by definition)")
     save(fig, outdir, "fig_05_cargo_by_class")
@@ -1971,7 +2022,7 @@ def plot_cargo_enrichment(enr, outdir):
     im = ax.imshow(np.ma.masked_invalid(OR), aspect="auto", cmap=cmap, vmin=-vmax, vmax=vmax)
     ax.set_xticks(range(len(classes)))
     ax.set_xticklabels([CLASS_LABEL.get(c, c) for c in classes], rotation=20, ha="right")
-    ax.set_yticks(range(len(cats))); ax.set_yticklabels(cats, fontsize=7)
+    ax.set_yticks(range(len(cats))); ax.set_yticklabels([cargo_label(c) for c in cats], fontsize=7)
     for (i, j), s in lab.items():
         ax.text(j, i, s, ha="center", va="center", fontsize=7, color=COL["dark"])
     for i in range(len(cats)):
@@ -2054,8 +2105,8 @@ def plot_cargo_cooccurrence(cargo, outdir):
                 M[cats.index(a), cats.index(b)] += 1
     fig, ax = plt.subplots(figsize=(0.5 * len(cats) + 3, 0.5 * len(cats) + 2.5))
     im = ax.imshow(M, cmap="magma")
-    ax.set_xticks(range(len(cats))); ax.set_xticklabels(cats, rotation=60, ha="right", fontsize=7)
-    ax.set_yticks(range(len(cats))); ax.set_yticklabels(cats, fontsize=7)
+    ax.set_xticks(range(len(cats))); ax.set_xticklabels([cargo_label(c) for c in cats], rotation=60, ha="right", fontsize=7)
+    ax.set_yticks(range(len(cats))); ax.set_yticklabels([cargo_label(c) for c in cats], fontsize=7)
     fig.colorbar(im, ax=ax, label="islands carrying both"); ax.set_title("Cargo category co-occurrence within islands")
     save(fig, outdir, "fig_15_cargo_cooccurrence")
 
@@ -2276,7 +2327,7 @@ def class_block(kind, cls, cargo, design, factors, glm_tab, enr, counts, univers
             frac = e["with_class"] / e["n_units_class"].clip(lower=1)
             ax.barh(range(len(e))[::-1], frac.values, color=[COL["red"] if q < 0.05 else colour for q in e["q_BH"]],
                     edgecolor=COL["dark"])
-            ax.set_yticks(range(len(e))[::-1]); ax.set_yticklabels(e["category"], fontsize=7)
+            ax.set_yticks(range(len(e))[::-1]); ax.set_yticklabels([cargo_label(c) for c in e["category"]], fontsize=7)
             ax.set_xlabel("fraction of %s %ss" % (lab, e["unit"].iloc[0]))
             ax.set_title("%s cargo (red = enriched vs other units, q_BH<0.05)" % lab)
             save(fig, outdir, "%s_03_cargo" % prefix)
@@ -2403,14 +2454,22 @@ def merge_into_calls(calls_path, cls):
     print("  merged %d classification columns into %s" % (len(add), os.path.basename(calls_path)))
 
 
-def read_island_seqs(path):
+def read_island_seqs(path, legacy=False):
+    """{island_uid: sequence}; with ``legacy`` the island_id part of each header is rewritten with
+    legacy_island_id() (June-era headers)."""
     seqs, name, buf = {}, None, []
+
+    def key(h):
+        if legacy and keys.SEP in h:
+            acc, iid = h.split(keys.SEP, 1)
+            return acc + keys.SEP + legacy_island_id(iid)
+        return h
     with open(path) as fh:
         for line in fh:
             if line.startswith(">"):
                 if name is not None:
                     seqs[name] = "".join(buf)
-                name, buf = line[1:].split()[0], []
+                name, buf = key((line[1:].split() or [""])[0]), []
             else:
                 buf.append(line.strip())
     if name is not None:
@@ -2481,6 +2540,9 @@ def run_tools_here(args, outdir):
                 nid, hid = "isl%06d" % n, (line[1:].split() or [""])[0]
                 try:
                     acc, iid = keys.split_uid(hid)
+                    if args.legacy_island_ids:
+                        iid = legacy_island_id(iid)
+                        hid = keys.island_uid(acc, iid)
                     keys.island_uid(acc, iid)
                 except ValueError as e:
                     raise IngestError("%s: FASTA header %r is not an island key <accession>__<island_id> (%s)"
@@ -2541,7 +2603,7 @@ def resolve_inputs(args, calls, outdir):
     manifest = read_manifest(find_unique(root, "mge_screen_manifest.tsv", "MGE screen manifest", required=False))
     genes, scores, psum, vsum, prov = load_genomad_tables(run)
     if map_path:
-        map_uid = load_map(map_path)
+        map_uid = load_map(map_path, legacy=args.legacy_island_ids)
     else:
         try:
             map_uid = {s: keys.island_uid(*keys.split_uid(s)) for s in scores}
@@ -2620,10 +2682,16 @@ def run(args):
         calls = calls[~rej]
     if calls.empty:
         raise status.NotApplicable("no QC-passing islands in %s" % args.island_calls)
+    if args.legacy_island_ids:
+        calls = apply_legacy_ids(calls.drop(columns=[c for c in ("island_uid",) if c in calls.columns]),
+                                 os.path.basename(args.island_calls))
     calls = uid_table(calls, args.island_calls)
     keys.assert_unique(calls["island_uid"], "island_uid in %s" % os.path.basename(args.island_calls))
     genes_df = mio.read_tsv(args.island_genes) if args.island_genes else None
     if genes_df is not None:
+        if args.legacy_island_ids:
+            genes_df = apply_legacy_ids(genes_df.drop(columns=[c for c in ("island_uid",) if c in genes_df.columns]),
+                                        os.path.basename(args.island_genes))
         genes_df = uid_table(genes_df, args.island_genes)
     inp = resolve_inputs(args, calls, outdir)
     if inp is None:
@@ -2715,7 +2783,7 @@ def run(args):
     else:
         blocks.append(("group comparisons (genome level)", "SKIPPED",
                        "no --metadata" if not args.metadata else "no genome table (" + umsg + ")"))
-    fam_of = load_families(args.families, cls) if args.families else None
+    fam_of = load_families(args.families, cls, legacy=args.legacy_island_ids) if args.families else None
     enr = None
 
     def enrich():
@@ -2729,7 +2797,8 @@ def run(args):
                  "within genomes (homologous copies in different genomes are not collapsed)")
     block("cargo enrichment by class", enrich)
     if args.island_sequences and os.path.isfile(args.island_sequences):
-        block("per-class FASTA export", lambda: export_class_fasta(cls, read_island_seqs(args.island_sequences), outdir))
+        block("per-class FASTA export", lambda: export_class_fasta(cls, read_island_seqs(args.island_sequences,
+                                                                                   legacy=args.legacy_island_ids), outdir))
     else:
         blocks.append(("per-class FASTA export", "SKIPPED", "no --island-sequences"))
     figs = [
@@ -2823,6 +2892,11 @@ def build_parser():
     ap.add_argument("--allow-missing-metadata", action="store_true",
                     help="continue (with a warning) when analysed genomes lack metadata")
     ap.add_argument("--families", default="", help="results/families/island_families.tsv (cargo tests on families)")
+    ap.add_argument("--legacy-island-ids", action="store_true",
+                    help="tables written before collect_islands.py wrote safe island ids (e.g. the June 2026 run): "
+                         "rewrite island_id in island_calls, island_genes, island_seq_map and --families with its "
+                         "safe_island_id rule ('|' and whitespace runs -> '_', '__' -> '_') before keying; the "
+                         "original id is kept in tiger_island_id")
     ap.add_argument("--domain", choices=sorted(DOMAIN_TEXT), default=None,
                     help="input domain A|B|M|G as run_pipeline.sh -t (default A, with a warning)")
     ap.add_argument("--threads", type=int, default=8)

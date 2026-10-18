@@ -13,7 +13,7 @@ import pandas as pd
 import pytest
 
 import classify_and_analyze_islands as caa
-from conftest import AGG, CLASSIFIER, JUNE, run_classifier
+from conftest import AGG, CLASSIFIER, JUNE, june_seq_names, run_classifier, safe_island_id
 
 def _tsv(p):
     return pd.read_csv(p, sep="\t", dtype=str, keep_default_na=False)
@@ -25,9 +25,7 @@ def full_run(june_ws, tmp_path_factory):
     out = tmp_path_factory.mktemp("june_full")
     run_classifier(june_ws, out, ["--with-figures"])
     cls = _tsv(os.path.join(out, "island_mge_classification.tsv"))
-    mp = _tsv(os.path.join(june_ws["mge"], "island_seq_map.tsv"))
-    sid = {(a, i): s for s, a, i in zip(mp["new_id"], mp["accession"], mp["island_id"])}
-    cls["seq"] = [sid[(a, i)] for a, i in zip(cls["accession"], cls["island_id"])]
+    cls["seq"] = june_seq_names(cls, june_ws)
     return {"out": str(out), "cls": cls}
 
 
@@ -93,7 +91,7 @@ def test_june_reclassification_counts(june_run):
                    ("other", "provisional"): 24}, got
     old = pd.read_csv(os.path.join(JUNE, "results", "island_mge_analysis", "island_mge_classification.tsv"), sep="\t",
                       dtype=str, keep_default_na=False)
-    old["island_id"] = old["island_id"].str.replace("|", "+", regex=False)
+    old["island_id"] = old["island_id"].map(safe_island_id)
     m = cls.merge(old, on=["accession", "island_id"], suffixes=("", "_june"))
     assert len(m) == 76
     assert set(m.loc[m["mge_class_june"] == "phage_plasmid", "mge_class"]) == {"virus"}

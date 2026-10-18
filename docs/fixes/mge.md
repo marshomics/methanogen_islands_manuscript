@@ -4,6 +4,33 @@ Scope: `bin/classify_and_analyze_islands.py` (pipeline classifier), `bin/classif
 `bin/run_mge_screen.sh` (geNomad / CheckV / VirSorter2 / CONJscan screen). Findings MC-00 to MC-24; one record per
 finding in `resolutions/mge.json`; tests in `tests/mge/`.
 
+## 0. Keys and inputs after the Aggregation change
+* Every output of the classifier is keyed by `island_uid` = `accession__island_id` (contract section 1), with
+  `accession` and `island_id` alongside. collect_islands.py now writes safe island ids (TIGER's id with '|' and
+  whitespace runs replaced by '_', '__' collapsed; the original in `tiger_island_id`) and `island_uid` in every
+  per-island table and as the island FASTA header; existing `island_uid` columns are checked against
+  accession/island_id.
+* MGE screen keys: `run_mge_screen.sh` takes the island FASTA whose headers are `island_uid`; geNomad, CheckV,
+  VirSorter2 and the CONJscan search see positional ids `isl000001 ...`; `island_seq_map.tsv` maps each `new_id` to
+  its `island_uid` (and `length_bp`), and `mge_screen_manifest.tsv` records the checksums that tie the tool outputs
+  to that FASTA and map. The classifier translates every tool result back to `island_uid` through the map.
+* Legacy path: tables and FASTA files written before the safe ids (the June 2026 run: 28/76 ids contain '|') are
+  refused unless `--legacy-island-ids` is given (classifier, `classify_islands.py` and `run_mge_screen.sh`). It
+  rewrites `island_id` in island_calls, island_genes, island_seq_map, `--families` and FASTA headers with exactly
+  collect_islands.py's rule (`legacy_island_id()`), keeps the TIGER id in `tiger_island_id` and notes how many ids
+  changed. The June fixtures are tested through this path (e.g. `NoNick.56.HYP|DUF11` -> `NoNick.56.HYP_DUF11`).
+* island_genes `category` codes (integrase, integron-integrase, transposase, recombinase, RM, TA, CAS, CONJ, MOB,
+  REP, PAR): only `integrase` enters the classification, to locate the island integrase (which never counts as
+  module evidence). All other codes are cargo categories; REP/PAR are gene-family calls of a curated Pfam panel and
+  are not plasmid evidence, MOB/CONJ carry no component identity and are not relaxase/MPF evidence (those come from
+  geNomad accessions, hallmarks and CONJscan profiles). `functional_tags` is not read; the annotation fallback types
+  genes from their product/Pfam text only. Tables keep the codes; figures label them (e.g. 'restriction-modification
+  (RM)').
+* island_calls columns read: `accession`, `island_id`/`island_uid`, `coord` (or `replicon`/`start`/`end`/`strand`),
+  `length_bp`, `qc_pass`, `integrase`, `type`/`type_class`, `source`, `site`/`site_class`. `pct_support` /
+  `supp_pct_of_genome_max` is not used. The genome table is read with `mio.load_genome_table()` and
+  `mio.analysed_genomes()` (status ok or no_islands).
+
 ## 1. What changes for users
 
 ### Classes and rules
@@ -55,7 +82,8 @@ single geNomad plasmid-specific marker of an island (20 of the 23 June score-onl
 'dnaA' patterns).
 
 ### `island_mge_classification.tsv`
-Keyed by `island_uid` (contract section 1) with `accession`, `island_id`. New or changed columns:
+Keyed by `island_uid` (contract section 1) with `accession`, `island_id` and `tiger_island_id` (TIGER's id, from
+collect_islands.py or the legacy path). New or changed columns:
 
 * component flags and the genes behind them: `capsid`, `terminase`, `portal`, `tail`, `virion_module`, `virion_full`,
   `rep_gene`, `par_gene`, `plasmid_hallmark`, `plasmid_hallmark_nonconj`, `plasmid_hallmark_annotations`,
@@ -85,6 +113,8 @@ source), `--domain A|B|M|G` (default A with a warning; run_pipeline.sh should pa
 (deprecated). With `--genomad-db` and `--island-sequences` the classifier runs geNomad itself in
 `<outdir>/mge_screen` (removed first; a failing tool is an error).
 
+`--legacy-island-ids` reads tables written before collect_islands.py's safe island ids (section 0).
+
 Exit codes: 0 ok; 1 error, including any failed analysis block (`analysis_blocks.tsv` lists OK/SKIPPED/FAILED
 with the reason) and any ingest inconsistency; 2 usage; 3 no QC-passing islands (not applicable).
 
@@ -102,8 +132,9 @@ ids are not contract island keys (e.g. contain `|`); a families table has duplic
   renamed FASTA, map, manifest) are deleted before each run; a failed tool's partial output is deleted.
 * Exit 0 every requested tool succeeded; 1 a requested tool failed (geNomad is always required: missing binary or
   database is a failure); 2 usage; 3 empty input FASTA.
-* FASTA headers must be island keys `<accession>__<island_id>` without `|` and unique; `island_seq_map.tsv` has
-  `new_id, accession, island_id, island_uid, length_bp`.
+* FASTA headers must be island keys `<accession>__<island_id>` without `|` and unique (`--legacy-island-ids`
+  rewrites June-era headers with the safe_island_id rule and records `legacy_island_ids 1` in the manifest);
+  `island_seq_map.tsv` has `new_id, accession, island_id, island_uid, length_bp`.
 * `mge_screen_manifest.tsv` (key/value, written atomically): input path, sha256 and sequence count; renamed FASTA and
   map with sha256; per tool `<tool>_status` (OK/FAILED/SKIPPED), `_rc`, `_reason`, `_version`; `genomad_db`,
   `genomad_calibration`, CONJscan profile directory, profile count and hits file; `finished_at`; `pipeline_commit`.
@@ -141,8 +172,7 @@ June inputs both entry points give identical calls.
   classification method. Prevalence titles use the analysed-genome denominator.
 
 ## 2. June 2026 run re-classified (76 islands, 73 genomes)
-With the fixed classifier on the June geNomad/CheckV/VS2 outputs (island ids with `|` rewritten with `+`, see
-section 4):
+With the fixed classifier on the June geNomad/CheckV/VS2 outputs, read through `--legacy-island-ids` (section 0):
 
 | June class / confidence / rule | n | fixed class / confidence / rule |
 |---|---|---|
@@ -189,8 +219,9 @@ the baseline test logs are in `tests/mge/evidence/`.
   `--group-cols`, `--allow-missing-metadata` (when wanted) and `--island-sequences` to
   `classify_and_analyze_islands.py`; drop `|| true`; stop on exit 1 and treat exit 3 of either step as 'not
   applicable'; pass `--conjscan-profiles` to `run_mge_screen.sh` when CONJscan profiles are configured.
-* **Aggregation / producer of island ids**: island ids must not contain `|` (contract section 1); 28 of the 76 June
-  ids do (e.g. `NoNick.56.HYP|DUF11`) and are refused by the classifier and the screen.
+* **Foundation (`bin/mi_common`)**: provide collect_islands.py's `safe_island_id` in `mi_common.keys`, so that
+  collect_islands.py and this leaf's legacy path (`legacy_island_id()`, which reproduces the rule and is pinned by
+  tests on the June ids) share one implementation.
 * **Families**: the June `island_families.tsv` has 76 rows but 41 duplicated accession+island_id keys; the classifier
   refuses it, so June cargo tests use within-genome permutation.
 * **Consumers of `island_mge_classification.tsv` / `per_genome_class_counts.tsv`**: new class values `IME`,

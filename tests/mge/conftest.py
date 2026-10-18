@@ -1,14 +1,15 @@
 """Fixtures for the MGE-classifier tests (leaf 'mge').
 
-The June 2026 fixtures are never edited. ``june_ws`` builds a temporary, contract-conformant copy of the inputs the
-classifier needs:
+The June 2026 fixtures are never edited. ``june_ws`` builds a temporary copy of the inputs the classifier needs:
 
-* island ids with '|' (28/76 June ids, e.g. 'NoNick.56.HYP|DUF11') are rewritten with '+' in island_calls,
-  island_genes and island_seq_map, because contract section 1 forbids '|' in identifiers;
+* island_calls, island_genes and island_seq_map are copied UNCHANGED: 28/76 June island ids contain '|' (e.g.
+  'NoNick.56.HYP|DUF11'), which contract section 1 forbids. They are keyed through the classifier's explicit legacy
+  path ``--legacy-island-ids`` (collect_islands.py's safe_island_id rule: '|' and whitespace runs -> '_', '__' ->
+  '_'), which ``run_classifier`` passes whenever the script supports it (the baseline script reads them natively);
 * the geNomad / CheckV / VirSorter2 directories are symlinked unchanged (they use the renamed ids isl000001...);
-* a contract genome table is derived from the June island_summary_per_genome.tsv: 'completed' -> ok / no_islands by
-  n_islands; 'MISSING_islesFinal' -> no_islands (finding L01: all 13 such genomes finished with rc 0 and no islands),
-  with genome_length_bp taken from nanopore_metadata_cds.txt where the June row is empty.
+* a contract genome table is derived from the June island_summary_per_genome.tsv (legacy statuses): 'completed' ->
+  ok / no_islands by n_islands; 'MISSING_islesFinal' -> no_islands (finding L01: all 13 such genomes finished with
+  rc 0 and no islands), with genome_length_bp taken from nanopore_metadata_cds.txt where the June row is empty.
 
 ``run_classifier`` runs a classifier script (default: bin/classify_and_analyze_islands.py; override with the
 environment variable MGE_CLASSIFIER, e.g. the baseline script extracted with git show, to show that a test fails
@@ -49,16 +50,12 @@ def build_june_workspace(root):
     res = os.path.join(JUNE, "results")
     out = os.path.join(root, "results")
     for name in ("island_calls.tsv", "island_genes.tsv"):
-        df = _read(os.path.join(res, name))
-        df["island_id"] = df["island_id"].str.replace("|", "+", regex=False)
-        _write(df, os.path.join(out, name))
+        _write(_read(os.path.join(res, name)), os.path.join(out, name))
     mge = os.path.join(out, "mge")
     os.makedirs(mge, exist_ok=True)
     for sub in ("genomad", "checkv", "vs2"):
         os.symlink(os.path.join(res, "mge", sub), os.path.join(mge, sub))
-    mp = _read(os.path.join(res, "mge", "island_seq_map.tsv"))
-    mp["island_id"] = mp["island_id"].str.replace("|", "+", regex=False)
-    _write(mp, os.path.join(mge, "island_seq_map.tsv"))
+    _write(_read(os.path.join(res, "mge", "island_seq_map.tsv")), os.path.join(mge, "island_seq_map.tsv"))
     gs = _read(os.path.join(res, "island_summary_per_genome.tsv"))
     meta = pd.read_csv(META, sep="\t", dtype=str, keep_default_na=False)
     meta.columns = [c.strip() for c in meta.columns]
@@ -86,8 +83,9 @@ def supports(script, option):
     return option in (h.stdout + h.stderr)
 
 
-def run_classifier(ws, outdir, extra=(), script=None, check=True, base_args=True):
-    """Run a classifier script on the June workspace; returns CompletedProcess."""
+def run_classifier(ws, outdir, extra=(), script=None, check=True, base_args=True, legacy=True):
+    """Run a classifier script on the June workspace; returns CompletedProcess. ``legacy``: pass
+    --legacy-island-ids when the script has it (the June tables predate safe island ids)."""
     script = script or CLASSIFIER
     args = [sys.executable, script]
     if base_args:
@@ -99,6 +97,8 @@ def run_classifier(ws, outdir, extra=(), script=None, check=True, base_args=True
     args = [a for a in args if a != "--with-figures"]
     if supports(script, "--domain") and "--domain" not in extra:
         args += ["--domain", "A"]
+    if legacy and supports(script, "--legacy-island-ids") and "--legacy-island-ids" not in extra:
+        args.append("--legacy-island-ids")
     p = subprocess.run(args, capture_output=True, text=True, cwd=REPO)
     if check and p.returncode != 0:
         raise AssertionError("classifier failed (rc=%d):\n%s\n%s" % (p.returncode, p.stdout[-3000:], p.stderr[-3000:]))
@@ -127,3 +127,22 @@ def gene_evidence():
                   "rep_genes": sum(1 for a in accs if a & REP_ACCS),
                   "rad3_or_parb": sum(1 for d in sub["annotation_description"] if re.search(r"rad3|ParB-like", d))}
     return out
+
+
+def safe_island_id(island_id):
+    """collect_islands.py's safe_island_id rule (the classifier's legacy_island_id), for comparing June ids."""
+    t = re.sub(r"\s+", "_", str(island_id).replace("|", "_"))
+    while "__" in t:
+        t = t.replace("__", "_")
+    return t
+
+
+def june_seq_names(cls, ws):
+    """geNomad sequence name of every row of a classification table, by its own column or by the June map."""
+    if "genomad_seq_name" in cls.columns:
+        return list(cls["genomad_seq_name"])
+    mp = _read(os.path.join(ws["mge"], "island_seq_map.tsv"))
+    sid = {}
+    for s_, a, i in zip(mp["new_id"], mp["accession"], mp["island_id"]):
+        sid[(a, i)] = sid[(a, safe_island_id(i))] = s_
+    return [sid[(a, i)] for a, i in zip(cls["accession"], cls["island_id"])]
