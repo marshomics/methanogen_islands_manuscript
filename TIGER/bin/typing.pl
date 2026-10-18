@@ -103,7 +103,7 @@ for (`cat $study`) {
  $i{typeok} = $i{type};
  my ($size, $coord) = (0, $i{coord});
  while ($coord =~ s/[^\/]+\/(\d+)-(\d+)//) {
-  $size = abs($2-$1)+1;
+  $size += abs($2-$1)+1;  # meth_islands patch 11 (CC-38): sum all segments (cross / circle islands), not the last one
  }
  if ($i{crossover} and $i{crossover} >= 300) {
   $i{typeok} = 'Reject';

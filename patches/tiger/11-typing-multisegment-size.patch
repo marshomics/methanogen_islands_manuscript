@@ -1,0 +1,20 @@
+meth_islands TIGER patch 11-typing-multisegment-size.patch
+Findings: CC-38
+
+The 5-kb Reject rule used only the last segment of a multi-segment coord ('c1/a-b+c2/c-d'); it now sums all
+segments, which equals len= for cross and circle islands.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/typing.pl
++++ b/bin/typing.pl
+@@ -103,7 +103,7 @@
+  $i{typeok} = $i{type};
+  my ($size, $coord) = (0, $i{coord});
+  while ($coord =~ s/[^\/]+\/(\d+)-(\d+)//) {
+-  $size = abs($2-$1)+1;
++  $size += abs($2-$1)+1;  # meth_islands patch 11 (CC-38): sum all segments (cross / circle islands), not the last one
+  }
+  if ($i{crossover} and $i{crossover} >= 300) {
+   $i{typeok} = 'Reject';
