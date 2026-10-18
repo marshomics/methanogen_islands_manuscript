@@ -5,7 +5,8 @@ island_betadiv.py
 
 Three descriptive views of island-family content across groups of genomes, each with a genome-level test.
 
-1. Beta-diversity partition (Baselga 2010). Pairwise Sorensen dissimilarity (beta_sor) of island-family content
+1. Beta-diversity partition (Baselga 2010, Glob Ecol Biogeogr 19:134, doi:10.1111/j.1466-8238.2009.00490.x).
+   Pairwise Sorensen dissimilarity (beta_sor) of island-family content
    is split into turnover (beta_sim, replacement of families) and nestedness-resultant dissimilarity (beta_sne =
    beta_sor - beta_sim), summarised within vs between the levels of each grouping factor. The partition is
    undefined when a genome carries no family (a pair with one empty genome would score as pure nestedness, an

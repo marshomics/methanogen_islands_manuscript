@@ -16,7 +16,8 @@ Edges (CS-01)
     sequences (--af-rule both, default). --af-rule shorter instead requires the aligned fraction of the shorter
     sequence >= --min-af and a length ratio shorter/longer >= --min-len-ratio. A one-sided rule (the old
     max(AF_ref, AF_query)) lets a short island contained in a long one, or a partial overlap, create an edge.
-    Default --min-ani is 95 (the species-level convention for mobile elements, MIUViG: Roux et al. 2019);
+    Default --min-ani is 95, the species-level ANI threshold MIUViG recommends for virus genomes (Roux et al.
+    2019, Nat Biotechnol 37:29, doi:10.1038/nbt.4306), used here as a convention for islands;
     skani does not report pairs below its ~80% screen, so values below 80 have no effect.
 
 Families (CS-01)

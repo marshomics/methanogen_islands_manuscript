@@ -43,7 +43,7 @@
         "tests/stats/test_stats_cluster.py::test_small_genome_preset_recall"
       ],
       "verification": "The [baseline] case of test_one_sided_aligned_fraction_does_not_chain runs the commit-7e09a8f script as a strict xfail and fails on the defect (the one-sided link B-C (AF 51.8/28.4%, the June link that joined the two halves of fam_00003) and the chain C-D-E-F end in one family); the [fixed] case passes. The recall test runs real skani on 5-8 kb islands at about 97% identity. In the June skani table every edge with AF >= 50 on both islands has ANI >= 95.85, so the 95% threshold does not change those families.",
-      "rationale": "Connected components with a one-sided AF rule chain islands through partial overlaps; skani never reports pairs below its ~80% screen, so the old 80% threshold was inactive. 95% ANI follows the MIUViG convention for mobile elements.",
+      "rationale": "Connected components with a one-sided AF rule chain islands through partial overlaps; skani never reports pairs below its ~80% screen, so the old 80% threshold was inactive. 95% ANI is the species-level threshold MIUViG recommends for virus genomes (Roux et al. 2019, doi:10.1038/nbt.4306), used as a convention for islands.",
       "behaviour_change": "Defaults change (min ANI 80 -> 95, AF on both islands, complete linkage); new options --af-rule, --min-len-ratio, --linkage, --skani-preset.",
       "depends_on": [
         "CS-00"
@@ -81,7 +81,7 @@
         "tests/stats/test_stats_compare_groups.py::test_permanova_matches_shared_implementation"
       ],
       "verification": "The [baseline] case of test_permanova_is_joint_marginal_restricted_with_permdisp runs the commit-7e09a8f script as a strict xfail and fails on the defect (its table has no strata or conditional terms: each factor tested alone with free permutation); the [fixed] case passes. June (corrected families, 999 permutations): species | location F=5.06 p=0.001; location | species F=1.46 p=0.134; PERMDISP species F=18.1 p=0.001 (bundled run: species F=1.65 p=0.099, location F=3.62 p=0.001).",
-      "rationale": "20 of 24 M. intestini are from Gabon: unconditional, unrestricted tests attribute species differences to location and vice versa (Anderson & Walsh 2013).",
+      "rationale": "20 of 24 M. intestini are from Gabon: unconditional, unrestricted tests attribute species differences to location and vice versa; with unequal dispersions PERMANOVA also responds to spread (Anderson & Walsh 2013, doi:10.1890/12-2010.1).",
       "behaviour_change": "family_permanova.tsv: one row per term with Df, SS, R2, F, p, strata, n_strata_informative, q_BH, n_genomes, n_excluded_no_family, note; new family_permdisp.tsv.",
       "depends_on": [
         "CS-04"

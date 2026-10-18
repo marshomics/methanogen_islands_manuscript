@@ -42,7 +42,8 @@ L08 (resolution records: `resolutions/stats.json`; tests: `tests/stats/`).
   `--min-af` (50%) on **both** islands (`--af-rule both`); `--af-rule shorter` requires the AF of the shorter
   island plus `--min-len-ratio` (0.5). The old rule (AF of the better-covered island) linked a short island
   contained in a long one. skani does not report pairs below its ~80% screen, so 80 was inactive. 95% ANI is
-  the species-level convention for mobile elements (MIUViG); in the June data every edge passing the two-sided AF
+  the species-level ANI threshold MIUViG recommends for virus genomes (Roux et al. 2019,
+  doi:10.1038/nbt.4306), used as a convention for islands; in the June data every edge passing the two-sided AF
   rule has ANI >= 95.85, so the choice does not change those families.
 * Families (behaviour change): complete linkage (`--linkage complete`, default) instead of connected components,
   so families cannot be chained through intermediates; `average` (UPGMA) and `single` (the old behaviour, for

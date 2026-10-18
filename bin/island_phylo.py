@@ -7,7 +7,9 @@ Island families on the host phylogeny: how many times was each family gained and
 distances follow host distances?
 
 1. Gain/loss per family. Binary character on the host tree, unit-cost Sankoff parsimony, which is exact on
-   multifurcating nodes (equivalent to Hartigan 1973; the intersection-else-union Fitch rule is not, CS-28).
+   multifurcating nodes: it gives the minimum number of changes that Hartigan's algorithm for trees with
+   polytomies gives (Hartigan 1973, Biometrics 29:53, doi:10.2307/2529676); the intersection-else-union Fitch
+   rule does not (CS-28).
    Root: --root as-is | midpoint | outgroup:<tip>. A basal polytomy (the usual form of an unrooted ML tree) is
    reported, as is every multifurcation; the root used is recorded in phylo_info.tsv.
    Root state (CS-27): --root-state absent (default) places an island-free ancestor above the root, so a family
@@ -19,7 +21,10 @@ distances follow host distances?
    >= 2 carriers: 'ancestral (present at the root)', 'single gain, carriers form a clade', 'single gain with
    losses', 'multiple gains (candidate horizontal transfer)'.
 
-2. Codivergence per family (Hommola et al. 2009 style). For families with >= --min-carriers carriers, the
+2. Codivergence per family: a one-sided distance-correlation (Mantel) test, which for one island per genome is
+   the permutation test of Hommola et al. 2009 (Mol Biol Evol 26:1457, doi:10.1093/molbev/msp062); genomes with
+   several copies of a family enter with their mean island distance. For families with >= --min-carriers
+   carriers, the
    correlation of host patristic distance with island distance (100 - ANI, mean over the island pairs of two
    genomes) is tested one-sided (r > 0) with mi_common.stats.mantel. Island distances come from
    cluster_islands.py's within_family_ani.tsv, which lists every within-family pair; a family with a genome

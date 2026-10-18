@@ -7,8 +7,10 @@ How much of the between-genome variation in island-family content is explained b
 (grouping factors such as host species and sampling location, optional environmental covariates, optional
 coordinates), uniquely and jointly?
 
-Method: distance-based redundancy analysis (db-RDA; McArdle & Anderson 2001) on the Gower-centred matrix of
-distances between genomes, with variance partitioning by adjusted R^2 (Ezekiel; Peres-Neto et al. 2006).
+Method: distance-based redundancy analysis (db-RDA; McArdle & Anderson 2001, Ecology 82:290,
+doi:10.1890/0012-9658(2001)082[0290:FMMTCD]2.0.CO;2) on the Gower-centred matrix of distances between genomes,
+with variance partitioning by adjusted R^2 (Ezekiel; Peres-Neto et al. 2006, Ecology 87:2614,
+doi:10.1890/0012-9658(2006)87[2614:VPOSDM]2.0.CO;2).
 
 Predictor sets
   * one set per --group-cols column (default species,location), coded as dummies;
@@ -27,7 +29,9 @@ Tests (rda_tests.tsv; pseudo-F, 999 permutations by default), CS-20:
   marginal     each set alone, objects permuted (confounded with the other sets: not a unique effect);
   conditional  each set given all other sets (the unique fraction): partial db-RDA, permuting residuals of
                the conditioning model, as vegan::anova(dbrda(D ~ X + Condition(W)), model = "reduced");
-               validated against vegan in tests/stats/test_island_rda.py;
+               F and adjusted R^2 equal vegan 2.7.5 in tests/stats/test_stats_rda.py
+               (test_partial_dbrda_matches_vegan, test_varpart_matches_vegan; reference values from
+               tests/stats/r/make_rda_reference.R);
   full         all sets together, objects permuted.
 q_BH: Benjamini-Hochberg over all tests of the table.
 
