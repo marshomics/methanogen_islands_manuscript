@@ -235,7 +235,7 @@ run_step() {  # run_step NAME CMD... : output to the terminal and logs/steps/NAM
 # Contract section 7 options a script may not implement yet (scripts are updated per leaf). By default every
 # option is passed and a script that rejects one fails its step. MI_ALLOW_SCRIPT_SKEW=1 (pre-merge testing
 # only) drops the options a script's --help does not list, with a warning recorded in the step's reason.
-CONTRACT_OPTS=" --genome-table:1 --domain:1 --families:1 --group-cols:1 --allow-missing-metadata:0 --genome-list:1 --assembly-info:1 --design:1 --env-cols:1 "
+CONTRACT_OPTS=" --genome-table:1 --domain:1 --families:1 --group-cols:1 --allow-missing-metadata:0 --genome-list:1 --assembly-info:1 --design:1 --env-cols:1 --jobs:1 --metadata:1 --species-col:1 "
 script_help() {  # script_help SCRIPT -> cached --help text in logs/help/; returns the --help exit status
   local help="$LOGS/help/$(basename "$1").txt"
   if [ ! -f "$help" ]; then python3 "$1" --help > "$help" 2>&1; echo $? > "$help.rc"; fi
@@ -389,7 +389,17 @@ fi
 want=""
 add_want() { want="$want $1:$2"; }
 add_want collect_islands.py --genome-list; [ -n "$ASSEMBLY_INFO" ] && add_want collect_islands.py --assembly-info
-if [ "$PLOTS" = 1 ]; then add_want plot_islands.py --genome-table; add_want plot_islands.py --domain; fi
+if [ "$PLOTS" = 1 ]; then
+  add_want plot_islands.py --genome-table; add_want plot_islands.py --domain
+  [ "$ALLOW_MISSING_META" = 1 ] && add_want plot_islands.py --allow-missing-metadata
+  [ "$CLUSTER" = 1 ] && add_want plot_islands.py --families
+fi
+if [ "$REBLAST" = 1 ]; then
+  for o in --threads --jobs --genome-table; do add_want island_reblast.py "$o"; done
+  [ -n "$ASSEMBLY_INFO" ] && add_want island_reblast.py --assembly-info
+  if [ -n "$COMPARE" ]; then add_want island_reblast.py --metadata; add_want island_reblast.py --species-col; fi
+  [ "$ALLOW_MISSING_META" = 1 ] && [ -n "$COMPARE" ] && add_want island_reblast.py --allow-missing-metadata
+fi
 if [ -n "$COMPARE" ]; then
   for o in --genome-table --group-cols; do add_want compare_groups.py "$o"; done
   for o in --genome-table --domain --group-cols; do add_want adaptive_cargo.py "$o"; done
@@ -443,7 +453,7 @@ tr '\n' '\0' < "$GENOME_LIST" | xargs -0 -n 16 -P "$JOBS" bash "$BIN/run_one_gen
 NCHK=$(($(wc -l < "$CHECK_TSV") - 1))
 BAD=$(awk -F'\t' 'NR>1 && $10 != ""' "$CHECK_TSV" | wc -l | tr -d ' ')
 [ "$NCHK" -eq "$NG" ] || die_preflight "genome validation returned $NCHK rows for $NG genomes (see logs/genome_check.tsv)"
-[ "$BAD" -eq 0 ] || die_preflight "$BAD genome(s) failed validation: $(awk -F'\t' 'NR>1 && $10 != "" {printf "%s: %s; ", $1, $10}' "$CHECK_TSV")"
+[ "$BAD" -eq 0 ] || die_preflight "$BAD genome(s) failed validation (logs/genome_check.tsv): $(awk -F'\t' 'NR>1 && $10 != "" {e = $10; if (index(e, $1 ": ") == 1) e = substr(e, length($1) + 3); printf "%s: %s; ", ($2 != "" ? $2 : $1), e}' "$CHECK_TSV")"
 DUP=$(awk -F'\t' 'NR>1{print $2}' "$CHECK_TSV" | LC_ALL=C sort | uniq -d | tr '\n' ' ')
 [ -z "$DUP" ] || die_preflight "several input files map to the same genome id: $DUP (contract 2.3: name minus .gz and extension)"
 if [ -n "$ASSEMBLY_INFO" ]; then
@@ -635,10 +645,13 @@ FAM_OPT=(); FAM_MATRIX=""; WANI=""; GDIST=""; CURATED=""
 # ----------------------------------------------------------------- 5. presence/absence re-BLAST (L13)
 if [ "$REBLAST" = 1 ] && island_step_gate reblast; then
   fresh_outputs "$RESULTS/island_reference_status.tsv" "$RESULTS/island_presence_absence.tsv"
+  RB_OPT=(--jobs "$JOBS" "${GT_OPT[@]}")
+  [ -n "$ASSEMBLY_INFO" ] && RB_OPT+=(--assembly-info "$ASSEMBLY_INFO")
+  [ -n "$COMPARE" ] && RB_OPT+=(--metadata "$COMPARE" --species-col species "${AMM_OPT[@]}")
   py_step reblast "$BIN/island_reblast.py" \
     --islands "$RESULTS/island_calls.tsv" --outbase "$OUTBASE" --threads "$REBLAST_THREADS" \
     --out-status  "$RESULTS/island_reference_status.tsv" \
-    --out-summary "$RESULTS/island_presence_absence.tsv"
+    --out-summary "$RESULTS/island_presence_absence.tsv" "${RB_OPT[@]}"
 fi
 
 # ----------------------------------------------------------------- 5a. island families (before every consumer of --families)
@@ -812,9 +825,10 @@ fi
 # ----------------------------------------------------------------- 6. plots
 if [ "$PLOTS" = 1 ]; then
   if step_ok collect; then
-    TAXOPT=(); [ -n "$TAXONOMY" ] && TAXOPT=(--taxonomy "$TAXONOMY" "${AMM_OPT[@]}")
+    TAXOPT=(); [ -n "$TAXONOMY" ] && TAXOPT=(--taxonomy "$TAXONOMY")
     fresh_outputs "$OUTDIR/plots"; mkdir -p "$OUTDIR/plots"
-    py_step plots "$BIN/plot_islands.py" --results "$RESULTS" --outdir "$OUTDIR/plots" "${TAXOPT[@]}" "${GT_OPT[@]}" "${DOM_OPT[@]}"
+    py_step plots "$BIN/plot_islands.py" --results "$RESULTS" --outdir "$OUTDIR/plots" "${TAXOPT[@]}" "${GT_OPT[@]}" \
+      "${DOM_OPT[@]}" "${AMM_OPT[@]}" "${FAM_OPT[@]}"
   else
     skip_step plots "input missing: collect did not succeed"
   fi
