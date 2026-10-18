@@ -437,7 +437,7 @@ sub Write {
    my $species = ""; $species = $1 if $org =~ /(species=[^;]*;)/;
    $line .= "ID=$$span{ID};target=$$span{target};coord=$$span{coord};compose=$$span{compos};$orig$overlap$species";
    #warn "ints - $$span{ints}; tnps - ";
-   for my $cat (qw/center supp ints tnps deltaside len deltaint foreign housekeep hypoth delta_GC dinuc overall logscore/) {$line .= "$cat=$$span{$cat};" if $$span{$cat}}
+   for my $cat (qw/center supp ints tnps deltaside len deltaint foreign housekeep hypoth delta_GC dinuc overall logscore/) {$line .= "$cat=$$span{$cat};" if defined $$span{$cat}}  # meth_islands patch 08 (CC-36): keep true zeros
    $line .= "rejectees=$$span{t_rejectees};rejected_by=$$span{t_rejected_by};tandem=$$span{t_id};tandem_power=$$span{finalCt};tandem_pos=$$span{ct};project=$$span{project};";
    $lines{$$span{coord}}{line} = $line;
    $lines{$$span{coord}}{supp} = $$span{normSupp};
