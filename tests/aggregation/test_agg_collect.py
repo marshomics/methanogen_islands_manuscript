@@ -78,7 +78,8 @@ def test_runlog_fallback_june_zero_island_genome(tmp_path):
     _, out = collect(os.path.join(JUNE, "per_genome"), str(tmp_path))
     s = read_table(out["summary"]).set_index("genome")
     r = s.loc["G0010_i1"]
-    assert (r["status"], r["status_source"], r["tiger_mode"], r["n_islands"]) == ("no_islands", "run.log", "intact", "0")
+    assert r["status"] == "no_islands"
+    assert (r["status_source"], r["tiger_mode"], r["n_islands"]) == ("run.log", "intact", "0")
     assert r["genome_length_bp"] == "1859729" and r["n_contigs"] == "1" and r["n50_bp"] == "1859729"
     assert "G0010_i1" not in open(out["missing"]).read().split()
     assert (s["status"] == "not_run").sum() == 72          # the other June genomes are not bundled

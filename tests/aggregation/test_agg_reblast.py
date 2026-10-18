@@ -49,6 +49,14 @@ def reblast(tmp_path, ob, calls, fake_blast, *extra, check=False):
     return p, st, su
 
 
+def by_ref(path):
+    """Status rows keyed by reference genome: ref_accession, or (baseline tables) the accession part of
+    ref_subject, so a baseline run fails on its statuses rather than on the column name."""
+    s = read_table(path)
+    s["ref"] = s["ref_accession"] if "ref_accession" in s.columns else s["ref_subject"].str.split("__").str[0]
+    return s
+
+
 def H(subj, pid, ss, se, slen=10_000_000, qs=1, qe=2000, bit=None):
     return [subj, pid, qs, qe, ss, se, slen, bit if bit is not None else round((qe - qs + 1) * pid / 100 * 1.8, 1)]
 
@@ -102,7 +110,7 @@ def test_flank_order_is_checked(tmp_path, fake_blast):
             UID + "__R": [H("PLUS__c1", 99, 3005, 5004), H("MINUS__c1", 99, 6995, 4996), H("WRONG__c1", 99, 1001, 3000)]}
     ob, calls = setup(tmp_path, ISL, hits)
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, check=True)
-    s = read_table(st).set_index("ref_accession")
+    s = by_ref(st).set_index("ref")
     assert s.loc["PLUS", "status"] == "island_absent" and s.loc["MINUS", "status"] == "island_absent"
     assert s.loc["WRONG", "status"] == "rearranged" and s.loc["WRONG", "site_state"] == "uninformative"
 
@@ -117,8 +125,9 @@ def test_insertions_split_by_size(tmp_path, fake_blast):
                           H("ABS__c1", 99, 3011, 5010)]}
     ob, calls = setup(tmp_path, ISL, hits)
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, check=True)
-    s = read_table(st).set_index("ref_accession")
-    assert s.loc["SAME", "status"] == "interrupted_same_size" and s.loc["SAME", "gap_over_island_len"] == "1.0"
+    s = by_ref(st).set_index("ref")
+    assert s.loc["SAME", "status"] == "interrupted_same_size" and s.loc["OTHER", "status"] == "other_insertion"
+    assert s.loc["SAME", "gap_over_island_len"] == "1.0"
     assert s.loc["OTHER", "status"] == "other_insertion" and s.loc["OTHER", "gap_over_island_len"] == "0.3"
     assert s.loc["FAR", "status"] == "rearranged"
     assert s.loc["SAME", "site_state"] == "occupied_same_size" and s.loc["OTHER", "site_state"] == "occupied_other"
@@ -136,9 +145,9 @@ def test_counts_are_per_reference_genome(tmp_path, fake_blast):
             UID + "__R": [H("FRAG__c2", 99, 11, 2010)]}
     ob, calls = setup(tmp_path, ISL, hits)
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, check=True)
-    s = read_table(st)
-    assert sorted(s["ref_accession"]) == ["DUP", "FRAG"]
-    assert dict(zip(s["ref_accession"], s["status"])) == {"FRAG": "split_by_contig_break", "DUP": "one_flank_only(L)"}
+    s = by_ref(st)
+    assert sorted(s["ref"]) == ["DUP", "FRAG"]
+    assert dict(zip(s["ref"], s["status"])) == {"FRAG": "split_by_contig_break", "DUP": "one_flank_only(L)"}
     r = read_table(su).iloc[0]
     assert (r["n_one_flank_only"], r["n_split_by_contig_break"], r["n_ref_genomes_hit"]) == ("1", "1", "2")
 
@@ -154,8 +163,8 @@ def test_unresolvable_subject_is_an_error(tmp_path, fake_blast):
     sm = tmp_path / "subjects.tsv"
     sm.write_text("subject\taccession\ncontig_7\tREFX\n")
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, "--subject-map", str(sm), check=True)
-    r = read_table(st).iloc[0]
-    assert (r["ref_accession"], r["status"]) == ("REFX", "island_absent")
+    r = by_ref(st).iloc[0]
+    assert (r["ref"], r["status"]) == ("REFX", "island_absent")
 
 
 def test_self_hits_are_dropped_and_reported(tmp_path, fake_blast):
@@ -165,7 +174,7 @@ def test_self_hits_are_dropped_and_reported(tmp_path, fake_blast):
             UID + "__R": [H("Q1__Q1_c1", 100, 20001, 22000), H("R1__c1", 99, 3011, 5010)]}
     ob, calls = setup(tmp_path, ISL, hits)
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, check=True)
-    assert list(read_table(st)["ref_accession"]) == ["R1"]
+    assert list(by_ref(st)["ref"]) == ["R1"]
     assert read_table(su).iloc[0]["n_self_hits_dropped"] == "1" and "own genome" in p.stderr
 
 
@@ -238,9 +247,9 @@ def test_threshold_grid_and_species_strata(tmp_path, fake_blast):
     assert set(s.loc[s["is_default"] == "yes", "frac_unchanged_vs_default"]) == {"1.0"}
     idt = read_table(ident).set_index("stratum")
     assert idt.loc["same_species", "median"] == "99.0" and idt.loc["cross_species", "median"] == "91.0"
-    assert read_table(st).set_index("ref_accession").loc["C1", "ref_same_species"] == "no"
+    assert by_ref(st).set_index("ref").loc["C1", "ref_same_species"] == "no"
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, "--metadata", str(md), "--conspecific-only", check=True)
-    assert list(read_table(st)["ref_accession"]) == ["S1"]
+    assert list(by_ref(st)["ref"]) == ["S1"]
 
 
 # ------------------------------------------------------------------ CC-21
@@ -273,7 +282,8 @@ def test_moved_reference_db_is_resolved_under_outbase(tmp_path, fake_blast):
     ob, calls = setup(tmp_path, isl, hits)
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, check=True)
     r = read_table(su).iloc[0]
-    assert (r["status"], r["n_island_absent"], r["island_absent_refs"]) == ("ok", "1", "R1")
+    assert (r["n_island_absent"], r["island_absent_refs"]) == ("1", "R1")
+    assert r["status"] == "ok"
     assert r["ref_db"].endswith(os.path.join("Q1", "loo_db")) and "not found" in p.stderr
 
 
@@ -287,8 +297,8 @@ def test_skip_reasons_have_their_own_column(tmp_path, fake_blast):
     open(calls, "w").write(txt)
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, check=True)
     s = read_table(su).set_index("island_id")
-    assert s.loc["Q1.9.K", "status"] == "skipped_replicon_not_found"
     assert s.loc["Q1.9.K", "island_absent_refs"] == "" and s.loc["Q1.9.K", "n_island_absent"] == ""
+    assert s.loc["Q1.9.K", "status"] == "skipped_replicon_not_found"
     assert s.loc["Q1.10.CMD", "status"] == "ok"
 
 
@@ -327,7 +337,8 @@ def test_baseline_island_table_is_upgraded(tmp_path, fake_blast):
     ob, calls = setup(tmp_path, isl, hits)
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, check=True)
     r = read_table(su).iloc[0]
-    assert (r["island_uid"], r["island_id"], r["n_island_absent"]) == (uid, "Q1.10.HYP_DUF1", "1")
+    assert r["island_id"] == "Q1.10.HYP_DUF1"
+    assert (r["island_uid"], r["n_island_absent"]) == (uid, "1")
 
 
 def test_db_members_without_hits_are_listed(tmp_path, fake_blast):
@@ -336,8 +347,8 @@ def test_db_members_without_hits_are_listed(tmp_path, fake_blast):
     hits = {UID + "__L": [H("R1__c1", 99, 1001, 3000)], UID + "__R": [H("R1__c1", 99, 3011, 5010)]}
     ob, calls = setup(tmp_path, ISL, hits, members=["R1__c1", "R2__c1", "R2__c2", "Q1__Q1_c1"])
     p, st, su = reblast(tmp_path, ob, calls, fake_blast, "--blastdbcmd", fake_blast["blastdbcmd"], check=True)
-    s = read_table(st)
-    assert dict(zip(s["ref_accession"], s["status"])) == {"R1": "island_absent", "R2": "no_hit"}
+    s = by_ref(st)
+    assert dict(zip(s["ref"], s["status"])) == {"R1": "island_absent", "R2": "no_hit"}
     r = read_table(su).iloc[0]
     assert (r["n_ref_genomes_in_db"], r["n_no_hit"]) == ("2", "1")
 
@@ -379,7 +390,7 @@ def test_real_blast_end_to_end(tmp_path):
     run_script("island_reblast.py", "--islands", str(calls), "--outbase", str(ob), "--assembly-info", str(asm),
                "--blastn", os.path.join(b, "blastn"), "--blastdbcmd", os.path.join(b, "blastdbcmd"),
                "--out-status", st, "--out-summary", su, check=True)
-    got = dict(zip(*[read_table(st)[c] for c in ("ref_accession", "status")]))
+    got = dict(zip(*[by_ref(st)[c] for c in ("ref", "status")]))
     assert got == {"RA": "island_absent", "RV": "island_absent", "RW": "island_absent", "RS": "interrupted_same_size",
                    "RO": "other_insertion", "RF": "rearranged", "RR": "rearranged", "RI": "inverted",
                    "RP": "split_by_contig_break", "R1": "one_flank_only(L)", "RN": "no_hit"}

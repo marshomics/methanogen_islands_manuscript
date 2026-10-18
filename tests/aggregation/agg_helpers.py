@@ -1,11 +1,14 @@
 """Helpers for the Aggregation leaf tests (collect_islands, island_reblast, plot_islands, plot_extras).
 
 The scripts are taken from bin/ unless MI_AGG_IMPL_DIR points at another directory; the baseline check
-(tests/aggregation/baseline_check.py) uses that to run the same tests against the base-commit scripts.
+(tests/aggregation/baseline_check.py) uses that to run the same tests against the base-commit scripts. In that
+mode run_script() drops command-line options the script does not define (noted at the top of stderr), so a
+baseline failure reflects behaviour rather than an unknown option.
 """
 import importlib.util
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -23,10 +26,45 @@ def script(name):
     return os.path.join(IMPL, name)
 
 
+_OPTS = {}
+
+
+def _defined_options(name):
+    """Long options listed by `<script> --help` (cached per script)."""
+    if name not in _OPTS:
+        p = subprocess.run([sys.executable, script(name), "--help"], capture_output=True, text=True,
+                           env=dict(os.environ, MPLBACKEND="Agg"))
+        _OPTS[name] = set(re.findall(r"(?<![\w-])(--[A-Za-z][\w-]*)", p.stdout + p.stderr))
+    return _OPTS[name]
+
+
+def _drop_undefined(name, args):
+    """Baseline runs only (MI_AGG_IMPL_DIR set): drop the options the script does not define, with their value,
+    so the baseline script runs with its own defaults and the test compares behaviour, not argument parsing."""
+    ok = _defined_options(name)
+    out, dropped, i = [], [], 0
+    while i < len(args):
+        a = args[i]
+        if a.startswith("--") and a.split("=", 1)[0] not in ok:
+            dropped.append(a)
+            i += 1
+            if "=" not in a and i < len(args) and not args[i].startswith("--"):
+                i += 1
+            continue
+        out.append(a)
+        i += 1
+    return out, dropped
+
+
 def run_script(name, *args, cwd=None, check=False):
     env = dict(os.environ, MPLBACKEND="Agg")
-    p = subprocess.run([sys.executable, script(name)] + [str(a) for a in args], capture_output=True, text=True,
-                       cwd=cwd, env=env)
+    args = [str(a) for a in args]
+    dropped = []
+    if IMPL != BIN:
+        args, dropped = _drop_undefined(name, args)
+    p = subprocess.run([sys.executable, script(name)] + args, capture_output=True, text=True, cwd=cwd, env=env)
+    if dropped:
+        p.stderr = "[baseline run: options not defined by %s dropped: %s]\n" % (name, " ".join(dropped)) + p.stderr
     if check and p.returncode != 0:
         raise AssertionError("%s exited %d:\n%s\n%s" % (name, p.returncode, p.stdout[-3000:], p.stderr[-3000:]))
     return p

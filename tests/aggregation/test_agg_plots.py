@@ -69,8 +69,16 @@ def default_run(tmp_path_factory):
     d = tmp_path_factory.mktemp("plots")
     res = make_results(str(d / "results"))
     out = str(d / "plots")
-    p = plots(res, out, "--domain", "A")
+    p = plots(res, out)
     return {"results": res, "out": out, "proc": p}
+
+
+@pytest.fixture(scope="module")
+def june_plots(tmp_path_factory):
+    """plot_islands.py on the June results tables (written by the baseline collect_islands.py)."""
+    out = str(tmp_path_factory.mktemp("june_plots"))
+    p = plots(os.path.join(JUNE, "results"), out)
+    return {"out": out, "proc": p}
 
 
 # ------------------------------------------------------------------ CC-28
@@ -135,6 +143,47 @@ def test_gc_vs_foreign_panel_is_relabelled(default_run):
         if f.endswith(".svg"):
             t = svg_text(os.path.join(out, f)).lower()
             assert "amelior" not in t and "residence" not in t, f
+
+
+def test_june_load_vs_size_is_a_count_model(june_plots):
+    """CC-28 (June data): bio_10 on the June tables has no islands-per-Mb vs genome size panel (baseline: a
+    Spearman fit of islands_per_Mb on the size it is divided by); it is the offset count GLM over the 60
+    analysed genomes including the 3 with zero islands, and its coefficient equals an independent statsmodels
+    Poisson fit of the June genome table."""
+    import statsmodels.api as sm
+    out = june_plots["out"]
+    svg = svg_text(os.path.join(out, "bio_10_load_vs_genome_size.svg"))
+    assert "islands per Mb" not in svg and "Size-normalised" not in svg
+    tab = read_table(os.path.join(out, "bio_10_load_vs_genome_size_glm.tsv"))
+    row = tab[tab["term"].str.contains("log2_genome_Mb")].iloc[0]
+    g = read_table(os.path.join(JUNE, "results", "island_summary_per_genome.tsv"))
+    g = g[g["status"] == "completed"]
+    y = g["n_islands"].astype(int).values
+    L = g["genome_length_bp"].astype(float).values
+    assert (int(row["n"]), int((y == 0).sum())) == (60, 3)
+    if row["family"].lower().startswith("poisson"):
+        fit = sm.GLM(y, sm.add_constant(np.log2(L / 1e6)), family=sm.families.Poisson(), offset=np.log(L)).fit()
+        assert float(row["estimate"]) == pytest.approx(fit.params[1], rel=1e-5)
+        assert float(row["se"]) == pytest.approx(fit.bse[1], rel=1e-4)
+
+
+def test_june_size_ecdf_has_no_island_level_test(june_plots):
+    """CC-29 (June data): without --families, bio_09 on the June islands states n and the non-independence; the
+    baseline printed 'phage vs other KS p=...' over all islands as if independent."""
+    svg = svg_text(os.path.join(june_plots["out"], "bio_09_size_ecdf.svg"))
+    assert "KS p" not in svg
+    assert re.search(r"no test shown: \d+ islands from \d+ genomes are not independent", svg)
+
+
+def test_june_figures_make_no_amelioration_claim(june_plots):
+    """CC-30 (June data): no June figure claims amelioration or residence time (baseline: bio_11_amelioration,
+    '≈0 = host-like / ameliorated'); the GC/Pfam panel is bio_11_gc_vs_pfam_foreign with stated units."""
+    out = june_plots["out"]
+    for f in sorted(os.listdir(out)):
+        if f.endswith(".svg"):
+            t = svg_text(os.path.join(out, f)).lower()
+            assert "amelior" not in t and "residence" not in t, f
+    assert "(fraction)" in svg_text(os.path.join(out, "bio_11_gc_vs_pfam_foreign.svg"))
 
 
 # ------------------------------------------------------------------ CC-31
@@ -258,14 +307,16 @@ def test_scatter_fit_says_when_no_p_value(monkeypatch):
 
 
 # ------------------------------------------------------------------ contract 2-4 interface
-def test_interface_and_domain_labels(default_run):
+def test_interface_and_domain_labels(default_run, tmp_path):
     """Contract 2 and 4: --help documents --genome-table, --domain and --allow-missing-metadata; --domain A
     labels the figures 'archaea' (labels only); the failed genome is excluded from per-genome figures."""
     h = run_script("plot_islands.py", "--help", check=True).stdout
     for opt in ("--genome-table", "--domain", "--allow-missing-metadata", "--families", "--strict", "--allow-figure-errors"):
         assert opt in h
-    assert "— archaea" in svg_text(os.path.join(default_run["out"], "bio_03_island_load.svg"))
     assert "1 genome(s) excluded from analysis" in default_run["proc"].stderr
+    plots(default_run["results"], str(tmp_path / "out"), "--domain", "A", check=True)
+    assert "— archaea" in svg_text(os.path.join(tmp_path / "out", "bio_03_island_load.svg"))
+    assert "archaea" not in svg_text(os.path.join(default_run["out"], "bio_03_island_load.svg"))
 
 
 def test_taxonomy_join_is_checked(tmp_path):
@@ -285,11 +336,10 @@ def test_taxonomy_join_is_checked(tmp_path):
     assert "smithii" in svg and "\r" not in svg and "n=12 genomes" in svg
 
 
-def test_baseline_june_tables_still_plot():
+def test_baseline_june_tables_still_plot(june_plots):
     """Contract 2: the June tables from the baseline collect_islands.py (status completed/MISSING_islesFinal) are
     mapped with a warning, and every figure except the taxon panel (no --taxonomy) is made."""
-    import tempfile
-    out = tempfile.mkdtemp(prefix="agg_plots_june_")
-    p = plots(os.path.join(JUNE, "results"), out, check=True)
+    p = june_plots["proc"]
+    assert p.returncode == 0, p.stderr[-2000:]
     assert "baseline genome table" in p.stderr and "figures: 17 attempted, 16 made, 1 skipped, 0 failed" in p.stdout
     assert re.search(r"skipped\s+load by taxon\s+no --taxonomy", p.stdout)
