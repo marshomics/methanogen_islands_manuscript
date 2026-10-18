@@ -68,7 +68,7 @@ L08 (resolution records: `resolutions/stats.json`; tests: `tests/stats/`).
 ## compare_groups.py (L02, L03, L08, CS-03..CS-10)
 
 New options: `--genome-table` (default `<results>/island_summary_per_genome.tsv`), `--group-cols`,
-`--allow-missing-metadata`, `--families` (distinct families next to counts), `--seed`. `--perm` must be >= 99.
+`--allow-missing-metadata`, `--families` (distinct families next to counts), `--mge-classification`, `--seed`. `--perm` must be >= 99.
 The genome table must be in the contract format (statuses ok/no_islands/failed/not_run); island_calls.tsv must
 agree with its island counts.
 
@@ -93,6 +93,13 @@ agree with its island counts.
   conditional-MLE OR with exact CI, Wilson proportions; one row per class for two-level factors. A column with a
   single category (June `source_class` = TIGER only) is not tested; `stats/notes.tsv` says so. Stacked-bar figures
   are labelled descriptive and show islands and genomes per group.
+* MGE classes (interface of the MGE leaf): read from `results/island_mge_analysis/island_mge_classification.tsv`
+  (`--mge-classification`), keyed by island_uid; it replaces the `mge_class` column of island_calls.tsv, and a
+  called island without a class fails the MGE block (stale table). Without the table (runs before contract
+  revision 1, e.g. June 2026) the calls column with the old values is used and `stats/notes.tsv` says so.
+  `plasmid_score_only` (geNomad plasmid score without hallmark or module support) is tested as its own class and
+  flagged `provisional = yes` in `mge_class_enrichment_by_<factor>.tsv`; it is never merged into `plasmid`.
+  `unclassified` islands are drawn in the composition figures but not tested as a class. IME is an ordinary class.
 * Family content (CS-03, CS-04): Jaccard distances only between genomes that carry >= 1 family (the distance
   between two empty sets is undefined); island-free genomes are counted in every table and in
   `analysis_universe.tsv`. `stats/family_permanova.tsv`: both factors in one model, marginal SS (adonis2

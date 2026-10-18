@@ -528,7 +528,14 @@ def block_load_quality(ctx, model_d, terms):
 
 
 # ============================================================================ composition (CS-06, CS-07)
-def block_categorical(ctx, colname, fname, title):
+def block_categorical(ctx, colname, fname, title, untested=(), provisional=()):
+    """Composition of islands by a categorical column, tested as genome-level carriage (CS-06, CS-07).
+
+    ``untested`` categories are drawn but not tested as a class; ``provisional`` categories are tested on their own
+    and flagged (provisional = yes), never merged into another class.
+    """
+    if fname == "mge_class" and getattr(ctx, "mge_error", None):
+        raise ValueError(ctx.mge_error)
     calls = ctx.calls
     if calls is None or colname not in calls.columns:
         ctx.note(fname, f"island_calls.tsv has no {colname!r} column; composition by {colname} skipped")
@@ -543,6 +550,13 @@ def block_categorical(ctx, colname, fname, title):
     cats = sorted(isl[colname].unique())
     if len(cats) < 2:
         ctx.note(fname, f"{colname} has a single category {cats} ({len(isl)} islands): no enrichment test (CS-07)")
+    test_cats = [c for c in cats if c not in untested]
+    for c in sorted(set(cats) & set(untested)):
+        ctx.note(fname, f"{int((isl[colname] == c).sum())} island(s) of {colname} {c!r} are drawn in the composition "
+                        "figure but not tested as a class")
+    for c in sorted(set(cats) & set(provisional)):
+        ctx.note(fname, f"{colname} {c!r} ({int((isl[colname] == c).sum())} islands) is a provisional class: tested "
+                        "on its own (provisional = yes), never merged into another class")
     carriers = d[d["accession"].isin(set(isl["accession"]))].copy()
     gc = ctx.group_cols
     fam_of = ctx.fam_of
@@ -572,7 +586,7 @@ def block_categorical(ctx, colname, fname, title):
             continue
         others = ctx.others(factor)
         rows = []
-        for cat in cats:
+        for cat in test_cats:
             carry = set(isl.loc[isl[colname] == cat, "accession"])
             g = sub[["accession", factor] + others].copy()
             g["carries"] = g["accession"].isin(carry).astype(int)
@@ -582,6 +596,7 @@ def block_categorical(ctx, colname, fname, title):
                 nr = isl[(isl[colname] == cat) & isl["accession"].isin(
                     set(g.loc[(g[factor] != lv) if ref == "rest" else (g[factor] == ref), "accession"]))]
                 row = {"factor": factor, colname: cat, "group": lv, "reference": ref,
+                       **({"provisional": "yes" if cat in provisional else "no"} if provisional else {}),
                        "test": "genome-level carriage; group labels permuted among genomes within strata",
                        "n_genomes_level": r["n_level"], "n_genomes_reference": r["n_reference"],
                        "carriers_level": r["positive_level"], "carriers_reference": r["positive_reference"],
@@ -596,6 +611,9 @@ def block_categorical(ctx, colname, fname, title):
                     row[k] = r.get(k)
                 rows.append(row)
         out = pd.DataFrame(rows)
+        if out.empty:
+            ctx.note(fname, f"no testable {colname} category for {factor}")
+            continue
         out["q_BH"] = stats.bh(out["p"].values)
         out["unit"] = "genome (island-carrying genomes; zero-island genomes are in the load test)"
         write_stats(ctx.outdir, "%s_enrichment_by_%s" % (fname, factor), out)
@@ -1109,6 +1127,44 @@ def block_occupancy(ctx):
         save(fig, ctx.outdir, "cmp_occupancy_by_%s" % factor)
 
 
+# ============================================================================ MGE classes
+MGE_UNTESTED = ("unclassified",)
+MGE_PROVISIONAL = ("plasmid_score_only",)
+
+
+def attach_mge_classes(calls, path):
+    """Replace island_calls' mge_class by the MGE leaf's island_mge_classification.tsv, keyed by island_uid.
+
+    Every called island needs a class (a stale table is an error for the MGE block); classified islands that are
+    not called (e.g. failed qc_pass) are ignored. Returns (calls, note).
+    """
+    m = mio.read_tsv(path)
+    if "mge_class" not in m.columns:
+        raise ValueError(f"{path}: no mge_class column")
+    if "accession" in m.columns and "island_id" in m.columns:
+        m["accession"] = m["accession"].map(mio.norm_acc)
+        m = keys.add_uid(m)
+    elif "island_uid" not in m.columns:
+        raise ValueError(f"{path}: needs island_uid (or accession and island_id)")
+    keys.assert_unique(m["island_uid"], f"island_uid in {path}")
+    cls = dict(zip(m["island_uid"], m["mge_class"].astype(str).str.strip()))
+    missing = sorted(set(calls["island_uid"]) - set(cls))
+    if missing:
+        raise ValueError(f"{path}: {len(missing)} called island(s) have no MGE class, e.g. {missing[:5]} (stale "
+                         "classification? rerun the MGE step)")
+    out = calls.copy()
+    new = out["island_uid"].map(cls)
+    note = f"mge_class from {os.path.basename(path)} (keyed by island_uid)"
+    if "mge_class" in out.columns:
+        n_diff = int((out["mge_class"].astype(str).str.strip() != new).sum())
+        note += f"; replaces the island_calls.tsv column ({n_diff} island(s) differ)"
+    extra = len(set(cls) - set(calls["island_uid"]))
+    if extra:
+        note += f"; {extra} classified island(s) not in the calls ignored"
+    out["mge_class"] = new
+    return out, note
+
+
 # ============================================================================ main
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1123,6 +1179,9 @@ def main(argv=None):
     ap.add_argument("--within-family-ani", default="")
     ap.add_argument("--genome-distances", default="")
     ap.add_argument("--curated-cargo", default="")
+    ap.add_argument("--mge-classification", default="",
+                    help="island_mge_classification.tsv [<results>/island_mge_analysis/...]; without it the mge_class "
+                         "column of island_calls.tsv is used (pre-contract runs)")
     ap.add_argument("--perm", type=int, default=999)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--svg-paths", action="store_true")
@@ -1159,6 +1218,19 @@ def main(argv=None):
         if mism:
             raise ValueError(f"island_calls.tsv and the genome table disagree on the island count of {len(mism)} "
                              f"genome(s), e.g. {mism[:5]}")
+    ctx.mge_error = None
+    mpath = args.mge_classification or os.path.join(R, "island_mge_analysis", "island_mge_classification.tsv")
+    if calls is not None and os.path.isfile(mpath):
+        try:
+            calls, mnote = attach_mge_classes(calls, mpath)
+            ctx.note("mge_class", mnote)
+        except ValueError as e:
+            ctx.mge_error = str(e)
+    elif args.mge_classification:
+        raise UsageError(f"--mge-classification {args.mge_classification!r} not found")
+    elif calls is not None and "mge_class" in calls.columns:
+        ctx.note("mge_class", "no island_mge_classification.tsv: mge_class taken from island_calls.tsv (pre-contract "
+                              "run; legacy class values)")
     ctx.calls = calls
     ctx.genes = read_tsv_opt(os.path.join(R, "island_genes.tsv"))
     ctx.curated = read_tsv_opt(args.curated_cargo)
@@ -1179,7 +1251,8 @@ def main(argv=None):
         ("island load", lambda: block_load(ctx)),
         ("type composition", lambda: block_categorical(ctx, "type_class", "type", "island type")),
         ("source composition", lambda: block_categorical(ctx, "source_class", "source", "caller agreement")),
-        ("MGE class composition", lambda: block_categorical(ctx, "mge_class", "mge_class", "island MGE class")),
+        ("MGE class composition", lambda: block_categorical(ctx, "mge_class", "mge_class", "island MGE class",
+                                                            untested=MGE_UNTESTED, provisional=MGE_PROVISIONAL)),
         ("integration sites", lambda: block_site_heatmap(ctx)),
         ("cargo categories", lambda: block_cargo(ctx)),
         ("amelioration", lambda: block_amelioration(ctx)),

@@ -151,13 +151,14 @@
       ],
       "summary": "Island type, caller source and MGE class are tested at genome level (carriage of the category among island-carrying genomes): labels permuted within strata of the other factors (statistic: Mantel-Haenszel O - E), MH odds ratio with CI, marginal conditional-MLE OR with exact CI, Wilson proportions, n islands and families per group, one row per two-level factor, BH q.",
       "tests": [
-        "tests/stats/test_stats_compare_groups.py::test_composition_tests_are_genome_level_conditional_one_row"
+        "tests/stats/test_stats_compare_groups.py::test_composition_tests_are_genome_level_conditional_one_row",
+        "tests/stats/test_stats_compare_groups.py::test_mge_classes_come_from_the_uid_keyed_classification"
       ],
-      "verification": "The [baseline] case of test_composition_tests_are_genome_level_conditional_one_row runs the commit-7e09a8f script as a strict xfail and fails on the defect (it writes 8 mirrored island-level rows where one genome-level row per class (4) is expected); the [fixed] case passes. June plasmid class: carriers M. smithii 6/36 vs M. intestini 18/21, OR_MH 0.036, p=0.001 within location (island-level Fisher p=1.1e-5 before); 'other': OR_MH 8.37, p=0.008.",
+      "verification": "The [baseline] case of test_composition_tests_are_genome_level_conditional_one_row runs the commit-7e09a8f script as a strict xfail and fails on the defect (it writes 8 mirrored island-level rows where one genome-level row per class (4) is expected); the [fixed] case passes. June plasmid class (legacy values from the June calls): carriers M. smithii 6/36 vs M. intestini 18/21, OR_MH 0.036, p=0.001 within location (island-level Fisher p=1.1e-5 before); 'other': OR_MH 8.37, p=0.008. test_mge_classes_come_from_the_uid_keyed_classification checks the uid-keyed table, the provisional plasmid_score_only rows and that a single remaining plasmid island gives one plasmid carrier.",
       "rationale": "14 of 57 genomes carry 2-4 islands; island-level tests treat genome clusters as independent and ignore the species-location confounding.",
-      "behaviour_change": "*_enrichment_by_<factor>.tsv: genome-level columns (carriers, n_genomes, or_mh, strata, permutations, unit).",
+      "behaviour_change": "*_enrichment_by_<factor>.tsv: genome-level columns (carriers, n_genomes, or_mh, strata, permutations, unit). MGE classes come from island_mge_classification.tsv keyed by island_uid (--mge-classification; the calls column only for pre-contract runs); plasmid_score_only is tested as its own class flagged provisional = yes and never merged into plasmid; unclassified islands are drawn, not tested.",
       "depends_on": [],
-      "residual_risk": "",
+      "residual_risk": "The MGE leaf reclassifies 23 of the 24 June 'plasmid' islands as plasmid_score_only, so the June plasmid contrast above will not survive in that form once the new classification is used.",
       "evidence": [
         "tests/stats/evidence/june_regression.txt"
       ]

@@ -416,3 +416,34 @@ def test_distance_decay_without_coordinates_is_reported(fixed_run):
     n = pd.read_csv(os.path.join(fixed_run["out"], "stats", "notes.tsv"), sep="\t", dtype=str)
     dd = n[n["block"] == "distance_decay"]
     assert len(dd) == 1 and "no lat/lon" in dd["note"].iloc[0]
+
+
+def test_mge_classes_come_from_the_uid_keyed_classification(fixed_run, tmp_path):
+    """CS-06: MGE classes are read from the MGE leaf's island_mge_classification.tsv keyed by island_uid (it
+    overrides the island_calls column). plasmid_score_only (geNomad plasmid score without hallmark or module
+    support) is tested as its own class flagged provisional, never merged into plasmid; unclassified islands are
+    drawn but not tested. Without the table (the June run) the legacy calls column is used and notes.tsv says so."""
+    res = J.results_dir(str(tmp_path / "results"))
+    calls = pd.read_csv(os.path.join(res, "island_calls.tsv"), sep="\t", dtype=str, keep_default_na=False)
+    new = calls["mge_class"].copy()
+    plas = calls.index[(calls["mge_class"] == "plasmid") & (calls["accession"] != "G0315_i2")]
+    new[calls.index[(calls["mge_class"] == "plasmid") & (calls.index != plas[0])]] = "plasmid_score_only"
+    new[calls["mge_class"] == "phage_plasmid"] = "unclassified"
+    os.makedirs(os.path.join(res, "island_mge_analysis"))
+    pd.DataFrame({"island_uid": calls["island_uid"], "mge_class": new}).to_csv(
+        os.path.join(res, "island_mge_analysis", "island_mge_classification.tsv"), sep="\t", index=False)
+    p = J.run(os.path.join(J.BIN, "compare_groups.py"), ["--results", res, "--metadata", J.METADATA, "--outdir",
+                                                         tmp_path / "out", "--allow-missing-metadata", "--perm", 99])
+    assert p.returncode == 0, p.stderr[-3000:]
+    t = pd.read_csv(tmp_path / "out" / "stats" / "mge_class_enrichment_by_species.tsv", sep="\t", dtype=str,
+                    keep_default_na=False)
+    assert set(t["mge_class"]) == {"virus", "other", "plasmid", "plasmid_score_only"}
+    assert set(t.loc[t["mge_class"] == "plasmid_score_only", "provisional"]) == {"yes"}
+    assert set(t.loc[t["mge_class"] != "plasmid_score_only", "provisional"]) == {"no"}
+    pl = t[t["mge_class"] == "plasmid"].iloc[0]
+    assert int(pl["carriers_level"]) + int(pl["carriers_reference"]) == 1
+    n = pd.read_csv(tmp_path / "out" / "stats" / "notes.tsv", sep="\t", dtype=str)
+    txt = " ".join(n.loc[n["block"] == "mge_class", "note"])
+    assert "keyed by island_uid" in txt and "'unclassified'" in txt and "provisional class" in txt
+    n0 = pd.read_csv(os.path.join(fixed_run["out"], "stats", "notes.tsv"), sep="\t", dtype=str)
+    assert n0.loc[n0["block"] == "mge_class", "note"].str.contains("pre-contract run").any()
