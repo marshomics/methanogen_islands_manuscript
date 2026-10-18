@@ -116,7 +116,7 @@ def june(args):
         else:
             key.append("single:" + r["island_uid"])
     fam = dict(zip(cls["island_uid"], key))
-    genes = caa.uid_table(mio.read_tsv(ws["genes"]), "island_genes")
+    genes = caa.uid_table(caa.apply_legacy_ids(mio.read_tsv(ws["genes"]), "island_genes"), "island_genes")
     cargo = caa.island_cargo(cls, genes)
     pe = caa.cargo_enrichment(cls, cargo, fam_of=fam)
     pe = pe[pe["category"] == "restriction-modification"][["mge_class", "category", "unit", "n_families_class",
@@ -132,7 +132,7 @@ def june(args):
     rc_f, lines_f = pytest_nodes(MUSTFIX, {})
     L = ["# Leaf 'mge': June 2026 run re-classified, must-fix tests on baseline and fix", "",
          "pipeline_commit: %s" % commit, "baseline_commit: %s" % args.base,
-         "generated: %s (UTC)" % datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "environment: %s" % versions(), "",
+         "generated: %s (UTC)" % datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"), "environment: %s" % versions(), "",
          "Inputs: tests/fixtures/june/output (76 islands, 73 genomes), read through --legacy-island-ids (28/76 June "
          "island ids contain '|'; collect_islands.py's safe_island_id rule gives e.g. NoNick.56.HYP_DUF11); genome "
          "table derived from the June "
@@ -201,7 +201,7 @@ def morty(args):
         diff = j[(j["mge_class"] != j["mge_class_fixture"]) | (j["mge_confidence"] != j["mge_confidence_fixture"])]
         ref = (len(j), diff.reset_index())
     L = ["# Leaf 'mge': end-to-end run with the real tools on morty", "",
-         "pipeline_commit: %s" % commit, "generated: %s (UTC)" % datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+         "pipeline_commit: %s" % commit, "generated: %s (UTC)" % datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"),
          "", "Job script: tests/mge/evidence/morty_job/run_e2e.sh (inputs prepared by prep_inputs.py). June island "
          "sequences (76, read with --legacy-island-ids: '|' -> '_' by the safe_island_id rule), geNomad 1.13.0 + DB 1.9, CheckV 1.1.1 + DB 1.5, CONJScan 2.1 "
          "profiles (hmmsearch --cut_ga); VirSorter2 skipped (--skip-vs2: not initialised in that environment).", "",
