@@ -82,11 +82,11 @@ sub PrintFinal {
  # duplicate-name serials are reproducible.
  my %serials;
  open OUT, ">$outfolder/islander.gff" or die "ERROR: islander.pl: cannot write $outfolder/islander.gff: $!\n";
- for (sort keys %stats) {
-  next if $_ eq "all";
-  open IN, "$_/in.island.gff" or die "ERROR: islander.pl: $_/in.island.gff is missing: island_finder.pl did not complete for contig $_\n";
+ for my $contig (sort keys %stats) {
+  next if $contig eq "all";
+  open IN, "$contig/in.island.gff" or die "ERROR: islander.pl: $contig/in.island.gff is missing: island_finder.pl did not complete for contig $contig\n";
   my ($candidates, $written) = ('NA', 0);
-  if (open LOG, "$_/in.islander.log") {while (<LOG>) {$candidates = $1 if /^(\d+) candidate islands \(blast hits\) initially/} close LOG}
+  if (open LOG, "$contig/in.islander.log") {while (<LOG>) {$candidates = $1 if /^(\d+) candidate islands \(blast hits\) initially/} close LOG}
   while (<IN>) {
    chomp;
    next unless /;name=([^;]+)/;
@@ -99,7 +99,7 @@ sub PrintFinal {
    $written ++;
   }
   close IN;
-  print "Islander contig $_: $candidates candidate(s) from tRNA fragment hits, $written island(s) written\n";
+  print "Islander contig $contig: $candidates candidate(s) from tRNA fragment hits, $written island(s) written\n";
  }
  close OUT or die "ERROR: islander.pl: cannot close $outfolder/islander.gff: $!\n";
 }

@@ -55,7 +55,7 @@ sub RunCommand {
  if (not $force and ($checkfile and -e $checkfile)) {print "Skipping command: $command\n" if $verbose; return}
  print "Running command: $command\n" if $verbose;
  my $out = system($command);
- if ($out) {print "Command '$command' failed with error message $out\n"; exit}
+ if ($out) {print "Command '$command' failed with error message $out\n"; exit 1}  # meth_islands patch 05 (CC-08): non-zero status, not a bare exit (0)
  else {print "Command '$command' succeeded\n"}
 }
 
