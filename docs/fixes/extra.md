@@ -230,7 +230,7 @@ clades, so neither contrast is testable: exit 3, `NOT_APPLICABLE`. The baseline'
   - Ids: two thirds of the genomes use the GTDB accession without its prefix, one third the twin assembly accession,
     so both fallback match levels are exercised.
   - Results: all four scripts exit 0. All 300 genomes are matched to tips (200 by prefix, 100 by twin accession), and
-    the phylogenetic-signal step runs in about 3.5 s. The simulated decline of detection with divergence is recovered:
+    the phylogenetic-signal step runs in under 5 s. The simulated decline of detection with divergence is recovered:
     source vs other hosts 86.3% vs 32.3%, difference 0.54 [0.40, 0.67], genome permutation P = 0.001; OR 0.25 per SD
     of divergence [0.14, 0.44], cluster-robust P = 4.7e-6, from 113 islands, 89 genomes and 89 GTDB species.
   - These are synthetic islands on real hosts: the check validates joins, scale and recovery of a known effect. It is

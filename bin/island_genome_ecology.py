@@ -669,9 +669,9 @@ def _fig_scatter(g, x, scale, xlabel, name, trait, sp, color_by, dom, outdir, lo
     _scatter_groups(ax, g, x, scale, color_by)
     if logx:
         ax.set_xscale("log")
-        fmt = matplotlib.ticker.FuncFormatter(lambda v, _pos: f"{v:g}")
-        ax.xaxis.set_major_formatter(fmt)
-        ax.xaxis.set_minor_formatter(fmt)
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _pos: f"{v:g}"))
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.FuncFormatter(   # label 2, 3, 5 (x 10^k) only
+            lambda v, _pos: f"{v:g}" if f"{v:g}".lstrip("0.")[:1] in ("2", "3", "5") else ""))
         ax.tick_params(axis="x", which="minor", labelsize=6)
     ax.set_xlabel(xlabel)
     ax.set_ylabel("islands per genome")

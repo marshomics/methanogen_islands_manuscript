@@ -493,7 +493,7 @@
     "tests/extra/test_shared_helpers.py::test_ea06_ea02_meta_join_and_tree_helpers_identical",
     "tests/extra/test_gtdb_realistic.py::test_ea02_ea03_ea04_ea06_ea18_ea21_gtdb_ar53_end_to_end"
    ],
-   "verification": "test_ea21_tree_pruned_before_covariance (3000-tip tree, 40 genomes: the matrix is built for the 40 matched tips only); test_ea21_pruned_covariance_matches_ape (within 1e-12 of ape::vcv(drop.tip(...))). On the GTDB ar53 tree (10,122 tips) the step prunes to 300 tips and runs in about 3.5 s (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 3 of the 3 cited tests fail; test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
+   "verification": "test_ea21_tree_pruned_before_covariance (3000-tip tree, 40 genomes: the matrix is built for the 40 matched tips only); test_ea21_pruned_covariance_matches_ape (within 1e-12 of ape::vcv(drop.tip(...))). On the GTDB ar53 tree (10,122 tips) the step prunes to 300 tips and runs in under 5 s (evidence file). Baseline check (the four baseline scripts copied into bin/, same tests, tests/extra without the morty marker): 3 of the 3 cited tests fail; test_gtdb_realistic.py is marked morty (run on morty; its output is the evidence file).",
    "rationale": "The finding's fix (prune first, then compute C on the pruned tree) is implemented as stated.",
    "behaviour_change": true,
    "depends_on": [],
