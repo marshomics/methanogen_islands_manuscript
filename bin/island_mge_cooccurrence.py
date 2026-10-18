@@ -135,6 +135,8 @@ def class_columns(ct, path):
     island_genome_ecology.py and island_phylo_signal.py): numeric columns other than ids and totals. A numeric column
     equal to the row sum of the other count columns (e.g. 'total', 'n_classified') is a total, not a class."""
     cand = [c for c in ct.columns if c not in NON_CLASS_COLS]
+    if not len(ct):                      # header-only table (no classified island anywhere): every column is a class
+        return cand
     numeric = set(mio.numeric_columns(ct[cand])) if cand else set()
     ignored = [c for c in cand if c not in numeric]
     if ignored:

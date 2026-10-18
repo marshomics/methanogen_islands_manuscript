@@ -560,6 +560,7 @@ def run(args):
             k = int(sub[o].sum())
             pre = "source" if gname == "source clade" else "other"
             row.update({f"{pre}_n_islands": len(sub), f"{pre}_n_genomes": sub["accession"].nunique(),
+                        f"{pre}_n_species": int(sub[cluster_col].nunique()) if cluster_col != "accession" else np.nan,
                         f"{pre}_k": k, f"{pre}_rate": k / len(sub) if len(sub) else np.nan})
             if len(sub) and sub["accession"].nunique() >= 2:
                 bc = stats.cluster_bootstrap_ci(sub, "accession", lambda u, o=o: u[o].mean(), B=args.nboot,

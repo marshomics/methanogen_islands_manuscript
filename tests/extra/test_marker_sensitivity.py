@@ -105,9 +105,9 @@ def test_ea00_june_reference_set_and_composition(tmp_path):
 
 # ------------------------------------------------------------------------------------------------ EA-01
 def test_ea01_no_hardcoded_finding_and_titles_report_estimates(tmp_path):
-    """EA-01: nothing is concluded unless computed: no fixed 'FINDING' line; the console reports the rates, the
+    """EA-01, EA-04: nothing is concluded unless computed: no fixed 'FINDING' line; the console reports the rates, the
     difference with its genome-bootstrap CI and the genome-permutation P; the contrast figure title carries the
-    estimates and P instead of a direction word."""
+    estimates and P instead of a direction word; each group reports islands, genomes and host species."""
     cls, gt, meta = ms.simulate(seed=2)
     out = tmp_path / "o"
     p = run_script(SCRIPT, ["--class-tsv", write_tsv(cls, tmp_path / "c.tsv"), "--genome-table",
@@ -117,6 +117,7 @@ def test_ea01_no_hardcoded_finding_and_titles_report_estimates(tmp_path):
     assert "FINDING" not in p.stdout
     sv = read_tsv(out / "detection_source_vs_divergent.tsv").set_index("outcome")
     r = sv.loc["reppar"]
+    assert r["source_n_species"] >= 1 and r["other_n_species"] >= 1        # EA-04: species next to islands/genomes
     line = next(ln for ln in p.stdout.splitlines() if ln.strip().startswith("source vs other, Rep/Par gene:"))
     assert f"{r['source_rate']:.1%}" in line and f"{r['other_rate']:.1%}" in line
     assert "genome-permutation P" in line and f"{r['difference_source_minus_other']:+.3f}" in line
