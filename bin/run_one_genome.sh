@@ -25,7 +25,7 @@
 #   islander/                Islander's own working directory; genome.fa is a link to ../genome.fa (CC-06)
 #   genome.*, protein/, ...  TIGER's working files; resolve3.gff, Isles/, islesFinal.gff
 #   loo_db.*                 leave-one-out alias of the reference DB (LEAVE_ONE_OUT=1)
-#   genome.circle            per-contig circularity for tiger.pl -circle (from ASSEMBLY_INFO)
+#   genome.circle            per-contig circularity (from ASSEMBLY_INFO) for islander.pl and tiger.pl -circle
 #   genome.replicons         per-contig replicon types for dnaStats.pl (from ASSEMBLY_INFO replicon_type)
 #   reference_db.tsv         which reference DB was used (source, level, taxon, members, LOO counts)
 #   params.tsv               inputs that determine the result; a restart re-runs the genome when they change
@@ -464,7 +464,13 @@ fi
 # ------------------------------------------------------------------ Islander (own directory, CC-06)
 mkdir -p islander && ln -s ../genome.fa islander/genome.fa || fail "cannot set up islander/"
 [ -n "$P_replicons_file" ] && { cp genome.replicons islander/genome.replicons || fail "cannot copy genome.replicons"; }
-isl_opts=(-verbose -tax "$TAX" -cpu "$CPU" -nickname "$P_nickname")
+# circularity for both callers (L06, CC-06): the per-contig file when known, linear contigs for a multi-contig
+# assembly without evidence (island_finder.pl crosses the ends of circular sequences only), else circular
+if [ -n "$P_circle_file" ]; then
+  cp genome.circle islander/genome.circle || fail "cannot copy genome.circle"; circle=genome.circle
+elif [ "${P_n_contigs:-1}" -gt 1 ]; then circle=L
+else circle=C; fi
+isl_opts=(-verbose -tax "$TAX" -cpu "$CPU" -nickname "$P_nickname" -circle "$circle")
 [ "$P_complete" = 1 ] && isl_opts+=(-complete)
 log "--- islander --- (in islander/) islander.pl ${isl_opts[*]} genome.fa"
 ( cd islander && perl "$TIGER_BIN/islander.pl" "${isl_opts[@]}" genome.fa ) >> "$log" 2>&1
@@ -474,7 +480,7 @@ rc_islander=$?
 
 # ------------------------------------------------------------------ TIGER (genome directory)
 tig_opts=(-verbose -tax "$TAX" -cpu "$CPU" -nickname "$P_nickname" -db "$refdb" -fasta genome.fa -cross "$P_tiger_mode")
-[ "$P_tiger_mode" = intact ] && [ -n "$P_circle_file" ] && tig_opts+=(-circle "$P_circle_file")
+[ "$P_tiger_mode" = intact ] && tig_opts+=(-circle "$circle")   # cross forces linear, circleOrigin circular
 [ "$P_complete" = 1 ] && tig_opts+=(-complete)
 log "--- tiger --- tiger.pl ${tig_opts[*]}"
 perl "$TIGER_BIN/tiger.pl" "${tig_opts[@]}" > tiger.log 2>&1

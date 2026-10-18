@@ -11,6 +11,7 @@ my $cpu = 1;
 my $tax = 'B';
 my $gencode = 11;
 my $criterion = 'score';
+my $circularity = 'C';  # meth_islands patch 12 (L06, CC-06): circularity for dnaStats.pl (C, L or a per-contig file)
 Options(); # see bottom of script; help and other messages, Getopt
 print $invocation if $verbose;
 my $inDna = File::Spec->rel2abs($ARGV[0]);
@@ -31,7 +32,7 @@ RunCommand("perl $dir/tater.pl -tax $tax -gencode $gencode $extra $verbose $forc
 exit if $tateronly;
 if ($complete) {$extra = "-complete "} else {$extra = ' '}
 if ($virus) {$extra .= "-virus $virus "}
-RunCommand("perl $dir/dnaStats.pl $extra$force $verbose $prefix", "$prefix.stats"); # take stats and prepare DNA subfolders
+RunCommand("perl $dir/dnaStats.pl -circle $circularity $extra$force $verbose $prefix", "$prefix.stats");  # meth_islands patch 12 # take stats and prepare DNA subfolders
 for (@{ReadFile("$prefix.stats")}) {$stats{$1} = $_ if /(\S+)/}
 for (keys %stats) {PerDna($_) unless $_ eq 'all'}
 PrintFinal();
@@ -127,6 +128,10 @@ Usage: perl $scriptname [options] GENOME_FASTA_FILE
   -virus:     Comma-separated list of entries assigned as viruses.
   -complete:  Consider genome complete and categorize replicons. Default:
                consider genome incomplete and call all entries contigs.
+  -circle:    C if all sequences are circular, L if all are linear, or a file
+               with one 'contig<TAB>circular|linear' line per sequence (passed
+               to dnaStats.pl; island_finder.pl crosses the origin only of
+               circular sequences). Default: $circularity.
   -force:     Overwrite current output files. Default: leave existing files.
   -cpu:       Number of cpus to use. Default: $cpu.
   -tateronly: Toggle to exit after running tater.pl annotator. Default: off.
@@ -159,6 +164,7 @@ my $options_okay = GetOptions(
  'virus'       => \$virus,
  'tateronly'   => \$tateronly,
  'complete'    => \$complete,
+ 'circle=s'    => \$circularity,
  'cpu=i'       => \$cpu,
 );
 die $help if !$options_okay;

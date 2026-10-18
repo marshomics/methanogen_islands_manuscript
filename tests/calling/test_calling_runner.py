@@ -217,38 +217,48 @@ def info_file(rig, rows):
     return p
 
 
-@pytest.mark.parametrize("case", ["draft", "complete_circular", "single_unknown", "single_linear", "requested"])
+@pytest.mark.parametrize("case", ["draft", "complete_circular", "single_unknown", "single_linear", "requested",
+                                  "intact_draft"])
 def test_tiger_mode_follows_assembly_evidence(rig, case):
-    """L06: TIGER runs circleOrigin for genomes whose contigs are all circular (--assembly-info), cross for drafts
-    and intact otherwise (with a per-contig -circle file when circularity is known); upstream always ran intact."""
+    """L06, CC-06: TIGER runs circleOrigin for genomes whose contigs are all circular (--assembly-info), cross for
+    drafts and intact otherwise (upstream: always intact); both callers get the same circularity: the per-contig file
+    when it is known, linear for a multi-contig assembly without evidence (upstream declared every draft contig
+    circular for Islander), circular for a single sequence."""
     env = {}
-    if case == "draft":
+    if case in ("draft", "intact_draft"):
         g = rig.genome("G0050_i1.fna", contigs=3)
-        want, circle, complete = "cross", None, False
+        if case == "draft":
+            want, tcircle, icircle, complete = "cross", None, "L", False
+        else:
+            env["TIGER_MODE"] = "intact"
+            want, tcircle, icircle, complete = "intact", "L", "L", False
     elif case == "complete_circular":
         g = rig.genome("G0050_i1.fna")
         env["ASSEMBLY_INFO"] = info_file(rig, [("G0050_i1", "c1", "Y", "chromosome")])
-        want, circle, complete = "circleOrigin", None, True
+        want, tcircle, icircle, complete = "circleOrigin", None, "genome.circle", True
     elif case == "single_unknown":
         g = rig.genome("G0050_i1.fna")
-        want, circle, complete = "intact", None, False
+        want, tcircle, icircle, complete = "intact", "C", "C", False
     elif case == "single_linear":
         g = rig.genome("G0050_i1.fna")
         env["ASSEMBLY_INFO"] = info_file(rig, [("G0050_i1", "c1", "N", "")])
-        want, circle, complete = "intact", "genome.circle", False
+        want, tcircle, icircle, complete = "intact", "genome.circle", "genome.circle", False
     else:
         g = rig.genome("G0050_i1.fna")
         env["TIGER_MODE"] = "cross"
-        want, circle, complete = "cross", None, False
+        want, tcircle, icircle, complete = "cross", None, "C", False
     r = rig.run(g, **env)
     assert r.returncode == 0, r.stderr
-    args = rig.calls("tiger.pl")[0]["args"]
+    args, iargs = rig.calls("tiger.pl")[0]["args"], rig.calls("islander.pl")[0]["args"]
     assert opt_value(args, "-cross") == want
-    assert opt_value(args, "-circle") == circle
-    assert ("-complete" in args) == complete
+    assert opt_value(args, "-circle") == tcircle and opt_value(iargs, "-circle") == icircle
+    assert ("-complete" in args) == complete and ("-complete" in iargs) == complete
     assert rig.status("G0050_i1")["tiger_mode"] == want
-    if circle:
-        assert open(os.path.join(rig.wd("G0050_i1"), "genome.circle")).read() == "c1\tlinear\n"
+    wd = rig.wd("G0050_i1")
+    if icircle == "genome.circle":
+        assert open(os.path.join(wd, "genome.circle")).read() == open(os.path.join(wd, "islander", "genome.circle")).read()
+    if case == "single_linear":
+        assert open(os.path.join(wd, "genome.circle")).read() == "c1\tlinear\n"
 
 
 def test_replicon_types_come_from_assembly_info(rig):

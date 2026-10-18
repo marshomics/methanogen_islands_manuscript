@@ -220,6 +220,29 @@ def test_islander_requires_island_finder_result_per_contig(tmp_path):
     assert "Islander contig c1:" in r.stdout and os.path.exists(str(work / "islander.gff"))
 
 
+def test_islander_passes_circularity_to_dnastats(tmp_path):
+    """L06, CC-06: islander.pl takes -circle C|L|FILE and passes it to dnaStats.pl (default C, as upstream), so the
+    contigs of a draft can be declared linear; upstream had no -circle and made every sequence circular, which
+    lets island_finder.pl join the two ends of any contig."""
+    stubs = {
+        "tater.pl": "open my $f, '>', 'genome.gff' or die; close $f; exit 0;\n",
+        "dnaStats.pl": ("open my $a, '>>', 'dnastats.args' or die; print $a \"@ARGV\\n\"; close $a;\n"
+                        "open my $f, '>', 'genome.stats' or die; print $f \"c1\\t3000\\tLin\\tScf\\nall\\t3000\\n\"; close $f;\n"
+                        "mkdir 'c1'; open $f, '>', 'c1/in.fa' or die; print $f \">c1\\nACGT\\n\"; close $f;\n"
+                        "open $f, '>', 'c1/in.trna.fa' or die; close $f; exit 0;\n"),
+        "island_finder.pl": "open my $f, '>', 'in.island.gff' or die; close $f; exit 0;\n",
+    }
+    b = script_bin(tmp_path, ["islander.pl"], stubs)
+    env = base_env(str(tmp_path), make_toolbin(str(tmp_path)))
+    for extra, want in (([], "-circle C"), (["-circle", "L"], "-circle L"), (["-circle", "genome.circle"], "-circle genome.circle")):
+        work = tmp_path / ("w%d" % len(extra) + (extra[-1] if extra else ""))
+        work.mkdir()
+        write_fasta(str(work / "genome.fa"), [("c1", seq(3000))])
+        r = run(["perl", os.path.join(b, "islander.pl"), "-tax", "A"] + extra + ["genome.fa"], env, cwd=str(work))
+        assert r.returncode == 0, r.stdout[-300:] + r.stderr[-300:]
+        assert want in open(str(work / "dnastats.args")).read()
+
+
 def test_integrase_finder_dies_when_pfscan_cannot_run(tmp_path):
     """L12: integrase_finder.pl stops when pfscan fails (missing pftools, broken profile); upstream treated the
     failure as 'not a Xer' and kept every Xer recombinase as an island integrase, exiting 0."""
