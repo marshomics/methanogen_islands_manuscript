@@ -60,6 +60,8 @@ w("summary", "virus_summary.tsv", ["seq_name", "length", "topology", "coordinate
 
 CHECKV_STUB = r'''#!/usr/bin/env python3
 import os, sys
+if sys.argv[1:2] == ["--version"]:
+    print("CheckV, version 1.1.1 (test stub)"); sys.exit(0)
 if sys.argv[1:2] in (["-h"], ["--help"]):
     print("CheckV v1.0.3 (test stub)"); sys.exit(0)
 with open(os.environ["STUB_LOG"], "a") as fh:
@@ -147,6 +149,7 @@ def test_screen_end_to_end_manifest_is_accepted(screen_env):
     assert (m["genomad_status"], m["checkv_status"], m["vs2_status"], m["conjscan_status"]) == ("OK", "OK", "SKIPPED",
                                                                                               "SKIPPED")
     assert m["n_sequences"] == "2" and len(m["input_sha256"]) == 64 and "stub" in m["genomad_version"]
+    assert m["checkv_version"] == "CheckV, version 1.1.1 (test stub)"
     mp = _tsv(os.path.join(screen_env["out"], "island_seq_map.tsv"))
     assert list(mp["island_uid"]) == ["GA__i1", "GB__i1"] and list(mp["length_bp"]) == ["3000", "2000"]
     c = classify(screen_env, "--checkv", str(screen_env["out"] / "checkv" / "quality_summary.tsv"))

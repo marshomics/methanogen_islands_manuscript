@@ -141,7 +141,8 @@ elif [ -z "$CVDB" ]; then record checkv SKIPPED NA "no CheckV database configure
 elif ! command -v checkv >/dev/null 2>&1; then record checkv FAILED NA "'checkv' not on PATH"; FAILED=1
 elif [ ! -d "$CVDB" ]; then record checkv FAILED NA "CheckV database $CVDB not found"; FAILED=1
 else
-  VER_checkv=$( (checkv -h 2>&1 || true) | grep -o -m1 'CheckV v[0-9.]*' || true)
+  VER_checkv=$( (checkv --version 2>/dev/null || true) | head -1 || true)          # CheckV >= 1.1
+  [ -n "$VER_checkv" ] || VER_checkv=$( (checkv -h 2>&1 || true) | grep -o -m1 'CheckV v[0-9.]*' || true)
   echo "  running CheckV end_to_end"
   set +e; checkv end_to_end "$REN" "$OUT/checkv" -t "$THREADS" -d "$CVDB" >"$OUT/checkv.log" 2>&1; rc=$?; set -e
   if [ "$rc" -ne 0 ] || [ ! -s "$OUT/checkv/quality_summary.tsv" ]; then
