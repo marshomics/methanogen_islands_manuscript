@@ -1,0 +1,737 @@
+{
+ "leaf": "calling",
+ "contract_revision": 1,
+ "records": [
+  {
+   "id": "L01",
+   "status": "fixed",
+   "files": [
+    "bin/run_one_genome.sh",
+    "TIGER/bin/typing.pl",
+    "patches/tiger/10-typing-checked-steps.patch"
+   ],
+   "summary": "run_one_genome.sh writes the contract 2.1 done marker (status.tsv, last, atomically) for every outcome; a zero-island genome gets an empty islesFinal.gff and outcome no_islands, and restarts skip only finished genomes with unchanged params.tsv.",
+   "tests": [
+    "tests/calling/test_calling_runner.py::test_zero_island_genome_is_finished_and_skipped",
+    "tests/calling/test_calling_runner.py::test_status_marker_follows_contract",
+    "tests/calling/test_calling_runner.py::test_changed_parameters_trigger_a_rerun",
+    "tests/calling/test_calling_driver.py::test_not_applicable_steps_and_zero_islands",
+    "tests/calling/test_calling_tiger.py::test_typing_results_and_empty_input"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S06_zero_island_genome.tsv"
+   ],
+   "verification": "Stub tests: zero-island genome -> outcome no_islands, n_islands 0, all rc 0, empty islesFinal.gff, second run '[skip]' with the callers called once; changed resolve logic or input re-runs. Morty S06: June zero-island genome G0010_i1 completes as no_islands with 0 rows and is skipped on restart.",
+   "rationale": "The finding offered a done marker or an empty islesFinal.gff; both are written (contract 2.1). The collect_islands.py side (status from status.tsv, n_islands 0) is the Aggregation leaf's.",
+   "behaviour_change": true,
+   "depends_on": [
+    "aggregation: collect_islands.py reads per_genome/<gid>/status.tsv"
+   ],
+   "residual_risk": "Genome-table status depends on the Aggregation leaf reading status.tsv."
+  },
+  {
+   "id": "L04",
+   "status": "fixed",
+   "files": [
+    "bin/run_one_genome.sh"
+   ],
+   "summary": "Leave-one-out reads the query ids from the staged, decompressed genome.fa (gid__contig for pipeline DBs), verifies the alias with blastdbcmd and fails when nothing, or only part of the genome, would be removed.",
+   "tests": [
+    "tests/calling/test_calling_runner.py::test_gzipped_input_is_left_out_of_its_reference_db",
+    "tests/calling/test_calling_runner.py::test_leave_one_out_with_renamed_reference_contigs",
+    "tests/calling/test_calling_runner.py::test_leave_one_out_fails_when_nothing_is_removed"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S07_gz_input_leave_one_out.tsv"
+   ],
+   "verification": "Stub tests: a .fna.gz query is removed from its DB (alias holds only the other genomes); partial and empty removals fail. Morty S07: gzipped H. salinarum inputs, every genome's own contigs absent from its loo_db alias.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "L05",
+   "status": "fixed",
+   "files": [
+    "bin/run_one_genome.sh",
+    "run_pipeline.sh",
+    "TIGER/bin/dnaStats.pl",
+    "TIGER/bin/resolve3.pl",
+    "patches/tiger/09-dnastats-replicon-evidence.patch",
+    "patches/tiger/07-resolve3-keep-plasmid-islands.patch"
+   ],
+   "summary": "Replicon types come from assembly evidence: --assembly-info replicon_type is written as genome.replicons, read by the patched dnaStats.pl; complete genomes get -complete; resolve3.pl no longer drops Plm islands.",
+   "tests": [
+    "tests/calling/test_calling_runner.py::test_replicon_types_come_from_assembly_info",
+    "tests/calling/test_calling_runner.py::test_assembly_info_errors_are_reported",
+    "tests/calling/test_calling_tiger.py::test_dnastats_types_replicons_from_assembly_evidence"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S10_plasmid_replicon_islands_kept.tsv"
+   ],
+   "verification": "dnaStats.pl with a chromosome/plasmid evidence file types them Chr/Plm (upstream: size thresholds gave 'Int'); the runner passes the file to both callers and -complete for closed assemblies. Morty S10: an island on a replicon typed plasmid via --assembly-info is kept and genome.stats records Plm.",
+   "rationale": "Chosen over size-based typing in collect_islands.py: sizes mislabel archaeal chromosomes and draft fragments (CC-34); evidence is explicit and testable.",
+   "behaviour_change": true,
+   "depends_on": [
+    "aggregation: collect_islands.py --assembly-info uses the same type mapping"
+   ],
+   "residual_risk": "Without --assembly-info replicon_type, multi-replicon genomes stay 'Scf' (no split analysis)."
+  },
+  {
+   "id": "L06",
+   "status": "fixed",
+   "files": [
+    "bin/run_one_genome.sh",
+    "run_pipeline.sh",
+    "TIGER/bin/dnaStats.pl"
+   ],
+   "summary": "--tiger-mode auto runs circleOrigin for all-circular genomes (--assembly-info), cross for drafts and intact otherwise (with a per-contig -circle file); the mode and contig count/N50 are recorded (status.tsv, logs/genome_check.tsv).",
+   "tests": [
+    "tests/calling/test_calling_runner.py::test_tiger_mode_follows_assembly_evidence",
+    "tests/calling/test_calling_runner.py::test_check_mode_validates_inputs",
+    "tests/calling/test_calling_runner.py::test_assembly_info_errors_are_reported",
+    "tests/calling/test_calling_tiger.py::test_dnastats_circle_file_gives_cir_lin_codes"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S01_nrc1_reference_island.tsv",
+    "tests/calling/evidence/S02_ecoli_mg1655_sites.tsv",
+    "tests/calling/evidence/S08_origin_spanning_island.tsv",
+    "tests/calling/evidence/S09_contig_split_island.tsv"
+   ],
+   "verification": "Stub tests check the -cross/-circle/-complete arguments per case. Morty: NRC-1 rotated inside its reference island (S08) and split inside it (S09): intact misses the island, auto (circleOrigin/cross) recovers it; NRC-1 and MG1655 reference islands are still called (S01, S02).",
+   "rationale": "Mode from assembly evidence (TIGER2 modes) rather than rotating chromosomes; contig count and N50 are exposed for the load models (Stats leaf).",
+   "behaviour_change": true,
+   "depends_on": [
+    "aggregation: n_contigs, n50_bp, tiger_mode in the genome table (contract 2.2)"
+   ],
+   "residual_risk": "Re-running June genomes in cross/circleOrigin mode changes island sets relative to the June intact-only run."
+  },
+  {
+   "id": "L09",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh"
+   ],
+   "summary": "-m is split into --ref-meta (per-taxon reference DBs) and --gtdb-meta (extra analyses); -m keeps working as --ref-meta with a deprecation warning, and --extra-analyses without --gtdb-meta is a usage error.",
+   "tests": [
+    "tests/calling/test_calling_driver.py::test_m_is_a_deprecated_alias_of_ref_meta",
+    "tests/calling/test_calling_driver.py::test_usage_errors_exit_2"
+   ],
+   "verification": "Driver test: -m builds per-taxon DBs with a warning on stderr; --extra-analyses with -m but no --gtdb-meta exits 2.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "L10",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh",
+    "bin/run_one_genome.sh"
+   ],
+   "summary": "run_pipeline.sh and run_one_genome.sh make every path absolute; rc values start as NA so an unexecuted block can never count as success; configuration errors exit 2 before any per-genome output.",
+   "tests": [
+    "tests/calling/test_calling_runner.py::test_relative_paths_still_run_the_callers",
+    "tests/calling/test_calling_runner.py::test_islander_failure_marks_genome_failed",
+    "tests/calling/test_calling_runner.py::test_missing_products_and_failures_are_failures",
+    "tests/calling/test_calling_runner.py::test_configuration_errors_leave_no_partial_output",
+    "tests/calling/test_calling_driver.py::test_relative_input_and_output_paths"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S03_relative_output_dir.tsv"
+   ],
+   "verification": "Stub tests: relative OUTBASE/DB and relative -i/-o call the islands; not-run callers are NA. Morty S03: a run with relative -i/-o calls the same islands as the absolute run.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Morty evidence for the driver runs used MI_ALLOW_SCRIPT_SKEW=1 because downstream scripts of other leaves predate contract rev 1; re-run without it after the merge."
+  },
+  {
+   "id": "L12",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh",
+    "setup.sh",
+    "TIGER/bin/integrase_finder.pl",
+    "patches/tiger/06-integrase-finder-pfscan.patch",
+    "patches/tiger/05-failure-exit-status.patch"
+   ],
+   "summary": "The preflight checks every tool the requested steps need (pfscan, cmscan, cmsearch, hmmsearch, barrnap, prokka --depends, BLAST+, bundled hmmsearch/ARAGORN), Perl modules (IPC::Run3, List::MoreUtils, prokka's BioPerl modules) and writes logs/versions.tsv; integrase_finder.pl dies when pfscan cannot run.",
+   "tests": [
+    "tests/calling/test_calling_driver.py::test_preflight_refuses_missing_perl_module",
+    "tests/calling/test_calling_driver.py::test_preflight_refuses_missing_tools",
+    "tests/calling/test_calling_driver.py::test_versions_are_recorded",
+    "tests/calling/test_calling_tiger.py::test_integrase_finder_dies_when_pfscan_cannot_run"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S04_missing_perl_module.tsv",
+    "tests/calling/evidence/S05_islander_failure_propagates.tsv",
+    "tests/calling/evidence/S13_preflight_versions.tsv"
+   ],
+   "verification": "Driver tests: hiding IPC::Run3 or removing pfscan/cmscan/hmmsearch/ARAGORN stops the run in the preflight naming the item; integrase_finder.pl exits non-zero on a failing pfscan (upstream: 0, Xers kept). Morty S04 (IPC::Run3 hidden), S13 (versions.tsv, nothing missing).",
+   "rationale": "perl -MBio::Perl is replaced by the BioPerl modules the installed prokka loads: Bio/Perl.pm is absent from the validated environment although prokka works.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "BioPerl check follows prokka's 'use Bio::' lines, not Bio::Perl."
+  },
+  {
+   "id": "L13",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh",
+    "environment.yml"
+   ],
+   "summary": "--reblast-threads (default 1) is passed to island_reblast.py as --threads, -j as --jobs (genomes in parallel); environment.yml pins the validated versions (BLAST+ 2.16.0, whose blastn hangs with -num_threads > 1).",
+   "tests": [
+    "tests/calling/test_calling_driver.py::test_reblast_threads_are_separate_from_jobs",
+    "tests/calling/test_calling_driver.py::test_aggregation_and_plot_interfaces_are_wired",
+    "tests/calling/test_calling_refdbs.py::test_core_environment_is_pinned_to_validated_versions"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S12_reblast_threads.tsv"
+   ],
+   "verification": "Driver test: -j 3 gives --threads 1 (and --reblast-threads 2 gives 2). Morty S12: --reblast with -j 3 completes (reblast_rc 0, seconds recorded).",
+   "rationale": "Single-threaded blastn plus parallelism across genomes (finding's option); the per-call timeout belongs to island_reblast.py (Aggregation) and is requested.",
+   "behaviour_change": true,
+   "depends_on": [
+    "aggregation: island_reblast.py blastn timeout and --jobs"
+   ],
+   "residual_risk": "No timeout around blastn until the Aggregation request is done."
+  },
+  {
+   "id": "CC-00",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh"
+   ],
+   "summary": "logs/failed.list is rewritten each run (header gid, input, outcome, log) from this run's per-genome exit codes and done markers.",
+   "tests": [
+    "tests/calling/test_calling_driver.py::test_failed_list_is_reset_each_run"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S11_failed_list_reset.tsv"
+   ],
+   "verification": "Driver test: a genome failing in run 1 and fixed in run 2 leaves failed.list with the header only. Morty S11: 0 stale entries after the re-run that followed an all-failed run.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "Morty evidence for the driver runs used MI_ALLOW_SCRIPT_SKEW=1 because downstream scripts of other leaves predate contract rev 1; re-run without it after the merge."
+  },
+  {
+   "id": "CC-01",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh"
+   ],
+   "summary": "Every step is recorded in logs/steps.tsv as OK/FAILED/SKIPPED/NOT_APPLICABLE with its reason and printed at the end; any failure gives exit 1; no '|| true'; outputs are cleared before each step; impossible option combinations exit 2; contract-option skew stops the preflight.",
+   "tests": [
+    "tests/calling/test_calling_driver.py::test_step_ledger_records_failures_and_skips",
+    "tests/calling/test_calling_driver.py::test_not_applicable_steps_and_zero_islands",
+    "tests/calling/test_calling_driver.py::test_usage_errors_exit_2",
+    "tests/calling/test_calling_driver.py::test_script_interface_skew_is_refused_by_default",
+    "tests/calling/test_calling_driver.py::test_aggregation_and_plot_interfaces_are_wired"
+   ],
+   "verification": "Driver tests with stub scripts: a failing cluster step is FAILED, its consumers SKIPPED with 'input missing', the run exits 1; exit 3 becomes NOT_APPLICABLE with the script's reason.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-02",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh",
+    "bin/run_one_genome.sh"
+   ],
+   "summary": "The combined reference DB names contigs <gid>__<contig>, normalises every member (newline, CRLF, gzip), records its genome set and checksums in refdb/refdb_genomes.tsv and is rebuilt whenever that set changes.",
+   "tests": [
+    "tests/calling/test_calling_driver.py::test_combined_reference_db_is_renamed_newline_safe_and_rebuilt",
+    "tests/calling/test_calling_driver.py::test_inputs_are_validated_before_calling"
+   ],
+   "verification": "Driver test: two genomes with the same contig name and one without a final newline give two well-formed renamed records; a re-run reuses the DB; adding a genome rebuilds it.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-03",
+   "status": "fixed",
+   "files": [
+    "setup.sh",
+    "patches/tiger/UPSTREAM.tsv",
+    "patches/tiger/MANIFEST.tsv",
+    "patches/tiger/DB_MANIFEST.tsv",
+    "patches/tiger/01-restore-resolve3.patch",
+    "run_pipeline.sh",
+    "environment.yml",
+    "environment-mge.yml",
+    "environment-annotation.yml"
+   ],
+   "summary": "TIGER is pinned to upstream 566651b plus an ordered patch series (resolve3.pl vendored as blob 5f7824e of 80eaf84); tree and db/ states are verified by blob hashes; versions, bundled binaries and checksums go to logs/versions.tsv; environments are pinned and use conda-forge + bioconda only.",
+   "tests": [
+    "tests/calling/test_calling_tiger.py::test_patch_series_reproduces_tracked_tree",
+    "tests/calling/test_calling_tiger.py::test_setup_patches_pristine_and_baseline_trees",
+    "tests/calling/test_calling_tiger.py::test_setup_uses_portable_edits_and_pins_upstream",
+    "tests/calling/test_calling_driver.py::test_versions_are_recorded",
+    "tests/calling/test_calling_refdbs.py::test_core_environment_is_pinned_to_validated_versions",
+    "tests/calling/test_calling_refdbs.py::test_optional_environments_avoid_the_defaults_channel"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S13_preflight_versions.tsv"
+   ],
+   "verification": "Reverse-applying the series reproduces every upstream blob; setup.sh --patch-tiger brings pristine and baseline trees to the tracked state and refuses edited trees; versions.tsv lists the upstream commit, TIGER state, db state and sha256 of the entry points.",
+   "rationale": "Patches instead of in-place sed edits, so the exact TIGER code is reviewable and reproducible.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-04",
+   "status": "fixed",
+   "files": [
+    "setup.sh",
+    "patches/tiger/01-restore-resolve3.patch",
+    "patches/tiger/02-resolve3-modern-perl.patch",
+    "patches/tiger/03-dash-safe-redirects.patch",
+    "patches/tiger/04-tater-no-rnammer.patch"
+   ],
+   "summary": "The patches are applied in order (resolve3.pl restored first, then the modern-Perl and dash rewrites cover it), with patch -F 0 instead of GNU 'sed -i -E'; every TIGER script the pipeline runs is compile-checked.",
+   "tests": [
+    "tests/calling/test_calling_tiger.py::test_patch_series_reproduces_tracked_tree",
+    "tests/calling/test_calling_tiger.py::test_setup_patches_pristine_and_baseline_trees",
+    "tests/calling/test_calling_tiger.py::test_setup_uses_portable_edits_and_pins_upstream"
+   ],
+   "verification": "Tests reproduce the baseline (01-04) and patched trees from upstream and check no '&>' remains; setup.sh has no 'sed -i'. Patched on macOS (BSD patch) and Linux.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-06",
+   "status": "fixed",
+   "files": [
+    "bin/run_one_genome.sh",
+    "TIGER/bin/dnaStats.pl"
+   ],
+   "summary": "Islander runs in per_genome/<gid>/islander/ (symlinked genome.fa, own annotation and stats) and TIGER in per_genome/<gid>/, both with the same -nickname, so TIGER computes its own genome.gff/genome.stats with its own options.",
+   "tests": [
+    "tests/calling/test_calling_runner.py::test_islander_and_tiger_use_separate_directories"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S01_nrc1_reference_island.tsv"
+   ],
+   "verification": "Stub test: Islander's cwd is <gid>/islander, TIGER's <gid>, same nickname, resolve3 reads islander/islander.gff. Morty S01: the NRC-1 Islander+TIGER island is still called.",
+   "rationale": "Separate directories (finding's option) keep TIGER's files where the downstream readers expect them.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-08",
+   "status": "fixed",
+   "files": [
+    "TIGER/bin/islander.pl",
+    "TIGER/bin/tiger.pl",
+    "TIGER/bin/rfind.pl",
+    "patches/tiger/05-failure-exit-status.patch",
+    "bin/run_one_genome.sh"
+   ],
+   "summary": "islander.pl and every other TIGER script exit 1 (not a bare exit 0) when a sub-command fails; tiger.pl checks tigercore.pl; rfind.pl dies on blastn/bedtools errors; islander.pl requires each contig's in.island.gff; the runner treats any non-zero exit or missing product as a failed genome.",
+   "tests": [
+    "tests/calling/test_calling_tiger.py::test_runcommand_failures_exit_nonzero_in_every_tiger_script",
+    "tests/calling/test_calling_tiger.py::test_islander_subcommand_failure_exits_nonzero",
+    "tests/calling/test_calling_tiger.py::test_islander_requires_island_finder_result_per_contig",
+    "tests/calling/test_calling_runner.py::test_islander_failure_marks_genome_failed",
+    "tests/calling/test_calling_runner.py::test_missing_products_and_failures_are_failures"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S05_islander_failure_propagates.tsv"
+   ],
+   "verification": "islander.pl with a failing tater.pl exits non-zero (upstream 0); the runner records rc_islander 1, outcome failed. Morty S05: an annotation failure inside Islander (prokka shim) gives rc_islander != 0, outcome failed, driver exit != 0.",
+   "rationale": "Patched the exit status at the source (finding's 'better' option) instead of grepping logs.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-09",
+   "status": "fixed",
+   "files": [
+    "bin/run_one_genome.sh",
+    "cluster/make_tiger_batches.py",
+    "bin/build_tiger_dbs.py"
+   ],
+   "summary": "The genome id is mi_common.io.norm_acc (file name minus .gz and .fna/.fa/.fasta/.fas) in the runner, the SGE generator and build_tiger_dbs.py; duplicate ids are refused.",
+   "tests": [
+    "tests/calling/test_calling_runner.py::test_genome_id_strips_every_accepted_extension",
+    "tests/calling/test_calling_runner.py::test_check_mode_validates_inputs",
+    "tests/calling/test_calling_driver.py::test_inputs_are_validated_before_calling",
+    "tests/calling/test_calling_cluster.py::test_genome_ids_follow_the_contract"
+   ],
+   "verification": "X.fasta and X.fas.gz run as gid X; two files with the same id stop the driver and the generator.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-23",
+   "status": "fixed",
+   "files": [
+    "bin/build_tiger_dbs.py",
+    "run_pipeline.sh"
+   ],
+   "summary": "build_tiger_dbs.py takes --genome-list (passed by run_pipeline.sh), any genome id and extension (.gz decompressed), GTDB metadata or GTDB-Tk summaries, --genome-map, GCA/GCF twins and RS_/GB_ prefixes.",
+   "tests": [
+    "tests/calling/test_calling_refdbs.py::test_any_genome_name_and_extension_is_indexed",
+    "tests/calling/test_calling_refdbs.py::test_twin_accessions_and_genome_map"
+   ],
+   "verification": "In-house names (G0001_i1...) with .fna/.fa.gz/.fasta/.fas are all indexed with renamed contigs and decompressed members; unmatched genomes are an error naming them.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-24",
+   "status": "fixed",
+   "files": [
+    "bin/build_tiger_dbs.py",
+    "bin/run_one_genome.sh"
+   ],
+   "summary": "The reference count excludes the query, the climb stops at --max-level (default genus), and genome_to_db.tsv records db_level, db_taxon, n_refs and below_min_refs; run_one_genome.sh copies them into per_genome/<gid>/reference_db.tsv.",
+   "tests": [
+    "tests/calling/test_calling_refdbs.py::test_reference_counts_exclude_the_query_and_climb_stops_at_genus",
+    "tests/calling/test_calling_driver.py::test_m_is_a_deprecated_alias_of_ref_meta"
+   ],
+   "verification": "A 3-genome species with --min-refs 3 goes to genus (2 references are not enough); a genome alone in its genus is an error unless --max-level family; the per-genome reference_db.tsv shows db_level genus and n_ref_genomes 3.",
+   "rationale": "Propagating the level to island_calls.tsv is the Aggregation leaf's file; requested.",
+   "behaviour_change": true,
+   "depends_on": [
+    "aggregation: db_level/db_taxon/n_refs into island_calls.tsv"
+   ],
+   "residual_risk": "Until then the DB level is per genome (reference_db.tsv), not per island call."
+  },
+  {
+   "id": "CC-25",
+   "status": "fixed",
+   "files": [
+    "bin/build_tiger_dbs.py"
+   ],
+   "summary": "Members are written record by record with renamed ids (no raw byte concatenation); any makeblastdb failure exits 1; genome_to_db.tsv and db_summary.tsv are removed at the start and written only after all builds; unchanged DBs are reused via a members manifest.",
+   "tests": [
+    "tests/calling/test_calling_refdbs.py::test_failed_build_exits_nonzero_without_lookup_table",
+    "tests/calling/test_calling_refdbs.py::test_members_are_newline_safe_and_unchanged_dbs_reused"
+   ],
+   "verification": "A failing makeblastdb gives exit 1 and no lookup table (also when an earlier run left one); a member without a final newline gives well-formed records.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-26",
+   "status": "fixed",
+   "files": [
+    "cluster/make_tiger_batches.py"
+   ],
+   "summary": "The SGE batch jobs call bin/run_one_genome.sh (the embedded stale runner is gone), record each genome's exit status and failures per batch, exit 1 on failures, and a collect job held on all batches runs collect_islands.py --genome-list.",
+   "tests": [
+    "tests/calling/test_calling_cluster.py::test_batch_jobs_run_the_pipeline_runner",
+    "tests/calling/test_calling_cluster.py::test_batch_failures_are_recorded_and_fail_the_job",
+    "tests/calling/test_calling_cluster.py::test_submit_all_holds_the_collect_job"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S14_sge_batch_runner.tsv"
+   ],
+   "verification": "Batch scripts run with stubs give done markers and keep TIGER-only calls; a failing genome is listed and fails the job and the collect job. Morty S14: the generated batch script submitted with qsub runs run_one_genome.sh and keeps the TIGER calls.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-27",
+   "status": "fixed",
+   "files": [
+    "cluster/make_tiger_batches.py"
+   ],
+   "summary": "No personal e-mail or site paths: --email is empty by default (no -m/-M), --jobdir/--outbase and an input source are required, the environment comes from qsub -V or --activate.",
+   "tests": [
+    "tests/calling/test_calling_cluster.py::test_no_personal_or_site_defaults"
+   ],
+   "verification": "Generated scripts carry no -M line without --email and no ~/.bashrc/mamba; the source has no /ebio/ path or address; missing --jobdir is a usage error.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-34",
+   "status": "fixed",
+   "files": [
+    "TIGER/bin/resolve3.pl",
+    "TIGER/bin/dnaStats.pl",
+    "patches/tiger/07-resolve3-keep-plasmid-islands.patch",
+    "patches/tiger/09-dnastats-replicon-evidence.patch",
+    "bin/run_one_genome.sh"
+   ],
+   "summary": "resolve3.pl keeps islands on replicons typed Plm, and dnaStats.pl types replicons from assembly evidence instead of bacterial size thresholds, so -complete/circleOrigin no longer zeroes plasmid island load or turns archaeal chromosomes into 'Int'.",
+   "tests": [
+    "tests/calling/test_calling_morty.py::test_resolve3_keeps_islands_on_plasmid_replicons",
+    "tests/calling/test_calling_tiger.py::test_dnastats_types_replicons_from_assembly_evidence",
+    "tests/calling/test_calling_tiger.py::test_dnastats_no_size_threshold_typing_without_evidence",
+    "tests/calling/test_calling_runner.py::test_replicon_types_come_from_assembly_info"
+   ],
+   "evidence": [
+    "tests/calling/evidence/S10_plasmid_replicon_islands_kept.tsv",
+    "tests/calling/evidence/morty_pytest.txt"
+   ],
+   "verification": "Morty test: the October NRC-1 calls marked replicon=Plm are both kept (upstream: both dropped). dnaStats.pl: evidence gives Chr/Plm, no evidence gives Scf (upstream Int/Plm). Morty S10 with the base commit's resolve3.pl as counterfactual.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-35",
+   "status": "fixed",
+   "files": [
+    "bin/run_one_genome.sh",
+    "run_pipeline.sh",
+    "docs/fixes/calling.md"
+   ],
+   "summary": "The resolve logic is an option (--resolve-logic lenient|strict, default lenient as in June) recorded in params.tsv; the lenient/strict + typing combination is documented, and both logics were compared on the June intermediates.",
+   "tests": [
+    "tests/calling/test_calling_runner.py::test_resolve_logic_is_configurable"
+   ],
+   "evidence": [
+    "tests/calling/evidence/CC35_resolve_logic.tsv"
+   ],
+   "verification": "Runner test: RESOLVE_LOGIC=strict reaches resolve3.pl; invalid values exit 2. Morty: patched resolve3.pl in both logics on every June genome with islands (calls, typing-rule passes, boundary agreement) in CC35_resolve_logic.tsv.",
+   "rationale": "Default kept at lenient so results stay comparable with June; strict is one option away. Documentation in docs/fixes/calling.md.",
+   "behaviour_change": false,
+   "depends_on": [],
+   "residual_risk": "User-facing documentation (README) is the lead's handover task."
+  },
+  {
+   "id": "CC-36",
+   "status": "fixed",
+   "files": [
+    "TIGER/bin/resolve3.pl",
+    "patches/tiger/08-resolve3-zero-attributes.patch"
+   ],
+   "summary": "resolve3.pl writes every defined attribute value, including 0 (supp=0 for Islander-only islands, delta_GC=0, ...), instead of only Perl-true values.",
+   "tests": [
+    "tests/calling/test_calling_morty.py::test_resolve3_writes_zero_valued_attributes"
+   ],
+   "evidence": [
+    "tests/calling/evidence/morty_pytest.txt"
+   ],
+   "verification": "Morty test on the October NRC-1 intermediates with no TIGER input: the Islander-only island is written with supp=0 (upstream: attribute missing).",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "CC-37",
+   "status": "fixed",
+   "files": [
+    "TIGER/bin/typing.pl",
+    "TIGER/bin/phage.pl",
+    "TIGER/bin/ice.pl",
+    "patches/tiger/10-typing-checked-steps.patch",
+    "bin/run_one_genome.sh"
+   ],
+   "summary": "typing.pl checks every system() step and runs the per-island job under bash -e; each island must have phage and ICE results; phage.pl/ice.pl check their commands; the runner requires one islesFinal.gff row per resolve3.gff row.",
+   "tests": [
+    "tests/calling/test_calling_tiger.py::test_typing_stops_when_phage_or_ice_search_fails",
+    "tests/calling/test_calling_tiger.py::test_typing_results_and_empty_input",
+    "tests/calling/test_calling_runner.py::test_missing_products_and_failures_are_failures"
+   ],
+   "verification": "A failing phage/ICE job makes typing.pl exit non-zero (upstream 0 with every island 'other'); a dropped row fails the genome.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": "ice.pl's ICE markers are never found (protein HMMs against nucleotides; upstream defect, reported to the lead)."
+  },
+  {
+   "id": "CC-38",
+   "status": "fixed",
+   "files": [
+    "TIGER/bin/typing.pl",
+    "patches/tiger/11-typing-multisegment-size.patch"
+   ],
+   "summary": "The 5-kb Reject rule sums all coordinate segments of cross-contig and origin-spanning islands.",
+   "tests": [
+    "tests/calling/test_calling_tiger.py::test_typing_size_rule_sums_coordinate_segments"
+   ],
+   "verification": "A 6-kb island of two 3-kb segments is not rejected (upstream: judged as 3 kb and rejected); a 4-kb island still is.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-23",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh"
+   ],
+   "summary": "Each extra analysis is its own recorded step (OK/FAILED/NOT_APPLICABLE/SKIPPED with reason) and a failure makes the run exit 1; they run only after --classify-mge succeeded in the same run.",
+   "tests": [
+    "tests/calling/test_calling_driver.py::test_extra_analyses_get_design_metadata_and_status",
+    "tests/calling/test_calling_driver.py::test_step_ledger_records_failures_and_skips"
+   ],
+   "verification": "Driver test: a failing genome_ecology is FAILED, exit 3 of mge_cooccurrence is NOT_APPLICABLE, the run exits 1.",
+   "rationale": "Decoupled from -m (L09) rather than validating -m against the extra analyses.",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-24",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh"
+   ],
+   "summary": "The extra analyses get the --compare design as --design (plus --gtdb-meta as --meta, the genome table and the domain); exit 3 from a script is recorded as NOT_APPLICABLE with its reason.",
+   "tests": [
+    "tests/calling/test_calling_driver.py::test_extra_analyses_get_design_metadata_and_status"
+   ],
+   "verification": "Driver test: island_marker_sensitivity/genome_ecology/mge_cooccurrence receive --design <compare file> and --meta <gtdb file>.",
+   "rationale": "Stratification and applicability gating inside the scripts are the Extra leaf's (contract section 7 --design, exit 3).",
+   "behaviour_change": true,
+   "depends_on": [
+    "extra: scripts use --design and exit 3 when not applicable"
+   ],
+   "residual_risk": ""
+  },
+  {
+   "id": "EA-25",
+   "status": "fixed",
+   "files": [
+    "run_pipeline.sh"
+   ],
+   "summary": "The closing note names the real missing input (a besthits_with_confidence.tsv table from a known-plasmid search) instead of compare_islands_to_known_plasmids.py.",
+   "tests": [
+    "tests/calling/test_calling_driver.py::test_extra_analyses_get_design_metadata_and_status"
+   ],
+   "verification": "Driver test: output mentions besthits_with_confidence.tsv and never compare_islands_to_known_plasmids.",
+   "rationale": "",
+   "behaviour_change": true,
+   "depends_on": [],
+   "residual_risk": ""
+  }
+ ],
+ "requests": [
+  {
+   "to": "aggregation",
+   "files": [
+    "bin/collect_islands.py"
+   ],
+   "findings": [
+    "L01",
+    "L05",
+    "L06"
+   ],
+   "request": "Read per_genome/<gid>/status.tsv (contract 2.1) for status ok/no_islands/failed/not_run with n_islands 0 for no_islands; take the universe from --genome-list; add n_contigs, n50_bp (logs/genome_check.tsv from run_pipeline.sh or genome.fa) and tiger_mode (status.tsv) to the genome table; accept --assembly-info and map replicon_type exactly as run_one_genome.sh (chromosome/chr->Chr, plasmid/plm->Plm, virus/phage/vir->Vir, else Scf), genome.stats remaining the primary source."
+  },
+  {
+   "to": "aggregation",
+   "files": [
+    "bin/collect_islands.py"
+   ],
+   "findings": [
+    "CC-24"
+   ],
+   "request": "Add db_level, db_taxon and n_ref_genomes from per_genome/<gid>/reference_db.tsv to island_calls.tsv (and the genome table) so calls from genus-level or sparse references can be flagged."
+  },
+  {
+   "to": "aggregation",
+   "files": [
+    "bin/island_reblast.py"
+   ],
+   "findings": [
+    "L13"
+   ],
+   "request": "Add a timeout around each blastn call so a stalled call fails loudly; run_pipeline.sh passes --threads $REBLAST_THREADS (default 1) and --jobs $JOBS."
+  },
+  {
+   "to": "stats",
+   "files": [
+    "bin/run_crispr.sh"
+   ],
+   "findings": [
+    "CC-01"
+   ],
+   "request": "Keep accepting --island-families (run_pipeline.sh passes the family table under that spelling) and forward it to crispr_match.py as --families."
+  },
+  {
+   "to": "extra",
+   "files": [
+    "bin/island_marker_sensitivity.py",
+    "bin/island_genome_ecology.py",
+    "bin/island_mge_cooccurrence.py",
+    "bin/island_phylo_signal.py"
+   ],
+   "findings": [
+    "EA-24"
+   ],
+   "request": "Accept --design FILE (the --compare species/location table) and exit 3 with a 'NOT_APPLICABLE: reason' line when an analysis is not applicable; run_pipeline.sh records it."
+  },
+  {
+   "to": "mge,defense",
+   "files": [
+    "bin/run_mge_screen.sh",
+    "bin/annotate_cargo.sh"
+   ],
+   "findings": [
+    "CC-01"
+   ],
+   "request": "Exit non-zero (or 3 with NOT_APPLICABLE) when a required tool or database is missing instead of exiting 0 without outputs; run_pipeline.sh records the step status."
+  },
+  {
+   "to": "lead",
+   "files": [
+    "TIGER/bin/ice.pl"
+   ],
+   "findings": [],
+   "request": "New issue outside the audit: ice.pl runs hmmsearch with the protein profiles db/ICE.hmm against the nucleotide genome.fa (exit 0, no hits), so ICE markers are never found (0 ICE calls in the June and October runs). Needs a decision and a patch 12 (search protein.faa) with its own validation."
+  },
+  {
+   "to": "lead",
+   "files": [
+    "run_pipeline.sh"
+   ],
+   "findings": [
+    "L10",
+    "CC-00",
+    "L13",
+    "L06"
+   ],
+   "request": "After merging all leaves, re-run the morty scenarios that go through run_pipeline.sh (S01, S02, S03, S05, S07, S11, S12) without MI_ALLOW_SCRIPT_SKEW=1; the pre-merge evidence needed it because collect_islands.py does not yet accept --genome-list/--assembly-info."
+  },
+  {
+   "to": "lead",
+   "files": [
+    "README.md",
+    "docs/output_guide.md"
+   ],
+   "findings": [
+    "L09",
+    "L06",
+    "L05",
+    "CC-35",
+    "L13"
+   ],
+   "request": "Handover docs: --ref-meta/--gtdb-meta (and -m deprecation), --assembly-info format, --tiger-mode, --resolve-logic, --reblast-threads, setup.sh sub-commands, logs/steps.tsv/versions.tsv/genome_check.tsv, per_genome/<gid>/islander/ and status.tsv."
+  }
+ ]
+}
