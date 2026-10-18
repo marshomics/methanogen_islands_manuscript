@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Test stub of blastdbcmd (tests/calling): -entry all -outfmt %a lists <db>.ids; -info succeeds when it exists."""
+import os, sys
+a = sys.argv[1:]
+if "-version" in a:
+    print("blastdbcmd: 2.16.0+ (stub)"); sys.exit(0)
+db = a[a.index("-db") + 1]
+if not os.path.exists(db + ".ids"):
+    sys.stderr.write("BLAST Database error: No alias or index file found for nucleotide database [%s]\n" % db); sys.exit(2)
+if "-info" in a:
+    print("Database: %s (stub)" % os.path.basename(db)); sys.exit(0)
+sys.stdout.write(open(db + ".ids").read())
