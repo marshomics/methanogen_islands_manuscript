@@ -21,6 +21,18 @@ def _clean(x) -> str:
     return "" if x is None else str(x).strip().replace("\r", "")
 
 
+def safe_island_id(tiger_id) -> str:
+    """The pipeline's island_id for a TIGER island ID (canonical form of collect_islands.safe_island_id).
+
+    '|' (a BLAST seq-id separator, rejected by island_uid) becomes '_', as in TIGER's own idok attribute;
+    whitespace runs become '_'; runs of '_' collapse to one, so the result never contains the '__' separator.
+    Use it to key legacy tables (e.g. the June 2026 run) whose island_id still contains '|'.
+    """
+    s = _clean(tiger_id).replace("|", "_")
+    s = re.sub(r"\s+", "_", s)
+    return re.sub(r"_{2,}", "_", s)
+
+
 def island_uid(accession, island_id) -> str:
     """Return the unique island key ``accession__island_id``.
 
