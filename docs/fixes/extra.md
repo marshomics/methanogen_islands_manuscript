@@ -19,6 +19,7 @@ to test, and refuse (exit 3, with a reason) when the data cannot answer the ques
 | `--domain A\|B\|M\|G`, `--design FILE` (the `--compare` table), `--group-cols` (default `species,location`) and `--allow-missing-metadata` are accepted by all four (contract 7). | EA-08, EA-16 |
 | Exit codes (contract 6): 0 ok, 1 error, 2 usage, 3 not applicable with a one-line `NOT_APPLICABLE:` reason. Completed and not-applicable runs write `analysis_status.tsv` (status, reason, counts). | EA-03, EA-10, EA-18 |
 | Outputs of a previous run, including files under the old names, are deleted at start. Tables are written atomically; figures are written to a temporary file and renamed. | EA-03, EA-15 |
+| MGE classes follow the fixed classifier (`virus`, `phage_plasmid`, `ICE`, `IME`, `plasmid`, `plasmid_score_only`, `other`, `unclassified`). **`plasmid_score_only`** (geNomad plasmid score without plasmid replication/hallmark support) is a provisional class of its own in every analysis: tested or modelled like any class, flagged (`provisional` columns, "(provisional)" in figures, `--provisional-classes`), never merged into `plasmid`. `unclassified` is never tested (`--exclude-classes`). In the counts table, `status`, `status_source` and `n_islands` are not classes. A counts table without `n_islands` (written before the MGE fix) is used as given, with a note that its `plasmid` can include score-only calls. | EA-00, EA-12, EA-17, EA-19 |
 | Titles and console lines are built from the data and the domain; nothing is concluded unless it was tested. | EA-01, EA-15 |
 | `--selftest` remains and checks the fixed behaviour (simulated effects must be detected; the null must hold island counts fixed). | EA-11, EA-13 |
 
@@ -57,7 +58,9 @@ analysed genomes, 57 `ok` and 16 `no_islands` (the 13 former `MISSING_islesFinal
 unless `--allow-missing-metadata` is given. With that option, 72 genomes enter the strata and 14 have at least 2
 islands. Those 14 fall in 4 species x location strata, 3 of which hold at least 2 tested genomes. All four
 classes are tested, giving 6 pairs. Every pair has observed >= expected and none has q < 0.05; the smallest is
-other-virus (6 vs 3.06, two-sided P = 0.035, q = 0.21). With metadata keyed by these ids, the baseline gave every
+other-virus (6 vs 3.06, two-sided P = 0.035, q = 0.21). With the fixed classifier's June classes (run in a merge
+simulation, see section 6), `plasmid` and `phage_plasmid` have no June genome. The tested classes are `virus`,
+`other` and `plasmid_score_only` (provisional); none of the 3 pairs has q < 0.05 (virus-other 8 vs 5.21, q = 0.34). With metadata keyed by these ids, the baseline gave every
 genome one genome size; its null then never permuted and every pair came out as observed = expected (EA-12). On data
 with independent labels, its size-decile null reports spurious exclusion (EA-13).
 
@@ -90,6 +93,9 @@ estimated, the exit is 3.
 **Spearman correlations** (EA-09) are descriptive and marginal (not adjusted), BH-adjusted over the table. A ratio
 response is never correlated with its own denominator; islands per Mb is no longer a response.
 
+**Per-class models.** One count model per class with enough carriers and non-carriers (`--min-class-genomes`, default
+5); `count_glm_fits.tsv` flags provisional classes (`plasmid_score_only`) in its `provisional` column.
+
 **Self-test** (EA-11). A detectable effect is simulated (no clipping) and the self-test asserts that the 95% CIs for
 genome size and contig count exclude 1.
 
@@ -121,7 +127,8 @@ carriers only (EA-07), and crashed on a constant predictor (EA-10).
 - Count trait: islands per genome, log1p-transformed. Blomberg's K is tested by permutation; Pagel's lambda by an LR
   test against the 50:50 mixture of chi2(0) and chi2(1), because lambda = 0 is on the boundary (EA-22). Both are
   Brownian statistics, used as an approximation for counts.
-- BH q is computed over all rows of `phylo_signal_stats.tsv` (long format: trait, statistic, estimate, P, q, n, notes).
+- BH q is computed over all rows of `phylo_signal_stats.tsv` (long format: trait, statistic, estimate, P, q, n, notes,
+  `provisional`). `carries_plasmid_score_only` is flagged as provisional in the table and the figure.
 
 **Tips** (EA-18) are matched to genome ids exactly, then with the GTDB prefix removed, then by GCA/GCF accession; the
 result is in `tip_match_report.tsv`. Matching fewer than `--min-tip-match` (default 0.8) of the analysed genomes is an
@@ -154,8 +161,11 @@ R3 share of the calls, not a detection rate. The reference set is now defined wi
 island with geNomad plasmid score >= `--score-threshold` (default 0.7), whatever its class. The detection rate is the
 share of reference islands with a marker. The primary outcome is Rep/Par from the island annotation; Rep/Par/hallmark and
 relaxase are secondary. geNomad hallmarks also feed geNomad's score, so the hallmark outcome is not independent of
-the reference definition. `plasmid_call_composition.tsv` reports how the classifier's calls split by decision rule and
-marker status, labelled as classifier composition. `fig_ms_04` compares geNomad scores of all analysed islands with and
+the reference definition. `plasmid_call_composition.tsv` reports how the classifier's calls split by class, decision
+rule and marker status, labelled as classifier composition. `plasmid` and `plasmid_score_only` are on separate rows
+(`class_note`). In a legacy table, the score-only R6 `plasmid` calls are named as what the fixed classifier calls
+`plasmid_score_only`, on stderr and in `class_note`. Score-only islands enter the reference set through their score,
+not their class; no class is merged into another. `fig_ms_04` compares geNomad scores of all analysed islands with and
 without markers; the fixed claim in its title is gone.
 
 **Source clades** (EA-03) are set with `--source-clades` (GTDB rank tokens). For `--domain A` the default is
@@ -194,16 +204,19 @@ written before the exit 3.
 `--legacy-island-ids`; its 28 raw ids are converted, e.g. `NoNick.56.HYP|DUF11` -> `NoNick.56.HYP_DUF11`). The
 reference set is 23 islands in 23 genomes, all R6 calls. Rep/Par was detected on 0 of 23 (island-level
 Wilson 95% CI 0-14.3%). There is no source-clade host (all hosts are c__Methanobacteria) and no tree containing source
-clades, so neither contrast is testable: exit 3, `NOT_APPLICABLE`. The baseline's rate was the R3 share of plasmid calls
-(EA-00), and it printed the same FINDING for any data (EA-01).
+clades, so neither contrast is testable: exit 3, `NOT_APPLICABLE`. The fixed classifier's June table needs no legacy
+option and gives the same 23 reference islands, all `plasmid_score_only` (it finds no Rep/Par gene on any June
+island). The baseline's rate was the R3 share of plasmid calls (EA-00), and it printed the same FINDING for any data
+(EA-01).
 
 ## 6. Validation
 
-- **Tests.** `tests/extra/` contains 98 tests, plus one GTDB test marked `morty`; all pass with `tests/common/`, except
-  that `test_ea02_safe_island_id_is_collect_islands_rule` is skipped until the Aggregation fix is merged. With the four
-  baseline scripts copied into `bin/`, 85 of the 98 fail, and every finding has at least one cited test that fails. The
-  13 that still pass are the 12 `*_baseline_*` tests, which run `tests/extra/baseline_scripts/` and assert the
-  audit's symptom, and one method test of the rejected logistic alternative.
+- **Tests.** `tests/extra/` contains 104 tests, plus one GTDB test marked `morty`; all pass with `tests/common/`, except
+  that `test_ea02_safe_island_id_is_collect_islands_rule` is skipped until the Aggregation fix is merged (it runs and
+  passes in the merge simulation below). With the four baseline scripts copied into `bin/`, 91 of the 104 fail, and
+  every finding has at least one cited test that fails. The 13 that still pass are the 12 `*_baseline_*` tests, which
+  run `tests/extra/baseline_scripts/` and assert the audit's symptom, and one method test of the rejected logistic
+  alternative.
 - **R references.** `tests/extra/fixtures/r_reference/` was generated by `tests/extra/r/make_reference.R` (ape 5.8.1,
   phytools 2.5.2, caper 1.0.4, sandwich). The tests compare:
 
@@ -217,6 +230,15 @@ clades, so neither contrast is testable: exit 3, `NOT_APPLICABLE`. The baseline'
   | cluster-robust logit | `sandwich::vcovCL(type = "HC1")` | coefficients within 1e-6, SEs within 1e-5 relative |
 
   The trees include polytomies.
+- **Merge simulation with the returned Aggregation and MGE bundles.** Both branches merge into `leaf/extra` without
+  conflicts. The fixed MGE classifier, run on the June fixture in the merged tree, writes a counts table (73 genomes,
+  `status`, eight classes, `n_islands`) and a classification table with `island_uid` and every marker column; all four
+  extra analyses read them, and co-occurrence reproduces exactly the numbers of the fixture-based test. The
+  `tests/extra` and `tests/common` suites pass in the merged tree, including the direct `safe_island_id` comparison
+  with `collect_islands.py`.
+- **Post-merge formats in the tests.** `tests/extra/test_mge_interface.py` runs all four scripts on June tables in the
+  post-merge formats, built from the MGE leaf's June reclassification (`tests/extra/fixtures/README.md`). It also runs
+  them on the legacy tables through the explicit legacy paths.
 - **Simulations.** The tests simulate:
   - independent labels, where co-occurrence must report no exclusion;
   - clade-structured binary traits, where D must be near 0, against random traits, where D must be near 1;
@@ -253,6 +275,9 @@ clades, so neither contrast is testable: exit 3, `NOT_APPLICABLE`. The baseline'
 6. June design: `nanopore_metadata_cds.txt` has no row for G0315_i2 (`no_islands` after regeneration). Add the row,
    or run with `--allow-missing-metadata`; otherwise the extra analyses that join the design stop with exit 1 and
    name it.
+7. Families: contract 7 passes `--families` to none of the extra analyses, and none of them reads
+   `island_families.tsv` or `within_family_ani.tsv`. A later family-collapsed co-occurrence would have to read those
+   tables by `island_uid`.
 
 ## 8. Limitations and residual risk
 
@@ -266,6 +291,8 @@ clades, so neither contrast is testable: exit 3, `NOT_APPLICABLE`. The baseline'
   descent. A tree-structured null is not implemented.
 - **Reference set definition.** The reference set depends on geNomad's calibration. The Rep/Par outcome depends on the
   MGE classifier's annotation columns, so MC-00 (Rad3 is not Rep) matters.
+- **Provisional class.** Results for `plasmid_score_only` are flagged, not withheld; it is a geNomad-score-only call
+  without plasmid marker support. To drop it from the class analyses, pass it in `--exclude-classes`.
 - **Legacy island ids.** `safe_island_id` is a copy of the `collect_islands.py` rule. After the merge,
   `test_ea02_safe_island_id_is_collect_islands_rule` compares the two on edge cases and on all 76 June ids (verified
   against the returned Aggregation bundle); before the merge it is skipped. Moving the rule into `mi_common.keys` is
