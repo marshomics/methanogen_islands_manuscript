@@ -9,6 +9,11 @@ For each record with status fixed / fixed_guard (must-fix findings; every findin
      (delete files that did not exist at --base) and run the same tests again: at least one must fail.
 Tests marked 'morty' are deselected off morty; a record whose tests are all morty-only is reported as
 'morty-only' (covered by tools/check_calling_evidence.py and the baseline scenario runs, not here).
+Failures on the reverted tree are classified from pytest's short summary: 'sensitive' when at least one test
+fails on an assertion or a domain exception, 'sensitive(trivial)' when every failure is an import error, a missing
+attribute/function, or a CLI usage error (SystemExit 2 / 'unrecognized arguments'), which shows only that the
+new interface is gone, not that the old behaviour is caught. Trivial-only records are listed for review (they
+do not fail the gate by themselves; the leaf's baseline evidence and the parent review judge them).
 Prints REVERT_SENSITIVITY_OK and exits 0 only when every assessable record behaves as above.
 Git: honours GIT_DIR/GIT_WORK_TREE.
 """
@@ -53,10 +58,17 @@ def pytest(tree, tests):
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg")
     env.pop("GIT_DIR", None)
     env.pop("GIT_WORK_TREE", None)
-    args = [sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "-m", "not morty", *tests]
+    args = [sys.executable, "-m", "pytest", "-q", "-rfE", "--tb=line", "-p", "no:cacheprovider", "-m", "not morty", *tests]
     p = subprocess.run(args, cwd=tree, capture_output=True, text=True, env=env, timeout=1800)
-    tail = (p.stdout + p.stderr).strip().splitlines()[-1:] or [""]
-    return p.returncode, tail[0]
+    out = (p.stdout + p.stderr).strip().splitlines()
+    fails = [ln for ln in out if ln.startswith(("FAILED ", "ERROR "))]
+    tail = (out[-1:] or [""])[0]
+    return p.returncode, tail, fails
+
+
+TRIVIAL = re.compile(r"(ImportError|ModuleNotFoundError|AttributeError: module|has no attribute|cannot import name|"
+                     r"SystemExit: 2|unrecognized arguments|the following arguments are required|usage:|"
+                     r"FileNotFoundError: \[Errno 2\] No such file or directory: '[^']*bin/)")
 
 
 def assess(rec, head_tar, base):
@@ -64,7 +76,7 @@ def assess(rec, head_tar, base):
     code = [f for f in rec.get("files") or [] if not f.startswith(NOT_CODE)]
     with tempfile.TemporaryDirectory(prefix="revert_") as tmp:
         tarfile.open(fileobj=io.BytesIO(head_tar)).extractall(tmp, filter="data")
-        rc, tail = pytest(tmp, tests)
+        rc, tail, _ = pytest(tmp, tests)
         if rc == 5 or "deselected" in tail and "passed" not in tail and "failed" not in tail:
             return rec["id"], "morty-only", tail
         if rc != 0:
@@ -82,10 +94,13 @@ def assess(rec, head_tar, base):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             with open(dst, "wb") as fh:
                 fh.write(blob)
-        rc2, tail2 = pytest(tmp, tests)
+        rc2, tail2, fails = pytest(tmp, tests)
         if rc2 == 0:
             return rec["id"], "INSENSITIVE", f"tests still pass with {code} reverted ({tail2})"
-        return rec["id"], "sensitive", tail2
+        if fails and all(TRIVIAL.search(f) for f in fails):
+            return rec["id"], "sensitive(trivial)", f"{tail2} | {fails[0][:160]}"
+        real = [f for f in fails if not TRIVIAL.search(f)]
+        return rec["id"], "sensitive", f"{tail2} | {(real or fails or [''])[0][:160]}"
 
 
 def main():
@@ -113,6 +128,9 @@ def main():
     for r in res:
         counts[r[1]] = counts.get(r[1], 0) + 1
     print("summary:", counts)
+    triv = [r[0] for r in res if r[1] == "sensitive(trivial)"]
+    if triv:
+        print(f"review: {len(triv)} record(s) caught only through interface errors: {triv}")
     if bad:
         print(f"FAIL: {len(bad)} record(s): {[(r[0], r[1]) for r in bad]}")
         sys.exit(1)
