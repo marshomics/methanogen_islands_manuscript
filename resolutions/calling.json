@@ -84,14 +84,17 @@
    "files": [
     "bin/run_one_genome.sh",
     "run_pipeline.sh",
-    "TIGER/bin/dnaStats.pl"
+    "TIGER/bin/dnaStats.pl",
+    "TIGER/bin/islander.pl",
+    "patches/tiger/12-islander-circle.patch"
    ],
-   "summary": "--tiger-mode auto runs circleOrigin for all-circular genomes (--assembly-info), cross for drafts and intact otherwise (with a per-contig -circle file); the mode and contig count/N50 are recorded (status.tsv, logs/genome_check.tsv).",
+   "summary": "--tiger-mode auto runs circleOrigin for all-circular genomes (--assembly-info), cross for drafts and intact otherwise; both callers get the same circularity (per-contig file, L for drafts without evidence, C for a single sequence; islander.pl gained -circle, patch 12); the mode and contig count/N50 are recorded (status.tsv, logs/genome_check.tsv).",
    "tests": [
     "tests/calling/test_calling_runner.py::test_tiger_mode_follows_assembly_evidence",
     "tests/calling/test_calling_runner.py::test_check_mode_validates_inputs",
     "tests/calling/test_calling_runner.py::test_assembly_info_errors_are_reported",
-    "tests/calling/test_calling_tiger.py::test_dnastats_circle_file_gives_cir_lin_codes"
+    "tests/calling/test_calling_tiger.py::test_dnastats_circle_file_gives_cir_lin_codes",
+    "tests/calling/test_calling_tiger.py::test_islander_passes_circularity_to_dnastats"
    ],
    "evidence": [
     "tests/calling/evidence/S01_nrc1_reference_island.tsv",
@@ -316,11 +319,15 @@
    "status": "fixed",
    "files": [
     "bin/run_one_genome.sh",
-    "TIGER/bin/dnaStats.pl"
+    "TIGER/bin/dnaStats.pl",
+    "TIGER/bin/islander.pl",
+    "patches/tiger/12-islander-circle.patch"
    ],
-   "summary": "Islander runs in per_genome/<gid>/islander/ (symlinked genome.fa, own annotation and stats) and TIGER in per_genome/<gid>/, both with the same -nickname, so TIGER computes its own genome.gff/genome.stats with its own options.",
+   "summary": "Islander runs in per_genome/<gid>/islander/ (symlinked genome.fa, own annotation and stats) and TIGER in per_genome/<gid>/, both with the same -nickname, -circle and -complete, so TIGER computes its own genome.gff/genome.stats with its own options.",
    "tests": [
-    "tests/calling/test_calling_runner.py::test_islander_and_tiger_use_separate_directories"
+    "tests/calling/test_calling_runner.py::test_islander_and_tiger_use_separate_directories",
+    "tests/calling/test_calling_runner.py::test_tiger_mode_follows_assembly_evidence",
+    "tests/calling/test_calling_tiger.py::test_islander_passes_circularity_to_dnastats"
    ],
    "evidence": [
     "tests/calling/evidence/S01_nrc1_reference_island.tsv"

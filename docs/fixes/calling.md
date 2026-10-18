@@ -22,8 +22,10 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
   genome is not a member), removes only part of the genome or would empty the DB is a failure; the alias is
   verified with `blastdbcmd`. `reference_db.tsv` records source, level, taxon, members, sequences removed.
 * **TIGER mode (L06, CC-10).** `--tiger-mode auto` (default): `circleOrigin` when every contig is circular per
-  `--assembly-info`, `cross` for multi-contig drafts, `intact` otherwise (with a per-contig `-circle` file when
-  circularity is known). `status.tsv` records the mode used; `run_one_genome.sh --check` and
+  `--assembly-info`, `cross` for multi-contig drafts, `intact` otherwise. Both callers get the same circularity
+  (`-circle`): the per-contig file when it is known, `L` for a multi-contig assembly without evidence (upstream
+  Islander declared every draft contig circular, so island_finder.pl could join the two ends of any contig), `C`
+  for a single sequence. `status.tsv` records the mode used; `run_one_genome.sh --check` and
   `logs/genome_check.tsv` give contigs, N50, mode and reason per genome (covariates for the load models).
 * **Replicon types (L05, CC-34).** `--assembly-info` (`accession, contig, circular[, replicon_type]`;
   chromosome/plasmid/virus/contig) is written per genome as `genome.replicons`, read by the patched `dnaStats.pl`;
@@ -92,6 +94,7 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
 | 09 | CC-34, L05, CC-06 | dnaStats.pl: replicon types from `<prefix>.replicons`, no bacterial size thresholds; per-contig circle file gives `Cir`/`Lin` |
 | 10 | CC-37 | typing.pl, phage.pl, ice.pl check every step; each island needs phage and ICE results; empty input gives an empty islesFinal.gff |
 | 11 | CC-38 | typing.pl's 5-kb rule sums all coordinate segments |
+| 12 | L06, CC-06 | islander.pl takes `-circle C|L|FILE` (default C) and passes it to dnaStats.pl |
 
 ## SGE batches and per-taxon DBs
 
