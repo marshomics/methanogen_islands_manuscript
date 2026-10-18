@@ -181,12 +181,19 @@ else
   if [ "$NPROF" -eq 0 ]; then
     record conjscan FAILED NA "no *.hmm profiles under $CJDIR"; FAILED=1; rm -rf "$OUT/conjscan"
   else
-    while IFS= read -r f; do cat "$f"; done < "$OUT/conjscan/profiles.list" > "$OUT/conjscan/conjscan_profiles.hmm"
-    echo "  running hmmsearch with $NPROF CONJscan profiles (gathering thresholds)"
-    set +e
-    hmmsearch --cut_ga --cpu "$THREADS" -o /dev/null --domtblout "$OUT/conjscan/conjscan.domtblout" \
-      "$OUT/conjscan/conjscan_profiles.hmm" "$PROT" >"$OUT/conjscan.log" 2>&1
-    rc=$?; set -e
+    # one search per profile: HMMER picks its parser from the first record of a file, so concatenating profiles
+    # written by different HMMER3 versions ('bad file format') fails; per-profile searches do not
+    echo "  running hmmsearch with $NPROF CONJscan profiles (gathering thresholds, one search per profile)"
+    : > "$OUT/conjscan/conjscan.domtblout"; : > "$OUT/conjscan.log"; rc=0
+    while IFS= read -r f; do
+      set +e
+      hmmsearch --cut_ga --cpu "$THREADS" -o /dev/null --domtblout "$OUT/conjscan/one.domtblout" "$f" "$PROT" \
+        >>"$OUT/conjscan.log" 2>&1
+      r=$?; set -e
+      if [ "$r" -ne 0 ]; then rc=$r; echo "hmmsearch failed (exit $r) on $f" >>"$OUT/conjscan.log"; break; fi
+      cat "$OUT/conjscan/one.domtblout" >> "$OUT/conjscan/conjscan.domtblout"
+    done < "$OUT/conjscan/profiles.list"
+    rm -f "$OUT/conjscan/one.domtblout"
     if [ "$rc" -ne 0 ] || [ ! -f "$OUT/conjscan/conjscan.domtblout" ]; then
       record conjscan FAILED "$rc" "hmmsearch exit $rc; see $OUT/conjscan.log"; FAILED=1; rm -rf "$OUT/conjscan"
     else record conjscan OK "$rc" ""; CJHITS="conjscan/conjscan.domtblout"; fi

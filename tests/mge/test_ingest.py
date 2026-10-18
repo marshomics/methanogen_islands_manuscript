@@ -40,13 +40,15 @@ def w(sub, fname, header, rows):
             fh.write("\t".join(str(x) for x in r) + "\n")
 fdr = "0.01" if "--enable-score-calibration" in sys.argv else "NA"
 names = sorted(seqs)
+genes = [("%s_%d" % (s, k), a, b) for s in names for k, (a, b) in enumerate(((1, 900), (1001, 1900), (2001, 2900)), 1)
+         if b <= seqs[s]]
 w("annotate", "genes.tsv", ["gene", "start", "end", "length", "strand", "gc_content", "genetic_code", "rbs_motif",
   "marker", "evalue", "bitscore", "uscg", "plasmid_hallmark", "virus_hallmark", "taxid", "taxname",
   "annotation_conjscan", "annotation_amr", "annotation_accessions", "annotation_description"],
-  [[s + "_1", 1, 900, 900, 1, 0.3, 11, "None", "NA", "NA", "NA", 0, 0, 0, 1, "NA", "NA", "NA", "NA", "NA"]
-   for s in names])
+  [[g, a, b, b - a + 1, 1, 0.3, 11, "None", "NA", "NA", "NA", 0, 0, 0, 1, "NA", "NA", "NA", "NA", "NA"]
+   for g, a, b in genes])
 open(os.path.join(out, pre + "_annotate", pre + "_proteins.faa"), "w").write(
-    "".join(">%s_1\nM%s\n" % (s, "A" * 299) for s in names))
+    "".join(">%s\nM%s\n" % (g, "A" * 299) for g, _a, _b in genes))
 if rc:
     sys.exit(rc)   # crashed after annotation: no aggregated table
 w("aggregated_classification", "aggregated_classification.tsv",
@@ -83,6 +85,26 @@ sys.exit(int(os.environ.get("STUB_CHECKV_RC", "0")))
 '''
 
 
+HMMSEARCH_STUB = r'''#!/usr/bin/env python3
+import os, sys
+if sys.argv[1:2] == ["-h"]:
+    print("# HMMER 3.4 (test stub)"); sys.exit(0)
+a = sys.argv[1:]
+dom, hmm = a[a.index("--domtblout") + 1], a[-2]
+versions = {ln.split()[0] for ln in open(hmm) if ln.startswith("HMMER3/")}
+names = [ln.split()[1] for ln in open(hmm) if ln.startswith("NAME")]
+if len(versions) > 1:             # as HMMER: the parser is chosen from the first record of the file
+    print("Error: bad file format in HMM file %s" % hmm, file=sys.stderr); sys.exit(1)
+with open(dom, "w") as fh:
+    fh.write("# target name  accession  tlen  query name ... (test stub)\n")
+    for hit in [x for x in os.environ.get("STUB_CJ_HITS", "").split(",") if x]:
+        prot, prof = hit.split(":")
+        if prof in names:
+            fh.write("%s - 300 %s - 200 1e-30 100.0 0.1 1 1 1e-31 1e-31 99.0 0.1 1 190 5 195 3 197 0.95 stub\n"
+                     % (prot, prof))
+'''
+
+
 def _tsv(p):
     return pd.read_csv(p, sep="\t", dtype=str, keep_default_na=False)
 
@@ -92,7 +114,7 @@ def screen_env(tmp_path):
     """Temporary stub bin dir + databases + a 2-island FASTA (headers are island keys)."""
     sb = tmp_path / "stubbin"
     sb.mkdir()
-    for name, body in (("genomad", GENOMAD_STUB), ("checkv", CHECKV_STUB)):
+    for name, body in (("genomad", GENOMAD_STUB), ("checkv", CHECKV_STUB), ("hmmsearch", HMMSEARCH_STUB)):
         p = sb / name
         p.write_text(body)
         p.chmod(0o755)
@@ -322,3 +344,58 @@ def test_no_genomad_requires_explicit_fallback(june_ws, tmp_path):
     assert "Classification method: **annotation_fallback**" in doc and "- **F1 virus**" in doc and "R1a" not in doc
     svg = open(tmp_path / "b" / "fig_01_class_composition.svg").read()
     assert "(annotation_fallback)" in svg and "(geNomad)" not in svg
+
+
+def test_classifier_run_tools_here_cleans_and_fails_loudly(screen_env):
+    """MC-23, MC-19: with --genomad-db and --island-sequences the classifier runs geNomad itself in
+    <outdir>/mge_screen: previous screen outputs are removed first, a failing geNomad is an error (exit 1), and
+    headers that are not island keys are refused."""
+    cp, gp = synthetic_calls(screen_env)
+    out = screen_env["tmp"] / "cls_here"
+    base = [sys.executable, CLASSIFIER, "--island-calls", cp, "--island-genes", gp, "--genomad-db",
+            str(screen_env["gdb"]), "--outdir", str(out), "--no-figures", "--domain", "A"]
+    p = subprocess.run(base + ["--island-sequences", str(screen_env["fa"])], capture_output=True, text=True,
+                       cwd=REPO, env=screen_env["env"])
+    assert p.returncode == 0, p.stderr[-2000:]
+    m = _tsv(out / "mge_screen" / "mge_screen_manifest.tsv")
+    assert dict(zip(m["key"], m["value"]))["genomad_status"] == "OK"
+    assert len(_tsv(out / "island_mge_classification.tsv")) == 2
+    marker = out / "mge_screen" / "stale_marker.txt"
+    marker.write_text("old")
+    q = subprocess.run(base + ["--island-sequences", str(screen_env["fa"])], capture_output=True, text=True,
+                       cwd=REPO, env=dict(screen_env["env"], STUB_GENOMAD_RC="1"))
+    assert q.returncode == 1 and "geNomad failed" in q.stderr
+    assert not marker.exists() and not (out / "mge_screen" / "mge_screen_manifest.tsv").exists()
+    bad = screen_env["tmp"] / "bad.fna"
+    bad.write_text(">GA__NoNick.56.HYP|DUF11\nACGT\n")
+    r = subprocess.run(base + ["--island-sequences", str(bad)], capture_output=True, text=True, cwd=REPO,
+                       env=screen_env["env"])
+    assert r.returncode == 1 and "is not an island key" in r.stderr, r.stderr[-1500:]
+
+
+def test_screen_conjscan_search_feeds_the_classifier(screen_env):
+    """MC-02, MC-04, MC-16, MC-23: the CONJscan HMM search runs one profile at a time (profiles written by different
+    HMMER3 versions cannot be concatenated), its hits are recorded in the manifest and picked up by the classifier:
+    VirB4 + T4CP on distinct genes make a strong ICE, and the search is named in 'conjugation_search'."""
+    prof = screen_env["tmp"] / "conjscan_profiles"
+    prof.mkdir()
+    (prof / "virb4.hmm").write_text("HMMER3/f [3.4 | Aug 2023]\nNAME  virb4\nGA    25.0 25.0\n//\n")
+    (prof / "t4cp2.hmm").write_text("HMMER3/b [3.0 | March 2010]\nNAME  t4cp2\nGA    25.0 25.0\n//\n")
+    p = subprocess.run(["bash", SCREEN, "-f", str(screen_env["fa"]), "-o", str(screen_env["out"]), "-t", "1",
+                        "--genomad-db", str(screen_env["gdb"]), "--skip-checkv", "--skip-vs2",
+                        "--conjscan-profiles", str(prof)], capture_output=True, text=True,
+                       env=dict(screen_env["env"], STUB_CJ_HITS="isl000001_2:virb4,isl000001_3:t4cp2"))
+    assert p.returncode == 0, p.stderr
+    m = manifest(screen_env)
+    assert (m["conjscan_status"], m["conjscan_n_profiles"], m["conjscan_hits"]) == ("OK", "2", "conjscan/conjscan.domtblout")
+    assert m["conjscan_version"] == "HMMER 3.4"
+    c = classify(screen_env)
+    assert c.returncode == 0, c.stderr[-2000:]
+    assert "using the CONJscan HMM hits recorded in the screen manifest" in c.stdout + c.stderr
+    cls = _tsv(screen_env["tmp"] / "cls" / "island_mge_classification.tsv").set_index("island_uid")
+    ga = cls.loc["GA__i1"]
+    assert (ga["mge_class"], ga["mge_confidence"], ga["decision_rule"].split()[0]) == ("ICE", "strong", "R2")
+    assert ga["n_mpf_components"] == "2" and ga["t4cp"] == "1" and ga["relaxase"] == "0"
+    assert "CONJscan HMM search (2 proteins with hits)" in ga["conjugation_search"]
+    assert ga["mobility"] == "MPF without relaxase"
+    assert cls.loc["GB__i1", "mge_class"] == "other"

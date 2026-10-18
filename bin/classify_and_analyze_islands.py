@@ -946,8 +946,11 @@ def check_manifest(manifest, map_path, renamed, island_sequences, checkv_path, v
             errs.append("--%s output given but the screen manifest records %s as %s (%s): stale output"
                         % ({"checkv": "checkv", "vs2": "virsorter", "conjscan": "conjscan-hits"}[tool], tool, st,
                            manifest.get(tool + "_reason", "")))
-        if not path and st == "OK":
+        if not path and st == "OK" and tool != "conjscan":
             notes.append("%s ran in the screen but its output was not passed; not used" % tool)
+        if not path and st == "FAILED":
+            warn("the screen manifest records %s as FAILED (%s): its evidence is not available to this run"
+                 % (tool, manifest.get(tool + "_reason", "")))
     if errs:
         raise IngestError("MGE screen manifest check failed:\n  - " + "\n  - ".join(errs))
     return notes
@@ -2464,24 +2467,36 @@ def run_tools_here(args, outdir):
     if os.path.isdir(work):
         shutil.rmtree(work)          # stale tool outputs must not survive (MC-23)
     os.makedirs(work)
+    db = args.genomad_db or os.environ.get("GENOMAD_DB", "")
+    if not db or not os.path.isdir(db):
+        raise IngestError("geNomad database %r not found (--genomad-db or GENOMAD_DB)" % db)
+    if shutil.which(args.genomad_bin) is None:
+        raise IngestError("geNomad ('%s') not on PATH" % args.genomad_bin)
     ren, mp = os.path.join(work, "island_seqs.renamed.fna"), os.path.join(work, "island_seq_map.tsv")
-    rows, n = [], 0
+    rows, n, seen = [], 0, set()
     with open(args.island_sequences) as fi, open(ren, "w") as fo:
         for line in fi:
             if line.startswith(">"):
                 n += 1
-                nid, hid = "isl%06d" % n, line[1:].split()[0]
-                acc, iid = keys.split_uid(hid)
+                nid, hid = "isl%06d" % n, (line[1:].split() or [""])[0]
+                try:
+                    acc, iid = keys.split_uid(hid)
+                    keys.island_uid(acc, iid)
+                except ValueError as e:
+                    raise IngestError("%s: FASTA header %r is not an island key <accession>__<island_id> (%s)"
+                                      % (args.island_sequences, hid, e))
+                if hid in seen:
+                    raise IngestError("%s: duplicated FASTA header %r" % (args.island_sequences, hid))
+                seen.add(hid)
                 rows.append((nid, acc, iid, hid))
                 fo.write(">%s\n" % nid)
             else:
                 fo.write(line)
+    if not n:
+        raise status.NotApplicable("no island sequences in %s" % args.island_sequences)
     mio.write_tsv_atomic(pd.DataFrame(rows, columns=["new_id", "accession", "island_id", "island_uid"]), mp)
     man = {"input_fasta": os.path.abspath(args.island_sequences), "input_sha256": sha256_file(args.island_sequences),
            "n_sequences": n, "renamed_sha256": sha256_file(ren), "map_sha256": sha256_file(mp)}
-    db = args.genomad_db or os.environ.get("GENOMAD_DB", "")
-    if shutil.which(args.genomad_bin) is None:
-        raise IngestError("geNomad ('%s') not on PATH" % args.genomad_bin)
     cmd = [args.genomad_bin, "end-to-end", "--cleanup", "--threads", str(args.threads), ren,
            os.path.join(work, "genomad"), db]
     note("running geNomad: %s" % " ".join(cmd))
