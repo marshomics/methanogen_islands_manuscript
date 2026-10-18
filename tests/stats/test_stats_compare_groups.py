@@ -408,3 +408,11 @@ def test_stale_outputs_are_removed(tmp_path, fixed_run):
                                                          "--outdir", out, "--allow-missing-metadata", "--perm", 99])
     assert p.returncode == 0, p.stderr[-2000:]
     assert not (out / "stats" / "load_negbinom_glm.tsv").exists()
+
+
+def test_distance_decay_without_coordinates_is_reported(fixed_run):
+    """CS-10: the June metadata has no lat/lon; the distance-decay Mantel is not run and notes.tsv says so (the
+    location effect is tested by the PERMANOVA term) instead of the block disappearing without a word."""
+    n = pd.read_csv(os.path.join(fixed_run["out"], "stats", "notes.tsv"), sep="\t", dtype=str)
+    dd = n[n["block"] == "distance_decay"]
+    assert len(dd) == 1 and "no lat/lon" in dd["note"].iloc[0]

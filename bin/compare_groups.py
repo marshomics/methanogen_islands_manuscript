@@ -801,6 +801,8 @@ def block_family(ctx):
 
 def block_distance_decay(ctx, dist_d, D):
     if not {"lat", "lon"}.issubset(dist_d.columns):
+        ctx.note("distance_decay", "no lat/lon columns in the metadata: distance-decay Mantel not run (location is "
+                                   "tested by the PERMANOVA term; CS-10)")
         return
     sub = dist_d.assign(_lat=pd.to_numeric(dist_d["lat"], errors="coerce"),
                         _lon=pd.to_numeric(dist_d["lon"], errors="coerce"))
