@@ -84,9 +84,10 @@ def test_status_marker_follows_contract(rig):
     st = rig.status("G0023_i2")
     assert st["outcome"] == "ok" and st["n_islands"] == "3" and st["pipeline_commit"] == "0123456789abcdef"
     assert st["input"] == g and st["finished_at"].endswith("Z")
-    newest = max(os.listdir(rig.wd("G0023_i2")),
-                 key=lambda f: os.stat(os.path.join(rig.wd("G0023_i2"), f)).st_mtime_ns)
-    assert newest == "status.tsv"
+    wd = rig.wd("G0023_i2")
+    marker = os.stat(os.path.join(wd, "status.tsv")).st_mtime_ns     # no file is newer (equal stamps allowed)
+    assert all(os.stat(os.path.join(wd, f)).st_mtime_ns <= marker for f in os.listdir(wd))
+    assert not os.path.exists(os.path.join(wd, ".status.tsv.tmp"))
 
 
 def test_relative_paths_still_run_the_callers(rig):

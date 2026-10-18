@@ -106,11 +106,11 @@ def make_tigerbin(tmp):
 
 
 def base_env(tmp, toolbin, tigerbin=None, perl5=True, **extra):
-    """A clean environment: stand-in tools first, then this Python, then the system."""
+    """A clean environment: stand-in tools first (toolbin/python3 is this Python), then the system directories only,
+    so the real tools of a conda environment (pfscan, BLAST+, ...) can never stand in for a stub or a missing tool."""
     tmpdir = os.path.join(tmp, "tmpdir")
     os.makedirs(tmpdir, exist_ok=True)
-    path = [toolbin] + ([tigerbin] if tigerbin else []) + [os.path.dirname(sys.executable), "/usr/bin", "/bin",
-                                                             "/usr/sbin", "/sbin"]
+    path = [toolbin] + ([tigerbin] if tigerbin else []) + ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]
     env = {"PATH": os.pathsep.join(path), "HOME": os.environ.get("HOME", tmp), "LANG": "C", "LC_ALL": "C",
            "TMPDIR": tmpdir, "STUB_LOG": os.path.join(tmp, "stub.log")}
     if perl5:
