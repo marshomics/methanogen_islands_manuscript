@@ -327,3 +327,7 @@ def test_ea19_selftest_passes():
     trait."""
     p = run_script(SCRIPT, ["--selftest"])
     assert p.returncode == 0 and "SELFTEST PASS" in p.stdout, p.stderr[-2000:]
+    import re
+    assert re.search(r"analysed genomes in the tree \((\d+) without islands\)", p.stdout)   # zeros included
+    for trait in ("carries_any_island", "carries_plasmid", "carries_virus"):              # binary traits: D
+        assert re.search(rf"{trait}\s+fritz_purvis_D\s", p.stdout), p.stdout[-2000:]

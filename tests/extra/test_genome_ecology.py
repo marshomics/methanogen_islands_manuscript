@@ -246,6 +246,10 @@ def test_ea11_selftest_passes():
     """EA-11: --selftest asserts that the CIs exclude 1 (not only that point estimates exceed 1)."""
     p = run_script(SCRIPT, ["--selftest"])
     assert p.returncode == 0 and "SELFTEST PASS" in p.stdout, p.stderr[-2000:]
+    import re
+    for term in ("genome_size_z", "contig_count_z"):     # the simulated effects are detected, not only signed
+        m = re.search(rf"LR test {term}\s+chi2=\S+ df=1 P=(\S+)", p.stdout)
+        assert m and float(m.group(1)) < 1e-3, p.stdout[-2000:]
 
 
 def test_ea08_saturated_design_factor_not_used_as_fixed_effect(tmp_path):
