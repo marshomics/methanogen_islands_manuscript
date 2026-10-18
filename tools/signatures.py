@@ -148,12 +148,20 @@ def analysed_with_groups(m, cols=("species", "location")):
     return md
 
 
+def safe_island_id(tiger_id):
+    """The pipeline's island_id rule (collect_islands.safe_island_id): '|' and whitespace runs -> '_', '__' -> '_'."""
+    s = str(tiger_id or "").strip().replace("|", "_")
+    s = re.sub(r"\s+", "_", s)
+    return re.sub(r"_{2,}", "_", s)
+
+
 def island_key_frame(df):
-    """Unique island key: island_uid when present, else accession__island_id (contract section 1)."""
+    """Unique island key: island_uid when present, else accession__safe_island_id(island_id) (contract section 1;
+    legacy June ids contain '|', which the fixed pipeline writes as '_')."""
     if "island_uid" in df.columns:
         return df["island_uid"]
     acc = df["accession"] if "accession" in df.columns else df["genome"]
-    return acc + "__" + df["island_id"]
+    return acc + "__" + df["island_id"].map(safe_island_id)
 
 
 def island_calls(m):
@@ -400,7 +408,7 @@ def genomad_genes(m):
     smap = m.p("results/mge/island_seq_map.tsv")
     if os.path.exists(smap):
         sm = read_tsv(smap)
-        key = sm["island_uid"] if "island_uid" in sm.columns else sm["accession"] + "__" + sm["island_id"]
+        key = island_key_frame(sm)
         g["key"] = g["seq"].map(dict(zip(sm["new_id"], key)))
     else:
         g["key"] = g["seq"]
@@ -415,7 +423,7 @@ def genomad_summary(m, kind):
                 smap = m.p("results/mge/island_seq_map.tsv")
                 if os.path.exists(smap):
                     sm = read_tsv(smap)
-                    key = sm["island_uid"] if "island_uid" in sm.columns else sm["accession"] + "__" + sm["island_id"]
+                    key = island_key_frame(sm)
                     s["key"] = s["seq_name"].map(dict(zip(sm["new_id"], key)))
                 else:
                     s["key"] = s["seq_name"]
@@ -474,7 +482,7 @@ def d_MC06(m):
                         f"plasmid module (rules {dict(Counter(score_only.get('decision_rule', [])))})",
                         n_score_only=len(score_only), n_plasmid=len(pl))
     return absent(f"{len(pl)} 'plasmid' calls, all with hallmark or module support; "
-                  f"score-only labels: {int(c['mge_class'].str.contains('score only').sum())}")
+                  f"score-only labels: {int(c['mge_class'].str.contains('score.only', regex=True).sum())}")
 
 
 def d_MC08(m):
