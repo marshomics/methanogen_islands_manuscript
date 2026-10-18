@@ -192,7 +192,8 @@ def changed_paths(base):
     paths = set(git("diff", "--name-only", f"{base}..HEAD").split())
     paths |= set(git("diff", "--name-only", "HEAD").split())
     paths |= set(git("ls-files", "--others", "--exclude-standard").split())
-    return sorted(p for p in paths if p)
+    junk = ("__pycache__/", ".pytest_cache/")
+    return sorted(p for p in paths if p and not any(j in p for j in junk) and not p.endswith(".pyc"))
 
 
 def check_ownership(leaf, base):
