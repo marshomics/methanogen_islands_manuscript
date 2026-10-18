@@ -56,6 +56,7 @@ import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402,F401
 
 matplotlib.rcParams.update({
     "svg.fonttype": "none", "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -369,7 +370,13 @@ def run(args):
             g[c] = v.where(~v.astype(str).isin(MISSING_TOKENS))
             n_lv, n_g = int(g[c].nunique()), int(g[c].notna().sum())
             limit = max(2, n_g // 5)
+            freq = g[c].value_counts()
+            order = sorted(freq.index, key=lambda lv: (-freq[lv], str(lv)))
+            # the most frequent level is the reference, so a rare level (e.g. one genome without islands) cannot make
+            # every contrast degenerate; levels with < 3 genomes are reported
+            g[c] = pd.Categorical(g[c], categories=order)
             row = {"covariate": c, "levels": n_lv, "genomes_with_value": n_g, "max_levels": limit,
+                   "reference_level": order[0] if order else "", "levels_with_lt3_genomes": int((freq < 3).sum()),
                    "used": "yes", "reason": ""}
             if n_lv > limit:
                 # one fixed effect per level would saturate the model (e.g. GTDB species with one genome each)
@@ -626,11 +633,18 @@ def _spearman_note(sp, resp, trait):
     return f"Spearman rho = {r['spearman_rho']:.2f}, BH q = {r['q_BH']:.2g} (n = {int(r['n'])}; marginal)"
 
 
-def _scatter_groups(ax, g, x, scale, color_by):
+def _scatter_groups(ax, g, x, scale, color_by, max_levels=7):
     if color_by:
-        for i, (lv, sub) in enumerate(g.groupby(color_by, dropna=False)):
-            ax.scatter(sub[x] * scale, sub["n_islands"], s=16, alpha=0.7, color=PALETTE[i % len(PALETTE)],
-                       edgecolor="none", label=f"{lv} (n={len(sub)})")
+        freq = g[color_by].astype(object).value_counts()
+        top = list(freq.index[:max_levels])
+        grp = g[color_by].astype(object).where(g[color_by].astype(object).isin(top),
+                                                f"other ({max(len(freq) - len(top), 0)} levels)")
+        for i, lv in enumerate(top + [v for v in grp.unique() if v not in top]):
+            sub = g[grp == lv]
+            if len(sub):
+                ax.scatter(sub[x] * scale, sub["n_islands"], s=16, alpha=0.7,
+                           color=PALETTE[i % len(PALETTE)] if lv in top else COL["grey"], edgecolor="none",
+                           label=f"{lv} (n={len(sub)})")
         ax.legend(fontsize=6.5, frameon=False, title=color_by, title_fontsize=7)
     else:
         ax.scatter(g[x] * scale, g["n_islands"], s=16, alpha=0.7, color=COL["blue"], edgecolor="none")
@@ -663,17 +677,15 @@ def _fig_composition(g, comp, sp, color_by, dom, outdir):
 
 def _fig_forest(res, scr, fit_df, dom, outdir):
     cf = res["coefficients"]
-    cf = cf[cf["term"] != "Intercept"].copy()
+    names = [pretty_term(t) for t in cf["term"]]
+    cf = cf.assign(variable=[v for v, _ in names])
+    cf = cf[cf["variable"].str.endswith("_z")].copy()       # traits only; design covariates are in the tables
     if not len(cf):
         return
-    names = [pretty_term(t) for t in cf["term"]]
     lab = []
-    for v, lv in names:
-        if v.endswith("_z"):
-            t = v[:-2]
-            lab.append(f"{TRAITS[t][2]} (per SD)" + ("\n[beyond proportional: offset]" if t == "genome_size" else ""))
-        else:
-            lab.append(f"{v} = {lv} (vs reference)")
+    for v in cf["variable"]:
+        t = v[:-2]
+        lab.append(f"{TRAITS[t][2]} (per SD)" + ("\n[beyond proportional: offset]" if t == "genome_size" else ""))
     cf["label"] = lab
     cf = cf.iloc[::-1]
     fig, ax = plt.subplots(figsize=(6.4, 0.45 * len(cf) + 1.8))
@@ -685,12 +697,18 @@ def _fig_forest(res, scr, fit_df, dom, outdir):
     ax.scatter(cf["rate_ratio"], yp, c=colors, s=50, zorder=3, edgecolor=COL["dark"], linewidth=0.5)
     ax.axvline(1.0, ls="--", color=COL["grey"], lw=0.9)
     ax.set_xscale("log")
+    fmt = matplotlib.ticker.FuncFormatter(lambda v, _pos: f"{v:g}")
+    ax.xaxis.set_major_formatter(fmt)
+    ax.xaxis.set_minor_formatter(fmt)
+    ax.tick_params(axis="x", which="minor", labelsize=6)
     ax.set_yticks(yp)
     ax.set_yticklabels(cf["label"], fontsize=7.5)
     ax.set_xlabel("rate ratio with 95% CI (all terms mutually adjusted)")
+    covs = [v for v, lv in names if lv and not v.endswith("_z")]
+    adj = ", ".join(f"{v} ({covs.count(v) + 1} levels)" for v in dict.fromkeys(covs)) or "none"
     ttl = (f"Island count model: {res['family']}, n = {res['n']} {dom} genomes"
            + (f", offset log({res['offset']})" if res["offset"] else ", no offset")
-           + f"\nPearson dispersion (Poisson fit) {res['pearson_dispersion_poisson']:.2f}")
+           + f"\nadjusted for: {adj}; Pearson dispersion (Poisson fit) {res['pearson_dispersion_poisson']:.2f}")
     collin = [f"{r.trait} (R = {r.r_with_taxon:.2f})" for r in scr.itertuples()
               if r.decision == "dropped" and str(r.reason).startswith("collinear")]
     zero = [r.trait for r in scr.itertuples() if r.decision == "dropped" and "zero variance" in str(r.reason)]

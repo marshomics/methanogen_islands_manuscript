@@ -348,3 +348,4 @@ def test_ea13_selftest_passes():
     population structure alone."""
     p = run_script(SCRIPT, ["--selftest"])
     assert p.returncode == 0 and "SELFTEST PASS" in p.stdout, p.stderr[-2000:]
+    assert "island counts fixed; strata: species x location" in p.stdout and "size-controlled" not in p.stdout

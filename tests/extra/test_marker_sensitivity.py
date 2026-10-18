@@ -347,3 +347,4 @@ def test_ea00_ea01_selftest_passes():
     reference set that ignores the classifier's decision rule."""
     p = run_script(SCRIPT, ["--selftest"])
     assert p.returncode == 0 and "SELFTEST PASS" in p.stdout, p.stderr[-2000:]
+    assert "reference set:" in p.stdout and "(any class)" in p.stdout and "FINDING" not in p.stdout

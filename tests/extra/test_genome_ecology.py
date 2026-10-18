@@ -127,6 +127,21 @@ def test_ea08_species_markers_refused_and_design_adjusted(june_run):
     assert "genome_size_z" not in main and "gc_percentage_z" not in main
 
 
+def test_ea08_most_frequent_level_is_the_reference(june_run):
+    """EA-08: design covariates use their most frequent level as reference (June: smithii, 38 genomes; Gabon, 36), so a
+    rare level cannot make every contrast degenerate; the forest plot shows the traits and names the adjustment."""
+    out = june_run["out"]
+    cov = read_tsv(out / "design_covariates.tsv").set_index("covariate")
+    assert cov.loc["species", "reference_level"] == "smithii" and cov.loc["location", "reference_level"] == "gabon"
+    cf = read_tsv(out / "count_glm_coefficients.tsv")
+    main = cf[cf["response"] == "n_islands"]
+    assert set(main.loc[main["variable"] == "species", "level"]) == {"intestini"}
+    assert set(main.loc[main["variable"] == "location", "level"]) == {"germany", "vietnam"}
+    from extra_testlib import svg_text
+    t = svg_text(out / "fig_ge_03_count_glm.svg")
+    assert "adjusted for: species (2 levels), location (3 levels)" in t and "vs reference" not in t
+
+
 def test_ea08_without_design_species_is_flagged(tmp_path):
     """EA-08: without --design the run warns that species/location are not adjusted for and no trait can be screened
     for collinearity with taxon."""
