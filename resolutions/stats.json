@@ -1,0 +1,776 @@
+{
+  "leaf": "stats",
+  "contract_revision": 1,
+  "base_commit": "7e09a8fce30f3c93fe83c0a128ad20897509ed32",
+  "records": [
+    {
+      "id": "CS-00",
+      "status": "fixed",
+      "files": [
+        "bin/cluster_islands.py",
+        "tests/stats/test_stats_cluster.py"
+      ],
+      "summary": "Islands are keyed by island_uid (accession__island_id) throughout clustering: FASTA headers must be uids (malformed or duplicated headers stop the run), skani inputs are named by index, and island_families.tsv, family_presence_absence.tsv, family_summary.tsv and within_family_ani.tsv carry uids and accessions. Shared readers (read_island_families, read_family_matrix, family_matrix_for) refuse bare-id tables and matrices that contradict the genome table; --island-calls cross-checks that every called island has one sequence.",
+      "tests": [
+        "tests/stats/test_stats_cluster.py::test_same_island_id_in_several_genomes_stays_separate",
+        "tests/stats/test_stats_cluster.py::test_uid_keys_are_validated",
+        "tests/stats/test_stats_cluster.py::test_edges_keyed_by_bare_island_id_are_rejected",
+        "tests/stats/test_stats_cluster.py::test_calls_cross_check",
+        "tests/stats/test_stats_cluster.py::test_family_matrix_reader_rejects_the_june_cs00_matrix",
+        "tests/stats/test_stats_cluster.py::test_real_skani_clusters_homologous_islands_with_shared_ids"
+      ],
+      "verification": "The [baseline] case of test_same_island_id_in_several_genomes_stays_separate runs the commit-7e09a8f script as a strict xfail and fails on the defect (an island of G1 is credited to G4 when two genomes share the id NoNick.5.X); the [fixed] case passes. With real skani 0.3.2, homologous islands that share a TIGER id in different genomes form one multi-genome family. June: the bundled matrix leaves 29 of 57 island-carrying genomes without any family and family_matrix_for() rejects it (june_regression.txt).",
+      "rationale": "TIGER ids are '<nick>.<kb>.<target gene>' and repeat across genomes; contract section 1 makes island_uid the key.",
+      "behaviour_change": "island_families.tsv gains island_uid, accession, family_n_genomes, length_bp; within_family_ani.tsv lists every within-family pair keyed by uids; tables keyed by bare island_id are refused.",
+      "depends_on": [],
+      "residual_risk": "June families in the tests are provisional (each island gets the family of its TIGER id; island sequences are not in the bundle), so June family numbers change once clustering is rerun on the uid-keyed FASTA.",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-01",
+      "status": "fixed",
+      "files": [
+        "bin/cluster_islands.py",
+        "tests/stats/test_stats_cluster.py"
+      ],
+      "summary": "Family edges need ANI >= --min-ani (default 95) and aligned fraction >= --min-af (50) on both islands (--af-rule both; 'shorter' uses the shorter island's AF plus --min-len-ratio). Families are complete-linkage clusters (--linkage complete; average and single available) instead of connected components. skani runs with a small-genome preset (-c 30 -m 200). family_summary.tsv reports min/max ANI, diameter, edge density and pairs without an ANI.",
+      "tests": [
+        "tests/stats/test_stats_cluster.py::test_one_sided_aligned_fraction_does_not_chain",
+        "tests/stats/test_stats_cluster.py::test_family_summary_reports_diameter_and_min_ani",
+        "tests/stats/test_stats_cluster.py::test_real_skani_clusters_homologous_islands_with_shared_ids",
+        "tests/stats/test_stats_cluster.py::test_small_genome_preset_recall"
+      ],
+      "verification": "The [baseline] case of test_one_sided_aligned_fraction_does_not_chain runs the commit-7e09a8f script as a strict xfail and fails on the defect (the one-sided link B-C (AF 51.8/28.4%, the June link that joined the two halves of fam_00003) and the chain C-D-E-F end in one family); the [fixed] case passes. The recall test runs real skani on 5-8 kb islands at about 97% identity. In the June skani table every edge with AF >= 50 on both islands has ANI >= 95.85, so the 95% threshold does not change those families.",
+      "rationale": "Connected components with a one-sided AF rule chain islands through partial overlaps; skani never reports pairs below its ~80% screen, so the old 80% threshold was inactive. 95% ANI follows the MIUViG convention for mobile elements.",
+      "behaviour_change": "Defaults change (min ANI 80 -> 95, AF on both islands, complete linkage); new options --af-rule, --min-len-ratio, --linkage, --skani-preset.",
+      "depends_on": [
+        "CS-00"
+      ],
+      "residual_risk": "Thresholds are conventions; fragmented or partial copies of one element can fall into separate families."
+    },
+    {
+      "id": "CS-02",
+      "status": "fixed_guard",
+      "files": [
+        "bin/cluster_islands.py",
+        "tests/stats/test_stats_cluster.py"
+      ],
+      "summary": "A missing or failing skani exits 1 after removing the family tables of any earlier run; singleton placeholder families are never written. An empty island FASTA (no islands called) exits 3 with NOT_APPLICABLE.",
+      "tests": [
+        "tests/stats/test_stats_cluster.py::test_missing_or_failing_skani_is_an_error",
+        "tests/stats/test_stats_cluster.py::test_no_island_sequences_is_not_applicable"
+      ],
+      "verification": "The [baseline] case of test_missing_or_failing_skani_is_an_error runs the commit-7e09a8f script as a strict xfail and fails on the defect (it exits 0, with singleton placeholder families, when skani is missing or fails); the [fixed] case passes. Both a nonexistent skani and a skani that exits 3 leave no family tables.",
+      "rationale": "A tool failure must not become a result (contract section 6); singleton families made every family analysis report 'no sharing'.",
+      "behaviour_change": "cluster_islands.py exits 1 on skani problems and 3 on empty input; downstream family steps then have no input.",
+      "depends_on": [],
+      "residual_risk": "run_pipeline.sh (Calling leaf) still appends '|| true'; it must record the step as FAILED (requested)."
+    },
+    {
+      "id": "CS-03",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "Family PERMANOVA fits species and location in one model with marginal sums of squares (adonis2 by='margin'), permutes each factor within strata of the other, reports the informative strata and the design per stratum, adds PERMDISP per factor (family_permdisp.tsv) and BH q values; genomes without families are excluded and counted.",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_permanova_is_joint_marginal_restricted_with_permdisp",
+        "tests/stats/test_stats_compare_groups.py::test_permanova_matches_shared_implementation"
+      ],
+      "verification": "The [baseline] case of test_permanova_is_joint_marginal_restricted_with_permdisp runs the commit-7e09a8f script as a strict xfail and fails on the defect (its table has no strata or conditional terms: each factor tested alone with free permutation); the [fixed] case passes. June (corrected families, 999 permutations): species | location F=5.06 p=0.001; location | species F=1.46 p=0.134; PERMDISP species F=18.1 p=0.001 (bundled run: species F=1.65 p=0.099, location F=3.62 p=0.001).",
+      "rationale": "20 of 24 M. intestini are from Gabon: unconditional, unrestricted tests attribute species differences to location and vice versa (Anderson & Walsh 2013).",
+      "behaviour_change": "family_permanova.tsv: one row per term with Df, SS, R2, F, p, strata, n_strata_informative, q_BH, n_genomes, n_excluded_no_family, note; new family_permdisp.tsv.",
+      "depends_on": [
+        "CS-04"
+      ],
+      "residual_risk": "PERMDISP is significant for species (distance to centroid 0.648 vs 0.467), so the species term mixes location and spread; location varies mostly within M. smithii, so the location term has little power.",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-04",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "bin/cluster_islands.py",
+        "tests/stats/test_stats_compare_groups.py",
+        "tests/stats/test_stats_cluster.py"
+      ],
+      "summary": "Jaccard distances are computed only between genomes that carry at least one family (undefined for two empty sets); island-free genomes enter the family matrix explicitly as all-zero rows (family_matrix_for) and are counted in analysis_universe.tsv and in every distance table (n_excluded_no_family).",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_island_free_genomes_are_reported_not_jaccard_zero",
+        "tests/stats/test_stats_compare_groups.py::test_baseline_jaccard_of_two_empty_genomes",
+        "tests/stats/test_stats_cluster.py::test_family_matrix_reader_rejects_the_june_cs00_matrix"
+      ],
+      "verification": "The [baseline] case of test_baseline_jaccard_of_two_empty_genomes runs the commit-7e09a8f script as a strict xfail and fails on the defect (two family-less genomes get Jaccard 0, i.e. identical, instead of NaN); the [fixed] case passes. test_island_free_genomes_are_reported_not_jaccard_zero[baseline] fails because the old tables report no n behind the tests. June: 15 genomes without families are excluded and listed (bundled: 406 of 1596 pairs empty-empty at D=0).",
+      "rationale": "Empty genomes collapsed to one point and dominated PCoA and PERMANOVA (29 of 57 were empty through CS-00).",
+      "behaviour_change": "Distance analyses use family-carrying genomes; analysis_universe.tsv records why each genome is in or out.",
+      "depends_on": [
+        "CS-00"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-05",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "Island load uses mi_common.stats.count_glm(): all grouping factors, offset log(genome length), Poisson unless the boundary-corrected NB-vs-Poisson LR test supports a negative binomial with estimated dispersion; coefficients with SE, z, p and rate-ratio CIs (load_count_glm.tsv). A missing genome length (genome table, else metadata genome_size) stops the model.",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_load_primary_test_is_count_glm_with_offset",
+        "tests/stats/test_stats_compare_groups.py::test_missing_genome_length_stops_the_load_model",
+        "tests/stats/test_stats_compare_groups.py::test_baseline_drops_offset_silently",
+        "tests/stats/test_stats_compare_groups.py::test_overdispersed_counts_get_estimated_negative_binomial"
+      ],
+      "verification": "The [baseline] case of test_load_primary_test_is_count_glm_with_offset runs the commit-7e09a8f script as a strict xfail and fails on the defect (its primary load test is still a rank test on islands per Mb); the [fixed] case passes. test_baseline_drops_offset_silently shows the old NB GLM (alpha fixed at 1) fitted without any offset when one genome length is missing. Simulated overdispersed counts select the NB with an estimated alpha. June: Poisson is chosen (Pearson dispersion 0.604, NB vs Poisson p=1).",
+      "rationale": "Counts are under-dispersed (variance/mean 0.64); a NB with alpha fixed at 1 inflates SEs, and a silently dropped offset compares raw counts across genome sizes.",
+      "behaviour_change": "load_negbinom_glm.tsv is replaced by load_count_glm.tsv and load_tests.tsv (LR tests).",
+      "depends_on": [
+        "L02"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-06",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "Island type, caller source and MGE class are tested at genome level (carriage of the category among island-carrying genomes): labels permuted within strata of the other factors (statistic: Mantel-Haenszel O - E), MH odds ratio with CI, marginal conditional-MLE OR with exact CI, Wilson proportions, n islands and families per group, one row per two-level factor, BH q.",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_composition_tests_are_genome_level_conditional_one_row"
+      ],
+      "verification": "The [baseline] case of test_composition_tests_are_genome_level_conditional_one_row runs the commit-7e09a8f script as a strict xfail and fails on the defect (it writes 8 mirrored island-level rows where one genome-level row per class (4) is expected); the [fixed] case passes. June plasmid class: carriers M. smithii 6/36 vs M. intestini 18/21, OR_MH 0.036, p=0.001 within location (island-level Fisher p=1.1e-5 before); 'other': OR_MH 8.37, p=0.008.",
+      "rationale": "14 of 57 genomes carry 2-4 islands; island-level tests treat genome clusters as independent and ignore the species-location confounding.",
+      "behaviour_change": "*_enrichment_by_<factor>.tsv: genome-level columns (carriers, n_genomes, or_mh, strata, permutations, unit).",
+      "depends_on": [],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-07",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "A composition column with a single category (June source_class: TIGER only) is not tested and notes.tsv says so; stacked-bar figures are labelled descriptive and show islands and genomes per group.",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_single_category_column_is_not_tested"
+      ],
+      "verification": "The [baseline] case of test_single_category_column_is_not_tested runs the commit-7e09a8f script as a strict xfail and fails on the defect (it writes enrichment rows for a column with one category); the [fixed] case passes. June: notes.tsv records the single TIGER category (76 islands).",
+      "rationale": "A test of a constant category is meaningless and its p = 1 rows read as a negative result.",
+      "behaviour_change": "No source_enrichment table when the column has one category; a note instead.",
+      "depends_on": [],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-08",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "family_sharing_classification.tsv is keyed by family_id with n_genomes, n_islands and per factor a scope (singleton, single-<factor>, cross-<factor>) and the levels; family_sharing_null.tsv compares the observed number of cross-group families with a genome-label permutation null among family-carrying genomes; missing group values never make a family cross-group.",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_family_sharing_has_ids_singletons_and_null"
+      ],
+      "verification": "The [baseline] case of test_family_sharing_has_ids_singletons_and_null runs the commit-7e09a8f script as a strict xfail and fails on the defect (no family ids, singletons counted as single-species, no null); the [fixed] case passes. June: 13 multi-genome families and 6 singletons; 5 cross-species families vs a null mean of 8.24 (two-sided p=0.06).",
+      "rationale": "Without ids, singleton separation or a null, sharing counts cannot be interpreted.",
+      "behaviour_change": "New columns and the new family_sharing_null.tsv.",
+      "depends_on": [
+        "CS-04"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-09",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "bin/cluster_islands.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "Island ANI vs genome distance uses every within-family island pair from the new within_family_ani.tsv, genome-level island distances (mean over island pairs), per-family one-sided Mantel tests and a pooled within-family test that permutes genomes within families; legacy edge tables are refused; the figure makes no HGT claim.",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_island_ani_vs_genome_distance_is_tested_within_families",
+        "tests/stats/test_stats_compare_groups.py::test_pooled_spearman_would_be_significant_here"
+      ],
+      "verification": "The [baseline] case of test_island_ani_vs_genome_distance_is_tested_within_families runs the commit-7e09a8f script as a strict xfail and fails on the defect (its pooled Spearman over all island pairs is significant although the only association is between families); the [fixed] case passes. test_pooled_spearman_would_be_significant_here shows the pooled Spearman is significant on data where no family has an association.",
+      "rationale": "Pooling pairs across families confounds between-family differences with the within-family relation, and thresholded edges truncate the ANI range.",
+      "behaviour_change": "island_vs_genome_distance.tsv rows per family plus a pooled row.",
+      "depends_on": [
+        "CS-00",
+        "CS-01"
+      ],
+      "residual_risk": "Not run on June data (no genome distances; legacy within_family_ani.tsv). Power is low with few multi-genome families."
+    },
+    {
+      "id": "CS-10",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "The distance-decay Mantel is one-sided (r > 0) and runs only with more than 3 distinct sites; otherwise, or when the metadata has no lat/lon, notes.tsv says why. A partial Mantel that cannot run is reported.",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_distance_decay_mantel_is_one_sided",
+        "tests/stats/test_stats_compare_groups.py::test_distance_decay_needs_more_than_three_sites",
+        "tests/stats/test_stats_compare_groups.py::test_distance_decay_without_coordinates_is_reported"
+      ],
+      "verification": "The [baseline] case of test_distance_decay_mantel_is_one_sided runs the commit-7e09a8f script as a strict xfail and fails on the defect (a negative association comes out significant under the two-sided |r| rule); the [fixed] case passes. June metadata has no lat/lon: the block writes a note (june_regression.txt).",
+      "rationale": "With 3 sites the geographic matrix has 3 values, so the Mantel test is a disguised location contrast.",
+      "behaviour_change": "distance_decay_mantel.tsv only with > 3 sites; notes otherwise.",
+      "depends_on": [],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-11",
+      "status": "fixed",
+      "files": [
+        "bin/family_occupancy.py",
+        "tests/stats/test_stats_occupancy.py",
+        "tests/stats/stats_june_inputs.py"
+      ],
+      "summary": "Carriers come from island_calls.tsv keyed by island_uid. Every occupied site (contract site_state occupied_same_size or occupied_other; legacy status 'interrupted') is checked against the called islands of the reference genome on ref_contig that overlap the gap by >= 50% of the shorter of gap and island (gaps that wrap the origin included): same family, other family (recorded) or unknown. A same-size insertion is not taken as carriage. New state occupied_unknown; occupied_by_other needs a verified occupant; site_occupants.tsv lists every verdict. Pre-contract tables are read only with --legacy-status, keyed with the collect_islands.py safe-id rule.",
+      "tests": [
+        "tests/stats/test_stats_occupancy.py::test_interrupted_site_without_called_occupant_is_not_confirmed_occupied",
+        "tests/stats/test_stats_occupancy.py::test_june_true_carriers_are_present_and_occupants_checked",
+        "tests/stats/test_stats_occupancy.py::test_legacy_status_requires_explicit_flag",
+        "tests/stats/test_stats_occupancy.py::test_legacy_reader_keys_june_ids_with_collect_islands_rule",
+        "tests/stats/test_stats_occupancy.py::test_origin_wrapping_gap_finds_occupants"
+      ],
+      "verification": "The [baseline] case of test_interrupted_site_without_called_occupant_is_not_confirmed_occupied runs the commit-7e09a8f script as a strict xfail and fails on the defect (a site interrupted by nothing called is labelled occupied_by_other); the [fixed] case passes. The fixed case reads a contract-format table (interrupted_same_size by a called island of another family -> occupied_by_other). June (legacy path): all 76 true carriage pairs are present (35 before); 845 interrupted rows -> 422 same family, 275 other family, 148 no called island (audit: 422/281/142 with a looser rule).",
+      "rationale": "Inferring occupation from 'interrupted' alone labelled true carriers (misattributed through CS-00, or uncalled copies) as occupied or absent.",
+      "behaviour_change": "Input is the contract island_reference_status.tsv (site_state, ref_accession, ref_contig, ref_gap_*); legacy tables need --legacy-status; new state code U; site_occupants.tsv has site_state and gap columns.",
+      "depends_on": [
+        "CS-00"
+      ],
+      "residual_risk": "The contract re-BLAST table was not available as real output here; the reader follows the schema the driver announced and is tested on synthetic tables. Uncalled copies of a family stay occupied_unknown.",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-12",
+      "status": "fixed",
+      "files": [
+        "bin/family_occupancy.py",
+        "tests/stats/test_stats_occupancy.py"
+      ],
+      "summary": "Carriage tests compare present vs absent_empty_site only; occupied, mixed, ambiguous and unassessed genomes are excluded and counted per group; labels are permuted within strata of the other factors; MH odds ratio with CI; assessability among non-carriers per group with a Fisher p; one row per two-level factor; groups below 3 genomes untested; BH q.",
+      "tests": [
+        "tests/stats/test_stats_occupancy.py::test_carriage_counts_only_empty_sites_and_is_stratified",
+        "tests/stats/test_stats_occupancy.py::test_carriage_rows_follow_contract_for_small_groups"
+      ],
+      "verification": "The [baseline] case of test_carriage_counts_only_empty_sites_and_is_stratified runs the commit-7e09a8f script as a strict xfail and fails on the defect (it writes two mirrored rows for the two-level species factor, unstratified, with occupied and mixed genomes counted as confirmed absent); the [fixed] case passes. June fam_00001: M. smithii 4 present / 27 empty-site absent vs M. intestini 15 / 7, OR_MH 0.20, p=0.045 within location; 76 rows, 49 tested, 0 with q < 0.05.",
+      "rationale": "Flank similarity, and so assessability, differs by species; counting occupied sites as absences biases contrasts.",
+      "behaviour_change": "family_carriage_by_group.tsv columns replaced (present/empty-site counts, exclusions, assessability, OR_MH, strata, q_BH).",
+      "depends_on": [
+        "CS-11"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-13",
+      "status": "fixed",
+      "files": [
+        "bin/family_occupancy.py",
+        "tests/stats/test_stats_occupancy.py"
+      ],
+      "summary": "The reference genome of a re-BLAST row is ref_accession (contract table; rows without it are an error). Legacy tables: ref_accession, else '<accession>__<contig>' subject ids, else a contig map (--contig-map or --genome-dir) that fails when a contig id occurs in two assemblies. Unresolvable subjects stop the run.",
+      "tests": [
+        "tests/stats/test_stats_occupancy.py::test_duplicate_contig_ids_across_assemblies_fail",
+        "tests/stats/test_stats_occupancy.py::test_uid_subjects_resolve_and_unknown_subjects_fail",
+        "tests/stats/test_stats_occupancy.py::test_contract_status_uses_ref_accession",
+        "tests/stats/test_stats_occupancy.py::test_legacy_status_requires_explicit_flag"
+      ],
+      "verification": "The [baseline] case of test_duplicate_contig_ids_across_assemblies_fail runs the commit-7e09a8f script as a strict xfail and fails on the defect (the last assembly silently wins a shared contig id); the [fixed] case passes. Two references that both name a contig 'contig_1' are kept apart through ref_accession.",
+      "rationale": "Draft assemblies often share contig names (contig_1, NODE_1...); last-file-wins assigned sites to the wrong genome.",
+      "behaviour_change": "--genome-dir is needed only for legacy tables with bare contig ids.",
+      "depends_on": [],
+      "residual_risk": "June contig ids are unique, so June results do not depend on this fix.",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-14",
+      "status": "fixed",
+      "files": [
+        "bin/crispr_match.py",
+        "bin/run_crispr.sh",
+        "tests/stats/test_stats_crispr.py"
+      ],
+      "summary": "CRISPR targets are island_uids; with --families an unmapped target is written to crispr_unmapped_targets.tsv and the run fails; family_id holds only family ids; without families the summary is keyed by target_island_uid; --families is the contract spelling (--island-families still accepted with a warning).",
+      "tests": [
+        "tests/stats/test_stats_crispr.py::test_unmapped_targets_are_not_rolled_into_family_ids",
+        "tests/stats/test_stats_crispr.py::test_same_island_id_in_two_genomes_maps_to_each_family",
+        "tests/stats/test_stats_crispr.py::test_june_hits_roll_up_by_island_uid"
+      ],
+      "verification": "The [baseline] case of test_unmapped_targets_are_not_rolled_into_family_ids runs the commit-7e09a8f script as a strict xfail and fails on the defect (it exits 0 and rolls unmapped island ids into family_id); the [fixed] case passes. June: all 2479 hits map to a family through island_uid (1087 had lost theirs).",
+      "rationale": "Bare island ids repeat across genomes, so hits were assigned to one genome's family or to none.",
+      "behaviour_change": "New crispr_unmapped_targets.tsv; exit 1 on unmapped targets; option --families.",
+      "depends_on": [
+        "CS-00"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-15",
+      "status": "fixed",
+      "files": [
+        "bin/crispr_match.py",
+        "tests/stats/test_stats_crispr.py"
+      ],
+      "summary": "A spacer match counts differences over the whole spacer (mismatches + gaps + unaligned ends) and keeps at most --max-differences (default 2); gapped alignments are rejected unless --allow-gaps; coverage = (qend - qstart + 1)/qlen; crispr_sensitivity.tsv reports 0/1/2 differences; --max-mismatch is a deprecated alias.",
+      "tests": [
+        "tests/stats/test_stats_crispr.py::test_differences_counted_over_the_whole_spacer",
+        "tests/stats/test_stats_crispr.py::test_sensitivity_table_and_coverage_definition"
+      ],
+      "verification": "The [baseline] case of test_differences_counted_over_the_whole_spacer runs the commit-7e09a8f script as a strict xfail and fails on the defect (a 6-difference alignment with 91% coverage is accepted by the aligned-only mismatch rule); the [fixed] case passes. Exact, 3-mismatch, 3-unaligned and gapped cases are checked one by one.",
+      "rationale": "Mismatches counted only in the aligned part let partial matches pass as protospacers.",
+      "behaviour_change": "Default rule max 2 differences, ungapped; new outputs crispr_sensitivity.tsv.",
+      "depends_on": [],
+      "residual_risk": "No PAM check (documented)."
+    },
+    {
+      "id": "CS-16",
+      "status": "fixed",
+      "files": [
+        "bin/crispr_match.py",
+        "tests/stats/test_stats_crispr.py"
+      ],
+      "summary": "One row per spacer-island pair (best HSP, n_hsps kept); crispr_targeting_summary.tsv (per family) and crispr_targeting_by_island.tsv report distinct spacers, distinct host genomes, spacer-island pairs, targeted copies, family size and fraction targeted; figures plot distinct spacers.",
+      "tests": [
+        "tests/stats/test_stats_crispr.py::test_summary_counts_distinct_spacers_not_hsps",
+        "tests/stats/test_stats_crispr.py::test_june_hits_roll_up_by_island_uid"
+      ],
+      "verification": "The [baseline] case of test_summary_counts_distinct_spacers_not_hsps runs the commit-7e09a8f script as a strict xfail and fails on the defect (its summary has no distinct-spacer count: one spacer matching three copies of a family, one of them twice, counts as 4 hits); the [fixed] case passes. June fam_00002: 980 spacer-island pairs from 249 distinct spacers and 51 hosts (June summary: 470 hits, 48 hosts).",
+      "rationale": "Hit counts scale with family size and duplicated spacers, not with targeting breadth.",
+      "behaviour_change": "Summary columns renamed (n_distinct_spacers, n_spacer_island_pairs, ...); new per-island table.",
+      "depends_on": [
+        "CS-14"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-17",
+      "status": "fixed",
+      "files": [
+        "bin/crispr_match.py",
+        "bin/run_crispr.sh",
+        "tests/stats/test_stats_crispr.py"
+      ],
+      "summary": "Matches inside CRISPR arrays carried by the islands themselves are removed (--island-arrays, minced GFF of the island sequences, produced by run_crispr.sh) and listed in crispr_masked_array_hits.tsv.",
+      "tests": [
+        "tests/stats/test_stats_crispr.py::test_matches_to_arrays_inside_islands_are_masked",
+        "tests/stats/test_stats_crispr.py::test_run_crispr_end_to_end_with_real_tools"
+      ],
+      "verification": "The [baseline] case of test_matches_to_arrays_inside_islands_are_masked runs the commit-7e09a8f script as a strict xfail and fails on the defect (it has no array masking (no --island-arrays), so a spacer matching an array carried by the island counts as targeting); the [fixed] case passes. The end-to-end test runs minced 0.4.2 and BLAST+ 2.16.0.",
+      "rationale": "An island that carries an array matches its own spacers; that is not immunity against the island.",
+      "behaviour_change": "New option --island-arrays and output crispr_masked_array_hits.tsv.",
+      "depends_on": [],
+      "residual_risk": "Arrays that minced misses are not masked."
+    },
+    {
+      "id": "CS-18",
+      "status": "fixed",
+      "files": [
+        "bin/run_crispr.sh",
+        "tests/stats/test_stats_crispr.py"
+      ],
+      "summary": "run_crispr.sh works in one directory per genome, reads the exact <gid>_spacers.fa minced writes, uses contract genome ids (norm_acc), removes outputs of an earlier run, writes crispr_genome_status.tsv and spacer_index.tsv, and isolates tool stdin inside the genome loop.",
+      "tests": [
+        "tests/stats/test_stats_crispr.py::test_minced_failure_stops_the_run",
+        "tests/stats/test_stats_crispr.py::test_run_crispr_end_to_end_with_real_tools"
+      ],
+      "verification": "The [baseline] case of test_minced_failure_stops_the_run runs the commit-7e09a8f script as a strict xfail and fails on the defect (a minced failure is swallowed and the run reports success); the [fixed] case passes. End to end with real minced and BLAST on three genomes, spacers are attributed to the right genome ids.",
+      "rationale": "A shared working directory and glob-picked spacer files mixed genomes and left stale spacers.",
+      "behaviour_change": "Per-genome status table and spacer index; new options --genome-list, --allow-missing-metadata, --max-differences.",
+      "depends_on": [],
+      "residual_risk": "minced needs a Java runtime (environment)."
+    },
+    {
+      "id": "CS-19",
+      "status": "fixed",
+      "files": [
+        "bin/run_crispr.sh",
+        "tests/stats/test_stats_crispr.py"
+      ],
+      "summary": "minced, makeblastdb, blastn and crispr_match.py failures exit 1; BLAST is blastn-short -ungapped -max_hsps 1 with nident; no island sequences exits 3 (NOT_APPLICABLE); usage errors exit 2.",
+      "tests": [
+        "tests/stats/test_stats_crispr.py::test_minced_failure_stops_the_run",
+        "tests/stats/test_stats_crispr.py::test_blast_failure_stops_the_run_and_blast_is_ungapped",
+        "tests/stats/test_stats_crispr.py::test_run_crispr_reports_not_applicable_and_usage",
+        "tests/stats/test_stats_crispr.py::test_run_crispr_end_to_end_with_real_tools"
+      ],
+      "verification": "The [baseline] case of test_blast_failure_stops_the_run_and_blast_is_ungapped runs the commit-7e09a8f script as a strict xfail and fails on the defect (its blastn call is gapped (no -ungapped) and returns several HSPs per pair); the [fixed] case passes. The commit-7e09a8f script also ran minced, blastn and crispr_match.py with '|| true' and stderr discarded. Exit codes 0/1/2/3 follow contract section 6.",
+      "rationale": "A failed tool must not look like 'no targeting'.",
+      "behaviour_change": "run_crispr.sh exit codes; set -euo pipefail.",
+      "depends_on": [],
+      "residual_risk": ""
+    },
+    {
+      "id": "CS-20",
+      "status": "fixed",
+      "files": [
+        "bin/island_rda.py",
+        "tests/stats/test_stats_rda.py",
+        "tests/stats/r/make_rda_reference.R",
+        "tests/stats/r/make_rda_fixture.py"
+      ],
+      "summary": "Each unique fraction is tested by partial db-RDA with permutation of the reduced-model residuals (as vegan::anova(dbrda(...), by='margin')); marginal tests are labelled confounded; full model test; q_BH; every fraction names its variables.",
+      "tests": [
+        "tests/stats/test_stats_rda.py::test_partial_dbrda_matches_vegan",
+        "tests/stats/test_stats_rda.py::test_varpart_matches_vegan",
+        "tests/stats/test_stats_rda.py::test_unique_fractions_are_tested"
+      ],
+      "verification": "The [baseline] case of test_unique_fractions_are_tested runs the commit-7e09a8f script as a strict xfail and fails on the defect (unique fractions are reported without any test); the [fixed] case passes. Pseudo-F and adjusted R2 equal vegan 2.7.5 (R 4.5.3) on the fixture (tests/stats/fixtures/r_dbrda_*.tsv). June (env gc,cds): unique location F=1.66 p=0.017, unique species F=0.47 p=0.86.",
+      "rationale": "Marginal tests of confounded sets do not answer whether a set explains variation beyond the others.",
+      "behaviour_change": "rda_tests.tsv has test_type marginal/conditional/full with conditioned_on and q_BH.",
+      "depends_on": [
+        "CS-04",
+        "L07"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-21",
+      "status": "fixed",
+      "files": [
+        "bin/island_rda.py",
+        "tests/stats/test_stats_rda.py"
+      ],
+      "summary": "db-RDA uses sqrt(Jaccard) by default (Euclidean embedding, no negative eigenvalues); --distance jaccard is available and the negative-eigenvalue mass is reported; negative adjusted fractions are drawn below zero.",
+      "tests": [
+        "tests/stats/test_stats_rda.py::test_negative_fractions_are_drawn_not_clipped",
+        "tests/stats/test_stats_rda.py::test_varpart_bar_values_keep_sign"
+      ],
+      "verification": "The [baseline] case of test_negative_fractions_are_drawn_not_clipped runs the commit-7e09a8f script as a strict xfail and fails on the defect (negative fractions are clipped to 0 in the bar); the [fixed] case passes. June: negative eigenvalue mass 1.26% with plain Jaccard, ~0 with sqrt-Jaccard.",
+      "rationale": "Clipping makes the bars disagree with the reported total; non-Euclidean distances bias trace(G).",
+      "behaviour_change": "Default distance sqrt-jaccard; negative_eigenvalue_fraction column.",
+      "depends_on": [],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-22",
+      "status": "fixed",
+      "files": [
+        "bin/island_rda.py",
+        "tests/stats/test_stats_rda.py"
+      ],
+      "summary": "Genomes with a missing covariate are excluded and listed in rda_genomes.tsv with the reason (also island-free genomes and groups below 3 genomes); nothing is imputed.",
+      "tests": [
+        "tests/stats/test_stats_rda.py::test_missing_covariates_excluded_not_imputed"
+      ],
+      "verification": "The [baseline] case of test_missing_covariates_excluded_not_imputed runs the commit-7e09a8f script as a strict xfail and fails on the defect (it writes no rda_genomes.tsv: genomes with missing values are mean-imputed without a report); the [fixed] case passes. June: 15 genomes excluded (no island family); gc and cds are complete.",
+      "rationale": "Silent mean imputation shrinks covariate effects and hides missingness.",
+      "behaviour_change": "New rda_genomes.tsv.",
+      "depends_on": [],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-23",
+      "status": "fixed",
+      "files": [
+        "bin/island_betadiv.py",
+        "tests/stats/test_stats_betadiv.py"
+      ],
+      "summary": "The within- vs between-group turnover test is a genome-level permutation test: difference of mean dissimilarity between and within groups, labels permuted among genomes within strata of the other factors, one-sided (between > within), with a delete-one-genome jackknife 95% CI (betadiversity_tests.tsv); the pairwise Mann-Whitney is gone.",
+      "tests": [
+        "tests/stats/test_stats_betadiv.py::test_turnover_test_keeps_its_size_under_the_null",
+        "tests/stats/test_stats_betadiv.py::test_june_turnover_test_is_genome_level_and_stratified"
+      ],
+      "verification": "The [baseline] case of test_turnover_test_keeps_its_size_under_the_null runs the commit-7e09a8f script as a strict xfail and fails on the defect (under a null with an unbalanced design (18 vs 6 heterogeneous genomes) the pairwise Mann-Whitney rejects in 65 of 200 datasets, 32.5%); the [fixed] case passes. The fixed test rejects in 5 of 200 (2.5%). June: species turnover between - within = 0.118, p=0.001 within location, jackknife 95% CI [-0.006, 0.241].",
+      "rationale": "Each genome is in n-1 pairs, so pairs are not independent; a test over pairs is anti-conservative.",
+      "behaviour_change": "betadiversity_tests.tsv replaces the MWU column; betadiversity_by_group.tsv adds same-strata means.",
+      "depends_on": [
+        "CS-24"
+      ],
+      "residual_risk": "The permutation p conditions on the observed genomes, while the jackknife CI (sampling of genomes) includes 0 for species; both are reported.",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-24",
+      "status": "fixed",
+      "files": [
+        "bin/island_betadiv.py",
+        "tests/stats/test_stats_betadiv.py"
+      ],
+      "summary": "The Baselga partition is undefined (NaN) for genomes without families; they are excluded and counted instead of one-empty pairs scoring as pure nestedness and empty-empty pairs as identical.",
+      "tests": [
+        "tests/stats/test_stats_betadiv.py::test_empty_genome_pairs_are_undefined_not_nestedness",
+        "tests/stats/test_stats_betadiv.py::test_june_partition_excludes_island_free_genomes",
+        "tests/stats/test_stats_betadiv.py::test_partition_values_match_formulae"
+      ],
+      "verification": "The [baseline] case of test_empty_genome_pairs_are_undefined_not_nestedness runs the commit-7e09a8f script as a strict xfail and fails on the defect (a pair with one empty genome scores beta_sne = 1); the [fixed] case passes. June: within-species turnover / nestedness 0.757 / 0.049 with 15 empty genomes excluded (bundled: 0.229 / 0.511, with 812 one-empty and 406 empty-empty pairs).",
+      "rationale": "beta_sim and beta_sne are undefined when a set is empty; the old values made the June turnover look nestedness-dominated.",
+      "behaviour_change": "Outputs report n_genomes and n_excluded_no_family.",
+      "depends_on": [
+        "CS-04"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-25",
+      "status": "fixed",
+      "files": [
+        "bin/island_betadiv.py",
+        "tests/stats/test_stats_betadiv.py"
+      ],
+      "summary": "family_endemism.tsv classes families as singleton, private (>= 2 genomes at one site), shared or core, with carriers per site; endemism_by_site.tsv compares private non-singleton counts with a site-label permutation null within species and a rarefied count at the smallest site size.",
+      "tests": [
+        "tests/stats/test_stats_betadiv.py::test_endemism_flags_singletons_and_has_a_null"
+      ],
+      "verification": "The [baseline] case of test_endemism_flags_singletons_and_has_a_null runs the commit-7e09a8f script as a strict xfail and fails on the defect (singletons count as private and there is no null); the [fixed] case passes. June: 6 private non-singleton families and 6 singletons; site null p 0.38 / 0.13 / 0.26.",
+      "rationale": "Private-family counts scale with site size and singletons; without a null they are not evidence of endemism.",
+      "behaviour_change": "New category labels, endemism_by_site.tsv, --site-col.",
+      "depends_on": [
+        "CS-24"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-26",
+      "status": "fixed",
+      "files": [
+        "bin/island_betadiv.py",
+        "tests/stats/test_stats_betadiv.py"
+      ],
+      "summary": "Co-occurrence uses families of intermediate prevalence among family-carrying genomes and permutes one family within species x location strata; MH OR with CI; association co-occur / exclude / none; pairs without an informative stratum get no p; an empty prevalence window writes an empty table and a note.",
+      "tests": [
+        "tests/stats/test_stats_betadiv.py::test_empty_cooccurrence_window_writes_table_and_note",
+        "tests/stats/test_stats_betadiv.py::test_cooccurrence_null_preserves_structure_and_labels_none"
+      ],
+      "verification": "The [baseline] case of test_empty_cooccurrence_window_writes_table_and_note runs the commit-7e09a8f script as a strict xfail and fails on the defect (no file and no message when the window is empty, as in the bundled run); the [fixed] case passes. June (corrected): 3 pairs, all testable, none with q < 0.05.",
+      "rationale": "Lineage-restricted families appear as exclusions under an unstratified null.",
+      "behaviour_change": "family_cooccurrence.tsv always written; betadiv_notes.tsv.",
+      "depends_on": [
+        "CS-24"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "CS-27",
+      "status": "fixed",
+      "files": [
+        "bin/island_phylo.py",
+        "tests/stats/test_stats_phylo.py"
+      ],
+      "summary": "Root state: --root-state absent (default) puts an island-free ancestor above the root (a family in every genome costs one stem gain), free gives the parsimonious root; labels: singleton (strain-specific acquisition), ancestral, single gain (clade), single gain with losses, multiple gains (candidate HGT); the gains histogram starts at 0; with --genome-table unanalysed tips are pruned and island-free genomes count as absences.",
+      "tests": [
+        "tests/stats/test_stats_phylo.py::test_singletons_and_zero_gain_families_are_not_vertical",
+        "tests/stats/test_stats_phylo.py::test_root_state_is_enforced_or_free_and_zero_gains_are_counted",
+        "tests/stats/test_stats_phylo.py::test_unanalysed_tips_are_pruned_and_island_free_genomes_kept"
+      ],
+      "verification": "The [baseline] case of test_singletons_and_zero_gain_families_are_not_vertical runs the commit-7e09a8f script as a strict xfail and fails on the defect (a one-genome family is labelled a single vertical acquisition); the [fixed] case passes. Synthetic trees with known histories.",
+      "rationale": "One carrier says nothing about vertical inheritance; zero gains arise only from an unconstrained root.",
+      "behaviour_change": "family_gain_loss.tsv columns gains, losses, min_changes, root_state_mode, root_state, stem_gain, min_changes_free_root.",
+      "depends_on": [],
+      "residual_risk": "Not run on June (no host tree in the bundle)."
+    },
+    {
+      "id": "CS-28",
+      "status": "fixed",
+      "files": [
+        "bin/island_phylo.py",
+        "tests/stats/test_stats_phylo.py"
+      ],
+      "summary": "Gain/loss counts use unit-cost Sankoff parsimony (exact on polytomies), so gains + losses equal the minimum number of changes; rooting is explicit (--root as-is|midpoint|outgroup:<tip>) and recorded in phylo_info.tsv; trees are read with dendropy.",
+      "tests": [
+        "tests/stats/test_stats_phylo.py::test_polytomy_change_counts_are_consistent",
+        "tests/stats/test_stats_phylo.py::test_sankoff_matches_brute_force_on_random_trees",
+        "tests/stats/test_stats_phylo.py::test_root_is_reported_and_can_be_set"
+      ],
+      "verification": "The [baseline] case of test_polytomy_change_counts_are_consistent runs the commit-7e09a8f script as a strict xfail and fails on the defect (Fitch on a star tree reports 1 change but 2 gains); the [fixed] case passes. Sankoff equals brute-force enumeration of ancestral states on random trees with polytomies.",
+      "rationale": "Fitch's binary-tree rule miscounts on multifurcations, which unresolved host trees contain.",
+      "behaviour_change": "New phylo_info.tsv and --root option.",
+      "depends_on": [],
+      "residual_risk": ""
+    },
+    {
+      "id": "CS-29",
+      "status": "fixed",
+      "files": [
+        "bin/island_phylo.py",
+        "tests/stats/test_stats_phylo.py"
+      ],
+      "summary": "Codivergence: one-sided Mantel (r > 0) per family with >= --min-carriers carriers on genome-level island distances from the new within_family_ani.tsv; families with a pair lacking ANI are not tested (no imputation); min_attainable_p is reported; non-significant or underpowered families are 'inconclusive', never 'horizontal'.",
+      "tests": [
+        "tests/stats/test_stats_phylo.py::test_codivergence_does_not_impute_and_is_one_sided",
+        "tests/stats/test_stats_phylo.py::test_small_families_are_labelled_underpowered"
+      ],
+      "verification": "The [baseline] case of test_codivergence_does_not_impute_and_is_one_sided runs the commit-7e09a8f script as a strict xfail and fails on the defect (missing pairs are imputed and |r| is used); the [fixed] case passes. Small families get min_attainable_p = max(1/m!, 1/(perm+1)) and an underpowered label.",
+      "rationale": "Absence of evidence for codivergence is not evidence of horizontal transfer.",
+      "behaviour_change": "cophylogeny_codivergence.tsv columns and labels.",
+      "depends_on": [
+        "CS-00",
+        "CS-01"
+      ],
+      "residual_risk": "ParaFit/PACo are not implemented."
+    },
+    {
+      "id": "CS-30",
+      "status": "fixed",
+      "files": [
+        "bin/genome_distance.py",
+        "tests/stats/test_stats_genome_distance.py"
+      ],
+      "summary": "The Mash matrix starts as NaN; a pair seen in one direction keeps its value, both directions are averaged and must agree within --max-asymmetry, and a missing pair stops the run without writing a matrix; genome ids follow contract section 2.3 (norm_acc); missing mash exits 1; fewer than 3 genomes exits 3.",
+      "tests": [
+        "tests/stats/test_stats_genome_distance.py::test_one_directional_pair_keeps_its_value",
+        "tests/stats/test_stats_genome_distance.py::test_missing_pair_is_an_error_not_zero",
+        "tests/stats/test_stats_genome_distance.py::test_genome_ids_follow_contract_and_asymmetry_is_checked",
+        "tests/stats/test_stats_genome_distance.py::test_real_mash_matrix_is_complete_and_symmetric"
+      ],
+      "verification": "The [baseline] case of test_missing_pair_is_an_error_not_zero runs the commit-7e09a8f script as a strict xfail and fails on the defect (a missing pair becomes distance 0, i.e. identical); the [fixed] case passes. Real mash 2.3 gives a complete symmetric matrix.",
+      "rationale": "Zeros and halved distances would enter the partial Mantel and the dendrogram silently.",
+      "behaviour_change": "genome_distances.tsv first column 'accession'; ids no longer truncated to GCF_xxx.y.",
+      "depends_on": [],
+      "residual_risk": "Metadata for the dendrogram follows the strict join (--allow-missing-metadata)."
+    },
+    {
+      "id": "L02",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "Island-load tests, the count model and figures include genomes without islands (status no_islands) as zeros, taken from the contract genome table; stale outputs of an earlier run are removed first.",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_load_tests_include_zero_island_genomes",
+        "tests/stats/test_stats_compare_groups.py::test_stale_outputs_are_removed"
+      ],
+      "verification": "The [baseline] case of test_load_tests_include_zero_island_genomes runs the commit-7e09a8f script as a strict xfail and fails on the defect (its species load test uses 60 genomes, dropping the zero-island genomes); the [fixed] case passes. Fixed: 72 genomes of which 15 have no islands (june_regression.txt).",
+      "rationale": "Dropping zeros conditions on having islands, the outcome being compared.",
+      "behaviour_change": "load_tests.tsv reports n_genomes and n_zero_island_genomes; requires a contract genome table.",
+      "depends_on": [],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "L03",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "The primary load test is the count GLM with log(genome length) offset (drop-one LR test per factor, conditional on the others, rate ratios with CIs); rank tests on islands per Mb are gone and per-Mb values are descriptive only (load_descriptive.tsv, labelled figures).",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_load_primary_test_is_count_glm_with_offset"
+      ],
+      "verification": "The [baseline] case of test_load_primary_test_is_count_glm_with_offset runs the commit-7e09a8f script as a strict xfail and fails on the defect (it still tests islands_per_Mb with rank tests); the [fixed] case passes. June: M. smithii vs M. intestini rate ratio 0.959 [0.572, 1.61], LR p=0.874, n=72 (Kruskal-Wallis on islands per Mb gave p=1.17e-4, a genome-size artefact).",
+      "rationale": "With mostly one island per genome, ranks of islands/Mb order genomes by size.",
+      "behaviour_change": "load_tests.tsv layout changed; new load_count_glm.tsv, load_descriptive.tsv, load_quality_diagnostic.tsv.",
+      "depends_on": [
+        "L02",
+        "CS-05"
+      ],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "L07",
+      "status": "fixed",
+      "files": [
+        "bin/island_rda.py",
+        "tests/stats/test_stats_rda.py"
+      ],
+      "summary": "The environment predictor set comes only from --env-cols (no default); coordinates only from --coord-cols; each grouping column is its own set; every fraction is labelled with its variables.",
+      "tests": [
+        "tests/stats/test_stats_rda.py::test_environment_needs_explicit_env_cols"
+      ],
+      "verification": "The [baseline] case of test_environment_needs_explicit_env_cols runs the commit-7e09a8f script as a strict xfail and fails on the defect (every numeric metadata column becomes an environmental predictor); the [fixed] case passes. June: environment is fitted only when --env-cols gc,cds is passed.",
+      "rationale": "gc and cds are genome traits, not environment; a default set mislabels them.",
+      "behaviour_change": "Without --env-cols there is no environment fraction; geography is the location set unless --coord-cols.",
+      "depends_on": [],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    },
+    {
+      "id": "L08",
+      "status": "fixed",
+      "files": [
+        "bin/compare_groups.py",
+        "bin/island_betadiv.py",
+        "bin/island_rda.py",
+        "bin/family_occupancy.py",
+        "bin/crispr_match.py",
+        "bin/genome_distance.py",
+        "tests/stats/test_stats_compare_groups.py"
+      ],
+      "summary": "Metadata is joined with mi_common.io.load_metadata(): an analysed genome without metadata stops the run (listed) unless --allow-missing-metadata, and every join writes metadata_join_report.tsv; stats/analysis_universe.tsv lists every genome of the genome table and the analyses it entered; numeric columns are refused as grouping factors.",
+      "tests": [
+        "tests/stats/test_stats_compare_groups.py::test_genomes_without_metadata_stop_the_run_unless_allowed"
+      ],
+      "verification": "The [baseline] case of test_genomes_without_metadata_stop_the_run_unless_allowed runs the commit-7e09a8f script as a strict xfail and fails on the defect (G0315_i2, absent from the metadata, disappears without a warning); the [fixed] case passes. June: 73 analysed genomes, 1 without metadata (G0315_i2), 72 in the design.",
+      "rationale": "Silent inner joins change n without a trace.",
+      "behaviour_change": "Exit 1 on missing metadata by default; --allow-missing-metadata; metadata_join_report.tsv per output directory.",
+      "depends_on": [],
+      "residual_risk": "",
+      "evidence": [
+        "tests/stats/evidence/june_regression.txt"
+      ]
+    }
+  ]
+}
