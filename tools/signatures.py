@@ -180,13 +180,17 @@ def d_L01(m):
     if len(bad):
         return detected(f"{len(bad)} genome(s) with non-contract status {dict(Counter(bad['status']))}",
                         n_bad=len(bad))
-    incons = []
+    incons, missing = [], []
     for g, st in zip(gt["genome"], gt["status"]):
         mk = m.p(f"per_genome/{g}/status.tsv")
         if os.path.exists(mk):
             kv = dict(ln.rstrip("\n").split("\t", 1) for ln in open(mk) if "\t" in ln)
             if kv.get("outcome") != st:
                 incons.append(g)
+        else:
+            missing.append(g)
+    if missing:  # contract: one done marker per genome; without it 'no_islands' cannot be told from a lost genome
+        return unmeasurable(f"done markers missing for {len(missing)} of {len(gt)} genomes (per_genome/<g>/status.tsv)")
     if incons:
         return detected(f"{len(incons)} genome(s) whose status differs from the done marker", n_bad=len(incons))
     return absent(f"statuses {dict(Counter(gt['status']))}; consistent with done markers",

@@ -88,7 +88,15 @@ def test_signature_absent_when_property_holds(tmp_path):
     d = tmp_path / "out" / "results"
     d.mkdir(parents=True)
     (d / "island_summary_per_genome.tsv").write_text("genome\tstatus\nA\tok\nB\tno_islands\n")
+    # without done markers a 'no_islands' genome cannot be told from a lost one: not measurable, never absent
+    assert S.d_L01(S.Material(str(tmp_path / "out"))).state == "NOT_MEASURABLE"
+    for g, outcome in (("A", "ok"), ("B", "no_islands")):
+        mk = tmp_path / "out" / "per_genome" / g
+        mk.mkdir(parents=True)
+        (mk / "status.tsv").write_text(f"key\tvalue\noutcome\t{outcome}\n")
     assert S.d_L01(S.Material(str(tmp_path / "out"))).state == "ABSENT"
+    (tmp_path / "out" / "per_genome" / "B" / "status.tsv").write_text("key\tvalue\noutcome\tfailed\n")
+    assert S.d_L01(S.Material(str(tmp_path / "out"))).state == "DETECTED"  # table says no_islands, marker failed
     (d / "island_summary_per_genome.tsv").write_text("genome\tstatus\nA\tok\nB\tMISSING_islesFinal\n")
     assert S.d_L01(S.Material(str(tmp_path / "out"))).state == "DETECTED"
 

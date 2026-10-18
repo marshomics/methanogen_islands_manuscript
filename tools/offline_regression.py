@@ -190,10 +190,12 @@ def run_fixed(after, res, inp, perm):
     return steps
 
 
-def run_fixed_ea(d, res, gtdb_meta=None):
+def run_fixed_ea(d, res, gtdb_meta=None, settings=None):
     """The fixed extra analyses in the EA-material layout (tools/ea_signatures.py) on the fixed classifier's tables:
     'design' = the June driver configuration (run metadata as the design, no GTDB table); 'gtdb' = additionally the
-    GTDB-format metadata of probe A (keyed by the pipeline genome ids), the like-for-like case of the baseline probes."""
+    GTDB-format metadata of probe A (keyed by the pipeline genome ids), the like-for-like case of the baseline probes.
+    settings: co-occurrence settings as recorded in a run's analysis_status.tsv (permutations, seed, min_islands,
+    min_class_genomes); default 9999 permutations, seed 1, the script's own thresholds."""
     os.makedirs(os.path.join(d, "bin"), exist_ok=True)
     os.makedirs(os.path.join(d, "figprobe"), exist_ok=True)
     cls_dir = os.path.join(res, "island_mge_analysis")
@@ -223,7 +225,11 @@ def run_fixed_ea(d, res, gtdb_meta=None):
             args = ["--counts", os.path.join(d, "inputs", "per_genome_class_counts.tsv")] + \
                    (meta if name == "island_genome_ecology" else [])
         if name == "island_mge_cooccurrence":
-            args += ["--nperm", "9999", "--seed", "1"]
+            st_ = dict({"permutations": "9999", "seed": "1"}, **(settings or {}))
+            args += ["--nperm", str(st_["permutations"]), "--seed", str(st_["seed"])]
+            for k, flag in (("min_islands", "--min-islands"), ("min_class_genomes", "--min-class-genomes")):
+                if st_.get(k) not in (None, ""):
+                    args += [flag, str(st_[k])]
         # the tree's bin/ copy runs (sibling imports resolve against the tree); the copy in bin/ is the source record
         run(steps, name, [os.path.join(BIN, f"{name}.py")] + args + design + ["--outdir", os.path.join(d, EA_OUT[name])],
             REPO, os.path.join(d, "figprobe", f"{name}.json"))
