@@ -4,6 +4,7 @@
 name="$(basename "$0")"; key="${name%.sh}"; key="${key//-/_}"
 [ -n "${STUB_LOG:-}" ] && printf '%s\t%s\t%s\n' "$name" "$PWD" "$(IFS=$'\037'; echo "$*")" >> "$STUB_LOG"
 rcvar="STUB_RC_$key"; rc="${!rcvar:-0}"
+[ "$rc" = 3 ] && { echo "NOT_APPLICABLE: stub $name has nothing to do"; exit 3; }
 [ "$rc" = 0 ] || { echo "stub $name failed on purpose"; exit "$rc"; }
 out=""; while [ $# -gt 0 ]; do [ "$1" = -o ] && out="$2"; shift; done
 if [ "$name" = run_mge_screen.sh ] && [ -n "$out" ]; then mkdir -p "$out/genomad"; echo "gene" > "$out/genomad/stub_genes.tsv"; fi

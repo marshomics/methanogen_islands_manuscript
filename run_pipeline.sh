@@ -27,6 +27,7 @@ INPUT=""; OUTDIR=""; JOBS=4; TAX="A"; CPU=1; REF_META=""; GTDB_META=""; TAXONOMY
 REBLAST=0; REBLAST_THREADS=1; PLOTS=1; PATTERN=""; TIGER_BIN="${TIGER_BIN:-$HERE/TIGER/bin}"
 COMPARE=""; CLUSTER=0; TREE=0; ANNOT=0; GROUP_COLS="species,location"; ALLOW_MISSING_META=0
 CLASSIFY_MGE=0; GENOMAD_DB="${GENOMAD_DB:-}"; CHECKV_DB="${CHECKVDB:-}"; VIRSORTER_DB="${VIRSORTER_DB:-}"
+CONJSCAN_PROFILES="${CONJSCAN_PROFILES:-}"
 RDA=0; RDA_ENV_COLS=""; BETADIV=0; PHYLO_TREE=""; CRISPR=0; EXTRA=0
 DEFENSEFINDER=""; GFF_DIR=""; ASSEMBLY_INFO=""; TIGER_MODE="auto"; RESOLVE_LOGIC="lenient"
 REPL_ARCOG=0; HMM_DB="${HMM_DB:-$HERE/hmms/hmm/arCOGs_combined.h3m}"; ARCOG_TABLE="${ARCOG_TABLE:-$HERE/hmms/arcog_replication.tsv}"
@@ -77,6 +78,8 @@ Optional analyses:
   --genomad-db DIR    geNomad database (or GENOMAD_DB)
   --checkv-db DIR     CheckV database (or CHECKVDB)
   --virsorter-db DIR  VirSorter2 database (or VIRSORTER_DB)
+  --conjscan-profiles DIR
+                      CONJScan HMM profiles for run_mge_screen.sh (or CONJSCAN_PROFILES)
   --rda               db-RDA + variance partitioning (needs --cluster-islands and --compare)
   --rda-env-cols LIST environment columns for the db-RDA; without it no environment fraction is fitted
   --betadiv           beta-diversity, endemism, co-occurrence (needs --cluster-islands and --compare)
@@ -128,6 +131,7 @@ while [ $# -gt 0 ]; do
     --genomad-db) need_arg "$@"; GENOMAD_DB="$2"; shift 2;;
     --checkv-db) need_arg "$@"; CHECKV_DB="$2"; shift 2;;
     --virsorter-db) need_arg "$@"; VIRSORTER_DB="$2"; shift 2;;
+    --conjscan-profiles) need_arg "$@"; CONJSCAN_PROFILES="$2"; shift 2;;
     --rda) RDA=1; shift;;
     --rda-env-cols) need_arg "$@"; RDA_ENV_COLS="$2"; shift 2;;
     --betadiv) BETADIV=1; shift;;
@@ -164,6 +168,8 @@ for pair in "--ref-meta:$REF_META" "--gtdb-meta:$GTDB_META" "--assembly-info:$AS
   [ -z "$f" ] || [ -s "$f" ] || usage_error "$opt file not found or empty: $f"
 done
 [ -z "$GFF_DIR" ] || [ -d "$GFF_DIR" ] || usage_error "--gff-dir directory not found: $GFF_DIR"
+[ "$CLASSIFY_MGE" = 0 ] || [ -z "$CONJSCAN_PROFILES" ] || [ -e "$CONJSCAN_PROFILES" ] \
+  || usage_error "--conjscan-profiles (or CONJSCAN_PROFILES) not found: $CONJSCAN_PROFILES"
 { [ -n "$DEFENSEFINDER" ] && [ -z "$GFF_DIR" ]; } || { [ -z "$DEFENSEFINDER" ] && [ -n "$GFF_DIR" ]; } \
   && usage_error "--defensefinder and --gff-dir must be given together"
 [ "$RDA" = 0 ] || { [ "$CLUSTER" = 1 ] && [ -n "$COMPARE" ]; } || usage_error "--rda needs --cluster-islands and --compare"
@@ -182,7 +188,7 @@ abspath() {  # absolute path of an existing file or directory (directories: phys
 mkdir -p "$OUTDIR" || { echo "ERROR: cannot create $OUTDIR" >&2; exit 1; }
 OUTDIR="$(abspath "$OUTDIR")"; INPUT="$(abspath "$INPUT")"; TIGER_BIN="$(abspath "$TIGER_BIN")"
 for v in REF_META GTDB_META ASSEMBLY_INFO TAXONOMY COMPARE DEFENSEFINDER GFF_DIR PHYLO_TREE HMM_DB ARCOG_TABLE \
-         GENOMAD_DB CHECKV_DB VIRSORTER_DB; do
+         GENOMAD_DB CHECKV_DB VIRSORTER_DB CONJSCAN_PROFILES; do
   eval "val=\${$v}"
   if [ -n "$val" ] && [ -e "$val" ]; then printf -v "$v" '%s' "$(abspath "$val")"; fi
 done
@@ -210,7 +216,8 @@ record_step() {  # record_step NAME STATUS RC REASON SECONDS
   case "$2" in FAILED|SKIPPED|NOT_APPLICABLE) echo "    [$1] $2: $4" >&2;; esac
   return 0
 }
-step_ok() { [ "$(awk -F'\t' -v s="$1" '$1==s{st=$2} END{print st}' "$STEPS_TSV")" = OK ]; }
+step_status() { awk -F'\t' -v s="$1" '$1==s{st=$2} END{print st}' "$STEPS_TSV"; }
+step_ok() { [ "$(step_status "$1")" = OK ]; }
 skip_step() { record_step "$1" SKIPPED NA "$2" 0; }
 na_step() { record_step "$1" NOT_APPLICABLE NA "$2" 0; }
 run_step() {  # run_step NAME CMD... : output to the terminal and logs/steps/NAME.log; exit 3 -> NOT_APPLICABLE
@@ -235,7 +242,7 @@ run_step() {  # run_step NAME CMD... : output to the terminal and logs/steps/NAM
 # Contract section 7 options a script may not implement yet (scripts are updated per leaf). By default every
 # option is passed and a script that rejects one fails its step. MI_ALLOW_SCRIPT_SKEW=1 (pre-merge testing
 # only) drops the options a script's --help does not list, with a warning recorded in the step's reason.
-CONTRACT_OPTS=" --genome-table:1 --domain:1 --families:1 --group-cols:1 --allow-missing-metadata:0 --genome-list:1 --assembly-info:1 --design:1 --env-cols:1 --jobs:1 --metadata:1 --species-col:1 "
+CONTRACT_OPTS=" --genome-table:1 --domain:1 --families:1 --group-cols:1 --allow-missing-metadata:0 --genome-list:1 --assembly-info:1 --design:1 --env-cols:1 --jobs:1 --metadata:1 --species-col:1 --island-calls:1 "
 script_help() {  # script_help SCRIPT -> cached --help text in logs/help/; returns the --help exit status
   local help="$LOGS/help/$(basename "$1").txt"
   if [ ! -f "$help" ]; then python3 "$1" --help > "$help" 2>&1; echo $? > "$help.rc"; fi
@@ -345,7 +352,7 @@ PY
 # tools of the requested optional steps
 [ "$CLUSTER" = 1 ] && { ver skani --cluster-islands skani --version || true; }
 [ "$TREE" = 1 ] && { ver mash --tree mash --version || true; }
-[ "$CRISPR" = 1 ] && { ver minced --crispr minced --version || true; }
+[ "$CRISPR" = 1 ] && { ver minced --crispr minced --version || true; ver java "--crispr(minced)" java -version || true; }
 if [ "$CLASSIFY_MGE" = 1 ]; then
   ver genomad --classify-mge genomad --version || true
   [ -n "$CHECKV_DB" ] && { ver checkv --checkv-db checkv -h || true; }
@@ -402,14 +409,31 @@ if [ "$REBLAST" = 1 ]; then
 fi
 if [ -n "$COMPARE" ]; then
   for o in --genome-table --group-cols; do add_want compare_groups.py "$o"; done
+  [ "$CLUSTER" = 1 ] && add_want compare_groups.py --families
+  [ "$ALLOW_MISSING_META" = 1 ] && add_want compare_groups.py --allow-missing-metadata
   for o in --genome-table --domain --group-cols; do add_want adaptive_cargo.py "$o"; done
 fi
-if [ "$CLASSIFY_MGE" = 1 ]; then for o in --genome-table --domain --group-cols; do add_want classify_and_analyze_islands.py "$o"; done; fi
+if [ "$CLASSIFY_MGE" = 1 ]; then
+  for o in --genome-table --domain --group-cols --island-sequences; do add_want classify_and_analyze_islands.py "$o"; done
+  [ "$CLUSTER" = 1 ] && add_want classify_and_analyze_islands.py --families
+  [ -n "$COMPARE" ] && add_want classify_and_analyze_islands.py --metadata
+  [ -n "$COMPARE" ] && [ "$ALLOW_MISSING_META" = 1 ] && add_want classify_and_analyze_islands.py --allow-missing-metadata
+fi
 if [ -n "$DEFENSEFINDER" ]; then for o in --genome-table --group-cols; do add_want defense_islands.py "$o"; done; fi
 if [ "$REPL_ARCOG" = 1 ]; then for o in --genome-table --domain; do add_want island_replication_arcogs.py "$o"; done; fi
-if [ "$CLUSTER" = 1 ] && [ "$REBLAST" = 1 ]; then add_want family_occupancy.py --genome-table; fi
+[ "$CLUSTER" = 1 ] && add_want cluster_islands.py --island-calls
+if [ "$CLUSTER" = 1 ] && [ "$REBLAST" = 1 ]; then
+  add_want family_occupancy.py --genome-table; add_want family_occupancy.py --island-calls
+  [ "$ALLOW_MISSING_META" = 1 ] && add_want family_occupancy.py --allow-missing-metadata
+fi
 if [ "$RDA" = 1 ]; then add_want island_rda.py --genome-table; add_want island_rda.py --group-cols; [ -n "$RDA_ENV_COLS" ] && add_want island_rda.py --env-cols; fi
 if [ "$BETADIV" = 1 ]; then add_want island_betadiv.py --genome-table; add_want island_betadiv.py --group-cols; fi
+if [ "$ALLOW_MISSING_META" = 1 ]; then
+  [ "$RDA" = 1 ] && add_want island_rda.py --allow-missing-metadata
+  [ "$BETADIV" = 1 ] && add_want island_betadiv.py --allow-missing-metadata
+  [ "$TREE" = 1 ] && add_want genome_distance.py --allow-missing-metadata
+fi
+[ -n "$PHYLO_TREE" ] && [ "$CLUSTER" = 1 ] && add_want island_phylo.py --genome-table
 if [ "$EXTRA" = 1 ]; then
   for s in island_marker_sensitivity.py island_genome_ecology.py island_mge_cooccurrence.py; do
     add_want "$s" --genome-table; add_want "$s" --domain; [ -n "$COMPARE" ] && add_want "$s" --design
@@ -641,6 +665,10 @@ GRP_OPT=(--group-cols "$GROUP_COLS")
 AMM_OPT=(); [ "$ALLOW_MISSING_META" = 1 ] && AMM_OPT=(--allow-missing-metadata)
 DESIGN_OPT=(); [ -n "$COMPARE" ] && DESIGN_OPT=(--design "$COMPARE")
 FAM_OPT=(); FAM_MATRIX=""; WANI=""; GDIST=""; CURATED=""
+fam_missing() {  # fam_missing NAME : a family-based step without a family matrix
+  if [ "$(step_status cluster)" = NOT_APPLICABLE ]; then na_step "$1" "island clustering not applicable"
+  else skip_step "$1" "input missing: no family matrix (cluster did not succeed)"; fi
+}
 
 # ----------------------------------------------------------------- 5. presence/absence re-BLAST (L13)
 if [ "$REBLAST" = 1 ] && island_step_gate reblast; then
@@ -657,7 +685,8 @@ fi
 # ----------------------------------------------------------------- 5a. island families (before every consumer of --families)
 if [ "$CLUSTER" = 1 ] && island_step_gate cluster; then
   fresh_outputs "$FAMDIR"
-  py_step cluster "$BIN/cluster_islands.py" --fasta "$RESULTS/island_sequences.fna" --outdir "$FAMDIR" --threads "$JOBS"
+  py_step cluster "$BIN/cluster_islands.py" --fasta "$RESULTS/island_sequences.fna" --island-calls "$RESULTS/island_calls.tsv" \
+    --outdir "$FAMDIR" --threads "$JOBS"
   if step_ok cluster; then
     if [ -s "$FAMDIR/island_families.tsv" ] && [ -s "$FAMDIR/family_presence_absence.tsv" ]; then
       FAM_OPT=(--families "$FAMDIR/island_families.tsv")
@@ -673,8 +702,10 @@ if [ "$CLUSTER" = 1 ] && [ "$REBLAST" = 1 ] && island_step_gate family_occupancy
     FO_OPT=(); [ -n "$COMPARE" ] && FO_OPT=(--metadata "$COMPARE")
     fresh_outputs "$RESULTS/family_occupancy"
     py_step family_occupancy "$BIN/family_occupancy.py" "${FAM_OPT[@]}" \
-      --status "$RESULTS/island_reference_status.tsv" --genome-dir "$INPUT" \
+      --status "$RESULTS/island_reference_status.tsv" --island-calls "$RESULTS/island_calls.tsv" \
       --outdir "$RESULTS/family_occupancy" "${FO_OPT[@]}" "${GT_OPT[@]}" "${AMM_OPT[@]}"
+  elif [ "$(step_status cluster)" = NOT_APPLICABLE ] || [ "$(step_status reblast)" = NOT_APPLICABLE ]; then
+    na_step family_occupancy "island clustering or re-BLAST not applicable"
   else
     skip_step family_occupancy "input missing: cluster or reblast did not succeed"
   fi
@@ -684,6 +715,7 @@ fi
 MGEDIR="$RESULTS/island_mge_analysis"
 if [ "$CLASSIFY_MGE" = 1 ] && island_step_gate mge_screen; then
   MS_OPT=(); [ -n "$GENOMAD_DB" ] && MS_OPT+=(--genomad-db "$GENOMAD_DB"); [ -n "$CHECKV_DB" ] && MS_OPT+=(--checkv-db "$CHECKV_DB"); [ -n "$VIRSORTER_DB" ] && MS_OPT+=(--vs2-db "$VIRSORTER_DB")
+  [ -n "$CONJSCAN_PROFILES" ] && MS_OPT+=(--conjscan-profiles "$CONJSCAN_PROFILES")
   fresh_outputs "$RESULTS/mge" "$MGEDIR"
   run_step mge_screen bash "$BIN/run_mge_screen.sh" -f "$RESULTS/island_sequences.fna" -o "$RESULTS/mge" -t "$JOBS" "${MS_OPT[@]}"
   if step_ok mge_screen && find "$RESULTS/mge/genomad" -name '*_genes.tsv' 2>/dev/null | grep -q .; then
@@ -699,6 +731,8 @@ if [ "$CLASSIFY_MGE" = 1 ] && island_step_gate mge_screen; then
       "${GT_OPT[@]}" "${DOM_OPT[@]}" "${GRP_OPT[@]}" "${FAM_OPT[@]}" "${AMM_OPT[@]}"
   elif step_ok mge_screen; then
     record_step classify_mge FAILED 1 "run_mge_screen.sh exited 0 without results/mge/genomad/*_genes.tsv (geNomad or its DB missing?)" 0
+  elif [ "$(step_status mge_screen)" = NOT_APPLICABLE ]; then
+    na_step classify_mge "mge_screen not applicable"
   else
     skip_step classify_mge "input missing: mge_screen failed"
   fi
@@ -732,7 +766,8 @@ if [ "$ANNOT" = 1 ] && island_step_gate annotate_cargo; then
 fi
 if [ "$TREE" = 1 ]; then
   GD_OPT=(); [ -n "$FAM_MATRIX" ] && GD_OPT+=(--family-matrix "$FAM_MATRIX")
-  GD_META=(); [ -n "$COMPARE" ] && GD_META=(--metadata "$COMPARE" "${AMM_OPT[@]}")
+  GD_META=(); [ -n "$COMPARE" ] && GD_META=(--metadata "$COMPARE")
+  GD_META+=("${AMM_OPT[@]}")
   fresh_outputs "$RESULTS/genome_distances.tsv"
   py_step tree "$BIN/genome_distance.py" --input-dir "$INPUT" --outdir "$RESULTS" --threads "$JOBS" "${GD_OPT[@]}" "${GD_META[@]}"
   step_ok tree && [ -s "$RESULTS/genome_distances.tsv" ] && GDIST="$RESULTS/genome_distances.tsv"
@@ -747,6 +782,7 @@ if [ -n "$COMPARE" ]; then
     [ -n "$WANI" ]       && CG_OPT+=(--within-family-ani "$WANI")
     [ -n "$GDIST" ]      && CG_OPT+=(--genome-distances "$GDIST")
     [ -n "$CURATED" ]    && CG_OPT+=(--curated-cargo "$CURATED")
+    CG_OPT+=("${FAM_OPT[@]}")
     py_step compare "$BIN/compare_groups.py" --results "$RESULTS" --metadata "$COMPARE" \
       --outdir "$OUTDIR/compare" "${CG_OPT[@]}" "${GT_OPT[@]}" "${GRP_OPT[@]}" "${AMM_OPT[@]}"
   else
@@ -763,7 +799,7 @@ if [ "$RDA" = 1 ] && island_step_gate rda; then
     py_step rda "$BIN/island_rda.py" --family-matrix "$FAM_MATRIX" --metadata "$COMPARE" \
       --outdir "$OUTDIR/compare/rda" "${GT_OPT[@]}" "${GRP_OPT[@]}" "${RDA_OPT[@]}" "${AMM_OPT[@]}"
   else
-    skip_step rda "input missing: no family matrix (cluster did not succeed)"
+    fam_missing rda
   fi
 fi
 if [ "$BETADIV" = 1 ] && island_step_gate betadiv; then
@@ -771,22 +807,23 @@ if [ "$BETADIV" = 1 ] && island_step_gate betadiv; then
     py_step betadiv "$BIN/island_betadiv.py" --family-matrix "$FAM_MATRIX" --metadata "$COMPARE" \
       --outdir "$OUTDIR/compare/betadiv" "${GT_OPT[@]}" "${GRP_OPT[@]}" "${AMM_OPT[@]}"
   else
-    skip_step betadiv "input missing: no family matrix (cluster did not succeed)"
+    fam_missing betadiv
   fi
 fi
 if [ -n "$PHYLO_TREE" ] && [ "$CLUSTER" = 1 ] && island_step_gate phylo; then
   if [ -n "$FAM_MATRIX" ]; then
     PH_OPT=(); [ -n "$WANI" ] && PH_OPT+=(--within-family-ani "$WANI")
     py_step phylo "$BIN/island_phylo.py" --tree "$PHYLO_TREE" --family-matrix "$FAM_MATRIX" \
-      --outdir "$OUTDIR/compare/phylo" "${PH_OPT[@]}"
+      --outdir "$OUTDIR/compare/phylo" "${PH_OPT[@]}" "${GT_OPT[@]}"
   else
-    skip_step phylo "input missing: no family matrix (cluster did not succeed)"
+    fam_missing phylo
   fi
 fi
 if [ "$CRISPR" = 1 ] && island_step_gate crispr; then
   CR_OPT=()
-  [ ${#FAM_OPT[@]} -gt 0 ] && CR_OPT+=(--island-families "$FAMDIR/island_families.tsv")
-  [ -n "$COMPARE" ] && CR_OPT+=(--metadata "$COMPARE" "${AMM_OPT[@]}")
+  [ ${#FAM_OPT[@]} -gt 0 ] && CR_OPT+=(--families "$FAMDIR/island_families.tsv")
+  [ -n "$COMPARE" ] && CR_OPT+=(--metadata "$COMPARE")
+  CR_OPT+=("${AMM_OPT[@]}")
   run_step crispr bash "$BIN/run_crispr.sh" -g "$INPUT" -i "$RESULTS/island_sequences.fna" \
     -o "$OUTDIR/compare/crispr" -t "$JOBS" "${CR_OPT[@]}"
 fi
@@ -812,6 +849,9 @@ if [ "$EXTRA" = 1 ]; then
       for an in genome_ecology mge_cooccurrence; do skip_step "$an" "input missing: classify_mge wrote no per_genome_class_counts.tsv"; done
       [ -n "$PHYLO_TREE" ] && skip_step phylo_signal "input missing: classify_mge wrote no per_genome_class_counts.tsv"
     fi
+  elif [ "$(step_status classify_mge)" = NOT_APPLICABLE ] || [ "$(step_status mge_screen)" = NOT_APPLICABLE ]; then
+    for an in marker_sensitivity genome_ecology mge_cooccurrence; do na_step "$an" "MGE classification not applicable in this run"; done
+    [ -n "$PHYLO_TREE" ] && na_step phylo_signal "MGE classification not applicable in this run"
   else
     for an in marker_sensitivity genome_ecology mge_cooccurrence; do skip_step "$an" "input missing: --classify-mge did not succeed in this run"; done
     [ -n "$PHYLO_TREE" ] && skip_step phylo_signal "input missing: --classify-mge did not succeed in this run"

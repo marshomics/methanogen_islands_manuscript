@@ -196,11 +196,12 @@ def test_core_environment_is_pinned_to_validated_versions(tmp_path):
 
 
 def test_optional_environments_avoid_the_defaults_channel(tmp_path):
-    """CC-03: the MGE environment is pinned to its validated versions and neither optional environment pulls from
-    the anaconda 'defaults' channel."""
+    """CC-03: the MGE environment is pinned to its validated versions, carries the Java runtime minced needs, and
+    neither optional environment pulls from the anaconda 'defaults' channel."""
     mge = env_file(tmp_path, "environment-mge.yml")
     pins = dict(x.split("=", 1) for x in deps(mge) if "=" in x)
     assert pins["genomad"] == "1.13.0" and pins["checkv"] == "1.1.1" and pins["virsorter"] == "2.2.4"
+    assert "minced" in pins and "openjdk" in pins
     for name in ("environment-mge.yml", "environment-annotation.yml"):
         ch = channels(env_file(tmp_path, name))
         assert "defaults" not in ch and "nodefaults" in ch, (name, ch)

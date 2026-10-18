@@ -245,6 +245,79 @@ def test_aggregation_and_plot_interfaces_are_wired(pipe):
     assert r.returncode == 1 and "island_reblast.py:--jobs" in pipe.steps()["preflight"]["reason"]
 
 
+def test_mge_interfaces_and_not_applicable_propagation(pipe):
+    """CC-01, EA-23: run_mge_screen.sh gets --conjscan-profiles when configured; classify_and_analyze_islands.py gets
+    --island-sequences, --domain, the genome table, --families, --group-cols and the metadata options (interfaces of
+    the returned MGE leaf); a NOT_APPLICABLE screen (exit 3) makes the classifier and the extra analyses
+    NOT_APPLICABLE instead of 'failed' or silently skipped, and the run still succeeds."""
+    prof = os.path.join(pipe.tmp, "conjscan")
+    os.makedirs(prof)
+    c = meta(pipe)
+    r = pipe.run("--classify-mge", "--cluster-islands", "--compare", c, "--allow-missing-metadata", "--conjscan-profiles",
+                 prof, "--no-plots")
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    ms = pipe.calls("run_mge_screen.sh")[-1]["args"]
+    assert opt_value(ms, "--conjscan-profiles") == prof
+    a = pipe.calls("classify_and_analyze_islands.py")[-1]["args"]
+    assert opt_value(a, "--island-sequences").endswith("results/island_sequences.fna")
+    assert opt_value(a, "--domain") == "A" and opt_value(a, "--group-cols") == "species,location"
+    assert opt_value(a, "--families").endswith("results/families/island_families.tsv")
+    assert opt_value(a, "--genome-table").endswith("results/island_summary_per_genome.tsv")
+    assert opt_value(a, "--metadata") == c and "--allow-missing-metadata" in a
+    g = gtdb_meta(pipe, ["G0001_i1", "G0002_i1"])
+    r = pipe.run("--classify-mge", "--extra-analyses", "--gtdb-meta", g, "--no-plots", STUB_RC_run_mge_screen=3)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    st = pipe.steps()
+    assert st["mge_screen"]["status"] == "NOT_APPLICABLE" and "nothing to do" in st["mge_screen"]["reason"]
+    for name in ("classify_mge", "marker_sensitivity", "genome_ecology", "mge_cooccurrence"):
+        assert st[name]["status"] == "NOT_APPLICABLE", (name, st[name])
+    r = pipe.run("--classify-mge", "--no-plots", STUB_RC_run_mge_screen=1)
+    assert r.returncode == 1
+    st = pipe.steps()
+    assert st["mge_screen"]["status"] == "FAILED" and st["classify_mge"]["status"] == "SKIPPED"
+
+
+def test_stats_interfaces_and_not_applicable_clustering(pipe):
+    """CC-01: the comparative scripts get the options of the returned Stats leaf (cluster_islands.py and
+    family_occupancy.py --island-calls, no --genome-dir; compare_groups.py --families; island_phylo.py, island_rda.py,
+    island_betadiv.py the genome table; run_crispr.sh --families; --allow-missing-metadata wherever metadata is
+    joined), the preflight checks Java for minced, and a NOT_APPLICABLE clustering (exit 3) makes the family-based
+    steps NOT_APPLICABLE instead of 'input missing'."""
+    tree = os.path.join(pipe.tmp, "host.nwk")
+    open(tree, "w").write("(G0001_i1:0.1,G0002_i1:0.1);\n")
+    c = meta(pipe)
+    opts = ("--reblast", "--cluster-islands", "--compare", c, "--rda", "--rda-env-cols", "temp", "--betadiv", "--phylo",
+            tree, "--crispr", "--tree", "--allow-missing-metadata", "--no-plots")
+    r = pipe.run(*opts)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    gt = lambda a: opt_value(a, "--genome-table").endswith("results/island_summary_per_genome.tsv")
+    cl = pipe.calls("cluster_islands.py")[-1]["args"]
+    assert opt_value(cl, "--island-calls").endswith("results/island_calls.tsv")
+    fo = pipe.calls("family_occupancy.py")[-1]["args"]
+    assert opt_value(fo, "--island-calls").endswith("results/island_calls.tsv") and "--genome-dir" not in fo
+    assert gt(fo) and "--allow-missing-metadata" in fo
+    cg = pipe.calls("compare_groups.py")[-1]["args"]
+    assert gt(cg) and opt_value(cg, "--families").endswith("island_families.tsv") and "--allow-missing-metadata" in cg
+    assert opt_value(cg, "--group-cols") == "species,location"
+    for name in ("island_rda.py", "island_betadiv.py"):
+        a = pipe.calls(name)[-1]["args"]
+        assert gt(a) and opt_value(a, "--group-cols") == "species,location" and "--allow-missing-metadata" in a, name
+    assert opt_value(pipe.calls("island_rda.py")[-1]["args"], "--env-cols") == "temp"
+    assert gt(pipe.calls("island_phylo.py")[-1]["args"])
+    assert "--allow-missing-metadata" in pipe.calls("genome_distance.py")[-1]["args"]
+    cr = pipe.calls("run_crispr.sh")[-1]["args"]
+    assert opt_value(cr, "--families").endswith("island_families.tsv") and "--island-families" not in cr
+    assert "--allow-missing-metadata" in cr
+    v = {row["component"]: row for row in read_tsv(os.path.join(pipe.out, "logs", "versions.tsv"))}
+    assert "java" in v and "minced" in v
+    r = pipe.run(*opts, STUB_RC_cluster_islands=3)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    st = pipe.steps()
+    assert st["cluster"]["status"] == "NOT_APPLICABLE"
+    for name in ("family_occupancy", "rda", "betadiv", "phylo"):
+        assert st[name]["status"] == "NOT_APPLICABLE", (name, st[name])
+
+
 def test_combined_reference_db_is_renamed_newline_safe_and_rebuilt(tmp_path):
     """CC-02: the combined reference DB names contigs <genome>__<contig> (generic contig names no longer collide),
     a member without a final newline cannot merge into the next file, the DB records its genome set and checksums
