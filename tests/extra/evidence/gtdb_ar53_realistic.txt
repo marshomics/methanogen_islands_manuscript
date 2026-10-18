@@ -1,0 +1,179 @@
+pipeline_commit: 8626958f833347ec7b6000a827a96465e3bfeddb
+meta_sha256: 1ea838781efe91adffe0ca0a5cd8f04741c6db5f13769b228e6a9ff8ae9623b3
+tree_sha256: e55e24b4c3b0b62b45ff351ed0257ed6d7067c7e7c4aa25fff486efdfe00ef79
+meta_source: /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/ar53_metadata.tsv (copy)
+tree_source: /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/ar53.tree (copy)
+python: 3.12.15
+{
+ "inputs": {
+  "tree_tips": 10122,
+  "metadata_rows": 22343,
+  "hosts": 300,
+  "hosts_source_clade": 90,
+  "islands": 174
+ },
+ "island_marker_sensitivity": {
+  "exit": 0,
+  "seconds": 12.5,
+  "stderr_tail": [
+   "metadata join: 127 matched, 0 analysed genome(s) without metadata, 22216 metadata row(s) not in the analysed set",
+   "[marker sensitivity] --meta: 127 of 127 host genome(s) matched in ../gtdb/ar53_metadata.tsv (22216 metadata row(s) unused)",
+   "[marker sensitivity] tree: 10122 tips, 1161 in source clades, 127 of 127 hosts matched"
+  ],
+  "meta_match_methods": {
+   "gtdb_prefix": 76,
+   "assembly_accession": 51
+  },
+  "source_vs_other_reppar": {
+   "source_rate": 0.8627450980392157,
+   "other_rate": 0.3225806451612903,
+   "difference_source_minus_other": 0.5401644528779255,
+   "diff_ci_low": 0.3981861213151306,
+   "diff_ci_high": 0.6682569658454749,
+   "p_perm_genomes": 0.001
+  },
+  "source_genomes": 38,
+  "divergence_reppar": {
+   "OR_per_SD_divergence": 0.247567016417717,
+   "OR_ci_low": 0.1401983885310857,
+   "OR_ci_high": 0.4371621404505707,
+   "p_cluster_robust": 4.7071525336526474e-06,
+   "n_islands": 113,
+   "n_genomes": 89,
+   "n_clusters": 89,
+   "cluster_level": "GTDB species",
+   "excluded_unmapped_host": 0
+  }
+ },
+ "island_phylo_signal": {
+  "exit": 0,
+  "seconds": 3.6,
+  "stderr_tail": [
+   "[phylo signal] genome table: 300 genome(s); 300 analysed (status ok/no_islands), 0 excluded by status",
+   "[phylo signal] tree tips 10122; 300 of 300 analysed genomes matched a tip (gtdb_prefix: 200, assembly_accession: 100)"
+  ],
+  "tip_match_methods": {
+   "gtdb_prefix": 200,
+   "assembly_accession": 100
+  },
+  "stats": [
+   {
+    "trait": "islands_per_genome",
+    "statistic": "blomberg_K",
+    "estimate": 0.1090746807200303,
+    "p": 0.224,
+    "q_BH": 0.224,
+    "n_tips": 300,
+    "condition_number": 19892.8740210241
+   },
+   {
+    "trait": "islands_per_genome",
+    "statistic": "pagel_lambda",
+    "estimate": 0.1651124768757214,
+    "p": 1.3153647354347634e-05,
+    "q_BH": 7.89218841260858e-05,
+    "n_tips": 300,
+    "condition_number": 19892.8740210241
+   },
+   {
+    "trait": "carries_any_island",
+    "statistic": "fritz_purvis_D",
+    "estimate": 0.7694527820954237,
+    "p": 0.008,
+    "q_BH": 0.024,
+    "n_tips": 300,
+    "condition_number": null
+   },
+   {
+    "trait": "carries_plasmid",
+    "statistic": "fritz_purvis_D",
+    "estimate": 0.7941583937740403,
+    "p": 0.012,
+    "q_BH": 0.024,
+    "n_tips": 300,
+    "condition_number": null
+   },
+   {
+    "trait": "carries_virus",
+    "statistic": "fritz_purvis_D",
+    "estimate": 0.8133325588913289,
+    "p": 0.054,
+    "q_BH": 0.0648,
+    "n_tips": 300,
+    "condition_number": null
+   },
+   {
+    "trait": "carries_other",
+    "statistic": "fritz_purvis_D",
+    "estimate": 0.7786711173214128,
+    "p": 0.026,
+    "q_BH": 0.039,
+    "n_tips": 300,
+    "condition_number": null
+   }
+  ]
+ },
+ "island_genome_ecology": {
+  "exit": 0,
+  "seconds": 4.2,
+  "stderr_tail": [
+   "metadata join: 300 matched, 0 analysed genome(s) without metadata, 0 metadata row(s) not in the analysed set",
+   "[genome ecology] 300 analysed genome(s) (173 without islands); traits available: genome_size, gc_percentage, coding_density, contig_count, completeness, n50",
+   "WARNING: trait genome_size is not fitted: collinear with species (R = 0.80 > 0.8): a species marker in this design"
+  ],
+  "trait_sources": {
+   "genome_size": "genome_table:genome_length_bp",
+   "gc_percentage": "meta:gc_percentage",
+   "coding_density": "meta:coding_density",
+   "contig_count": "genome_table:n_contigs",
+   "completeness": "meta:checkm2_completeness",
+   "n50": "meta:n50_contigs"
+  },
+  "trait_decisions": {
+   "genome_size": "dropped",
+   "gc_percentage": "fitted",
+   "coding_density": "fitted",
+   "contig_count": "fitted",
+   "completeness": "fitted"
+  },
+  "n_islands_model": {
+   "family": "poisson",
+   "n": 300
+  }
+ },
+ "island_mge_cooccurrence": {
+  "exit": 0,
+  "seconds": 2.2,
+  "stderr_tail": [
+   "[cooccurrence] --exclude-classes ['unclassified'] not present in the counts table (nothing to exclude)",
+   "metadata join: 300 matched, 0 analysed genome(s) without metadata, 0 metadata row(s) not in the analysed set",
+   "[cooccurrence] 35 genome(s) with >= 2 classified islands in 14 stratum/strata (9 with >= 2 tested genomes); strata: species x location"
+  ],
+  "pairs": [
+   {
+    "class_a": "plasmid",
+    "class_b": "virus",
+    "observed": 7,
+    "expected": 7.4732,
+    "q_BH": 1.0,
+    "direction": "none"
+   },
+   {
+    "class_a": "plasmid",
+    "class_b": "other",
+    "observed": 9,
+    "expected": 9.1466,
+    "q_BH": 1.0,
+    "direction": "none"
+   },
+   {
+    "class_a": "virus",
+    "class_b": "other",
+    "observed": 3,
+    "expected": 2.2286,
+    "q_BH": 1.0,
+    "direction": "none"
+   }
+  ]
+ }
+}
