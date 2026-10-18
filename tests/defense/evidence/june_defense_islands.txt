@@ -1,0 +1,277 @@
+pipeline_commit: 6cbf269c6817131085382614b282eb14ac4b8c99
+generated_utc: 2026-10-18 21:26:44
+run_dir: /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run
+environment: python 3.12.3, pandas 2.3.3, numpy 2.5.4, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.9.1, pyhmmer 0.12.3
+== steps (rc, seconds, command)
+convert	rc=0	0s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python tests/defense/defense_june_inputs.py /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in --island-fasta /ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/island_sequences.fna
+defense_islands	rc=0	45s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python bin/defense_islands.py --defensefinder /ebio/abt3_projects2/methanogen_defense/data/defensefinder/defense_systems_combined.txt --gff-dir /ebio/abt3_projects2/methanogen_defense/data/gff_combined --island-calls /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/island_calls.tsv --island-classification /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/island_classification.tsv --genome-table /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/genome_table.tsv --replicon-summary /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/replicon_summary.tsv --genome-list /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/genomes.list --metadata /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/nanopore_metadata_cds.txt --allow-missing-metadata --domain A --outdir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/defense_islands
+defense_islands_any	rc=0	40s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python bin/defense_islands.py --defensefinder /ebio/abt3_projects2/methanogen_defense/data/defensefinder/defense_systems_combined.txt --gff-dir /ebio/abt3_projects2/methanogen_defense/data/gff_combined --island-calls /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/island_calls.tsv --island-classification /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/island_classification.tsv --genome-table /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/genome_table.tsv --replicon-summary /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/replicon_summary.tsv --genome-list /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/in/genomes.list --metadata /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/nanopore_metadata_cds.txt --allow-missing-metadata --domain A --island-rule any --outdir /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/95765a93-38ab-4471-9a79-d82e8ffd5d2a/repo/../out/run/defense_islands_any
+== baseline (June fixture) vs fixed
+systems counted on islands: baseline 57 (incl. 11 anti-CRISPR, any-gene rule) -> fixed 43 defense systems (majority rule) / 46 (any gene); anti-defense on islands 11 of 12 (separate tables)
+RM_Type_I island-borne: baseline 24 -> fixed 21 (majority) / 24 (--island-rule any)
+phage_plasmid islands with a defense system: baseline 11/12 -> fixed 0/12
+virus islands with a defense system: baseline 4/17 -> fixed 4/17
+plasmid islands with a defense system: baseline 23/24 -> fixed 22/24
+defense genes counted (with_islands genomes): 126 on + 1180 off = 1306 (baseline: 137 + 651; distinct defense CDS mapped: 1306)
+defense genes counted (all_analysed genomes): 126 on + 1535 off = 1661 (baseline: 137 + 651; distinct defense CDS mapped: 1661)
+contig mapping methods: sequence 197
+== defense_mapping_qc.tsv (defense_mapping_qc.tsv, 63 rows)
+metric	n
+genomes_in_genome_table	73
+genomes_analysed	73
+genomes_excluded_by_status	0
+gff_files	73
+analysed_genomes_with_gff	73
+analysed_genomes_without_gff	0
+genomes_defensefinder	73
+defensefinder_genomes_not_analysed	0
+analysed_genomes_with_gff_without_systems	0
+systems_total	511
+systems_defense	499
+systems_antidefense	12
+activity_from_column	511
+activity_from_type_prefix	0
+activity_type_prefix_conflicts	0
+systems_in_analysed_genomes	511
+defense_proteins	1673
+defense_proteins_mapped_to_GFF	1673
+defense_proteins_ambiguous_alias	0
+defense_proteins_unmapped	0
+systems_with_coords	511
+systems_partially_mapped	0
+systems_multi_contig	0
+gff_contigs_mapped_considered	197
+contigs_mapped_explicit	0
+contigs_mapped_name	0
+contigs_mapped_sequence	197
+contigs_mapped_length	0
+contigs_unresolved	0
+contigs_ambiguous	0
+systems_unplaced_no_coordinates	0
+systems_unplaced_unresolved_contig	0
+systems_unplaced_genome_without_gff	0
+systems_unplaced_genome_without_gff_any_genome	0
+systems_placed	511
+placed_fraction	1.0
+island_rule	majority
+defense_systems_placed	499
+defense_systems_on_island	43
+systems_on_island	43
+defense_systems_on_island_any_gene	46
+defense_systems_partial_placement	6
+antidefense_systems_placed	12
+antidefense_systems_on_island	11
+islands_total	76
+islands_in_genomes_with_gff	76
+genomes_with_islands	57
+islands_with_defense	40
+defense_cds_distinct_mapped	1306
+defense_cds_counted_on_plus_off	1306
+defense_cds_excluded_unresolved_contig	0
+antidefense_cds_distinct_mapped	11
+cds_counted_total	102432
+cds_excluded_unresolved_contig	0
+defense_cds_distinct_mapped_all_analysed_genomes	1661
+defense_cds_counted_on_plus_off_all_analysed_genomes	1661
+defense_cds_excluded_unresolved_contig_all_analysed_genomes	0
+antidefense_cds_distinct_mapped_all_analysed_genomes	12
+cds_counted_total_all_analysed_genomes	130328
+cds_excluded_unresolved_contig_all_analysed_genomes	0
+defense_systems_placed_in_genomes_with_islands	400
+genomes_in_group_tests	72
+genomes_excluded_unplaced_systems	0
+== defense_system_enrichment.tsv (defense_system_enrichment.tsv, 2 rows)
+rule	n_systems	n_genomes	n_systems_without_null	observed_on_island	expected_on_island	null	obs_exp_ratio	ci_low	ci_high	ci_method	p	p_greater	p_method	note
+majority	400	57	0	43	7.63477692665546	each system placed uniformly at random on its own genome (gene layout kept, both orientations)	5.632122642624067	4.152880786620488	7.664822062624489	genome-cluster bootstrap (B=2000)	5.093480457647543e-20	5.093480457647543e-20	exact Poisson-binomial under the random-placement null	
+any (sensitivity)	400	57	0	46	8.735476780995793	each system placed uniformly at random on its own genome (gene layout kept, both orientations)	5.265883151343718	3.954562876878533	6.949774688352112	genome-cluster bootstrap (B=2000)	3.4649153267702077e-20	3.4649153267702077e-20	exact Poisson-binomial under the random-placement null	
+== defense_enrichment.tsv (defense_enrichment.tsv, 6 rows)
+set	on_island	off_island	total	frac_on_island	excluded_unresolved_contig	sample_odds_ratio_vs_other	note	genomes	n_genomes
+defense_genes	126	1180	1306	0.0965	0	4.3939	descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	with_islands	57
+antidefense_genes	11	0	11	1.0	0		descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	with_islands	57
+other_genes	2399	98716	101115	0.0237	0		descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	with_islands	57
+defense_genes	126	1535	1661	0.0759	0	4.32	descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	all_analysed	73
+antidefense_genes	11	1	12	0.9167	0		descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	all_analysed	73
+other_genes	2399	126256	128655	0.0186	0		descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	all_analysed	73
+== defense_by_island_class.tsv (defense_by_island_class.tsv, 4 rows)
+mge_class	islands_with_system	islands_total	fraction	ci_low	ci_high	n_island_borne_systems
+virus	4	17	0.23529411764705882	0.09555044322080117	0.4726179811956498	4
+phage_plasmid	0	12	0.0	0.0	0.24249400665524085	0
+plasmid	22	24	0.9166666666666666	0.741511978067893	0.9768411847029567	24
+other	14	23	0.6086956521739131	0.4078552239138171	0.7784237720752205	15
+== antidefense_by_island_class.tsv (antidefense_by_island_class.tsv, 4 rows)
+mge_class	islands_with_system	islands_total	fraction	ci_low	ci_high	n_island_borne_systems
+virus	0	17	0.0	0.0	0.1843181350088518	0
+phage_plasmid	11	12	0.9166666666666666	0.646120088858883	0.9851349055950829	11
+plasmid	0	24	0.0	0.0	0.13797620467498017	0
+other	0	23	0.0	0.0	0.14311661845042686	0
+== defense_subtype_enrichment.tsv (defense_subtype_enrichment.tsv, 26 rows)
+subtype	n_systems	n_on_island	odds_ratio	ci_low	ci_high	p	q_BH	direction	test	type	n_genomes	n_on_island_any_gene	frac_on_island	frac_ci_low	frac_ci_high	n_genomes_on_island	n_islands_on_island	n_families_on_island	rest_frac_on_island	pooled_frac_on_island	expected_on_island_random_placement	obs_exp_random_placement	p_within_genome	note
+RM_Type_I	48	21	18.176231494863586	6.873113905841926	56.44739845026366	1.2154797524080276e-11	2.552507480056858e-10	enriched	exact_conditional_stratified_by_genome	RM	37	24	0.4375	0.30701269040654244	0.5772498258017222	21	21		0.0625	0.1075	0.9410518924229745	22.31545376943053	1.2154797524080276e-11	26 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+PD-T4-7	5	5	inf	4.1295676028608534	inf	0.0002170138888888889	0.0022786458333333335	enriched	exact_conditional_stratified_by_genome	PD-T4-7	5	5	1.0	0.5655175352168251	1.0	5	5		0.09620253164556962	0.1075	0.060422770101541366	82.75026106213643	0.0002170138888888889	5 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+RM_Type_IV_1	42	0	0.0	0.0	0.6148878853672717	0.005807987896549569	0.036131084581350933	depleted	exact_conditional_stratified_by_genome	RM	41	0	0.0	0.0	0.08379879086570391	0	0		0.12011173184357542	0.1075	0.7444449195281779	0.0	0.005807987896549569	32 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+Prometheus	58	1	0.10918506152012462	0.0025183324808321374	0.7071338395676211	0.006882111348828749	0.036131084581350933	depleted	exact_conditional_stratified_by_genome	Prometheus	57	1	0.017241379310344827	0.0030500384460675004	0.09140858093468013	1	1		0.12280701754385964	0.1075	1.1785383862685836	0.8485086371824841	0.006882111348828749	38 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+PD-Lambda-1	4	3	17.024788711466492	1.343084792336278	905.433641197518	0.012500000000000002	0.05250000000000001	ns	exact_conditional_stratified_by_genome	PD-Lambda-1	4	3	0.75	0.30064184258240184	0.9544127391902995	3	3		0.10101010101010101	0.1075	0.08723274018917795	34.39075734058138	0.012500000000000002	4 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+RM_Type_II	34	0	0.0	0.0	0.8586580405434276	0.021870495547473928	0.076274856832429	ns	exact_conditional_stratified_by_genome	RM	32	0	0.0	0.0	0.10151455415332376	0	0		0.11748633879781421	0.1075	0.7244127792601235	0.0	0.021870495547473928	19 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+CAS_Class1-Subtype-III-A	46	0	0.0	0.0	0.8646676710718484	0.025424952277476338	0.076274856832429	ns	exact_conditional_stratified_by_genome	Cas	46	0	0.0	0.0	0.07707356308558039	0	0		0.12146892655367232	0.1075	0.9037574558823748	0.0	0.025424952277476338	28 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+CAS_Cluster	36	0	0.0	0.0	0.8785869522773033	0.03462748984010502	0.09089716083027567	ns	exact_conditional_stratified_by_genome	Cas	34	0	0.0	0.0	0.09641862859446367	0	0		0.11813186813186813	0.1075	0.7326104269776983	0.0	0.03462748984010502	21 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+Pycsar	12	3	3.0104236927776844	0.47790895542889394	13.82884549688099	0.12799697959183676	0.29865961904761906	ns	exact_conditional_stratified_by_genome	Pycsar	11	3	0.25	0.08894166839405471	0.5323053349335657	3	3		0.10309278350515463	0.1075	0.16767785386704456	17.891450366360043	0.12799697959183676	9 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+SEFIR	9	2	2.875238316878019	0.28268586135577195	16.156974174362364	0.19938758441558443	0.41871392727272727	ns	exact_conditional_stratified_by_genome	SEFIR	9	2	0.2222222222222222	0.06322510711784671	0.5474110308930111	2	2		0.10485933503836317	0.1075	0.16401479201813865	12.194022108559677	0.19938758441558443	8 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+CAS_Class1-Subtype-I-B	22	0	0.0	0.0	1.724368776354162	0.25089391446745674	0.47897929125605376	ns	exact_conditional_stratified_by_genome	Cas	22	0	0.0	0.0	0.14865487460862087	0	0		0.11375661375661375	0.1075	0.3560596364352958	0.0	0.25089391446745674	16 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+Avs_IV	7	0	0.0	0.0	4.477872740572008	0.5872037499999999	0.8412214999999998	ns	exact_conditional_stratified_by_genome	Avs	7	0	0.0	0.0	0.35433043506668743	0	0		0.10941475826972011	0.1075	0.06214653102584719	0.0	0.5872037499999999	7 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+RM_Type_IIG	6	1	1.2772489762516293	0.025813791726898416	12.991142204808064	0.5918367346938775	0.8412214999999998	ns	exact_conditional_stratified_by_genome	RM	6	1	0.16666666666666666	0.030053369748306635	0.5635028221864702	1	1		0.1065989847715736	0.1075	0.20064276090146335	4.983982454722625	0.5918367346938775	5 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+RM_Type_III	12	0	0.0	0.0	4.264568180980834	0.596031746031746	0.8412214999999998	ns	exact_conditional_stratified_by_genome	RM	12	0	0.0	0.0	0.24249400665524085	0	0		0.11082474226804123	0.1075	0.18809769786332461	0.0	0.596031746031746	6 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+Gabija	11	0	0.0	0.0	3.8702123597793694	0.6008724999999999	0.8412214999999998	ns	exact_conditional_stratified_by_genome	Gabija	11	0	0.0	0.0	0.2588329669680317	0	0		0.11053984575835475	0.1075	0.14100745585199057	0.0	0.6008724999999999	8 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+Dodola	5	1	0.6641553525093186	0.007163048632237203	13.898476328879495	0.9999999999999999	1.0	ns	exact_conditional_stratified_by_genome	Dodola	5	1	0.2	0.03622410863243014	0.6244653702374747	1	1		0.10632911392405063	0.1075	0.10949803280130123	9.132584160800707	0.9999999999999999	4 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+TIR-IV	4	0	0.0	0.0	41.03060268852503	0.9999999999999999	1.0	ns	exact_conditional_stratified_by_genome	TIR-IV	4	0	0.0	0.0	0.4898908364545973	0	0		0.10858585858585859	0.1075	0.05504384130312989	0.0	0.9999999999999999	2 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+Aditi	3	0	0.0	0.0	272.9999999999997	1.0	1.0	ns	exact_conditional_stratified_by_genome	Aditi	3	0	0.0	0.0	0.5614970317550454	0	0		0.10831234256926953	0.1075	0.04059203434106009	0.0	1.0	1 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+Avs_II	5	0	0.0	0.0	13.456663109346968	1.0	1.0	ns	exact_conditional_stratified_by_genome	Avs	5	0	0.0	0.0	0.43448246478317476	0	0		0.10886075949367088	0.1075	0.08659089486635682	0.0	1.0	3 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+BREX_I	5	0	0.0	0.0	233.9999999999999	1.0	1.0	ns	exact_conditional_stratified_by_genome	BREX	4	0	0.0	0.0	0.43448246478317476	0	0		0.10886075949367088	0.1075	0.14465586779570358	0.0	1.0	1 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+ShosTA	16	1	0.43123398153891807	0.006222899608493108	5.25894129870219	1.0	1.0	ns	exact_conditional_stratified_by_genome	ShosTA	15	1	0.0625	0.01111934476464252	0.28328737570298945	1	1		0.109375	0.1075	0.44781991987889935	2.233040460260059	1.0	7 informative genome strata; no families table (homologous copies across genomes are not collapsed)
+BREX_III	2	2						not_tested	not_tested	BREX	2	2	1.0	0.34238022750665303	1.0	2	2		0.10301507537688442	0.1075	0.02863282752716509	69.84989512832854	0.04	fewer than 3 systems
+BREX_IV	2	0						not_tested	not_tested	BREX	2	0	0.0	0.0	0.6576197724933469	0	0		0.10804020100502512	0.1075	0.003946888712776608	0.0	1.0	fewer than 3 systems
+CBASS_I	2	2						not_tested	not_tested	CBASS	2	2	1.0	0.34238022750665303	1.0	2	2		0.10301507537688442	0.1075	0.0313302669704089	63.8360343973123	0.028571428571428574	fewer than 3 systems
+PD-T7-4	2	1						not_tested	not_tested	PD-T7-4	2	1	0.5	0.09453120573423074	0.9054687942657693	1	1		0.10552763819095477	0.1075	0.0170298293384985	58.720494499574876	0.42857142857142855	fewer than 3 systems
+RM_Type_IIG_2	2	0						not_tested	not_tested	RM	2	0	0.0	0.0	0.6576197724933469	0	0		0.10804020100502512	0.1075	0.017518424526403904	0.0	1.0	fewer than 3 systems
+== defense_by_group_species.tsv (defense_by_group_species.tsv, 13 rows)
+factor	subtype	n_genomes	n_carriers	levels	carriers_by_level	strata	carriers_by_stratum	contrast	odds_ratio	ci_low	ci_high	statistic	p	test	note	q_BH
+species	any_defense_system	72	38	intestini;smithii	intestini 17/24; smithii 21/48	location	gabon: intestini 15/20, smithii 7/19 | germany: intestini 1/3, smithii 5/8 | vietnam: intestini 1/1, smithii 9/21	intestini vs smithii	3.1292006280581393	0.8883797065701533	12.194177837878659	17.0	0.055763724380149295	exact_conditional_stratified	3 informative stratum/strata	0.13940931095037323
+species	BREX_III	72	2	intestini;smithii	intestini 0/24; smithii 2/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 0/3, smithii 2/8 | vietnam: intestini 0/1, smithii 0/21							not_tested	fewer than 3 carrier genomes	
+species	CBASS_I	72	2	intestini;smithii	intestini 0/24; smithii 2/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 0/3, smithii 1/8 | vietnam: intestini 0/1, smithii 1/21							not_tested	fewer than 3 carrier genomes	
+species	Dodola	72	1	intestini;smithii	intestini 1/24; smithii 0/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 1/3, smithii 0/8 | vietnam: intestini 0/1, smithii 0/21							not_tested	fewer than 3 carrier genomes	
+species	PD-Lambda-1	72	3	intestini;smithii	intestini 0/24; smithii 3/48	location	gabon: intestini 0/20, smithii 1/19 | germany: intestini 0/3, smithii 0/8 | vietnam: intestini 0/1, smithii 2/21	intestini vs smithii	0.0	0.0	14.536887092425346	0.0	0.4895104895104895	exact_conditional_stratified	2 informative stratum/strata	0.6118881118881119
+species	PD-T4-7	72	5	intestini;smithii	intestini 1/24; smithii 4/48	location	gabon: intestini 1/20, smithii 1/19 | germany: intestini 0/3, smithii 2/8 | vietnam: intestini 0/1, smithii 1/21	intestini vs smithii	0.46471575428852346	0.00813056923393303	6.331703020325351	1.0	0.6333333333333334	exact_conditional_stratified	3 informative stratum/strata	0.6333333333333334
+species	PD-T7-4	72	1	intestini;smithii	intestini 0/24; smithii 1/48	location	gabon: intestini 0/20, smithii 1/19 | germany: intestini 0/3, smithii 0/8 | vietnam: intestini 0/1, smithii 0/21							not_tested	fewer than 3 carrier genomes	
+species	Prometheus	72	1	intestini;smithii	intestini 1/24; smithii 0/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 1/3, smithii 0/8 | vietnam: intestini 0/1, smithii 0/21							not_tested	fewer than 3 carrier genomes	
+species	Pycsar	72	3	intestini;smithii	intestini 0/24; smithii 3/48	location	gabon: intestini 0/20, smithii 1/19 | germany: intestini 0/3, smithii 0/8 | vietnam: intestini 0/1, smithii 2/21	intestini vs smithii	0.0	0.0	14.536887092425346	0.0	0.4895104895104895	exact_conditional_stratified	2 informative stratum/strata	0.6118881118881119
+species	RM_Type_I	72	21	intestini;smithii	intestini 15/24; smithii 6/48	location	gabon: intestini 14/20, smithii 4/19 | germany: intestini 0/3, smithii 1/8 | vietnam: intestini 1/1, smithii 1/21	intestini vs smithii	7.501083115297331	1.8329853524765787	35.80391705273387	15.0	0.00209869581675281	exact_conditional_stratified	3 informative stratum/strata	0.010493479083764051
+species	RM_Type_IIG	72	1	intestini;smithii	intestini 0/24; smithii 1/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 0/3, smithii 0/8 | vietnam: intestini 0/1, smithii 1/21							not_tested	fewer than 3 carrier genomes	
+species	SEFIR	72	2	intestini;smithii	intestini 0/24; smithii 2/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 0/3, smithii 0/8 | vietnam: intestini 0/1, smithii 2/21							not_tested	fewer than 3 carrier genomes	
+species	ShosTA	72	1	intestini;smithii	intestini 1/24; smithii 0/48	location	gabon: intestini 0/20, smithii 0/19 | germany: intestini 1/3, smithii 0/8 | vietnam: intestini 0/1, smithii 0/21							not_tested	fewer than 3 carrier genomes	
+== defense_by_group_location.tsv (defense_by_group_location.tsv, 13 rows)
+factor	subtype	n_genomes	n_carriers	levels	carriers_by_level	strata	carriers_by_stratum	contrast	odds_ratio	ci_low	ci_high	statistic	p	test	note	q_BH
+location	any_defense_system	72	38	gabon;germany;vietnam	gabon 22/39; germany 6/11; vietnam 10/22	species	intestini: gabon 15/20, germany 1/3, vietnam 1/1 | smithii: gabon 7/19, germany 5/8, vietnam 9/21					0.6936716534239755	0.7957	permutation_chi2_within_strata	9999 permutations of location labels within strata; 2 informative stratum/strata	0.7957
+location	BREX_III	72	2	gabon;germany;vietnam	gabon 0/39; germany 2/11; vietnam 0/22	species	intestini: gabon 0/20, germany 0/3, vietnam 0/1 | smithii: gabon 0/19, germany 2/8, vietnam 0/21							not_tested	fewer than 3 carrier genomes	
+location	CBASS_I	72	2	gabon;germany;vietnam	gabon 0/39; germany 1/11; vietnam 1/22	species	intestini: gabon 0/20, germany 0/3, vietnam 0/1 | smithii: gabon 0/19, germany 1/8, vietnam 1/21							not_tested	fewer than 3 carrier genomes	
+location	Dodola	72	1	gabon;germany;vietnam	gabon 0/39; germany 1/11; vietnam 0/22	species	intestini: gabon 0/20, germany 1/3, vietnam 0/1 | smithii: gabon 0/19, germany 0/8, vietnam 0/21							not_tested	fewer than 3 carrier genomes	
+location	PD-Lambda-1	72	3	gabon;germany;vietnam	gabon 1/39; germany 0/11; vietnam 2/22	species	intestini: gabon 0/20, germany 0/3, vietnam 0/1 | smithii: gabon 1/19, germany 0/8, vietnam 2/21					2.065065369413196	0.5294	permutation_chi2_within_strata	9999 permutations of location labels within strata; 2 informative stratum/strata	0.663125
+location	PD-T4-7	72	5	gabon;germany;vietnam	gabon 2/39; germany 2/11; vietnam 1/22	species	intestini: gabon 1/20, germany 0/3, vietnam 0/1 | smithii: gabon 1/19, germany 2/8, vietnam 1/21					2.5445360609539716	0.4187	permutation_chi2_within_strata	9999 permutations of location labels within strata; 2 informative stratum/strata	0.663125
+location	PD-T7-4	72	1	gabon;germany;vietnam	gabon 1/39; germany 0/11; vietnam 0/22	species	intestini: gabon 0/20, germany 0/3, vietnam 0/1 | smithii: gabon 1/19, germany 0/8, vietnam 0/21							not_tested	fewer than 3 carrier genomes	
+location	Prometheus	72	1	gabon;germany;vietnam	gabon 0/39; germany 1/11; vietnam 0/22	species	intestini: gabon 0/20, germany 1/3, vietnam 0/1 | smithii: gabon 0/19, germany 0/8, vietnam 0/21							not_tested	fewer than 3 carrier genomes	
+location	Pycsar	72	3	gabon;germany;vietnam	gabon 1/39; germany 0/11; vietnam 2/22	species	intestini: gabon 0/20, germany 0/3, vietnam 0/1 | smithii: gabon 1/19, germany 0/8, vietnam 2/21					2.065065369413196	0.5305	permutation_chi2_within_strata	9999 permutations of location labels within strata; 2 informative stratum/strata	0.663125
+location	RM_Type_I	72	21	gabon;germany;vietnam	gabon 18/39; germany 1/11; vietnam 2/22	species	intestini: gabon 14/20, germany 0/3, vietnam 1/1 | smithii: gabon 4/19, germany 1/8, vietnam 1/21					11.885056120350237	0.0418	permutation_chi2_within_strata	9999 permutations of location labels within strata; 2 informative stratum/strata	0.209
+location	RM_Type_IIG	72	1	gabon;germany;vietnam	gabon 0/39; germany 0/11; vietnam 1/22	species	intestini: gabon 0/20, germany 0/3, vietnam 0/1 | smithii: gabon 0/19, germany 0/8, vietnam 1/21							not_tested	fewer than 3 carrier genomes	
+location	SEFIR	72	2	gabon;germany;vietnam	gabon 0/39; germany 0/11; vietnam 2/22	species	intestini: gabon 0/20, germany 0/3, vietnam 0/1 | smithii: gabon 0/19, germany 0/8, vietnam 2/21							not_tested	fewer than 3 carrier genomes	
+location	ShosTA	72	1	gabon;germany;vietnam	gabon 0/39; germany 1/11; vietnam 0/22	species	intestini: gabon 0/20, germany 1/3, vietnam 0/1 | smithii: gabon 0/19, germany 0/8, vietnam 0/21							not_tested	fewer than 3 carrier genomes	
+== defense_island_load_tests.tsv (defense_island_load_tests.tsv, 2 rows)
+term	df	lr_chi2	p	q_BH	family	n	offset
+species	1	1.4677546941791206	0.22570028675542841	0.45140057351085683	poisson	72	genome_length_bp
+location	2	1.42594244141344	0.49018558204836205	0.49018558204836205	poisson	72	genome_length_bp
+== defense_island_load_model.tsv (defense_island_load_model.tsv, 4 rows)
+term	estimate	se	z	p	rate_ratio	rr_ci_low	rr_ci_high	family	alpha	theta	nb_vs_poisson_p	pearson_dispersion_poisson	n	dropped	offset	formula	notes
+Intercept	-14.841169300549591	0.2436083841601281	-60.92224350863979	0.0	3.585601887260271e-07	2.2243454467954188e-07	5.77992097065977e-07	poisson	0.0	inf	1.0	0.6748549003878683	72	0	genome_length_bp	"Q(""n_defense_on_island"") ~ C(Q(""species"")) + C(Q(""location""))"	
+"C(Q(""species""))[T.smithii]"	-0.42271856675444575	0.34908852072925173	-1.210920845725261	0.22592574251197572	0.6552630199626941	0.3305757344522213	1.2988540312618972	poisson	0.0	inf	1.0	0.6748549003878683	72	0	genome_length_bp	"Q(""n_defense_on_island"") ~ C(Q(""species"")) + C(Q(""location""))"	
+"C(Q(""location""))[T.germany]"	0.4975463851816393	0.40305799123198194	1.2344287819746367	0.21704316949065672	1.6446809025395808	0.7464454333585948	3.6238084530941608	poisson	0.0	inf	1.0	0.6748549003878683	72	0	genome_length_bp	"Q(""n_defense_on_island"") ~ C(Q(""species"")) + C(Q(""location""))"	
+"C(Q(""location""))[T.vietnam]"	0.12662008541806535	0.41601658719631474	0.30436306944250374	0.7608513002463663	1.1349857382297373	0.5021996935579919	2.5651003823962837	poisson	0.0	inf	1.0	0.6748549003878683	72	0	genome_length_bp	"Q(""n_defense_on_island"") ~ C(Q(""species"")) + C(Q(""location""))"	
+== defense_island_load_by_group.tsv (defense_island_load_by_group.tsv, 5 rows)
+factor	level	n_genomes	n_carriers	mean_island_borne_systems	median_island_borne_systems	total_island_borne_systems	tested
+species	intestini	24	17	0.7916666666666666	1.0	19	yes
+species	smithii	48	21	0.5	0.0	24	yes
+location	gabon	39	22	0.5897435897435898	1.0	23	yes
+location	germany	11	6	0.8181818181818182	1.0	9	yes
+location	vietnam	22	10	0.5	0.0	11	yes
+== defense_multisystem_islands.tsv (defense_multisystem_islands.tsv, 2 rows)
+accession	island_id	island_uid	mge_class	n_defense_systems	subtypes
+T262_i2	NoNick.171.Chlam_PMP_DUF772	T262_i2__NoNick.171.Chlam_PMP_DUF772	plasmid	3	Dodola;Prometheus;ShosTA
+G0120_i1	NoNick.19.CMD	G0120_i1__NoNick.19.CMD	other	2	PD-T7-4;RM_Type_I
+== antidefense_systems_annotated.tsv (antidefense_systems_annotated.tsv, 12 rows)
+sys_id	type	subtype	genome	contig	span_start	span_end	n_genes_mapped	n_genes_total	on_island	island_mge_class	island_id	accession	island_uid	activity	activity_source	genome_source	replicon	contig_map_method	n_genes_on_contig	n_genes_in_island	frac_genes_in_island	placement	on_island_any	island_rule	n_proteins_ambiguous	n_proteins_unmapped	multi_contig	placement_status	df_country	df_location
+G0363_i4_acriii1_14	Anti_CRISPR	acriii1	G0363_i4	1	2084654	2084974	1	1	yes	phage_plasmid	NoNick.53.HYP_DUF11	G0363_i4	G0363_i4__NoNick.53.HYP_DUF11	Antidefense	column	table	G0363_i4_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0384_i2_acriii1_9	Anti_CRISPR	acriii1	G0384_i2	1	79464	79784	1	1	yes	phage_plasmid	NoNick.53.HYP_DUF11	G0384_i2	G0384_i2__NoNick.53.HYP_DUF11	Antidefense	column	table	G0384_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0415_i1b_acriii1_10	Anti_CRISPR	acriii1	G0415_i1b	1	112991	113311	1	1	yes	phage_plasmid	NoNick.53.HYP_DUF11	G0415_i1b	G0415_i1b__NoNick.53.HYP_DUF11	Antidefense	column	table	G0415_i1b_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+V033_i4_acriii1_10	Anti_CRISPR	acriii1	V033_i4	1	1613099	1613419	1	1	yes	phage_plasmid	NoNick.53.HYP_DUF11	V033_i4	V033_i4__NoNick.53.HYP_DUF11	Antidefense	column	table	V033_i4_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V416_i1_acriii1_8	Anti_CRISPR	acriii1	V416_i1	1	1056077	1056397	1	1	yes	phage_plasmid	NoNick.52.HYP_DUF11	V416_i1	V416_i1__NoNick.52.HYP_DUF11	Antidefense	column	table	V416_i1_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+G0361_i1_acriii1_11	Anti_CRISPR	acriii1	G0361_i1	contig_1	253728	254048	1	1	yes	phage_plasmid	NoNick.52.HYP_DUF11	G0361_i1	G0361_i1__NoNick.52.HYP_DUF11	Antidefense	column	table	G0361_i1_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0393_i1_acriii1_14	Anti_CRISPR	acriii1	G0393_i1	contig_3	18124	18444	1	1	no			G0393_i1		Antidefense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0065_i2_acriii1_14	Anti_CRISPR	acriii1	G0065_i2	1	1208155	1208475	1	1	yes	phage_plasmid	NoNick.53.HYP_DUF11	G0065_i2	G0065_i2__NoNick.53.HYP_DUF11	Antidefense	column	table	G0065_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0120_i2_acriii1_13	Anti_CRISPR	acriii1	G0120_i2	1	1837808	1838128	1	1	yes	phage_plasmid	NoNick.56.HYP_DUF11	G0120_i2	G0120_i2__NoNick.56.HYP_DUF11	Antidefense	column	table	G0120_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0228_i3_acriii1_12	Anti_CRISPR	acriii1	G0228_i3	1	876301	876621	1	1	yes	phage_plasmid	NoNick.53.HYP_DUF11	G0228_i3	G0228_i3__NoNick.53.HYP_DUF11	Antidefense	column	table	G0228_i3_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0321_i2_acriii1_13	Anti_CRISPR	acriii1	G0321_i2	1	102550	102867	1	1	yes	phage_plasmid	NoNick.47.DUF1724	G0321_i2	G0321_i2__NoNick.47.DUF1724	Antidefense	column	table	G0321_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0333_i1_acriii1_17	Anti_CRISPR	acriii1	G0333_i1	1	109008	109328	1	1	yes	phage_plasmid	NoNick.53.HYP_DUF11	G0333_i1	G0333_i1__NoNick.53.HYP_DUF11	Antidefense	column	table	G0333_i1_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+== metadata_join_report.tsv (metadata_join_report.tsv, 73 rows)
+accession	in_universe	in_metadata	used
+G0010_i1	yes	yes	yes
+G0023_i2	yes	yes	yes
+G0032_i2	yes	yes	yes
+G0038_i2	yes	yes	yes
+G0046_i2	yes	yes	yes
+G0055_i1	yes	yes	yes
+G0055_i2	yes	yes	yes
+G0065_i2	yes	yes	yes
+G0075_i4	yes	yes	yes
+G0078_i1	yes	yes	yes
+G0115_i2	yes	yes	yes
+G0120_i1	yes	yes	yes
+G0120_i2	yes	yes	yes
+G0162_i2	yes	yes	yes
+G0174_i2	yes	yes	yes
+G0220_i2	yes	yes	yes
+G0228_i3	yes	yes	yes
+G0262_i1b	yes	yes	yes
+G0305_i3	yes	yes	yes
+G0315_i1	yes	yes	yes
+G0317_i1	yes	yes	yes
+G0321_i2	yes	yes	yes
+G0333_i1	yes	yes	yes
+G0349_i1	yes	yes	yes
+G0354_i4	yes	yes	yes
+G0361_i1	yes	yes	yes
+G0363_i4	yes	yes	yes
+G0366_i3	yes	yes	yes
+G0370_i3	yes	yes	yes
+G0380_i2	yes	yes	yes
+G0384_i2	yes	yes	yes
+G0385_i1	yes	yes	yes
+G0391_i2	yes	yes	yes
+G0393_i1	yes	yes	yes
+G0400_i4	yes	yes	yes
+G0403_i3	yes	yes	yes
+G0411_i1	yes	yes	yes
+G0415_i1b	yes	yes	yes
+G0416_i3	yes	yes	yes
+LL_i39	yes	yes	yes
+T002_i2	yes	yes	yes
+T026_i4	yes	yes	yes
+T046_i1	yes	yes	yes
+T061_i1	yes	yes	yes
+T112_i1a	yes	yes	yes
+T150_i1	yes	yes	yes
+T198_i1	yes	yes	yes
+T253_i1	yes	yes	yes
+T262_i2	yes	yes	yes
+T270_i1	yes	yes	yes
+V013_i1	yes	yes	yes
+V033_i4	yes	yes	yes
+V043_i2	yes	yes	yes
+V057_i1	yes	yes	yes
+V073_i4	yes	yes	yes
+V107_i2	yes	yes	yes
+V115_i2	yes	yes	yes
+V137_i1	yes	yes	yes
+V157_i2	yes	yes	yes
+V187_i2	yes	yes	yes
+V193_i1	yes	yes	yes
+V209_i2	yes	yes	yes
+V221_i4	yes	yes	yes
+V229_i1	yes	yes	yes
+V269_i2	yes	yes	yes
+V279_i1	yes	yes	yes
+V287_i2	yes	yes	yes
+V325_i1	yes	yes	yes
+V345_i1	yes	yes	yes
+V356_i4	yes	yes	yes
+V365_i3	yes	yes	yes
+V416_i1	yes	yes	yes
+G0315_i2	yes	no	no
+== --island-rule any: defense_system_enrichment.tsv (defense_system_enrichment.tsv, 1 rows)
+rule	n_systems	n_genomes	n_systems_without_null	observed_on_island	expected_on_island	null	obs_exp_ratio	ci_low	ci_high	ci_method	p	p_greater	p_method	note
+any	400	57	0	46	8.735476780995793	each system placed uniformly at random on its own genome (gene layout kept, both orientations)	5.265883151343718	3.954562876878533	6.949774688352112	genome-cluster bootstrap (B=2000)	3.4649153267702077e-20	3.4649153267702077e-20	exact Poisson-binomial under the random-placement null	
