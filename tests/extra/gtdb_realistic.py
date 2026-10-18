@@ -10,8 +10,11 @@ other classes, stratified by phylum). Two thirds get pipeline genome ids equal t
 'GB_GCA_...' tip), so both fallback matching levels are exercised against the real metadata (CRLF) and tree (quoted
 internal labels). Islands are simulated on top: detection of a Rep/Par gene on plasmid-like islands declines with the
 host's real patristic distance to the nearest source-clade tip, island counts follow genome size, and per-class
-carriage is clade-structured. The four scripts run as subprocesses; the summary (exit codes, match methods, tree
-sizes, estimates, run times) is written to --out together with the pipeline commit and the input checksums.
+carriage is clade-structured. The tables are in the post-merge formats: the fixed MGE classifier's classes ('plasmid'
+only with a marker, score-only calls 'plasmid_score_only'), island_uid keys, and per-genome class counts for every
+analysed genome with status and n_islands. The four scripts run as subprocesses; the summary (exit codes, match
+methods, tree sizes, estimates, run times) is written to --out together with the pipeline commit and the input
+checksums.
 """
 import argparse
 import hashlib
@@ -65,6 +68,11 @@ def pipeline_commit():
         return "unknown"
 
 
+MGE_CLASSES = ["virus", "phage_plasmid", "ICE", "IME", "plasmid", "plasmid_score_only", "other", "unclassified"]
+RULES = {"plasmid": "R3 plasmid_replication_module", "plasmid_score_only": "R6 genomad_plasmid_score_only",
+         "virus": "R4 viral_signal_no_module", "other": "R7 no_mge_module"}
+
+
 def build_inputs(meta_path, tree_path, wd, seed=7, n_halo=60, n_sulfo=30, n_other=210):
     rng = np.random.default_rng(seed)
     md = mio.read_tsv(meta_path)
@@ -108,15 +116,20 @@ def build_inputs(meta_path, tree_path, wd, seed=7, n_halo=60, n_sulfo=30, n_othe
             plasmid_like = rng.random() < 0.6
             score = float(rng.uniform(0.72, 0.99)) if plasmid_like else float(rng.uniform(0.0, 0.5))
             det = plasmid_like and rng.random() < 1 / (1 + np.exp(-(0.3 - 1.2 * dz[k])))
-            lab = "plasmid" if plasmid_like else ("virus" if rng.random() < 0.5 else "other")
+            # classes and rules of the fixed MGE classifier: 'plasmid' needs a marker, score-only calls are
+            # plasmid_score_only (same random draws as before: the label adds none)
+            lab = (("plasmid" if det else "plasmid_score_only") if plasmid_like
+                   else ("virus" if rng.random() < 0.5 else "other"))
             labels.append(lab)
-            rows.append({"accession": gid[t], "island_id": f"{gid[t].split('.')[0]}_i{j}.X", "mge_class": lab,
-                         "decision_rule": "R3 plasmid_module" if det else "R6 genomad_plasmid_no_module",
+            iid = f"{gid[t].split('.')[0]}_i{j}.X"
+            rows.append({"island_uid": f"{gid[t]}__{iid}", "accession": gid[t], "island_id": iid, "mge_class": lab,
+                         "decision_rule": RULES[lab],
                          "rep_gene": int(det), "par_gene": 0, "relaxase": 0, "plasmid_hallmark": 0,
                          "genomad_plasmid_score": round(score, 3), "length_bp": int(rng.uniform(6e3, 8e4))})
         gt.append({"genome": gid[t], "accession": gid[t], "status": "ok" if n_isl else "no_islands",
                    "n_islands": n_isl, "genome_length_bp": int(size[k]), "n_contigs": 1 + int(rng.integers(0, 40))})
-        counts.append({"accession": gid[t], **{c: labels.count(c) for c in ("plasmid", "virus", "other")}})
+        counts.append({"accession": gid[t], "status": "ok" if n_isl else "no_islands",
+                       **{c: labels.count(c) for c in MGE_CLASSES}, "n_islands": n_isl})
     paths = {
         "cls": os.path.join(wd, "island_mge_classification.tsv"),
         "gt": os.path.join(wd, "island_summary_per_genome.tsv"),
@@ -125,8 +138,9 @@ def build_inputs(meta_path, tree_path, wd, seed=7, n_halo=60, n_sulfo=30, n_othe
     }
     pd.DataFrame(rows).to_csv(paths["cls"], sep="\t", index=False)
     pd.DataFrame(gt).to_csv(paths["gt"], sep="\t", index=False)
-    c = pd.DataFrame(counts)
-    c[c[["plasmid", "virus", "other"]].sum(axis=1) > 0].to_csv(paths["counts"], sep="\t", index=False)
+    # per_genome_class_counts.tsv as the fixed MGE classifier writes it: every analysed genome (zeros included),
+    # status, the eight classes and n_islands
+    pd.DataFrame(counts).to_csv(paths["counts"], sep="\t", index=False)
     pd.DataFrame({"accession": [gid[t] for t in pick], "species": [phylum[t] for t in pick],
                   "location": rng.choice(["site1", "site2", "site3"], len(pick))}).to_csv(paths["design"], sep="\t",
                                                                                         index=False)
