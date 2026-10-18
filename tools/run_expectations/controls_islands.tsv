@@ -1,0 +1,9 @@
+gid	contig	start	end	min_reciprocal_overlap	source
+GCF_000005845.2_ASM584v2	NC_000913.3	262905	297212	0.5	October 2026 baseline control run (audit/bacterial_test) call NoNick.34.T (Islander, other)
+GCF_000005845.2_ASM584v2	NC_000913.3	564758	586059	0.5	October 2026 baseline control run (audit/bacterial_test) call NoNick.21.R (Islander,TIGER, Phage1)
+GCF_000005845.2_ASM584v2	NC_000913.3	1632282	1652752	0.5	October 2026 baseline control run (audit/bacterial_test) call NoNick.20.ydfJ (TIGER, Phage1)
+GCF_000005845.2_ASM584v2	NC_000913.3	2466372	2476586	0.5	October 2026 baseline control run (audit/bacterial_test) call NoNick.10.R (Islander, Phage2)
+GCF_000005845.2_ASM584v2	NC_000913.3	2558698	2565492	0.5	October 2026 baseline control run (audit/bacterial_test) call NoNick.7.EutA (TIGER, other)
+GCF_000006805.1_ASM680v1	NC_002607.1	174976	184992	0.5	October 2026 baseline control run (audit/bacterial_test) call NoNick.10.GSPII_E (TIGER, other)
+GCF_000006805.1_ASM680v1	NC_002607.1	748843	755584	0.5	October 2026 baseline control run (audit/bacterial_test) call NoNick.7.K (Islander,TIGER, other)
+GCF_000069025.1_ASM6902v1	NC_010364.1	739106	748635	0.5	October 2026 baseline control run (audit/bacterial_test) call NoNick.10.K (Islander,TIGER, other)
