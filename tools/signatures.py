@@ -759,6 +759,9 @@ def d_DC22(m):
     panel = baseline_panel()
     false = []
     for _, r in t.iterrows():
+        ev = str(r.get("evidence", "")).strip().lower()
+        if ev and not ev.startswith(("product", "term", "text", "keyword")):
+            continue  # tagged from a domain/accession (fixed panel), not from product text
         prod = str(r.get("product", "")).lower()
         probes = [k for k in panel.get(r["category"], []) if k in prod]
         if not probes:
@@ -807,8 +810,12 @@ def cargo_denominators(m, factor):
         groups = head[1:i]
         return dict(zip(groups, [int(x) for x in head[i + 1:i + 1 + len(groups)]]))
     t = m.tsv(rel)
-    if {"group", "islands_in_group"} <= set(t.columns):
-        return dict(zip(t["group"], num(t["islands_in_group"]).astype(int)))
+    for col in ("islands_in_group", "n_islands_in_group"):
+        if {"group", col} <= set(t.columns):
+            if "factor" in t.columns:
+                t = t[t["factor"] == factor]
+            d = t.drop_duplicates("group")
+            return dict(zip(d["group"], num(d[col]).astype(int)))
     return None
 
 
