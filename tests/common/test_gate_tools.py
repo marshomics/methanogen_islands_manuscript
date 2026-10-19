@@ -140,3 +140,51 @@ def test_calling_evidence_seconds_zero_is_a_measurement():
     cond = {k: f for k, _, f in cce.SCENARIOS["S12_reblast_threads"][2]}["seconds"]
     assert cond("0") and cond("1799")
     assert not cond("1800") and not cond("") and not cond("NA") and not cond("-1")
+
+
+def test_check_run_step_map_matches_driver():
+    """check_run.FLAG_STEPS / CORE_STEPS / CONDITIONAL_STEPS name exactly the steps run_pipeline.sh records."""
+    import re
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    import check_run as cr
+    drv = open(os.path.join(REPO, "run_pipeline.sh")).read()
+    recorded = set(re.findall(r'\b(?:run_step|py_step|record_step|skip_step|na_step|island_step_gate|fam_missing)'
+                              r'\s+"?([a-z_]+)"?', drv))
+    recorded |= {x for loop in re.findall(r'for an in ([a-z_ ]+); do', drv) for x in loop.split()}
+    recorded -= {"name"}
+    mapped = set(cr.CORE_STEPS) | set(cr.CONDITIONAL_STEPS) | {s for v in cr.FLAG_STEPS.values() for s in v}
+    assert mapped == recorded, (sorted(mapped - recorded), sorted(recorded - mapped))
+    # every mapped flag is an option of the driver
+    opts = set(re.findall(r'^\s+(--[a-z0-9-]+)\)', drv, re.M))
+    assert set(cr.FLAG_STEPS) <= opts, sorted(set(cr.FLAG_STEPS) - opts)
+
+
+def _steps_run(tmp_path, rows, versions=""):
+    d = tmp_path / "run"
+    (d / "logs").mkdir(parents=True)
+    (d / "logs" / "steps.tsv").write_text("step\tstatus\trc\treason\tseconds\n" +
+                                          "".join(f"{s}\t{st}\t0\t{why}\t1\n" for s, st, why in rows))
+    (d / "logs" / "versions.tsv").write_text("tool\tversion\tpath\tneeded_by\n" + versions)
+    return str(d)
+
+
+def test_check_run_optional_steps_and_skew(tmp_path):
+    """I2: core and June-module steps must be OK; steps of modules beyond the June set may be NOT_APPLICABLE; a run
+    with dropped contract options (MI_ALLOW_SCRIPT_SKEW) never passes."""
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    import check_run as cr
+    spec = cr.RUNS["methanogens"][0]
+    flags = sorted(set(spec["flags"]) | {"--extra-analyses"})
+    mods = [f for f in flags if f in cr.FLAG_STEPS]
+    base = [(s, "OK", "") for s in cr.CORE_STEPS] + [(s, "OK", "") for f in spec["flags"] for s in cr.FLAG_STEPS.get(f, [])]
+    extra = [("marker_sensitivity", "NOT_APPLICABLE", "no source-clade hosts"), ("genome_ecology", "OK", ""),
+             ("mge_cooccurrence", "OK", "")]
+    assert cr.check_steps(spec, _steps_run(tmp_path / "a", base + extra), mods) == []
+    bad = [r if r[0] != "defense" else ("defense", "NOT_APPLICABLE", "x") for r in base]
+    assert any("defense" in e for e in cr.check_steps(spec, _steps_run(tmp_path / "b", bad + extra), mods))
+    skipped = [("marker_sensitivity", "SKIPPED", "input missing")] + extra[1:]
+    assert any("marker_sensitivity" in e for e in cr.check_steps(spec, _steps_run(tmp_path / "c", base + skipped), mods))
+    assert any("skew" in e for e in cr.check_steps(spec, _steps_run(
+        tmp_path / "d", base + extra, "script_interfaces\tskew allowed: x.py:--y\tbin\tall\n"), mods))
+    noted = base[:-1] + [(base[-1][0], "OK", "ran without --y (MI_ALLOW_SCRIPT_SKEW=1)")]
+    assert any("dropped contract options" in e for e in cr.check_steps(spec, _steps_run(tmp_path / "e", noted + extra), mods))

@@ -15,7 +15,9 @@ Checks per run
   command     exit_code 0; -t matches; every required module flag present; every module flag in the command maps
               to the step(s) it must produce (an unmapped flag fails: no silent pass)
   steps       logs/steps.tsv has the contract header; statuses within the allowed set (controls: OK or
-              NOT_APPLICABLE, core steps OK; methanogens: all OK); each requested module produced its step(s)
+              NOT_APPLICABLE, core steps OK; methanogens: OK for the core and the June modules, OK or NOT_APPLICABLE
+              for modules beyond the June set); each requested module produced its step(s); no step ran with
+              dropped contract options and logs/versions.tsv records no script skew
   genomes     logs/genomes.list = the expected genome set; one done marker per genome with the contract keys in
               order, the run's pipeline_commit, outcome ok|no_islands, all rc 0, n_islands consistent with the
               outcome; genome table one row per listed genome, status = marker outcome, contract columns present,
@@ -47,8 +49,25 @@ STEP_STATUSES = {"OK", "FAILED", "SKIPPED", "NOT_APPLICABLE"}
 GENOME_TABLE_COLS = ["genome", "status", "n_islands", "n_contigs", "n50_bp", "tiger_mode"]
 # Module flag -> step name(s) the driver logs for it in logs/steps.tsv.  Confirmed against run_pipeline.sh
 # after the Calling leaf merged (tests/common/test_gate_tools.py::test_check_run_step_map_matches_driver).
-FLAG_STEPS = {}
-CORE_STEPS = []
+FLAG_STEPS = {
+    "--reblast": ["reblast"],
+    "--cluster-islands": ["cluster", "family_occupancy"],   # family_occupancy needs --reblast too (both in every run)
+    "--classify-mge": ["mge_screen", "classify_mge"],
+    "--defensefinder": ["defense"],
+    "--replication-arcogs": ["replication_arcogs"],
+    "--annotate-cargo": ["annotate_cargo"],
+    "--tree": ["tree"],
+    "--compare": ["compare", "adaptive_cargo"],
+    "--rda": ["rda"],
+    "--betadiv": ["betadiv"],
+    "--phylo": ["phylo"],
+    "--crispr": ["crispr"],
+    "--extra-analyses": ["marker_sensitivity", "genome_ecology", "mge_cooccurrence"],
+}
+CORE_STEPS = ["preflight", "calling", "collect", "plots"]
+# steps the driver records only in special cases: refdb/refdb_coverage with --ref-meta, cluster_outputs when
+# cluster_islands.py exits 0 without its tables, phylo_signal with --phylo and --extra-analyses
+CONDITIONAL_STEPS = ["refdb", "refdb_coverage", "cluster_outputs", "phylo_signal"]
 JUNE_FLAGS = ["--reblast", "--compare", "--cluster-islands", "--classify-mge", "--rda", "--betadiv", "--crispr",
               "--defensefinder", "--replication-arcogs"]
 CONTROL_FLAGS = JUNE_FLAGS + ["--annotate-cargo", "--extra-analyses"]
@@ -73,7 +92,8 @@ RUNS = {
                  dict(name="controls_arch", tax="A", genomes=sorted(HSAL), flags=CONTROL_FLAGS,
                       allowed={"OK", "NOT_APPLICABLE"}, references=True)],
     "methanogens": [dict(name="methanogens", tax="A", genomes=None, flags=JUNE_FLAGS + ["--allow-missing-metadata"],
-                         allowed={"OK"}, references=False, outdir_suffix="output_v2")],
+                         allowed={"OK"}, optional_allowed={"OK", "NOT_APPLICABLE"}, references=False,
+                         outdir_suffix="output_v2")],
 }
 
 
@@ -177,13 +197,25 @@ def check_steps(spec, d, module_flags):
     cols, rows = read_tsv(p)
     if cols != STEPS_HEADER:
         errs.append(f"steps.tsv header {cols} != {STEPS_HEADER}")
+    # a step is optional when every module flag that produces it is outside the run's required flags; optional
+    # steps may also be NOT_APPLICABLE where the spec says so (e.g. marker sensitivity without source-clade hosts)
+    producers = {}
+    for f, steps in FLAG_STEPS.items():
+        for st in steps:
+            producers.setdefault(st, set()).add(f)
+    required = set(spec["flags"])
     seen = {}
     for r in rows:
-        seen.setdefault(r.get("step"), []).append(r.get("status"))
+        st = r.get("step")
+        seen.setdefault(st, []).append(r.get("status"))
+        optional = st in producers and not (producers[st] & required)
+        allowed = spec.get("optional_allowed", spec["allowed"]) if optional else spec["allowed"]
         if r.get("status") not in STEP_STATUSES:
-            errs.append(f"step {r.get('step')}: unknown status {r.get('status')!r}")
-        elif r.get("status") not in spec["allowed"]:
-            errs.append(f"step {r.get('step')}: {r.get('status')} (rc {r.get('rc')}; {r.get('reason')})")
+            errs.append(f"step {st}: unknown status {r.get('status')!r}")
+        elif r.get("status") not in allowed:
+            errs.append(f"step {st}: {r.get('status')} (rc {r.get('rc')}; {r.get('reason')})")
+        if "MI_ALLOW_SCRIPT_SKEW" in (r.get("reason") or ""):
+            errs.append(f"step {st} ran with dropped contract options ({r.get('reason')})")
     for s in CORE_STEPS:
         if seen.get(s) != ["OK"]:
             errs.append(f"core step {s}: {seen.get(s)}")
@@ -191,6 +223,9 @@ def check_steps(spec, d, module_flags):
         for s in FLAG_STEPS.get(f, []):
             if s not in seen:
                 errs.append(f"{f} requested but no '{s}' step logged")
+    vp = os.path.join(d, "logs", "versions.tsv")
+    if os.path.exists(vp) and "skew allowed" in open(vp, errors="replace").read():
+        errs.append("logs/versions.tsv records script skew (MI_ALLOW_SCRIPT_SKEW=1): not a run of the merged contract")
     return errs
 
 
