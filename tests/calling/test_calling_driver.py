@@ -11,7 +11,8 @@ import shutil
 import pytest
 
 from calling_helpers import (STUBS, base_env, calls, gff_rows, make_repo_copy, make_tigerbin, make_toolbin,
-                             opt_value, read_kv, read_tsv, run, seq, write_fasta)
+                             opt_value, read_kv, read_tsv, run, seq, write_fasta, THREAD_CAPS, env_seen,
+                             export_precedes_python)
 
 
 class Pipe:
@@ -454,3 +455,21 @@ def test_inputs_are_validated_before_calling(pipe):
     chk = read_tsv(os.path.join(pipe.out, "logs", "genome_check.tsv"))
     assert {c["gid"] for c in chk} == {"G0001_i1", "G0002_i1", "G0005_i1"}
     assert not pipe.calls("islander.pl")
+
+
+def test_thread_pools_are_capped_for_python_steps(pipe):
+    """CC-26: run_pipeline.sh exports the runner's thread-pool caps before its first Python step, so its own Python
+    steps (genome check, reference DB, collect) fit SGE's per-slot h_vmem limit like the runner; caller values win."""
+    assert export_precedes_python(os.path.join(pipe.repo, "run_pipeline.sh"))
+    log = os.path.join(pipe.tmp, "env.log")
+    pipe.env = {k: v for k, v in pipe.env.items() if k not in THREAD_CAPS}
+    r = pipe.run("--no-plots", STUB_ENV_LOG=log, STUB_ENV_KEYS=",".join(sorted(THREAD_CAPS)))
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    seen = env_seen(log)
+    assert "collect_islands.py" in {n for n, _ in seen} and "islander.pl" in {n for n, _ in seen}
+    assert all(d == THREAD_CAPS for _, d in seen), seen
+    os.remove(log)
+    r = pipe.run("--no-plots", STUB_ENV_LOG=log, STUB_ENV_KEYS=",".join(sorted(THREAD_CAPS)), MKL_NUM_THREADS="2")
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    seen = env_seen(log)
+    assert seen and all(d["MKL_NUM_THREADS"] == "2" and d["OPENBLAS_NUM_THREADS"] == "1" for _, d in seen), seen

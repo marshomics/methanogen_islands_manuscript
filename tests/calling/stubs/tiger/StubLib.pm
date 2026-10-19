@@ -13,6 +13,11 @@ sub stub_log {
   open my $fh, ">>", $ENV{STUB_LOG} or die "stub: cannot append to $ENV{STUB_LOG}: $!\n";
   print $fh join("\t", $name, getcwd(), join("\x1f", @args)), "\n";
   close $fh;
+  if ($ENV{STUB_ENV_LOG}) {   # STUB_ENV_KEYS=A,B: append name TAB A=value TAB B=value ('<unset>' when absent)
+    open my $eh, ">>", $ENV{STUB_ENV_LOG} or die "stub: cannot append to $ENV{STUB_ENV_LOG}: $!\n";
+    print $eh join("\t", $name, map { "$_=" . ($ENV{$_} // "<unset>") } split /,/, ($ENV{STUB_ENV_KEYS} // "")), "\n";
+    close $eh;
+  }
 }
 sub genome_id {            # per_genome/<gid>/ or per_genome/<gid>/islander/
   my $d = getcwd(); $d =~ s{/islander$}{}; $d =~ s{.*/}{}; return $d;

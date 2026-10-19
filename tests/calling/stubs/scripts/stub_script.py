@@ -24,6 +24,10 @@ if "--help" in args or "-h" in args:
 if os.environ.get("STUB_LOG"):
     with open(os.environ["STUB_LOG"], "a") as fh:
         fh.write("%s\t%s\t%s\n" % (NAME, os.getcwd(), "\x1f".join(args)))
+if os.environ.get("STUB_ENV_LOG"):  # STUB_ENV_KEYS=A,B: name TAB A=value TAB B=value ('<unset>' when absent)
+    with open(os.environ["STUB_ENV_LOG"], "a") as fh:
+        keys = [k for k in os.environ.get("STUB_ENV_KEYS", "").split(",") if k]
+        fh.write("\t".join([NAME] + ["%s=%s" % (k, os.environ.get(k, "<unset>")) for k in keys]) + "\n")
 bad = [o for o in args if o in drop]
 if bad:
     sys.stderr.write("%s: error: unrecognized arguments: %s\n" % (NAME, " ".join(bad))); sys.exit(2)

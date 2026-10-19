@@ -197,6 +197,28 @@ def calls(env, name=None):
     return out
 
 
+THREAD_CAPS = {"OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "MALLOC_ARENA_MAX": "4",
+               "JAVA_TOOL_OPTIONS": "-XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g"}
+
+
+def env_seen(path):
+    """(name, {key: value}) per stub call logged through STUB_ENV_LOG/STUB_ENV_KEYS."""
+    out = []
+    if os.path.exists(path):
+        for ln in open(path):
+            parts = ln.rstrip("\n").split("\t")
+            out.append((parts[0], dict(p.split("=", 1) for p in parts[1:] if "=" in p)))
+    return out
+
+
+def export_precedes_python(path):
+    """True when the script exports the thread caps before any non-comment line that runs python3."""
+    lines = open(path).read().splitlines()
+    exp = next((i for i, l in enumerate(lines) if l.lstrip().startswith("export OPENBLAS_NUM_THREADS=")), None)
+    py = next((i for i, l in enumerate(lines) if "python3" in l and not l.lstrip().startswith("#")), len(lines))
+    return exp is not None and exp < py
+
+
 def opt_value(args, key):
     return args[args.index(key) + 1] if key in args and args.index(key) + 1 < len(args) else None
 

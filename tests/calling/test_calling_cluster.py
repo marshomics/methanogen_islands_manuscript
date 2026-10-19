@@ -9,7 +9,8 @@ import re
 import pytest
 
 from calling_helpers import (BASELINE, REPO, base_env, calls, chmod_x, export, gff_rows, make_repo_copy,
-                             make_tigerbin, make_toolbin, read_kv, read_tsv, run, seq, stub_db, write_fasta)
+                             make_tigerbin, make_toolbin, read_kv, read_tsv, run, seq, stub_db, write_fasta,
+                             THREAD_CAPS, env_seen, export_precedes_python)
 
 
 class Batches:
@@ -130,3 +131,28 @@ def test_genome_ids_follow_the_contract(bat):
     rr = run(["bash", bat.script("tiger_b001.sh")], bat.env, cwd=bat.tmp)
     assert rr.returncode == 0, rr.stdout + rr.stderr
     assert read_kv(os.path.join(bat.outbase, "G0001_i1", "status.tsv"))["gid"] == "G0001_i1"
+
+
+def test_batch_and_collect_jobs_cap_thread_pools(bat):
+    """CC-26: the generated batch and collect jobs export the thread-pool caps (OpenBLAS, MKL, malloc arenas) before
+    any Python runs: under the default --h-vmem 8G a 1-slot job otherwise fails as soon as numpy starts OpenBLAS's
+    per-core threads (seen on morty). The runner and collect_islands.py see them; the submitting environment wins."""
+    assert bat.generate().returncode == 0
+    for name in ("tiger_b001.sh", "tiger_b002.sh", "collect.sh"):
+        assert export_precedes_python(bat.script(name)), name
+        text = open(bat.script(name)).read()
+        assert text.index("export OPENBLAS_NUM_THREADS=") < (text.index("RUNNER=") if "RUNNER=" in text else len(text))
+    log = os.path.join(bat.tmp, "env.log")
+    env = {k: v for k, v in bat.env.items() if k not in THREAD_CAPS}
+    env.update(STUB_ENV_LOG=log, STUB_ENV_KEYS=",".join(sorted(THREAD_CAPS)))
+    for b in ("tiger_b001.sh", "tiger_b002.sh"):
+        rr = run(["bash", bat.script(b)], env, cwd=bat.tmp)
+        assert rr.returncode == 0, rr.stdout + rr.stderr
+    rr = run(["bash", bat.script("collect.sh")], dict(env, OPENBLAS_NUM_THREADS="2"), cwd=bat.tmp)
+    assert rr.returncode == 0, rr.stdout + rr.stderr
+    seen = env_seen(log)
+    runner_steps = [d for n, d in seen if n in ("islander.pl", "tiger.pl")]
+    collect = [d for n, d in seen if n == "collect_islands.py"]
+    assert len(runner_steps) == 2 * len(bat.gids) and all(d == THREAD_CAPS for d in runner_steps), seen
+    assert collect and all(d["OPENBLAS_NUM_THREADS"] == "2" and d["MKL_NUM_THREADS"] == "1" and
+                           d["MALLOC_ARENA_MAX"] == "4" for d in collect), collect

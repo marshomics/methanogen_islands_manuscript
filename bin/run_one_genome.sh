@@ -19,6 +19,8 @@
 #   TIGER_BIN      TIGER/bin (default <repo>/TIGER/bin); its scripts run under the perl on PATH (the one
 #                  run_pipeline.sh checks for IPC::Run3 etc.), not their #!/usr/bin/perl line
 #   MI_PIPELINE_COMMIT  recorded in status.tsv (default: git rev-parse HEAD of the repository, or 'unknown')
+#   OPENBLAS_NUM_THREADS, MKL_NUM_THREADS (default 1), MALLOC_ARENA_MAX (default 4), JAVA_TOOL_OPTIONS (default
+#                  -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g): thread-pool caps for SGE memory limits
 #
 # Layout of OUTBASE/<gid>/ (gid = file name minus .gz and the sequence extension, contract 2.3)
 #   genome.fa                staged, decompressed input (TIGER requires this name)
@@ -38,6 +40,12 @@
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Thread pools (CC-26): OpenBLAS (numpy, imported by the Python steps) and the JVM (prokka runs minced) size their
+# pools by the node's cores, which does not fit SGE's per-slot h_vmem address-space limit (8G by default): in 1-slot
+# jobs on morty numpy stopped with "OpenBLAS error: Memory allocation still failed" and minced's JVM with
+# "pthread_create failed (EAGAIN)", a warning prokka then read as GFF. Defaults only; values set by the caller win.
+export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" \
+       MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-4}" JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:--XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g}"
 REPO="$(dirname "$HERE")"
 
 usage_error() { echo "run_one_genome.sh: $*" >&2; exit 2; }

@@ -9,7 +9,8 @@ import os
 import pytest
 
 from calling_helpers import (BASELINE, REPO, base_env, calls, export, gff_rows, make_tigerbin, make_toolbin,
-                             opt_value, read_kv, read_tsv, run, seq, stub_db, write_fasta)
+                             opt_value, read_kv, read_tsv, run, seq, stub_db, write_fasta, THREAD_CAPS, env_seen,
+                             export_precedes_python)
 
 STATUS_KEYS = ["gid", "input", "tax", "nickname", "tiger_mode", "rc_islander", "rc_tiger", "rc_resolve", "rc_typing",
                "n_islands", "outcome", "finished_at", "pipeline_commit"]
@@ -342,3 +343,26 @@ def test_check_mode_validates_inputs(rig):
 def read_tsv_text(text):
     lines = [l.split("\t") for l in text.splitlines() if l.strip()]
     return [dict(zip(lines[0], r)) for r in lines[1:]]
+
+
+def test_thread_pools_are_capped_for_sge_memory_limits(rig):
+    """CC-26: SGE's per-slot h_vmem is an address-space limit (8G by default); OpenBLAS (numpy in the prepare step)
+    and the JVM of prokka's minced size their thread pools by the node's cores and fail under it (seen in 1-slot jobs
+    on morty). The runner exports caps before its first Python step, every step it starts sees them, and values set
+    by the caller win."""
+    assert export_precedes_python(rig.runner)
+    log = os.path.join(rig.tmp, "env.log")
+    env = {k: v for k, v in rig.env.items() if k not in THREAD_CAPS}
+    env.update(STUB_ENV_LOG=log, STUB_ENV_KEYS=",".join(sorted(THREAD_CAPS)))
+    r = run(["bash", rig.runner, rig.genome("G0071_i1.fna")], env, cwd=rig.tmp)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    seen = env_seen(log)
+    assert {"islander.pl", "tiger.pl", "resolve3.pl", "typing.pl"} <= {n for n, _ in seen}
+    assert all(d == THREAD_CAPS for _, d in seen), seen
+    os.remove(log)
+    own = dict(env, OPENBLAS_NUM_THREADS="3", JAVA_TOOL_OPTIONS="-Xmx2g")
+    r = run(["bash", rig.runner, rig.genome("G0072_i1.fna")], own, cwd=rig.tmp)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    want = dict(THREAD_CAPS, OPENBLAS_NUM_THREADS="3", JAVA_TOOL_OPTIONS="-Xmx2g")
+    seen = env_seen(log)
+    assert seen and all(d == want for _, d in seen), seen
