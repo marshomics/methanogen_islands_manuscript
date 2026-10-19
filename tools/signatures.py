@@ -180,12 +180,22 @@ def d_L01(m):
     if len(bad):
         return detected(f"{len(bad)} genome(s) with non-contract status {dict(Counter(bad['status']))}",
                         n_bad=len(bad))
-    incons, missing = [], []
-    for g, st in zip(gt["genome"], gt["status"]):
+    incons, missing, reject_only = [], [], []
+    n_isl = gt["n_islands"] if "n_islands" in gt.columns else [None] * len(gt)
+    n_rej = gt["n_rejected"] if "n_rejected" in gt.columns else [None] * len(gt)
+    for g, st, ni, nr in zip(gt["genome"], gt["status"], n_isl, n_rej):
         mk = m.p(f"per_genome/{g}/status.tsv")
         if os.path.exists(mk):
             kv = dict(ln.rstrip("\n").split("\t", 1) for ln in open(mk) if "\t" in ln)
-            if kv.get("outcome") != st:
+            if kv.get("outcome") == st:
+                continue
+            # documented in docs/output_guide.md: the done marker's outcome counts islesFinal.gff rows, rejected calls
+            # included; the genome table's status counts QC-passing islands. A marker 'ok' whose every row is a
+            # reject is the table's 'no_islands' with n_islands 0 and n_rejected = the marker's n_islands.
+            if (kv.get("outcome") == "ok" and st == "no_islands" and str(ni) == "0"
+                    and str(nr) == str(kv.get("n_islands")) and str(nr) not in ("", "0", "None", "NA")):
+                reject_only.append(g)
+            else:
                 incons.append(g)
         else:
             missing.append(g)
@@ -193,8 +203,10 @@ def d_L01(m):
         return unmeasurable(f"done markers missing for {len(missing)} of {len(gt)} genomes (per_genome/<g>/status.tsv)")
     if incons:
         return detected(f"{len(incons)} genome(s) whose status differs from the done marker", n_bad=len(incons))
-    return absent(f"statuses {dict(Counter(gt['status']))}; consistent with done markers",
-                  n_no_islands=int((gt["status"] == "no_islands").sum()))
+    ro = (f" ({len(reject_only)} reject-only genome(s): marker ok, table no_islands, every islesFinal row rejected)"
+          if reject_only else "")
+    return absent(f"statuses {dict(Counter(gt['status']))}; consistent with done markers{ro}",
+                  n_no_islands=int((gt["status"] == "no_islands").sum()), n_reject_only=len(reject_only))
 
 
 def _load_n_legacy(m):

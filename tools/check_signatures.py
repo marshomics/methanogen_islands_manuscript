@@ -23,9 +23,12 @@ Prints SIGNATURES_ABSENT_OK, else 'signatures not absent: ...' with the failing 
 """
 import argparse
 import json
+import math
 import os
 import re
+import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -44,8 +47,64 @@ DEF_DIR = "results/defense_islands"
 EA_DIR = "results/extra_analyses"
 
 
+# A re-render runs here, the harvested run on morty: floating-point results differ in the last digits between hosts
+# (BLAS builds, libm; the methanogen re-render differs by <= 2.3e-14 relative). Numeric cells therefore compare within
+# RTOL/ATOL; text cells, headers and row counts must be identical. Tables equal only within tolerance are listed.
+RTOL, ATOL = 1e-9, 1e-12
+WITHIN_TOLERANCE = []
+# Statistics that are the end point of an iterative fit at a parameter boundary: on under-dispersed counts the
+# negative-binomial dispersion goes to 0, so the NB-vs-Poisson likelihood-ratio statistic is zero up to the
+# optimiser's tolerance and its boundary p-value 0.5 * P(chi2_1 > LR) ~ 0.5 - 0.4 * sqrt(LR) is ~0.5; their digits
+# differ between hosts (methanogen re-render: LR 1.4e-6 vs 4.6e-6, p 0.4995 vs 0.4991). Such a cell matches when both
+# values are at the boundary (LR <= 1e-4, i.e. p >= 0.495); off the boundary RTOL/ATOL apply.
+BOUNDARY_COLS = {"nb_vs_poisson_lr": lambda v: 0 <= v <= 1e-4, "nb_vs_poisson_p": lambda v: 0.495 <= v <= 0.5}
+BOUNDARY_MATCHES = set()
+
+
+def _cell_equal(x, y, col=None):
+    if x == y:
+        return True
+    try:
+        a, b = float(x), float(y)
+    except ValueError:
+        return False
+    if math.isnan(a) or math.isnan(b):
+        return math.isnan(a) and math.isnan(b)
+    if math.isinf(a) or math.isinf(b):
+        return a == b
+    if abs(a - b) <= ATOL + RTOL * abs(b):
+        return True
+    at_boundary = BOUNDARY_COLS.get(col)
+    if at_boundary and at_boundary(a) and at_boundary(b):
+        BOUNDARY_MATCHES.add(col)
+        return True
+    return False
+
+
+def _table_diff(pa, pb):
+    """None if the tables are equal (bytes, or cell by cell within RTOL/ATOL), else the first difference."""
+    with open(pa, "rb") as x, open(pb, "rb") as y:
+        if x.read() == y.read():
+            return None
+    la = [ln.rstrip("\n").split("\t") for ln in open(pa, encoding="utf-8")]
+    lb = [ln.rstrip("\n").split("\t") for ln in open(pb, encoding="utf-8")]
+    if not la or not lb or la[0] != lb[0]:
+        return "header differs"
+    if len(la) != len(lb):
+        return f"{len(la) - 1} rows regenerated vs {len(lb) - 1} harvested"
+    for i, (ra, rb) in enumerate(zip(la, lb)):
+        if len(ra) != len(rb):
+            return f"row {i}: {len(ra)} vs {len(rb)} fields"
+        for col, x, y in zip(la[0], ra, rb):
+            if not _cell_equal(x, y, col):
+                return f"row {i} column {col}: {x!r} regenerated vs {y!r} harvested"
+    return None
+
+
 def _identical(a_dir, b_dir, names=None):
-    """Compare the TSVs of two directories (b = harvested reference). Returns a list of differences."""
+    """Compare the TSVs of two directories (b = harvested reference): identical headers, row counts and text cells,
+    numeric cells within RTOL/ATOL. Returns a list of differences; tables equal only within tolerance are recorded
+    in WITHIN_TOLERANCE."""
     diffs = []
     names = names or sorted(f for f in os.listdir(b_dir) if f.endswith(".tsv"))
     for f in names:
@@ -53,9 +112,13 @@ def _identical(a_dir, b_dir, names=None):
         if not os.path.exists(pa):
             diffs.append(f"{f}: not regenerated")
             continue
-        with open(pa, "rb") as x, open(pb, "rb") as y:
-            if x.read() != y.read():
-                diffs.append(f"{f}: differs")
+        d = _table_diff(pa, pb)
+        if d:
+            diffs.append(f"{f}: differs ({d})")
+        else:
+            with open(pa, "rb") as x, open(pb, "rb") as y:
+                if x.read() != y.read():
+                    WITHIN_TOLERANCE.append(os.path.join(os.path.basename(os.path.normpath(b_dir)), f))
     return diffs
 
 
@@ -129,6 +192,37 @@ def _status(d):
     return dict(zip(t["key"], t["value"]))
 
 
+def recorded_repo_file(run, flag):
+    """(local path, problems) of a file option in the run's recorded driver command (logs/run_info.tsv). The recorded
+    path is mapped from the run's checkout (the directory of run_pipeline.sh) to this checkout and must be a tracked
+    file, unchanged since the run's pipeline_commit and without local changes. (None, []) when the run did not pass
+    the option."""
+    info = os.path.join(run, "logs", "run_info.tsv")
+    if not os.path.exists(info):
+        return None, [f"{run}: no logs/run_info.tsv (the run's inputs cannot be reproduced)"]
+    kv = dict(ln.rstrip("\n").split("\t", 1) for ln in open(info) if "\t" in ln)
+    toks = shlex.split(kv.get("command", ""))
+    if flag not in toks:
+        return None, []
+    i = toks.index(flag)
+    if i + 1 >= len(toks):
+        return None, [f"recorded command has {flag} without a value"]
+    drv = next((t for t in toks if os.path.basename(t) == "run_pipeline.sh"), None)
+    if not drv:
+        return None, ["recorded command does not name run_pipeline.sh"]
+    rel = os.path.relpath(toks[i + 1], os.path.dirname(drv))
+    if rel.startswith(os.pardir):
+        return None, [f"{flag} {toks[i + 1]} is outside the run's checkout {os.path.dirname(drv)}"]
+    commit = kv.get("pipeline_commit", "")
+    local = os.path.join(REPO, rel)
+    tracked = R.git("ls-files", "--error-unmatch", "--", rel, check=False).returncode == 0
+    if not (tracked and os.path.isfile(local)
+            and R.git("diff", "--quiet", commit, "HEAD", "--", rel, check=False).returncode == 0
+            and R.git("diff", "--quiet", "HEAD", "--", rel, check=False).returncode == 0):
+        return None, [f"{flag} {rel}: not a tracked file unchanged since the run's commit {commit[:12]}"]
+    return local, []
+
+
 def rerender_ea(run, work):
     """The fixed extra analyses on the harvested classifier outputs, in the EA-material layout, with the settings
     the run recorded; returns (material dir, problems)."""
@@ -136,7 +230,15 @@ def rerender_ea(run, work):
     if not os.path.isdir(os.path.join(run, EA_DIR)):
         return None, ["harvest has no results/extra_analyses (run without --extra-analyses?)"]
     d = os.path.join(work, "ea_rerender")
-    gtdb = None  # the methanogen run has no GTDB-format table (pipeline genome ids); the design is the run metadata
+    # the inputs the run's driver passed: its --gtdb-meta table (the scripts' --meta; key 'accession', as the
+    # driver) and its --compare design, both tracked files of the run's checkout, unchanged since the run's commit
+    gtdb, problems = recorded_repo_file(run, "--gtdb-meta")
+    design, p2 = recorded_repo_file(run, "--compare")
+    problems += p2
+    if design and os.path.realpath(design) != os.path.realpath(O.META):
+        problems.append(f"ea re-render: the run's --compare design is {design}, not {O.META}")
+    if problems:
+        return None, problems
     rec = _status(os.path.join(run, EA_DIR, "mge_cooccurrence"))
     settings = {k: rec[k] for k in ("permutations", "seed", "min_islands", "min_class_genomes") if rec.get(k)}
     st = O.run_fixed_ea(d, res, gtdb, settings=settings)
@@ -421,6 +523,11 @@ def main():
     for r in rows:
         print(f"{r['section']} {r['id']:6s} {r['verdict']:5s} before {r['before_state'] or '-':15s} "
               f"after {r['after_state'] or '-':15s} {r['after_detail'][:110]}")
+    if WITHIN_TOLERANCE:
+        print(f"re-rendered tables equal to the harvested ones within rtol {RTOL:g} / atol {ATOL:g}, not "
+              f"byte-identical ({len(WITHIN_TOLERANCE)}): {', '.join(WITHIN_TOLERANCE)}"
+              + (f"; boundary statistics matched as both at the boundary: {', '.join(sorted(BOUNDARY_MATCHES))}"
+                 if BOUNDARY_MATCHES else ""))
     fails = [r["id"] for r in rows if r["verdict"] != "PASS"]
     if fails or problems or not rows:
         print(f"signatures not absent: {fails}; problems: {problems}")

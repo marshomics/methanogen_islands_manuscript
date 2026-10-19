@@ -108,6 +108,39 @@ def test_signature_absent_when_property_holds(tmp_path):
     assert S.d_L01(S.Material(str(tmp_path / "out"))).state == "DETECTED"
 
 
+def test_l01_accepts_only_the_documented_reject_only_case(tmp_path):
+    """L01: the done marker counts islesFinal.gff rows (rejected calls included) and the genome table counts
+    QC-passing islands (docs/output_guide.md), so a genome whose only call is a reject is marker 'ok' and table
+    'no_islands' with n_rejected = the marker's n_islands: consistent (3 such genomes in the October methanogen run).
+    Every other disagreement is still detected."""
+    import signatures as S
+    out = tmp_path / "out"
+    d = out / "results"
+    d.mkdir(parents=True)
+
+    def table(rows):
+        (d / "island_summary_per_genome.tsv").write_text(
+            "genome\tstatus\tn_islands\tn_rejected\n" + "".join("\t".join(r) + "\n" for r in rows))
+
+    def marker(g, outcome, n):
+        mk = out / "per_genome" / g
+        mk.mkdir(parents=True, exist_ok=True)
+        (mk / "status.tsv").write_text(f"key\tvalue\nn_islands\t{n}\noutcome\t{outcome}\n")
+
+    marker("A", "ok", 2)
+    marker("R", "ok", 1)
+    table([("A", "ok", "2", "0"), ("R", "no_islands", "0", "1")])
+    s = S.d_L01(S.Material(str(out)))
+    assert s.state == "ABSENT" and "1 reject-only" in s.detail, s.detail
+    table([("A", "ok", "2", "0"), ("R", "no_islands", "0", "0")])   # the marker's row is not a counted reject
+    assert S.d_L01(S.Material(str(out))).state == "DETECTED"
+    table([("A", "ok", "2", "0"), ("R", "no_islands", "1", "1")])   # a no_islands genome with an island
+    assert S.d_L01(S.Material(str(out))).state == "DETECTED"
+    marker("R", "no_islands", 0)
+    table([("A", "ok", "2", "0"), ("R", "ok", "1", "0")])           # an island the marker never had
+    assert S.d_L01(S.Material(str(out))).state == "DETECTED"
+
+
 # ------------------------------------------------------------------------------------------------ check_sync
 def _sync_repo(tmp_path):
     tree, env = _repo(tmp_path, {"tools/check_sync.py": open(os.path.join(REPO, "tools", "check_sync.py")).read(),
