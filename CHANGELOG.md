@@ -163,6 +163,12 @@ panels in `hmms/`. Detail: [docs/fixes/defense.md](docs/fixes/defense.md); recor
   the islands' own Prokka proteins (DC-29); tool versions, exit codes and failures recorded, exit 1 on a failing
   tool (DC-30).
 
+- Found while running the controls (no audit finding): DefenseFinder 3.0.0 writes some systems lines twice.
+  `defense_islands.py` drops rows identical in every column (warning; `defensefinder_exact_duplicate_rows_dropped`
+  in `defense_mapping_qc.tsv`) and still stops on a `sys_id` repeated with different content; `annotate_cargo.sh`
+  writes one curated row per distinct systems line (integration addendum in
+  [docs/fixes/defense.md](docs/fixes/defense.md)).
+
 #### Comparative statistics
 
 Scripts `compare_groups.py`, `cluster_islands.py`, `family_occupancy.py`, `crispr_match.py`, `run_crispr.sh`,
@@ -318,8 +324,8 @@ What a user of the June 2026 version will see differently:
 
 - **TIGER never types an island as ICE.** TIGER's `makejobs.pl` runs `perl ice.pl genome.fa` for each island,
   and `ice.pl` searches the protein profiles of `TIGER/db/ICE.hmm` against that island nucleotide sequence, so no
-  ICE domain is found and TIGER's `type` (and the classifier's `tiger_type`) is not `ICE` (no ICE calls in the
-  June or October 2026 runs). The fixed MGE classifier calls `ICE` from its own mating-pair-formation evidence
+  ICE domain is found and TIGER's `type` (and the classifier's `tiger_type`) is not `ICE` (no ICE type in the
+  June run or in the October 2026 calling scenarios). The fixed MGE classifier calls `ICE` from its own mating-pair-formation evidence
   and keeps `tiger_type` as a note only. This upstream defect is not patched in this release (see
   [docs/output_guide.md](docs/output_guide.md#known-limitation-tiger-never-types-an-island-as-ice)).
 - **Unvalidated helpers.** Four standalone scripts (`aggregate_island_presence_absence.py`,
@@ -334,6 +340,9 @@ What a user of the June 2026 version will see differently:
   S05, S07, S11, S12) used the June versions of those scripts with `MI_ALLOW_SCRIPT_SKEW=1`, as their files
   note. Repeating the full set with the current scripts (`tests/calling/morty/scenarios.py all --no-skew`) is
   outstanding.
+- **VirSorter2 needs `conda`.** Its Snakemake rules run in the environments `virsorter setup` built, so a
+  `conda` command must be on PATH; the preflight checks only that `virsorter` runs.
+- **Cosmetic.** `setup.sh -h` prints its header comment block including the line `set -euo pipefail`.
 - **Re-BLAST.** An insertion of the island's size (`interrupted_same_size`) is not compared with the island's
   sequence; the default thresholds are not tuned values (use the sensitivity table).
 - **MGE classification.** Module detection depends on geNomad's annotation of island genes, which is sparse
@@ -342,6 +351,8 @@ What a user of the June 2026 version will see differently:
   least 2 tools agree), and `other` unless geNomad is confidently chromosome with at least half of the genes
   annotated; within-genome permutation does not remove homology between islands of different genomes (only
   island families do); categories carried by every unit are reported, not tested.
+  The sentence in [docs/fixes/mge.md](docs/fixes/mge.md) §5 that module-negative calls "stay provisional" omits
+  these two exceptions (R4 strong for non-archaeal input with 2 agreeing tools; R7 strong as stated above).
 - **Defense and cargo.** Family-level defense tests were verified on synthetic data only (the June families
   table has duplicated island keys and is refused); the adaptive-cargo panel favours precision (transporter
   recall 0.7 on the labelled set).

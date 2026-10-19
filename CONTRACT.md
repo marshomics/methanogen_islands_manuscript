@@ -44,7 +44,7 @@ Baseline: commit `ff6896083f8d` (pipeline as audited, code as of 2026-06-19).
   truncates at the first dot) to both islander.pl and tiger.pl, so new island_ids look like
   `G0010_i1.7.K`. Consumers must still not parse the genome out of `island_id`.
 - Protein and contig identifiers are also only unique within a genome: key them as `(accession, id)`.
-- Contigs in the combined reference BLAST DB built by `run_pipeline.sh` are renamed `<accession>__<contig_id>`
+- Contigs in the combined reference BLAST DB built by `run_pipeline.sh` are renamed `<gid>__<contig_id>`
   (same separator), and `refdb_genomes.tsv` next to the DB lists accession, source file, sha256 and contig count;
   the DB is rebuilt when that list differs from the current input (CC-02). Consumers (`island_reblast.py`,
   `family_occupancy.py`) map BLAST subjects to genomes with `mi_common.keys.split_uid()` and fail on subjects they
@@ -95,6 +95,12 @@ per-genome `reference_db.tsv` that `run_one_genome.sh` writes (`NA` when the fil
 
 `gid` = input file name minus a trailing `.gz` and then minus `.fna|.fa|.fasta|.fas` (CC-09). The same
 rule is `mi_common.io.norm_acc()`, which also strips directories, whitespace and CR.
+
+Integration addendum (2026-10-19): the `accession` written to every table, and so the key of every metadata
+join and of `island_uid`, is the GCA_/GCF_ assembly accession inside the gid when there is one, else the gid
+(`collect_islands.genome_accession`, unchanged from the June code; `GCF_000005845.2_ASM584v2` →
+`GCF_000005845.2`); duplicated accessions stop the collect step. `per_genome/<gid>/` and the reference-DB contig
+prefix use the gid.
 
 ## 3. Metadata and joins (C3; findings L08, EA-02, EA-06, EA-12, DC-09, CS-22)
 
@@ -166,7 +172,8 @@ Use `bin/mi_common/stats.py` (validated against R; section 8) instead of local r
   rc, reason, seconds), prints that table at the end, and exits 1 if any requested step FAILED. No `|| true`
   on requested steps. `logs/failed.list` is reset at the start of each run (CC-00).
 - Preflight checks every external dependency the requested steps need, including perl modules
-  (IPC::Run3, Bio::Perl), pfscan/pfsearch, cmscan, hmmsearch, aragorn, blastn (L12), and records versions in
+  (IPC::Run3 and the BioPerl modules the installed prokka loads; `Bio::Perl` itself is not required), pfscan,
+  cmscan, hmmsearch, aragorn, blastn (L12), and records versions in
   `logs/versions.tsv`.
 
 ## 7. Driver interface (C7; owned by the Calling leaf, consumed by all)

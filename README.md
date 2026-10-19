@@ -27,6 +27,9 @@ is listed in [CHANGELOG.md](CHANGELOG.md).
 - Linux/macOS with bash, `conda` or (recommended) `mamba` (`setup.sh` uses mamba when it is on PATH)
 - ~10 GB disk for the conda env + Pfam-A database
 - Internet access at install time (`setup.sh` clones TIGER at the pinned commit and downloads Pfam-A release 25.0)
+- For VirSorter2 (`--virsorter-db`): a `conda` command on PATH while the pipeline runs. VirSorter2 runs its
+  Snakemake rules in the conda environments that `virsorter setup` created in its database, and stops when it
+  finds no `conda` (the preflight checks only `virsorter --version`)
 
 Everything else (Prokka, tRNAscan-SE, Infernal, BLAST+, bedtools, HMMER, pftools, skani, Mash, minced, …) is
 installed by `setup.sh` into a self-contained conda environment whose versions are pinned in `environment.yml`.
@@ -399,8 +402,11 @@ analyses and figures are steps of `run_pipeline.sh`.
 
 A directory of genome assemblies in FASTA, one assembly per file (`.fna`, `.fa`, `.fasta`, `.fas`, optionally
 gzipped; `--pattern` selects other names). The genome id (`<gid>`) is the file name without `.gz` and the
-sequence extension (`G0010_i1.fna.gz` → `G0010_i1`); it names `per_genome/<gid>/` and is the `accession` key of
-every table and metadata join. Every file is validated by `bin/run_one_genome.sh --check` before any genome
+sequence extension (`G0010_i1.fna.gz` → `G0010_i1`); it names `per_genome/<gid>/` and prefixes the contigs of the
+combined reference database (`<gid>__<contig>`). The `accession` key of every table and metadata join is the
+GCA_/GCF_ assembly accession inside the genome id when it has one (`GCF_000005845.2_ASM584v2.fna` →
+`GCF_000005845.2`), else the genome id itself (`G0010_i1`); two inputs with the same accession stop the collect
+step. Every file is validated by `bin/run_one_genome.sh --check` before any genome
 runs (`logs/genome_check.tsv`), and any failure stops the run:
 
 - the genome id must match `[A-Za-z0-9][A-Za-z0-9._+-]*` and must not contain `__`; two files with the same
@@ -426,7 +432,7 @@ ends are accepted, and duplicated or empty keys are errors:
 | `--ref-meta` | GTDB metadata (`accession` or `ncbi_genbank_assembly_accession`, and `gtdb_taxonomy`) or a GTDB-Tk summary (`user_genome`, `classification`) | `gtdb_representative` |
 | `--gtdb-meta` | GTDB metadata keyed by `accession`, with `gtdb_taxonomy` (or `classification`) | trait columns such as `gc_percentage`, `coding_density`, `checkm2_completeness` (genome ecology) |
 
-Metadata keys are matched to genome ids exactly; the GTDB tables (`--ref-meta`, `--gtdb-meta`) are also matched
+Metadata keys are matched to the `accession` key exactly; the GTDB tables (`--ref-meta`, `--gtdb-meta`) are also matched
 with the `RS_`/`GB_` prefix removed and by GCA/GCF accession twin.
 
 ## Outputs
@@ -711,6 +717,10 @@ bash run_pipeline.sh -i genomes/ -o output/ --classify-mge --genomad-db DB \
 - **Defense vs anti-defense.** DefenseFinder's `activity` column decides: only Defense systems enter the
   defense tables and tests; anti-defense systems (for example anti-CRISPRs) are reported separately
   (`antidefense_*` tables, `fig_def_11`).
+- **DefenseFinder 3.0.0 output.** DefenseFinder 3.0.0 writes some systems lines twice. Rows identical in every
+  column are dropped with a warning and counted (`defensefinder_exact_duplicate_rows_dropped` in
+  `defense_mapping_qc.tsv`); a `sys_id` repeated with different content stops the run. `annotate_cargo.sh`
+  likewise writes one curated row per distinct systems line.
 - **Placement.** Proteins are looked up in the GFF of their own genome; GFF contigs are mapped one-to-one to the
   assembly contigs by name, then by identical sequence (the input assemblies or the GFF's `##FASTA`), then by a
   unique length (`defense_contig_map.tsv`, `defense_mapping_qc.tsv`). A system is island-borne when more than
