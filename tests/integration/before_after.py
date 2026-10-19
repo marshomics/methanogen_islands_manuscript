@@ -36,6 +36,7 @@ import pandas as pd
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "bin"))
 from collect_islands import island_intervals  # noqa: E402
+from mi_common.keys import safe_island_id  # noqa: E402
 
 JUNE = os.path.join(REPO, "tests", "fixtures", "june", "output")
 META = os.path.join(REPO, "nanopore_metadata_cds.txt")
@@ -144,11 +145,16 @@ def match_islands(a, b):
     return pairs, only_a, only_b
 
 
+def ikey(accession, island_id):
+    """(accession, island id) key; the fixed tables write safe island ids ('|' -> '_'), so both sides are mapped."""
+    return f"{accession}\t{safe_island_id(island_id)}"
+
+
 def mge_table(tree):
     df = tree.t("results/island_mge_analysis/island_mge_classification.tsv")
     if df is None:
         return None
-    return df.set_index(df["accession"] + "\t" + df["island_id"])
+    return df.set_index(pd.Index([ikey(a, i) for a, i in zip(df["accession"], df["island_id"])]))
 
 
 # ------------------------------------------------------------------------------------------------------- metrics
@@ -765,7 +771,7 @@ def upstream(fixed, v2):
     diffs = []
     if ma is not None and mb is not None:
         for ra, rb in ident:
-            ka, kb = f"{ra.accession}\t{ra.island_id}", f"{rb.accession}\t{rb.island_id}"
+            ka, kb = ikey(ra.accession, ra.island_id), ikey(rb.accession, rb.island_id)
             if ka in ma.index and kb in mb.index:
                 for col in ("genomad_virus_score", "genomad_plasmid_score", "genomad_chromosome_score"):
                     x, y = f(ma.loc[ka, col]), f(mb.loc[kb, col])
@@ -777,9 +783,9 @@ def upstream(fixed, v2):
                         f"geNomad June {tool_version_june('genomad')} vs v2 {tool_version_run(v2, 'genomad')}")
     fa, fb = fixed.t("results/families/island_families.tsv"), v2.t("results/families/island_families.tsv")
     if fa is not None and fb is not None and ident:
-        la = dict(zip(fa["accession"] + "\t" + fa["island_id"], fa["family_id"]))
-        lb = dict(zip(fb["accession"] + "\t" + fb["island_id"], fb["family_id"]))
-        keys = [(f"{ra.accession}\t{ra.island_id}", f"{rb.accession}\t{rb.island_id}") for ra, rb in ident]
+        la = {ikey(a, i): fam for a, i, fam in zip(fa["accession"], fa["island_id"], fa["family_id"])}
+        lb = {ikey(a, i): fam for a, i, fam in zip(fb["accession"], fb["island_id"], fb["family_id"])}
+        keys = [(ikey(ra.accession, ra.island_id), ikey(rb.accession, rb.island_id)) for ra, rb in ident]
         keys = [(x, y) for x, y in keys if x in la and y in lb]
         disagree = sum(1 for i in range(len(keys)) for j in range(i + 1, len(keys))
                        if (la[keys[i][0]] == la[keys[j][0]]) != (lb[keys[i][1]] == lb[keys[j][1]]))
@@ -808,7 +814,7 @@ def transition(ta, tb, pairs=None):
     if pairs is None:
         keys = [(k, k) for k in ma.index if k in mb.index]
     else:
-        keys = [(f"{ra.accession}\t{ra.island_id}", f"{rb.accession}\t{rb.island_id}") for ra, rb, _ in pairs]
+        keys = [(ikey(ra.accession, ra.island_id), ikey(rb.accession, rb.island_id)) for ra, rb, _ in pairs]
         keys = [(x, y) for x, y in keys if x in ma.index and y in mb.index]
     c = collections.Counter((f"{ma.loc[x, 'mge_class']} ({ma.loc[x, 'mge_confidence']})",
                              f"{mb.loc[y, 'mge_class']} ({mb.loc[y, 'mge_confidence']})") for x, y in keys)
