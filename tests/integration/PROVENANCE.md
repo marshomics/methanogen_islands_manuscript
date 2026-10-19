@@ -83,3 +83,19 @@ June used virsorter 2.2.4 with `DBDIR: /ebio/abt3_scratch/jmarsh/archaea_plasmid
 (June `results/mge/vs2/config.yaml`, line 83). The same version is in `env/tiger_islander_mge`, whose own
 configuration has no database; the regenerated runs pass the June database explicitly.
 
+
+## Metadata tables given to the integration runs (`tests/integration/`)
+
+| file | run | content |
+|---|---|---|
+| `controls_metadata.tsv` | controls (`--compare`) | species of each control genome (from its GTDB/RefSeq taxonomy); a single `location` level `control`: no group contrast is intended, so comparative steps may be NOT_APPLICABLE |
+| `controls_bact_gtdb_r207.tsv` | controls_bact (`--gtdb-meta`) | the four E. coli rows of GTDB release 207 `bac120_metadata_r207.tsv` (the newest bac120 metadata on morty) |
+| `controls_arch_gtdb_r232.tsv` | controls_arch (`--gtdb-meta`) | the three H. salinarum rows of GTDB r232 `ar53_metadata.tsv` |
+| `methanogens_gtdb_format.tsv` | methanogens (`--gtdb-meta`) | derived, not GTDB records: the study genomes are not in GTDB. Keyed by pipeline genome ids; `gtdb_taxonomy` is the GTDB r232 lineage of each genome's species in `nanopore_metadata_cds.txt` (s__Methanocatella smithii / intestini; empty for G0315_i2, which has no metadata row); size, GC, coding density, contigs and N50 from the assemblies (`tests/fixtures/june/derived/`); `checkm2_completeness` empty (not available) |
+
+Source tables (sha256):
+
+| sha256 | file |
+|---|---|
+| `d12b610bdbf674a7461f2d769e4ed86d9dd62f9f262956c8731f002ccbfe8a49` | `/ebio/abt3_projects2/databases_no-backup/GTDB/release207/metadata/bac120_metadata_r207.tsv` |
+| `1ea838781efe91adffe0ca0a5cd8f04741c6db5f13769b228e6a9ff8ae9623b3` | `/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/ar53_metadata.tsv` |
