@@ -1,6 +1,6 @@
-# pipeline_commit: c14a35f4b703422f08b3d1a8ae4bcc61eec6f6f0
+# pipeline_commit: 29f6e03316d10bebdd0898cc6de0b4143576d759
 # base_commit: 7e09a8fce30f3c93fe83c0a128ad20897509ed32
-# generated: 2026-10-19T06:25:05Z
+# generated: 2026-10-19T19:47:41Z
 # python 3.12.15, pytest 9.1.1, platform darwin
 # fixed = bin/ at pipeline_commit; baseline = `git archive base_commit bin`, loaded by the same tests via MI_AGG_IMPL_DIR
 # real BLAST+: /Users/jmarsh/.claude-science/conda/envs/crispr_tools/bin

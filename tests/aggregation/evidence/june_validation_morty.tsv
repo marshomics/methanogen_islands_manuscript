@@ -1,5 +1,5 @@
-# pipeline_commit: c14a35f4b703422f08b3d1a8ae4bcc61eec6f6f0
-# run: tests/aggregation/june_validation_job.sh on node517 (SGE job 6251374, 2 slots); BLAST+ 2.16.0+; exit codes {'collect': '0', 'reblast': '0', 'plots': '0', 'pytest': '0'}
+# pipeline_commit: 29f6e03316d10bebdd0898cc6de0b4143576d759
+# run: tests/aggregation/june_validation_job.sh on node515 (SGE job 6255939, 2 slots); BLAST+ 2.16.0+; exit codes {'collect': '0', 'reblast': '0', 'plots': '0', 'pytest': '0'}
 # inputs: June per-genome output (read-only) /ebio/abt3_scratch/jmarsh/software/meth_islands/output/per_genome
 # compared with: tests/fixtures/june/output/results (tables written by the baseline scripts in June)
 finding	metric	june	fixed	note
@@ -44,7 +44,8 @@ CC-21	summary status		{'ok': 76}
 CC-20	reference genomes per DB (min-max)		72-72	
 CC-20	self hits dropped		0	
 CC-17	island_absent total; equal per island	2330	2330; 76/76 islands equal	
-CC-18	June 'interrupted' split	845	same_size 505, other_insertion 335, rearranged 6	
+CC-18	June 'interrupted' (island, reference genome) pairs -> new status	845	{'interrupted_same_size': 504, 'other_insertion': 335, 'rearranged': 6}	partition of the June pairs
+CC-18	new insertion classes: total <- June status of the same pairs		interrupted_same_size 505 <- June {'interrupted': 504, 'inverted': 1}; other_insertion 335 <- June {'interrupted': 335}; rearranged 6 <- June {'interrupted': 6}	
 CC-20	one_flank_only (June per contig) -> one_flank_only + split_by_contig_break (per genome)	2081	1908 + 75	
 CC-20	islands with more one_flank_only references than reference genomes		0	
 CC-17	origin-spanning pairs vs G0174_i2_c1 (no --assembly-info)	interrupted:2047605;interrupted:2047605	rearranged;rearranged	notes: flank order inconsistent with strand; would be a 10403-bp gap across the origin if G0174_i2_c1 is circular (circularity unknown: pass --assembly-info)
@@ -53,4 +54,4 @@ CC-19	grid points; island_absent range over grid		54; 1138-2727	min at ['95.0', 
 CC-19	flank identity (all): n, q05, median, frac below cut-off 90.0		8906, 89.69, 98.0, 0.0539	
 CC-31	plot_islands summary line		figures: 17 attempted, 16 made, 1 skipped, 0 failed	
 CC-28	bio_10 GLM (family, n, rate ratio per doubling [95% CI], LR p)		poisson, 73, 11 [0.908, 132], 0.0565	16 analysed genomes with 0 islands included
-tests	pytest tests/aggregation tests/common -m 'not morty' on morty		188 passed, 2 skipped in 192.97s (0:03:12)	
+tests	pytest tests/aggregation tests/common -m 'not morty' on morty		215 passed, 2 skipped in 205.60s (0:03:25)	
