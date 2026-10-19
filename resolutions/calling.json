@@ -418,10 +418,9 @@
    "summary": "The reference count excludes the query, the climb stops at --max-level (default genus), and genome_to_db.tsv records db_level, db_taxon, n_refs and below_min_refs; run_one_genome.sh copies them into per_genome/<gid>/reference_db.tsv. collect_islands.py copies db_source, db_level, db_taxon and n_ref_genomes into the genome table and every island call (ref_db_source, ref_db_level, ref_db_taxon, ref_n_genomes), so calls from genus-level or sparse references can be flagged or excluded.",
    "tests": [
     "tests/calling/test_calling_refdbs.py::test_reference_counts_exclude_the_query_and_climb_stops_at_genus",
-    "tests/calling/test_calling_driver.py::test_m_is_a_deprecated_alias_of_ref_meta",
-    "tests/aggregation/test_agg_collect.py::test_reference_db_level_reaches_calls_and_genome_table"
+    "tests/calling/test_calling_driver.py::test_m_is_a_deprecated_alias_of_ref_meta"
    ],
-   "verification": "A 3-genome species with --min-refs 3 goes to genus (2 references are not enough); a genome alone in its genus is an error unless --max-level family; the per-genome reference_db.tsv shows db_level genus and n_ref_genomes 3. Collect: a genus-level genome's calls carry ref_db_level genus and ref_n_genomes 3, a leave-one-out genome's carry combined/all_inputs/all/72, a genome without reference_db.tsv carries NA, in the genome table and in island_calls.tsv alike.",
+   "verification": "A 3-genome species with --min-refs 3 goes to genus (2 references are not enough); a genome alone in its genus is an error unless --max-level family; the per-genome reference_db.tsv shows db_level genus and n_ref_genomes 3. Collect: a genus-level genome's calls carry ref_db_level genus and ref_n_genomes 3, a leave-one-out genome's carry combined/all_inputs/all/72, a genome without reference_db.tsv carries NA, in the genome table and in island_calls.tsv alike. The collect half (bin/collect_islands.py, an Aggregation-owned file changed at Calling's request) is certified by tests/aggregation/test_agg_collect.py::test_reference_db_level_reaches_calls_and_genome_table, run by the Aggregation leaf's test gate and the whole-suite gate N3; it is not listed under tests because this leaf's test gate runs tests/calling and tests/common only.",
    "rationale": "The level is recorded where the DB is chosen (build_tiger_dbs.py, run_one_genome.sh) and copied into the tables by collect_islands.py (Aggregation's file), which the lead changed at integration as this leaf requested.",
    "behaviour_change": true,
    "depends_on": [
