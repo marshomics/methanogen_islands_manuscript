@@ -106,9 +106,21 @@ def main(argv=None):
     s = su.merge(jsu, left_on="island_uid", right_on="uid", suffixes=("_v", "_j"))
     av, aj = s.n_island_absent_v.astype(int), s.n_island_absent_j.astype(int)
     add("CC-17", "island_absent total; equal per island", aj.sum(), "%d; %d/%d islands equal" % (av.sum(), int((av == aj).sum()), len(s)))
-    add("CC-18", "June 'interrupted' split", int(s.n_interrupted.astype(int).sum()),
-        "same_size %d, other_insertion %d, rearranged %d" % (s.n_interrupted_same_size.astype(int).sum(),
-                                                             s.n_other_insertion.astype(int).sum(), s.n_rearranged.astype(int).sum()))
+    # June rows are per (island, reference contig), new rows per (island, reference genome): compare per pair
+    c2g = dict(zip(st.ref_contig, st.ref_accession))
+    jst["pair"] = (jst.accession + "__" + jst.island_id.str.replace("|", "_", regex=False) + "|"
+                   + [c2g.get(x) or re.sub(r"_c\d+$", "", x) for x in jst.ref_subject])
+    st["pair"] = st.island_uid + "|" + st.ref_accession
+    ji = jst[jst.status == "interrupted"].drop_duplicates("pair")
+    to = ji[["pair"]].merge(st[["pair", "status"]], on="pair", how="left")["status"].replace("", "no new row")
+    add("CC-18", "June 'interrupted' (island, reference genome) pairs -> new status", len(ji),
+        to.fillna("no new row").value_counts().to_dict(), "partition of the June pairs")
+    jp = jst.drop_duplicates("pair")[["pair", "status"]]
+    src = []
+    for k in ("interrupted_same_size", "other_insertion", "rearranged"):
+        f = st[st.status == k][["pair"]].merge(jp, on="pair", how="left")["status"].fillna("no June row")
+        src.append("%s %d <- June %s" % (k, len(f), f.value_counts().to_dict()))
+    add("CC-18", "new insertion classes: total <- June status of the same pairs", "", "; ".join(src))
     add("CC-20", "one_flank_only (June per contig) -> one_flank_only + split_by_contig_break (per genome)",
         int(s.n_one_flank_only_j.astype(int).sum()), "%d + %d" % (s.n_one_flank_only_v.astype(int).sum(), s.n_split_by_contig_break.astype(int).sum()))
     add("CC-20", "islands with more one_flank_only references than reference genomes", "", int((s.n_one_flank_only_v.astype(int) > s.n_ref_genomes_in_db.astype(int)).sum()))
