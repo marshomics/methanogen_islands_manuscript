@@ -1,0 +1,11 @@
+key	value
+scenario	S05_islander_failure_propagates
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+result	PASS
+rc_islander	1
+outcome	failed
+run_rc	1
+rc_tiger	NA
+failed_list_rows	3
+note	prokka shim fails inside per_genome/<gid>/islander/ only (Islander's tater.pl annotation step)
+note	downstream scripts that predate contract rev 1 ran with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence)

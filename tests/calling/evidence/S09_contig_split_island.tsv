@@ -1,0 +1,14 @@
+key	value
+scenario	S09_contig_split_island
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+result	PASS
+intact_found	no
+cross_found	yes
+auto_mode	cross
+intact_status	ok
+auto_status	ok
+intact_mode	intact
+auto_coords	NC_002607.1_p1:748845-751700+NC_002607.1_p2:1-3888(TIGER,other)
+intact_coords	
+reference_mapped	NC_002607.1_p1:748843-751700+NC_002607.1_p2:1-3884
+note	NRC-1 cut at 751700 inside the reference island (integrase intact); references: the other two H. salinarum genomes

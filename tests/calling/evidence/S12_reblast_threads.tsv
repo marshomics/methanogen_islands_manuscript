@@ -1,0 +1,11 @@
+key	value
+scenario	S12_reblast_threads
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+result	PASS
+reblast_rc	0
+jobs	3
+seconds	0
+reblast_status	OK
+reblast_threads	1 (default)
+note	run A1: -j 3 --reblast
+note	downstream scripts that predate contract rev 1 ran with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence)

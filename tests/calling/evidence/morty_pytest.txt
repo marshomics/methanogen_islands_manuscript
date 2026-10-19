@@ -1,0 +1,148 @@
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+host	morty
+command	MI_ON_MORTY=1 python3 -m pytest -p no:cacheprovider -rA tests/calling tests/common
+........................................................................ [ 54%]
+.............................................................            [100%]
+==================================== PASSES ====================================
+__________ test_load_metadata_fails_on_missing_genomes_unless_allowed __________
+----------------------------- Captured stderr call -----------------------------
+WARNING: 1 analysed genome(s) lack metadata in /ebio/abt3_scratch/jmarsh/software/science/leaf_calling/tmp_b7cdbfa/pytest-of-jmarsh/pytest-0/test_load_metadata_fails_on_mi0/meta.tsv: G3; continuing without them (--allow-missing-metadata)
+metadata join: 2 matched, 1 analysed genome(s) without metadata, 1 metadata row(s) not in the analysed set
+___________________ test_genome_table_statuses_and_universe ____________________
+----------------------------- Captured stderr call -----------------------------
+WARNING: 2 genome(s) excluded from analysis by status {'failed': 1, 'not_run': 1}
+=========================== short test summary info ============================
+PASSED tests/calling/test_calling_cluster.py::test_batch_jobs_run_the_pipeline_runner
+PASSED tests/calling/test_calling_cluster.py::test_batch_failures_are_recorded_and_fail_the_job
+PASSED tests/calling/test_calling_cluster.py::test_submit_all_holds_the_collect_job
+PASSED tests/calling/test_calling_cluster.py::test_no_personal_or_site_defaults
+PASSED tests/calling/test_calling_cluster.py::test_genome_ids_follow_the_contract
+PASSED tests/calling/test_calling_cluster.py::test_batch_and_collect_jobs_cap_thread_pools
+PASSED tests/calling/test_calling_driver.py::test_step_ledger_records_failures_and_skips
+PASSED tests/calling/test_calling_driver.py::test_not_applicable_steps_and_zero_islands
+PASSED tests/calling/test_calling_driver.py::test_failed_list_is_reset_each_run
+PASSED tests/calling/test_calling_driver.py::test_m_is_a_deprecated_alias_of_ref_meta
+PASSED tests/calling/test_calling_driver.py::test_extra_analyses_get_design_metadata_and_status
+PASSED tests/calling/test_calling_driver.py::test_preflight_refuses_missing_perl_module
+PASSED tests/calling/test_calling_driver.py::test_preflight_refuses_missing_tools[pfscan]
+PASSED tests/calling/test_calling_driver.py::test_preflight_refuses_missing_tools[cmscan]
+PASSED tests/calling/test_calling_driver.py::test_preflight_refuses_missing_tools[hmmsearch]
+PASSED tests/calling/test_calling_driver.py::test_preflight_refuses_missing_tools[blastdb_aliastool]
+PASSED tests/calling/test_calling_driver.py::test_preflight_refuses_missing_tools[TIGER/bin/aragorn1.2.40]
+PASSED tests/calling/test_calling_driver.py::test_versions_are_recorded
+PASSED tests/calling/test_calling_driver.py::test_reblast_threads_are_separate_from_jobs
+PASSED tests/calling/test_calling_driver.py::test_aggregation_and_plot_interfaces_are_wired
+PASSED tests/calling/test_calling_driver.py::test_mge_interfaces_and_not_applicable_propagation
+PASSED tests/calling/test_calling_driver.py::test_stats_interfaces_and_not_applicable_clustering
+PASSED tests/calling/test_calling_driver.py::test_defense_interfaces_are_wired
+PASSED tests/calling/test_calling_driver.py::test_combined_reference_db_is_renamed_newline_safe_and_rebuilt
+PASSED tests/calling/test_calling_driver.py::test_relative_input_and_output_paths
+PASSED tests/calling/test_calling_driver.py::test_usage_errors_exit_2[opts0---rda needs]
+PASSED tests/calling/test_calling_driver.py::test_usage_errors_exit_2[opts1-unknown option]
+PASSED tests/calling/test_calling_driver.py::test_usage_errors_exit_2[opts2--j must be]
+PASSED tests/calling/test_calling_driver.py::test_usage_errors_exit_2[opts3---extra-analyses needs]
+PASSED tests/calling/test_calling_driver.py::test_usage_errors_exit_2[opts4---tiger-mode]
+PASSED tests/calling/test_calling_driver.py::test_script_interface_skew_is_refused_by_default
+PASSED tests/calling/test_calling_driver.py::test_inputs_are_validated_before_calling
+PASSED tests/calling/test_calling_driver.py::test_thread_pools_are_capped_for_python_steps
+PASSED tests/calling/test_calling_morty.py::test_resolve3_keeps_islands_on_plasmid_replicons
+PASSED tests/calling/test_calling_morty.py::test_resolve3_writes_zero_valued_attributes
+PASSED tests/calling/test_calling_refdbs.py::test_any_genome_name_and_extension_is_indexed
+PASSED tests/calling/test_calling_refdbs.py::test_twin_accessions_and_genome_map
+PASSED tests/calling/test_calling_refdbs.py::test_reference_counts_exclude_the_query_and_climb_stops_at_genus
+PASSED tests/calling/test_calling_refdbs.py::test_failed_build_exits_nonzero_without_lookup_table
+PASSED tests/calling/test_calling_refdbs.py::test_members_are_newline_safe_and_unchanged_dbs_reused
+PASSED tests/calling/test_calling_refdbs.py::test_core_environment_is_pinned_to_validated_versions
+PASSED tests/calling/test_calling_refdbs.py::test_optional_environments_avoid_the_defaults_channel
+PASSED tests/calling/test_calling_runner.py::test_zero_island_genome_is_finished_and_skipped[empty_merge]
+PASSED tests/calling/test_calling_runner.py::test_zero_island_genome_is_finished_and_skipped[no_integrases]
+PASSED tests/calling/test_calling_runner.py::test_status_marker_follows_contract
+PASSED tests/calling/test_calling_runner.py::test_relative_paths_still_run_the_callers
+PASSED tests/calling/test_calling_runner.py::test_islander_failure_marks_genome_failed
+PASSED tests/calling/test_calling_runner.py::test_missing_products_and_failures_are_failures[islander_no_gff-env0]
+PASSED tests/calling/test_calling_runner.py::test_missing_products_and_failures_are_failures[tiger_no_output-env1]
+PASSED tests/calling/test_calling_runner.py::test_missing_products_and_failures_are_failures[tiger_fails-env2]
+PASSED tests/calling/test_calling_runner.py::test_missing_products_and_failures_are_failures[resolve_fails-env3]
+PASSED tests/calling/test_calling_runner.py::test_missing_products_and_failures_are_failures[typing_fails-env4]
+PASSED tests/calling/test_calling_runner.py::test_missing_products_and_failures_are_failures[typing_drops_rows-env5]
+PASSED tests/calling/test_calling_runner.py::test_islander_and_tiger_use_separate_directories
+PASSED tests/calling/test_calling_runner.py::test_genome_id_strips_every_accepted_extension[MyGenome.fasta-MyGenome]
+PASSED tests/calling/test_calling_runner.py::test_genome_id_strips_every_accepted_extension[Other.fas.gz-Other]
+PASSED tests/calling/test_calling_runner.py::test_genome_id_strips_every_accepted_extension[GCF_000005845.2_ASM584v2.fa-GCF_000005845.2_ASM584v2]
+PASSED tests/calling/test_calling_runner.py::test_gzipped_input_is_left_out_of_its_reference_db
+PASSED tests/calling/test_calling_runner.py::test_leave_one_out_with_renamed_reference_contigs
+PASSED tests/calling/test_calling_runner.py::test_leave_one_out_fails_when_nothing_is_removed
+PASSED tests/calling/test_calling_runner.py::test_tiger_mode_follows_assembly_evidence[draft]
+PASSED tests/calling/test_calling_runner.py::test_tiger_mode_follows_assembly_evidence[complete_circular]
+PASSED tests/calling/test_calling_runner.py::test_tiger_mode_follows_assembly_evidence[single_unknown]
+PASSED tests/calling/test_calling_runner.py::test_tiger_mode_follows_assembly_evidence[single_linear]
+PASSED tests/calling/test_calling_runner.py::test_tiger_mode_follows_assembly_evidence[requested]
+PASSED tests/calling/test_calling_runner.py::test_tiger_mode_follows_assembly_evidence[intact_draft]
+PASSED tests/calling/test_calling_runner.py::test_replicon_types_come_from_assembly_info
+PASSED tests/calling/test_calling_runner.py::test_assembly_info_errors_are_reported
+PASSED tests/calling/test_calling_runner.py::test_resolve_logic_is_configurable
+PASSED tests/calling/test_calling_runner.py::test_changed_parameters_trigger_a_rerun
+PASSED tests/calling/test_calling_runner.py::test_configuration_errors_leave_no_partial_output
+PASSED tests/calling/test_calling_runner.py::test_check_mode_validates_inputs
+PASSED tests/calling/test_calling_runner.py::test_thread_pools_are_capped_for_sge_memory_limits
+PASSED tests/calling/test_calling_tiger.py::test_patch_series_reproduces_tracked_tree
+PASSED tests/calling/test_calling_tiger.py::test_setup_patches_pristine_and_baseline_trees
+PASSED tests/calling/test_calling_tiger.py::test_setup_uses_portable_edits_and_pins_upstream
+PASSED tests/calling/test_calling_tiger.py::test_runcommand_failures_exit_nonzero_in_every_tiger_script
+PASSED tests/calling/test_calling_tiger.py::test_islander_subcommand_failure_exits_nonzero
+PASSED tests/calling/test_calling_tiger.py::test_islander_requires_island_finder_result_per_contig
+PASSED tests/calling/test_calling_tiger.py::test_islander_passes_circularity_to_dnastats
+PASSED tests/calling/test_calling_tiger.py::test_integrase_finder_dies_when_pfscan_cannot_run
+PASSED tests/calling/test_calling_tiger.py::test_dnastats_types_replicons_from_assembly_evidence
+PASSED tests/calling/test_calling_tiger.py::test_dnastats_no_size_threshold_typing_without_evidence
+PASSED tests/calling/test_calling_tiger.py::test_dnastats_circle_file_gives_cir_lin_codes
+PASSED tests/calling/test_calling_tiger.py::test_typing_stops_when_phage_or_ice_search_fails
+PASSED tests/calling/test_calling_tiger.py::test_typing_results_and_empty_input
+PASSED tests/calling/test_calling_tiger.py::test_typing_size_rule_sums_coordinate_segments
+PASSED tests/common/test_common_helpers.py::test_island_uid_roundtrip_and_validation
+PASSED tests/common/test_common_helpers.py::test_same_island_id_in_two_genomes_gives_two_keys
+PASSED tests/common/test_common_helpers.py::test_add_uid_detects_inconsistent_existing_column
+PASSED tests/common/test_common_helpers.py::test_sanitize_nickname_matches_shell_rule
+PASSED tests/common/test_common_helpers.py::test_norm_acc[/data/x/G0010_i1.fna-G0010_i1]
+PASSED tests/common/test_common_helpers.py::test_norm_acc[G0010_i1.fasta.gz-G0010_i1]
+PASSED tests/common/test_common_helpers.py::test_norm_acc[G0010_i1.fasta-G0010_i1]
+PASSED tests/common/test_common_helpers.py::test_norm_acc[GCF_000005845.2_ASM584v2.fna.gz-GCF_000005845.2_ASM584v2]
+PASSED tests/common/test_common_helpers.py::test_norm_acc[ G0023_i2\r-G0023_i2]
+PASSED tests/common/test_common_helpers.py::test_norm_acc[G0262_i1b.gff-G0262_i1b]
+PASSED tests/common/test_common_helpers.py::test_norm_acc[GCF_000005845.2-GCF_000005845.2]
+PASSED tests/common/test_common_helpers.py::test_read_tsv_strips_crlf
+PASSED tests/common/test_common_helpers.py::test_load_metadata_fails_on_missing_genomes_unless_allowed
+PASSED tests/common/test_common_helpers.py::test_load_metadata_rejects_empty_and_duplicate_keys
+PASSED tests/common/test_common_helpers.py::test_numeric_columns_are_not_grouping_factors
+PASSED tests/common/test_common_helpers.py::test_genome_table_statuses_and_universe
+PASSED tests/common/test_common_helpers.py::test_write_tsv_atomic_leaves_no_partial_file
+PASSED tests/common/test_common_helpers.py::test_no_substring_matches_negative_controls
+PASSED tests/common/test_common_helpers.py::test_accessions_extraction_strips_versions
+PASSED tests/common/test_common_helpers.py::test_accession_hits_are_not_vetoed_by_exclusion_terms
+PASSED tests/common/test_common_helpers.py::test_separators_are_interchangeable_in_terms
+PASSED tests/common/test_common_helpers.py::test_run_main_exit_codes
+PASSED tests/common/test_common_helpers.py::test_require_domain
+PASSED tests/common/test_gate_tools.py::test_valid_leaf_passes
+PASSED tests/common/test_gate_tools.py::test_missing_record_fails
+PASSED tests/common/test_gate_tools.py::test_docstring_without_id_fails
+PASSED tests/common/test_gate_tools.py::test_failing_test_fails
+PASSED tests/common/test_gate_tools.py::test_unowned_change_fails
+PASSED tests/common/test_gate_tools.py::test_stale_evidence_fails
+PASSED tests/common/test_gate_tools.py::test_superseded_needs_fixed_target
+PASSED tests/common/test_stats_vs_r.py::test_bh_matches_p_adjust
+PASSED tests/common/test_stats_vs_r.py::test_fisher_conditional_mle_and_exact_ci
+PASSED tests/common/test_stats_vs_r.py::test_cmh_matches_mantelhaen
+PASSED tests/common/test_stats_vs_r.py::test_wilson_matches_prop_test_without_correction
+PASSED tests/common/test_stats_vs_r.py::test_poisson_glm_with_offset_matches_r
+PASSED tests/common/test_stats_vs_r.py::test_negative_binomial_glm_matches_glm_nb
+PASSED tests/common/test_stats_vs_r.py::test_auto_family_keeps_poisson_without_overdispersion
+PASSED tests/common/test_stats_vs_r.py::test_count_glm_rejects_bad_offset_and_reports_dropped_rows
+PASSED tests/common/test_stats_vs_r.py::test_jaccard_matches_vegdist_and_empty_pairs_are_nan
+PASSED tests/common/test_stats_vs_r.py::test_permanova_margin_statistics_match_adonis2
+PASSED tests/common/test_stats_vs_r.py::test_permanova_restricted_permutation_p_matches_vegan_blocks
+PASSED tests/common/test_stats_vs_r.py::test_permdisp_matches_betadisper
+PASSED tests/common/test_stats_vs_r.py::test_mantel_and_partial_mantel_match_vegan
+PASSED tests/common/test_stats_vs_r.py::test_permanova_untestable_term_gets_nan_p
+PASSED tests/common/test_stats_vs_r.py::test_genome_permutation_keeps_units_of_a_genome_together
+PASSED tests/common/test_stats_vs_r.py::test_cluster_bootstrap_ci_resamples_clusters
+exit_status	0

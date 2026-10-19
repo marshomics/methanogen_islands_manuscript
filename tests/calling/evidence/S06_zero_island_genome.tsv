@@ -1,0 +1,11 @@
+key	value
+scenario	S06_zero_island_genome
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+result	PASS
+outcome	no_islands
+islesFinal_rows	0
+restart_skipped	yes
+rc	0/0/0/0
+tiger_mode	intact
+reference_db	/ebio/abt3_scratch/jmarsh/software/meth_islands/output/refdb/all_genomes
+note	G0010_i1 (June: no islands), run_one_genome.sh, leave-one-out on the June DB
