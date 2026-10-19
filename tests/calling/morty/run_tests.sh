@@ -10,10 +10,11 @@ mkdir -p "$EV"
 sha="$(git -C "$REPO" rev-parse HEAD)"
 cd "$REPO" || exit 1
 export PYTHONDONTWRITEBYTECODE=1
-# Thread pools vs h_vmem (as bin/run_one_genome.sh, CC-26): on an SGE node, OpenBLAS starts one thread per core
-# when numpy loads (tests/common imports it during collection); under the job's virtual-memory limit
-# pthread_create fails and OpenBLAS calls exit(1) while pytest still captures stderr, so the run ends with
-# status 1 and no output at all. Caller values win.
+# Thread pools vs h_vmem (as bin/run_one_genome.sh, CC-26): on an SGE node, numpy's OpenBLAS sizes its thread pool
+# by the core count when it loads (tests/common imports numpy during collection). Under the job's virtual-memory
+# limit OpenBLAS cannot allocate its buffers ('OpenBLAS error: Memory allocation still failed after 10 retries,
+# giving up', exit 1; job 07735cc9, 128-core node, h_vmem=10G), and because pytest still captures stderr then, the
+# run ends with status 1 and no output at all. Caller values win.
 export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" \
        MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-4}" MPLBACKEND="${MPLBACKEND:-Agg}"
 # pytest's own result line ('N passed, M failed ... in Xs'); a run without one ended before reporting.
