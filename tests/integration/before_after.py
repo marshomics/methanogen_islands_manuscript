@@ -305,15 +305,30 @@ def m_score_type(t):
     return "described as 'calibrated'" if "calibrated" in txt else "not stated"
 
 
+def tests_summary(df, what, labels=None):
+    """'k of n <what> q<0.05', where n counts only the rows that carry a q-value (rows that were tested). Rows the
+    pipeline did not test (no q; e.g. test 'not_tested', note 'fewer than 3 carrier genomes') are reported
+    separately with the table's own note and are never counted as tests."""
+    q = df["q_BH"].map(f)
+    tested = q.notna()
+    s = f"{int((q < 0.05).sum())} of {int(tested.sum())} {what} q<0.05"
+    if labels:
+        s += f" ({', '.join(labels)})"
+    untested = df[~tested]
+    if len(untested):
+        notes = sorted({n for n in untested["note"] if n}) if "note" in untested.columns else []
+        s += f"; {len(untested)} not tested" + (f" ({'; '.join(notes)})" if notes else "")
+    return s
+
+
 def m_mge_enrich(t, factor):
     rel = f"compare/stats/mge_class_enrichment_by_{factor}.tsv"
     df = t.t(rel)
     if df is None:
         return NA
     q = df["q_BH"].map(f)
-    sig = df[q < 0.05]
-    lab = [f"{r.mge_class}/{r.group}" for r in sig.itertuples()]
-    return f"{len(sig)} of {len(df)} tests q<0.05" + (f" ({', '.join(lab)})" if lab else "")
+    lab = [f"{r.mge_class}/{r.group}" for r in df[q < 0.05].itertuples()]
+    return tests_summary(df, "tests", lab)
 
 
 def m_def_systems(t):
@@ -440,8 +455,7 @@ def m_def_group_sig(t):
     d = t.t("results/defense_islands/defense_by_group_species.tsv")
     if d is None:
         return NA
-    q = d["q_BH"].map(f)
-    return f"{int((q < 0.05).sum())} of {len(d)} subtype x species tests q<0.05"
+    return tests_summary(d, "subtype x species tests")
 
 
 def m_cargo_tags(t):
@@ -482,8 +496,7 @@ def m_cargo_sig(t):
     d = t.t("compare/adaptive_cargo/adaptive_cargo_enrichment_species.tsv")
     if d is None:
         return NA
-    q = d["q_BH"].map(f)
-    return f"{int((q < 0.05).sum())} of {len(d)} category x species tests q<0.05"
+    return tests_summary(d, "category x species tests")
 
 
 def m_families(t):
@@ -659,7 +672,8 @@ def m_ea_cooc(t):
 # id, section, label, fn, down (June -> fixed findings), up (fixed -> v2 sources)
 UP_SOURCES = {
     "ISLANDS": "island sets (calling: L06 TIGER mode, CC-06 caller circularity, CC-38 Reject rule, CC-34/L05 replicon "
-               "typing, CC-03/CC-04 pinned TIGER and patch series, CC-02/L04 reference DB)",
+               "typing, CC-03/CC-04 pinned TIGER and patch series, CC-02/L04 reference DB; and TIGER's run-to-run choice "
+               "among equally supported references, an upstream behaviour: tests/integration/tiger_replicates.tsv)",
     "MGESCREEN": "MGE screen re-run (geNomad version as measured; MC-02 CONJScan search; MC-23 clean re-runs)",
     "FAMILIES": "family clustering of all islands (CS-00; the offline tree uses provisional island-id families)",
     "REBLAST": "re-BLAST statuses from the fixed island_reblast.py (CC-17, CC-18, CC-19, CC-20, CC-22; the offline "
@@ -828,6 +842,23 @@ def transition(ta, tb, pairs=None):
     return c
 
 
+REPLICATES = os.path.join(REPO, "tests", "integration", "tiger_replicates.tsv")
+
+
+def replicate_genomes():
+    """Genomes with an element whose TIGER ends differ between runs of identical calling code (evidence file)."""
+    if not os.path.isfile(REPLICATES):
+        return set()
+    d = pd.read_csv(REPLICATES, sep="\t", dtype=str, comment="#", keep_default_na=False)
+    d = d[d["run"].str.startswith("v2_")]
+    out = set()
+    for (gname, _), x in d.groupby(["genome", d["island"].str.split(".").str[-2:].str.join(".")]):
+        if len(set(zip(x["start"], x["end"]))) > 1:
+            out.add(gname)
+    # the same element in another genome varies -> the evidence covers every genome listed with that element
+    return set(d["genome"]) if out else set()
+
+
 def per_genome_islands(a, b, pairs, oa, ob, v2):
     s = v2.t("results/island_summary_per_genome.tsv")
     info = {} if s is None else {r["accession"]: r for _, r in s.iterrows()}
@@ -843,7 +874,15 @@ def per_genome_islands(a, b, pairs, oa, ob, v2):
     for acc, c in sorted(rows.items()):
         if c.get("boundary") or c.get("june_only") or c.get("v2_only"):
             i = info.get(acc, {})
-            out.append({"genome": acc, "n_contigs": i.get("n_contigs", NA), "tiger_mode_v2": i.get("tiger_mode", NA),
+            mode = i.get("tiger_mode", NA)
+            if mode == "cross":
+                cause = "TIGER -cross on a draft assembly (L06)"
+            elif acc in replicate_genomes():
+                cause = ("intact mode as in June; this element's ends vary between runs of identical calling code "
+                         "(tests/integration/tiger_replicates.tsv)")
+            else:
+                cause = "intact mode as in June: not explained here (review)"
+            out.append({"genome": acc, "n_contigs": i.get("n_contigs", NA), "tiger_mode_v2": mode, "cause": cause,
                         "identical": c.get("identical", 0), "boundary": c.get("boundary", 0),
                         "june_only": c.get("june_only", 0), "v2_only": c.get("v2_only", 0),
                         "v2_only_sources": ", ".join(f"{k[12:]} {v}" for k, v in c.items()

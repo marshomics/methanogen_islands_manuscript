@@ -1,0 +1,10 @@
+# TIGER calls of the '.9.CMD' element of V115_i2 and V287_i2 in the June run and two October runs whose calling code
+# is identical (3ab80a0 and 7234c7c differ only in bin/collect_islands.py, which runs after calling). Read on morty
+# 2026-10-19 from per_genome/<genome>/islesFinal.gff (sha256 of the file read).
+run	calling_commit	genome	island	start	end	crossover	islesFinal_sha256
+june	ff6896083f8d (June 2026 tree)	V115_i2	NoNick.9.CMD	691893	700903	10	97fa17f9e39d84b7a44064f08d7cddb087a3b8df084c937b0f933a0c15d0b9df
+v2_3ab80a0	3ab80a08edf2	V115_i2	V115_i2.9.CMD	691892	700901	7	d9ca266a1b9ffca47527fb8ac09a62ccb9ac52c23c865708fa13bfbdf618ec71
+v2_7234c7c	7234c7c5dee7	V115_i2	V115_i2.9.CMD	691892	700901	7	dfe696bb61f59907fbaad0c902d5a67edad628c0a0ee6442961a11e405c31efc
+june	ff6896083f8d (June 2026 tree)	V287_i2	NoNick.9.CMD	1180186	1189196	10	ffee7784da6193c60f06877821c2f39942d14ed1e39b7efa416d2fb134e72611
+v2_3ab80a0	3ab80a08edf2	V287_i2	V287_i2.9.CMD	1180185	1189194	7	8663858fb74182be910cd35a52cb031c97435b60894ea4d9a0c79f7ae1fee13e
+v2_7234c7c	7234c7c5dee7	V287_i2	V287_i2.9.CMD	1180186	1189196	10	65493bad9873058a346cfc0a1c6cd82e83388404b777f699e46407c3b710b651

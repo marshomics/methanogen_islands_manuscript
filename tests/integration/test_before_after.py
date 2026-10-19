@@ -92,3 +92,22 @@ def test_june_to_fixed_change_in_a_row_without_findings_is_unattributed(tmp_path
     rc, out = run(tmp_path, j, f, v)
     assert rc == 1, out
     assert "A4" in out
+
+
+def test_rows_without_a_q_value_are_not_counted_as_tests(tmp_path):
+    """D10/E4 headlines: rows the pipeline did not test (no q-value; note 'fewer than 3 carrier genomes') are
+    reported as not tested, never counted in the denominator of 'k of n tests q<0.05'."""
+    sys.path.insert(0, HERE)
+    import before_after as B
+    root = tmp_path / "v"
+    cols = ["category", "test", "q_BH", "note"]
+    write(str(root / "compare/adaptive_cargo/adaptive_cargo_enrichment_species.tsv"), cols,
+          [{"category": "restriction_modification", "test": "exact_conditional_stratified", "q_BH": "0.04"},
+           {"category": "transporter", "test": "exact_conditional_stratified", "q_BH": "0.5"},
+           {"category": "hydrogenase", "test": "not_tested", "q_BH": "", "note": "fewer than 3 carrier genomes"}])
+    write(str(root / "results/defense_islands/defense_by_group_species.tsv"), ["subtype"] + cols[1:],
+          [{"subtype": "RM_Type_I", "test": "exact_conditional_stratified", "q_BH": "0.01"}])
+    t = B.Tree(str(root), "v2")
+    assert B.m_cargo_sig(t) == ("1 of 2 category x species tests q<0.05; "
+                                "1 not tested (fewer than 3 carrier genomes)")
+    assert B.m_def_group_sig(t) == "1 of 1 subtype x species tests q<0.05"
