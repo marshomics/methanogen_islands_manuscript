@@ -84,6 +84,15 @@ June used virsorter 2.2.4 with `DBDIR: /ebio/abt3_scratch/jmarsh/archaea_plasmid
 configuration has no database; the regenerated runs pass the June database explicitly.
 
 
+## Run environment (`tests/integration/run_integration.sh`)
+
+PATH: `env/tiger_islander/bin` (validated core environment), then `env/tiger_islander_mge/bin` (geNomad, CheckV,
+VirSorter2), then `/usr/bin:/bin`. The control runs (`--annotate-cargo`) add a `defense-finder` wrapper after the MGE
+environment; it runs `/tmp/global2/jmarsh/code/conda_envs/macsyfinder/bin/defense-finder` (DefenseFinder 3.0.0, the
+version that produced `control_inputs/defense_systems_combined.tsv`) with that environment's own `bin` first, so its
+`hmmsearch`, `prodigal` and `macsyfinder` are the ones used for the control inputs. The methanogen run has no
+`--annotate-cargo` (June module set) and no wrapper. `MI_ALLOW_SCRIPT_SKEW` is unset in every run.
+
 ## Metadata tables given to the integration runs (`tests/integration/`)
 
 | file | run | content |

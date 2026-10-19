@@ -21,18 +21,24 @@ unset MI_ALLOW_SCRIPT_SKEW
 export PATH="$ENV/bin:$ENVM/bin:/usr/bin:/bin" PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1
 export TMPDIR=/tmp/${USER}/mi_integ_${JOB_ID:-$$}; mkdir -p "$TMPDIR"
 J=${NSLOTS:-4}
+DFENV=/tmp/global2/jmarsh/code/conda_envs/macsyfinder   # DefenseFinder 3.0.0 (control inputs and --annotate-cargo)
+dfwrap() {  # defense-finder on PATH, run inside its own environment (its hmmsearch/prodigal/macsyfinder first)
+  mkdir -p "$TMPDIR/dfbin"
+  printf '#!/bin/bash\nPATH="%s/bin:$PATH" exec "%s/bin/defense-finder" "$@"\n' "$DFENV" "$DFENV" > "$TMPDIR/dfbin/defense-finder"
+  chmod +x "$TMPDIR/dfbin/defense-finder"; export PATH="$ENV/bin:$ENVM/bin:$TMPDIR/dfbin:/usr/bin:/bin"
+}
 MGE=(--classify-mge --genomad-db "$DB/genomad/db/genomad_db" --checkv-db "$DB/checkv/db/checkv-db-v1.5"
      --virsorter-db "$DB/virsorter/db/db" --conjscan-profiles /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles)
 MODULES=(--reblast --cluster-islands --rda --betadiv --crispr --replication-arcogs --extra-analyses)
 case "$run" in
   controls_bact)
-    out=$root/controls_bact
+    out=$root/controls_bact; dfwrap
     args=(-i "$CTL/genomes_bact" -t B --compare "$REPO/tests/integration/controls_metadata.tsv"
           --gtdb-meta "$REPO/tests/integration/controls_bact_gtdb_r207.tsv"
           --defensefinder "$CIN/defense_systems_combined.tsv" --gff-dir "$CIN/gff"
           --defensefinder-models "$S/integration/df_models" --annotate-cargo);;
   controls_arch)
-    out=$root/controls_arch
+    out=$root/controls_arch; dfwrap
     args=(-i "$CTL/genomes_arch" -t A --compare "$REPO/tests/integration/controls_metadata.tsv"
           --gtdb-meta "$REPO/tests/integration/controls_arch_gtdb_r232.tsv"
           --defensefinder "$CIN/defense_systems_combined.tsv" --gff-dir "$CIN/gff"
