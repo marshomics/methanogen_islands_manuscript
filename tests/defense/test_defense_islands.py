@@ -449,3 +449,40 @@ def test_mge_classes_are_kept_as_given(tmp_path):
     bc = T.read(os.path.join(out, "defense_by_island_class.tsv")).set_index("mge_class")
     assert set(bc.index) == {"plasmid_score_only", "IME", "plasmid", "unclassified"}
     assert set(bc["islands_total"]) == {"1"}
+
+
+# ------------------------------------------------------------------ integration: DefenseFinder 3.0.0 output (no audit id)
+def _qc(out, metric):
+    return float(T.read(os.path.join(out, "defense_mapping_qc.tsv")).set_index("metric").loc[metric, "n"])
+
+
+def test_exact_duplicate_defensefinder_rows_are_dropped(tmp_path):
+    """Integration (DefenseFinder 3.0.0 prints some system lines twice): an exact duplicate row is dropped and
+    counted in defense_mapping_qc.tsv; every table equals the run without the copy, so nothing is counted twice."""
+    paths = T.defense_inputs(str(tmp_path))
+    ref = str(tmp_path / "ref")
+    _run(paths, ref)
+    lines = open(paths["defensefinder"]).read().splitlines()
+    with open(paths["defensefinder"], "a") as fh:
+        fh.write(lines[1] + "\n")
+    out = str(tmp_path / "out")
+    p = _run(paths, out)
+    assert "1 exact duplicate DefenseFinder row(s) dropped" in p.stdout + p.stderr
+    assert _qc(out, "defensefinder_exact_duplicate_rows_dropped") == 1
+    assert _qc(ref, "defensefinder_exact_duplicate_rows_dropped") == 0
+    for name in ("defense_systems_annotated.tsv", "defense_by_island_class.tsv", "defense_enrichment.tsv"):
+        pd.testing.assert_frame_equal(T.read(os.path.join(out, name)), T.read(os.path.join(ref, name)))
+
+
+def test_conflicting_defensefinder_rows_still_stop_the_run(tmp_path):
+    """Integration: a sys_id repeated with different content (another protein list) is not a harmless copy: the run
+    stops with the duplicated (genome, sys_id) error."""
+    paths = T.defense_inputs(str(tmp_path))
+    lines = open(paths["defensefinder"]).read().splitlines()
+    f = lines[1].split("\t")
+    f[6] = f[6].split(",")[0]
+    with open(paths["defensefinder"], "a") as fh:
+        fh.write("\t".join(f) + "\n")
+    p = _run(paths, str(tmp_path / "out"), check=False)
+    assert p.returncode != 0 and "duplicated DefenseFinder (genome, sys_id)" in p.stdout + p.stderr
+

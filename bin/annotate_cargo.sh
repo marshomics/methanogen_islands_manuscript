@@ -316,7 +316,13 @@ if status.get("defensefinder") == "ok":
     c_act = pick(cols, "activity")
     if c_prot is None or c_sub is None:
         sys.exit(f"ERROR: {path}: not a DefenseFinder systems table (columns {cols})")
+    seen, n_dup = set(), 0
     for r in recs:
+        line = tuple(r.get(c, "") for c in cols)
+        if line in seen:                 # DefenseFinder 3.0.0 can print a system line twice
+            n_dup += 1
+            continue
+        seen.add(line)
         prots = [p for p in (r[c_prot] or "").split(",") if p]
         uids = sorted({uid_of_protein(p) for p in prots})
         if len(uids) != 1:
@@ -325,6 +331,8 @@ if status.get("defensefinder") == "ok":
         rows.append({"island_uid": uids[0], "tool": "AntiDefenseFinder" if act.lower().startswith("anti") else "DefenseFinder",
                      "system": r[c_sub] or r[c_type], "activity": act, "detail": r[c_type] or "",
                      "n_proteins": len(prots), "proteins": ",".join(prots)})
+    if n_dup:
+        print(f"NOTE: {n_dup} exact duplicate DefenseFinder system line(s) in {path} dropped", file=sys.stderr)
 elif status.get("defensefinder") == "reused":
     for fn in ("defense_systems_annotated.tsv", "antidefense_systems_annotated.tsv"):
         p = os.path.join(defisl, fn)

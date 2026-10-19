@@ -557,6 +557,12 @@ def read_defensefinder(path, gff_stems):
         raw = pd.concat(frames, ignore_index=True).fillna("")
     else:
         raw = mio.read_tsv(path)
+    n_raw = len(raw)
+    raw = raw.drop_duplicates(ignore_index=True)   # DefenseFinder 3.0.0 can print a system line twice
+    n_dup = n_raw - len(raw)
+    if n_dup:
+        status.warn(f"{n_dup} exact duplicate DefenseFinder row(s) dropped (identical in every column); a sys_id "
+                    f"repeated with different content still stops the run")
     low = {c.lower(): c for c in raw.columns}
     for req in ("sys_id", "protein_in_syst"):
         if req not in low:
@@ -592,7 +598,9 @@ def read_defensefinder(path, gff_stems):
         raise ValueError(f"{int((out['sys_id'] == '').sum())} DefenseFinder row(s) have an empty sys_id")
     out["activity_conflict"] = (out["activity_source"] == "column") & (
         (out["activity"] == "Defense") == out["type"].str.match(ANTI_TYPE_RE.pattern, case=False))
-    return out.drop(columns=["activity_raw"])
+    out = out.drop(columns=["activity_raw"])
+    out.attrs["exact_duplicate_rows_dropped"] = n_dup
+    return out
 
 
 def resolve_system_genomes(sysdf, gffs):
@@ -1561,6 +1569,7 @@ def run(args):
     if not stems:
         raise ValueError(f"--gff-dir {args.gff_dir}: no GFF files")
     sysdf = read_defensefinder(args.defensefinder, stems)
+    n_df_dup = int(sysdf.attrs.get("exact_duplicate_rows_dropped", 0))
     need_all = (sysdf["genome"] == "").any()
     wanted = None if need_all else ((set(sysdf["genome"]) | universe) & stems)
     gffs, _ = load_gff_dir(args.gff_dir, wanted)
@@ -1595,6 +1604,7 @@ def run(args):
     qc["genomes_defensefinder"] = int(systems["genome"].replace("", np.nan).nunique())
     qc["defensefinder_genomes_not_analysed"] = len(set(systems["genome"]) - universe - {""})
     qc["analysed_genomes_with_gff_without_systems"] = len(dgen - set(systems["genome"]))
+    qc["defensefinder_exact_duplicate_rows_dropped"] = n_df_dup
     qc["systems_total"] = len(systems)
     qc["systems_defense"] = len(defense)
     qc["systems_antidefense"] = len(anti)

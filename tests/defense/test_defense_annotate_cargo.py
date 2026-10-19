@@ -76,6 +76,8 @@ with open(os.path.join(o, stem + "_defense_finder_systems.tsv"), "w") as fs, \
     for k, (t, st, act, ps) in enumerate(systems, 1):
         sid = f"{rep(ps[0])}_{st}_{k}"
         fs.write(f"{sid}\t{t}\t{st}\t{act}\t{ps[0]}\t{ps[-1]}\t{','.join(ps)}\t{len(ps)}\tprofile\n")
+        if k == 1 and os.environ.get("FAKE_DF_DUP"):   # DefenseFinder 3.0.0 prints some system lines twice
+            fs.write(f"{sid}\t{t}\t{st}\t{act}\t{ps[0]}\t{ps[-1]}\t{','.join(ps)}\t{len(ps)}\tprofile\n")
         for p in ps:
             fg.write(f"{rep(p)}\t{p}\tprofile\t1\tdefense-finder-models/{t}/{st}\t{sid}\t{t}\t{st}\t{act}\n")
 '''
@@ -295,3 +297,19 @@ def test_no_tool_or_no_islands_is_not_applicable(tmp_path):
     empty.write_text("")
     p, out, _calls = run_cargo(tmp_path, fasta=str(empty))
     assert p.returncode == 3 and "NOT_APPLICABLE" in p.stderr
+
+
+def test_exact_duplicate_defensefinder_lines_are_counted_once(tmp_path):
+    """Integration (DefenseFinder 3.0.0 prints some system lines twice): a repeated systems line gives one curated
+    row, the same curated table as without the copy, and a NOTE in the log."""
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    p0, out0, _ = run_cargo(tmp_path / "a")
+    p1, out1, _ = run_cargo(tmp_path / "b", env_extra={"FAKE_DF_DUP": "1"})
+    assert p0.returncode == 0 and p1.returncode == 0, p1.stdout + p1.stderr
+    assert "exact duplicate DefenseFinder system line(s)" in p1.stdout + p1.stderr
+    cols = ["accession", "island_id", "tool", "system", "activity", "n_proteins", "proteins"]
+    a, b = (_curated(o) for o in (out0, out1))
+    keep = [c for c in cols if c in a.columns]
+    pd.testing.assert_frame_equal(a[keep].reset_index(drop=True), b[keep].reset_index(drop=True))
+

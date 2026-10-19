@@ -134,3 +134,18 @@ or no defense systems.
 * The June per-class numbers above (e.g. phage_plasmid 11/12 → 0/12) use the June (legacy) classification. The MGE
   leaf reclassifies these islands (phage_plasmid 12 → 0, plasmid 24 → 0: 23 plasmid_score_only, 1 other), so the
   per-class rows change after the merge; the anti-defense exclusion itself (DC-02) does not depend on the classes.
+
+## Integration addendum: DefenseFinder 3.0.0 repeats some system lines
+
+Found in the control run of the merged pipeline (no audit id): DefenseFinder 3.0.0 wrote two of its
+`*_defense_finder_systems.tsv` lines twice, byte for byte (E. coli Sakai `N6_RM_Type_IIG_13`, H. salinarum
+GCF_000069025.1 `N6_RM_Type_IIG_9`), and `defense_islands.py` stopped on the duplicated `(genome, sys_id)` check.
+
+- `bin/defense_islands.py`: rows identical in every column are dropped on reading (warning, and the count in
+  `defense_mapping_qc.tsv` as `defensefinder_exact_duplicate_rows_dropped`); a `sys_id` repeated with different
+  content still stops the run. Tests: `test_exact_duplicate_defensefinder_rows_are_dropped`,
+  `test_conflicting_defensefinder_rows_still_stop_the_run` (tests/defense/test_defense_islands.py).
+- `bin/annotate_cargo.sh`: the DefenseFinder parser writes one curated row per distinct systems line and logs a NOTE
+  for each repeated line. Test: `test_exact_duplicate_defensefinder_lines_are_counted_once`
+  (tests/defense/test_defense_annotate_cargo.py).
+
