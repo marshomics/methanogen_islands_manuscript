@@ -86,6 +86,11 @@ input list (`logs/genomes.list`), never per subdirectory found on disk. Column `
 per-genome quantities take `--genome-table FILE` (section 7) and report how many genomes were analysed and
 how many were excluded by status.
 
+Addendum (2026-10-19, integration; additive, CC-24): the genome table and `results/island_calls.tsv` end with
+`ref_db_source`, `ref_db_level`, `ref_db_taxon`, `ref_n_genomes`, copied by `collect_islands.py` from the
+per-genome `reference_db.tsv` that `run_one_genome.sh` writes (`NA` when the file is absent). Without
+`--ref-meta` the values are `combined`, `all_inputs`, `all` and the number of other input genomes.
+
 ### 2.3 Genome id
 
 `gid` = input file name minus a trailing `.gz` and then minus `.fna|.fa|.fasta|.fas` (CC-09). The same

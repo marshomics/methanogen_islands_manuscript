@@ -9,6 +9,10 @@ never the set of subdirectories found on disk (CC-14). For every listed genome i
 
     <outbase>/<gid>/status.tsv        done marker written by run_one_genome.sh (contract 2.1)
     <outbase>/<gid>/run.log           fallback completion record for runs made before status.tsv existed
+    <outbase>/<gid>/reference_db.tsv  reference DB the genome was called against (CC-24): db_source, db_level,
+                                      db_taxon and n_ref_genomes become the ref_db_source, ref_db_level,
+                                      ref_db_taxon and ref_n_genomes columns of island_calls.tsv and the genome table
+                                      ('NA' when absent), so calls from distant or sparse references can be flagged
     <outbase>/<gid>/islesFinal.gff    merged + typed island calls (header-only for zero-island genomes)
     <outbase>/<gid>/genome.gff        tater gene annotation -> island cargo
     <outbase>/<gid>/genome.stats      TIGER per-replicon statistics
@@ -619,6 +623,26 @@ def _rc_ok(v):
     return str(v).strip() in ("0", "NA")   # NA = step not run (e.g. resolve/typing without calls)
 
 
+def read_reference_db(gdir):
+    """The reference DB a genome was called against (CC-24): <gdir>/reference_db.tsv written by run_one_genome.sh
+    (db_source per_taxon or combined, db_level, db_taxon, n_ref_genomes = reference genomes excluding the query).
+    Returns the REFDB_COLS values; 'NA' where the file or a key is absent (runs made before the file existed)."""
+    out = {c: "NA" for c in REFDB_COLS}
+    p = os.path.join(gdir, REFDB_FILE)
+    if not os.path.isfile(p):
+        return out
+    kv = {}
+    with open(p) as fh:
+        for ln in fh:
+            k, sep, v = ln.rstrip("\n").partition("\t")
+            if sep and k != "key":
+                kv[k] = v.strip()
+    for k, c in _REFDB_KEYS:
+        if kv.get(k, "") != "":
+            out[c] = kv[k]
+    return out
+
+
 def read_marker(path):
     """Parse a per-genome status.tsv (contract 2.1); raises ValueError when it is malformed."""
     df = mio.read_tsv(path)
@@ -837,6 +861,12 @@ GENE_COLS = [
 SEQ_COLS = ["attL_isleLseq", "attB_unintSeq", "attR_isleRseq"]
 TAIL = ["qc_pass", "seq_in_fasta"]
 
+# reference DB each genome was called against (CC-24), copied from <outbase>/<gid>/reference_db.tsv
+REFDB_FILE = "reference_db.tsv"
+REFDB_COLS = ["ref_db_source", "ref_db_level", "ref_db_taxon", "ref_n_genomes"]
+_REFDB_KEYS = (("db_source", "ref_db_source"), ("db_level", "ref_db_level"), ("db_taxon", "ref_db_taxon"),
+               ("n_ref_genomes", "ref_n_genomes"))
+
 SUMMARY_COLS = [
     "genome", "accession", "status", "n_islands", "n_phage", "n_phage_ICE", "n_ICE",
     "n_other", "n_islander_only", "n_tiger_only", "n_both", "n_tRNA_site",
@@ -844,7 +874,7 @@ SUMMARY_COLS = [
     "islands_per_Mb", "pct_genome_in_islands", "n_rejected",
     "n_mixed_site", "n_contigs", "n50_bp", "tiger_mode", "status_source", "status_reason",
     "rc_islander", "rc_tiger", "rc_resolve", "rc_typing",
-]
+] + REFDB_COLS
 COUNT_COLS = ["n_islands", "n_phage", "n_phage_ICE", "n_ICE", "n_other", "n_islander_only", "n_tiger_only",
               "n_both", "n_tRNA_site", "n_protein_site", "n_mixed_site", "total_island_bp", "n_rejected"]
 GENES_OUT_COLS = [
@@ -1018,7 +1048,7 @@ def main(argv=None):
         alias[a] = a
     asm = load_assembly_info(args.assembly_info, alias) if args.assembly_info else {}
 
-    isle_cols = BASE_COLS + EXTRA_COLS + GENE_COLS + (SEQ_COLS if args.with_seqs else []) + TAIL
+    isle_cols = BASE_COLS + EXTRA_COLS + GENE_COLS + (SEQ_COLS if args.with_seqs else []) + TAIL + REFDB_COLS
     island_rows, gene_rows, rep_rows, summaries, fasta_parts = [], [], [], [], []
     n_by_status = {s: 0 for s in mio.GENOME_STATUSES}
     tot_type, tot_source, tot_site = {}, {}, {}
@@ -1029,6 +1059,7 @@ def main(argv=None):
         acc = accs[gid]
         gdir = os.path.join(args.outbase, gid)
         rec = completion_record(gdir, gid, args)
+        refdb = read_reference_db(gdir)
 
         # assembly: genome.fa once per genome (CC-13), else the listed input, else genome.stats
         gseqs = None
@@ -1075,6 +1106,7 @@ def main(argv=None):
              "status_reason": rec["reason"], "n_contigs": len(lengths) if lengths else "",
              "n50_bp": n50(lengths) if lengths else "", "genome_length_bp": glen or ""}
         g.update({k: rec[k] for k in RC_KEYS})
+        g.update(refdb)
         if rec["state"] != "completed":
             g["status"] = rec["state"]
             n_by_status[rec["state"]] += 1
@@ -1147,6 +1179,7 @@ def main(argv=None):
                 else:
                     n_seq_failed += 1
                     row["seq_in_fasta"] = "0"
+            row.update(refdb)
             island_rows.append(row)
             if is_reject:
                 continue

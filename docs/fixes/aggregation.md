@@ -27,6 +27,9 @@ with the June tables: `tests/aggregation/evidence/june_validation_morty.tsv` (`t
 - New genome-table columns: `n_mixed_site`, `n_contigs`, `n50_bp`, `tiger_mode`, `status_source`,
   `status_reason`, `rc_*`. `genomes_without_islesFinal.txt` (`--out-missing`) lists the genomes to resubmit
   (status `failed` or `not_run`), so zero-island genomes are no longer re-run on every restart.
+- Integration addendum (CC-24, Calling's finding): the genome table and `island_calls.tsv` end with
+  `ref_db_source, ref_db_level, ref_db_taxon, ref_n_genomes` from `per_genome/<gid>/reference_db.tsv` (`NA` when
+  absent), so calls from genus-level or sparse reference DBs can be flagged.
 
 ### Island identity (contract 1; CC-16)
 - Every per-island table carries `accession`, `island_id` and `island_uid = accession__island_id`. Island

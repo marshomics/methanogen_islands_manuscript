@@ -245,3 +245,30 @@ def test_site_parse_does_not_depend_on_nickname_shape():
     assert ci.parse_site("2104.7.K", idok="7.K", gnmok="2104") == "K"
     assert ci.parse_site("G0010_i1.57.HYP|DUF11", idok="57.HYP_DUF11", gnmok="") == "HYP|DUF11"
     assert ci.parse_site("NoNick.10.CMD") == "CMD"
+
+
+def test_reference_db_level_reaches_calls_and_genome_table(tmp_path):
+    """CC-24: the reference DB each genome was called against (per_genome/<gid>/reference_db.tsv: db_source,
+    db_level, db_taxon, n_ref_genomes) is copied into the genome table and into every island call (ref_db_* columns),
+    so calls from genus-level or sparse references can be flagged; 'NA' when the file is absent (older runs)."""
+    ob = tmp_path / "pg"
+    seq = rand_seq(20000, 4)
+    one = lambda g: [isles_line(g + "_c1", 5001, 15000, g + ".10.CMD", gnmok=g)]
+    make_genome(str(ob), "G1", contigs={"G1_c1": seq}, isles=one("G1"), marker={})
+    make_genome(str(ob), "G2", contigs={"G2_c1": seq}, isles=one("G2"), marker={})
+    make_genome(str(ob), "G3", contigs={"G3_c1": seq}, isles=one("G3"), marker={})
+    for g, kv in (("G1", {"db_source": "combined", "db_level": "all_inputs", "db_taxon": "all", "n_ref_genomes": "72"}),
+                  ("G2", {"db_source": "per_taxon", "db_level": "genus", "db_taxon": "g__Methanocatella",
+                          "n_ref_genomes": "3"})):
+        (ob / g / "reference_db.tsv").write_text("key\tvalue\n" + "".join(f"{k}\t{v}\n" for k, v in kv.items()) +
+                                                 "db_prefix\t/x/db\nquery_in_db\tno\n")
+    gl = _list(str(tmp_path / "gl"), ["G1", "G2", "G3"])
+    _, out = collect(str(ob), str(tmp_path), genome_list=gl)
+    s = read_table(out["summary"]).set_index("genome")
+    c = read_table(out["table"]).set_index("genome")
+    cols = ["ref_db_source", "ref_db_level", "ref_db_taxon", "ref_n_genomes"]
+    assert list(s.loc["G1", cols]) == ["combined", "all_inputs", "all", "72"]
+    assert list(s.loc["G2", cols]) == ["per_taxon", "genus", "g__Methanocatella", "3"]
+    assert list(s.loc["G3", cols]) == ["NA"] * 4
+    for g in ("G1", "G2", "G3"):
+        assert list(c.loc[g, cols]) == list(s.loc[g, cols])   # every call carries its genome's reference DB

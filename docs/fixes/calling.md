@@ -138,6 +138,9 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
   GTDB-Tk summary, `--genome-map`, GCA/GCF twins, RS_/GB_ prefixes; the reference count excludes the query; the
   climb stops at `--max-level` (default genus); `genome_to_db.tsv` records `db_level, db_taxon, n_refs,
   below_min_refs`; members are renamed and newline-safe; a failed build exits 1 and no lookup table survives.
+  The runner writes the DB used to `per_genome/<gid>/reference_db.tsv`; `collect_islands.py` copies it into the
+  genome table and every island call (`ref_db_source, ref_db_level, ref_db_taxon, ref_n_genomes`; done at
+  integration, CC-24), so calls from genus-level or sparse references can be flagged.
 
 ## Environments (L13, CC-03)
 
