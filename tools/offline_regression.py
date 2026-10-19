@@ -429,7 +429,8 @@ def _main():
     ap.add_argument("--keep", action="store_true")
     a = ap.parse_args()
     inp = resolve_inputs(a.inputs)
-    work = a.work or tempfile.mkdtemp(prefix="offline_regression_")
+    # absolute: the baseline probes run their scripts from other working directories
+    work = os.path.abspath(a.work) if a.work else tempfile.mkdtemp(prefix="offline_regression_")
     os.makedirs(work, exist_ok=True)
     try:
         after = os.path.join(work, "after")
