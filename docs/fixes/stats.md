@@ -253,3 +253,18 @@ A missing or failing mash is an error (exit 1); fewer than 3 genomes is exit 3.
   the value in the June run's own tables (scripts of commit 7e09a8f on the bundled families) next to the value from
   the fixed scripts on contract-format June inputs (safe island ids, contract genome table, provisional corrected
   families, the legacy re-BLAST table through `--legacy-status`), with the pipeline commit that produced it.
+
+## Integration addendum: CRISPR spacer hosts keyed by accession (NCBI file names)
+
+Found in the E. coli control run of the merged pipeline (no audit id): `run_crispr.sh` named each genome's spacers
+`SP::<genome id>::<k>`, so for an input such as `GCF_000005845.2_ASM584v2.fna` the spacer host was
+`GCF_000005845.2_ASM584v2`, while island uids, the genome table and the metadata use the accession `GCF_000005845.2`
+(`collect_islands.genome_accession`). `crispr_match.py` then stopped on the metadata join ("2 analysed genome(s) lack
+metadata"), and a spacer matching an island of its own genome could not have been counted as `self`.
+
+- `bin/run_crispr.sh`: the genome list carries the accession of `collect_islands.genome_accession` next to the
+  genome id; spacer ids, `spacer_index.tsv` and `crispr_genome_status.tsv` use the accession (the column already
+  named `accession`), with the genome id in a new last column `genome_id`; two genome ids that give one accession
+  stop the run. Genome ids without a GCA_/GCF_ accession (the methanogen ids) are unchanged.
+- Test: `test_ncbi_named_genomes_use_their_accession_for_spacers_metadata_and_self_targeting`
+  (tests/stats/test_stats_crispr.py); it fails on the previous `run_crispr.sh` with the control run's error.

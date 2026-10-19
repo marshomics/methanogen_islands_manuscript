@@ -206,6 +206,10 @@ Scripts `compare_groups.py`, `cluster_islands.py`, `family_occupancy.py`, `crisp
   explicit rooting (CS-28); one-sided codivergence tests, inconclusive instead of horizontal (CS-29).
 - `genome_distance.py`: the Mash matrix starts empty, a missing pair is an error, ids follow the genome-id rule
   (CS-30).
+- Found while running the controls (no audit finding): `run_crispr.sh` named spacers by the genome id
+  (`GCF_000005845.2_ASM584v2`) while island uids and the metadata use the accession (`GCF_000005845.2`), so the
+  CRISPR step stopped on the metadata join and own-genome matches could not count as `self`. Spacers now carry the
+  accession; the genome id is kept in `genome_id` (integration addendum in [docs/fixes/stats.md](docs/fixes/stats.md)).
 
 #### Extra analyses
 

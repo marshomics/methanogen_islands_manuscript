@@ -60,12 +60,15 @@ rm -f "$OUT/all_spacers.fa" "$OUT/spacer_index.tsv" "$OUT/spacer_island_blast.ts
       "$OUT"/island_db.* "$OUT"/crispr_*.tsv "$OUT"/cmp_crispr_targeting*.png "$OUT"/cmp_crispr_targeting*.svg
 mkdir -p "$OUT/minced" "$OUT/island_arrays"
 
-# genome list: path <TAB> gid (contract 2.3, via mi_common.io.norm_acc); duplicate ids are an error
+# genome list: path <TAB> gid (contract 2.3, via mi_common.io.norm_acc) <TAB> accession (the id every result table
+# uses: collect_islands.genome_accession, the GCA_/GCF_ accession inside the gid, else the gid). Spacer ids carry the
+# accession, as crispr_match.py and the metadata expect; duplicate ids or accessions are an error.
 GENOMES="$OUT/minced/genomes.tsv"
 python3 - "$HERE" "$GDIR" "$GLIST" > "$GENOMES" <<'PY'
 import glob, os, sys
 sys.path.insert(0, sys.argv[1])
 from mi_common.io import norm_acc
+from collect_islands import genome_accession
 gdir, glist = sys.argv[2], sys.argv[3]
 exts = (".fna", ".fa", ".fasta", ".fas")
 if glist:
@@ -74,24 +77,28 @@ if glist:
 else:
     paths = sorted(p for p in glob.glob(os.path.join(gdir, "*"))
                    if os.path.isfile(p) and (p.lower().endswith(exts) or p.lower().endswith(tuple(e + ".gz" for e in exts))))
-seen = {}
+seen, acc_of = {}, {}
 for p in paths:
     if not os.path.isfile(p):
         sys.exit(f"ERROR: genome file not found: {p}")
     g = norm_acc(p)
     if g in seen:
         sys.exit(f"ERROR: two genome files give the id {g!r}: {seen[g]} and {p}")
-    seen[g] = p
-    print(f"{p}\t{g}")
+    a = genome_accession(g)
+    if a in acc_of:
+        sys.exit(f"ERROR: genome ids {acc_of[a]!r} and {g!r} give the same accession {a!r}")
+    seen[g], acc_of[a] = p, g
+    print(f"{p}\t{g}\t{a}")
 if not seen:
     sys.exit(f"ERROR: no genome FASTA files in {gdir}")
 PY
 
 SPALL="$OUT/all_spacers.fa"; : > "$SPALL"
-INDEX="$OUT/spacer_index.tsv"; printf 'spacer_id\taccession\tminced_spacer_header\n' > "$INDEX"
-STATUS="$OUT/crispr_genome_status.tsv"; printf 'accession\tgenome_file\tminced_rc\tn_arrays\tn_spacers\tstatus\n' > "$STATUS"
+INDEX="$OUT/spacer_index.tsv"; printf 'spacer_id\taccession\tminced_spacer_header\tgenome_id\n' > "$INDEX"
+STATUS="$OUT/crispr_genome_status.tsv"
+printf 'accession\tgenome_file\tminced_rc\tn_arrays\tn_spacers\tstatus\tgenome_id\n' > "$STATUS"
 n_g=0; n_sp=0; n_fail=0
-while IFS=$'\t' read -r g gid; do
+while IFS=$'\t' read -r g gid acc; do
   d="$OUT/minced/$gid"; mkdir -p "$d"
   inp="$g"
   case "$g" in *.gz) inp="$d/genome.fna"; gzip -dc "$g" > "$inp" < /dev/null;; esac
@@ -100,17 +107,18 @@ while IFS=$'\t' read -r g gid; do
   spf="$d/${gid}_spacers.fa"                  # the exact file minced writes for this output prefix
   [ "$inp" != "$g" ] && rm -f "$inp"
   if [ "$rc" -ne 0 ] || [ ! -e "$spf" ] || [ ! -e "$d/$gid.gff" ]; then
-    printf '%s\t%s\t%s\tNA\tNA\tfailed\n' "$gid" "$g" "$rc" >> "$STATUS"
+    printf '%s\t%s\t%s\tNA\tNA\tfailed\t%s\n' "$acc" "$g" "$rc" "$gid" >> "$STATUS"
     echo "ERROR: minced failed on $g (exit $rc); see $d/minced.log" >&2
     n_fail=$((n_fail + 1)); n_g=$((n_g + 1)); continue
   fi
   na=$(awk -F'\t' '!/^#/ && $3=="repeat_region"{n++} END{print n+0}' "$d/$gid.gff")
   ns=$(awk '/^>/{n++} END{print n+0}' "$spf")
   if [ "$ns" -gt 0 ]; then
-    awk -v acc="$gid" 'BEGIN{k=0} /^>/{k++; print ">SP::" acc "::" k; next} {print}' "$spf" >> "$SPALL"
-    awk -v acc="$gid" -v OFS='\t' 'BEGIN{k=0} /^>/{k++; h=substr($0,2); print "SP::" acc "::" k, acc, h}' "$spf" >> "$INDEX"
+    awk -v acc="$acc" 'BEGIN{k=0} /^>/{k++; print ">SP::" acc "::" k; next} {print}' "$spf" >> "$SPALL"
+    awk -v acc="$acc" -v gid="$gid" -v OFS='\t' 'BEGIN{k=0} /^>/{k++; h=substr($0,2); print "SP::" acc "::" k, acc, h, gid}' \
+      "$spf" >> "$INDEX"
   fi
-  printf '%s\t%s\t0\t%s\t%s\tok\n' "$gid" "$g" "$na" "$ns" >> "$STATUS"
+  printf '%s\t%s\t0\t%s\t%s\tok\t%s\n' "$acc" "$g" "$na" "$ns" "$gid" >> "$STATUS"
   n_sp=$((n_sp + ns)); n_g=$((n_g + 1))
 done < "$GENOMES"
 echo "  CRISPR: scanned $n_g genomes, $n_sp spacers -> $SPALL (per-genome status: $STATUS)"

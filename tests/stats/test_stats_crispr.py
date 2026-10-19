@@ -302,3 +302,40 @@ def test_run_crispr_end_to_end_with_real_tools(tmp_path):
     assert dict(zip(h["target_island_uid"], h["targeting"])) == {"B__isl1": "cross_species", "sample1__isl2": "self"}
     m = tsv(out / "crispr_masked_array_hits.tsv")
     assert set(m["target_island_uid"]) == {"C__isl3"} and len(m) == 4
+
+
+def test_ncbi_named_genomes_use_their_accession_for_spacers_metadata_and_self_targeting(tmp_path):
+    """Integration finding (October 2026 control run): genome files named by NCBI genome id
+    (GCF_000005845.2_ASM584v2.fna) give spacer hosts under that id while island uids and the metadata use the
+    accession (GCF_000005845.2), so the metadata join stopped the run and a genome's own island could not count as
+    'self'. Spacer ids now carry the accession of collect_islands.genome_accession; the id stays in genome_id."""
+    g = tmp_path / "g"
+    g.mkdir()
+    gids = {"GCF_000005845.2_ASM584v2": "GCF_000005845.2", "GCF_000008865.2_ASM886v2": "GCF_000008865.2"}
+    for gid in gids:
+        (g / f"{gid}.fna").write_text(f">{gid}_c1\n" + "ACGT" * 100 + "\n")
+    isl = tmp_path / "isl.fna"
+    isl.write_text(">GCF_000005845.2__isl1\n" + "ACGT" * 60 + "\n")
+    pd.DataFrame({"accession": list(gids.values()), "species": ["Escherichia coli"] * 2}).to_csv(
+        tmp_path / "meta.tsv", sep="\t", index=False)
+    fb = tmp_path / "fakebin"
+    fb.mkdir()
+    _working_minced(fb)
+    fake_tool(str(fb), "makeblastdb", "exit 0")
+    # one perfect full-length HSP of every spacer to island GCF_000005845.2__isl1
+    fake_tool(str(fb), "blastn", 'q=""; while [ $# -gt 0 ]; do [ "$1" = "-query" ] && q="$2"; shift; done; '
+                                 "awk -v OFS='\\t' '/^>/{print substr($0,2), \"GCF_000005845.2__isl1\", 100, 35, 0, 0, "
+                                 "35, 1, 35, 11, 45, 70, 35}' \"$q\"")
+    out = tmp_path / "out"
+    env = dict(os.environ, PATH="%s:%s:%s" % (fb, PYBIN, os.environ.get("PATH", "")))
+    p = subprocess.run(["bash", os.path.join(J.BIN, "run_crispr.sh"), "-g", str(g), "-i", str(isl), "-o", str(out),
+                        "-t", "1", "--metadata", str(tmp_path / "meta.tsv")], capture_output=True, text=True, env=env)
+    assert p.returncode == 0, p.stdout + p.stderr
+    idx = tsv(out / "spacer_index.tsv")
+    assert dict(zip(idx["genome_id"], idx["accession"])) == gids
+    assert all(s.startswith(f"SP::{a}::") for s, a in zip(idx["spacer_id"], idx["accession"]))
+    st = tsv(out / "crispr_genome_status.tsv")
+    assert set(st["accession"]) == set(gids.values()) and set(st["genome_id"]) == set(gids)
+    h = tsv(out / "crispr_spacer_island_hits.tsv")
+    assert dict(zip(h["host_with_spacer"], h["targeting"])) == {"GCF_000005845.2": "self",
+                                                                "GCF_000008865.2": "cross_genome_same_species"}
