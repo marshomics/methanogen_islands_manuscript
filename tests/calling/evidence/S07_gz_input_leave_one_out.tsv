@@ -1,0 +1,10 @@
+key	value
+scenario	S07_gz_input_leave_one_out
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+result	PASS
+query_excluded_from_db	yes
+n_db_members	3
+per_genome	GCF_000006805.1_ASM680v1: removed 3 of 3, alias 8 seqs, own 0; GCF_000069025.1_ASM6902v1: removed 5 of 5, alias 6 seqs, own 0; GCF_004799605.1_ASM479960v1: removed 3 of 3, alias 8 seqs, own 0
+inputs	*.fna.gz
+note	gzipped inputs (run A2); leave-one-out alias checked with blastdbcmd
+note	downstream scripts that predate contract rev 1 ran with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence)

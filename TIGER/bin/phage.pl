@@ -13,7 +13,8 @@ $file = File::Spec->rel2abs($file);
 warn "$file\n";
 die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
 
-system("perl $dir/tater.pl $file") unless -f "$nick.gff";
+unless (-f "$nick.gff") {system("perl $dir/tater.pl $file") == 0 or die "ERROR: phage.pl: tater.pl failed on $file (status $?)\n"}  # meth_islands patch 10 (CC-37)
+die "ERROR: phage.pl: $nick.gff missing after annotating $file\n" unless -f "$nick.gff";
 
 for (`cat $dir/../db/PhageStructure.txt`){
  chomp; 

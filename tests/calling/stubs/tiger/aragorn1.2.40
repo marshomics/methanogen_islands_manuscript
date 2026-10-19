@@ -1,0 +1,4 @@
+#!/bin/sh
+# Test stub of TIGER's bundled ARAGORN
+echo ""
+echo "ARAGORN v1.2.40 (stub)"

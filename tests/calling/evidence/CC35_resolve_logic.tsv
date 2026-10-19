@@ -1,0 +1,16 @@
+key	value
+scenario	CC35_resolve_logic
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+genomes	60
+resolve3_calls_lenient	87
+resolve3_calls_strict	87
+june_resolve3_calls	87
+typing_rule_pass_lenient	76
+typing_rule_pass_strict	76
+matched_80pct_reciprocal	87
+identical_boundaries	87
+lenient_only	0
+strict_only	0
+genomes_lenient_equals_june	60
+resolve3_failures	0
+note	patched resolve3.pl, mixed mode, on the June TIGER/Islander intermediates of every genome with islands; typing_rule_pass = size >= 5 kb, crossover < 300 and a Y-/S-integrase (typing.pl's Reject rules)

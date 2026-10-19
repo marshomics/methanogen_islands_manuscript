@@ -29,9 +29,9 @@ for $round (1..10) {
   my $cmd = join(' ', @blastCmd); warn "$cmd\n"; 
   next unless length($gnm) != 0; 
   eval { run3 \@blastCmd, \$gnm, \@hits };
-  if    ( $@        ) { warn "Error: $@\n";                     }
-  elsif ( $? & 0x7F ) { warn "Killed by signal ".( $? & 0x7F ) . "\n"; }
-  elsif ( $? >> 8   ) { warn "Exited with error ".( $? >> 8 ) . "\n";  }
+  if    ( $@        ) { die "ERROR: rfind.pl: $@\n";                     }  # meth_islands patch 05 (CC-08): fail, do not warn
+  elsif ( $? & 0x7F ) { die "ERROR: rfind.pl: killed by signal ".( $? & 0x7F ) . "\n"; }
+  elsif ( $? >> 8   ) { die "ERROR: rfind.pl: exited with error ".( $? >> 8 ) . "\n";  }
   else                { warn "Completed successfully\n";          }
   warn scalar(@hits), " hits in round $round\n";
   #open OUT, ">hits.$round.blast"; print OUT join('', @hits); close OUT;
@@ -47,9 +47,9 @@ for $round (1..10) {
   open OUT, ">$round.bed"; print OUT $bed; close OUT;
   last if length($bed) == 0;
   eval { run3 \@mergeCmd, \$bed, \@merges };
-  if    ( $@        ) { warn "Error: $@\n";                     }
-  elsif ( $? & 0x7F ) { warn "Killed by signal ".( $? & 0x7F ) . "\n"; }
-  elsif ( $? >> 8   ) { warn "Exited with error ".( $? >> 8 ) . "\n";  }
+  if    ( $@        ) { die "ERROR: rfind.pl: $@\n";                     }  # meth_islands patch 05 (CC-08): fail, do not warn
+  elsif ( $? & 0x7F ) { die "ERROR: rfind.pl: killed by signal ".( $? & 0x7F ) . "\n"; }
+  elsif ( $? >> 8   ) { die "ERROR: rfind.pl: exited with error ".( $? >> 8 ) . "\n";  }
   else                { warn "Completed successfully\n";          }
   open OUT, ">$db.$round.merge"; print OUT join('', @merges); close OUT;
  }

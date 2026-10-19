@@ -236,7 +236,7 @@ sub RunComp { # run tigercore.pl script and parse uninterrupted.fa
  if ($mobile{orient} eq '+') {$mobile{id}  .= ":$mobile{L}-$mobile{R}"} else {$mobile{id} .= ":$mobile{R}-$mobile{L}"}
  my $cmd = "perl $dir/tigercore.pl $corefiles.fa $dna $mobile{mid} $db $min $max $over $qlen{$mobtype} 3000 $mobtype $cross";
  my $subdir = "$dna.$mobile{mid}.$mobtype";
- unless (-d $subdir and -f "$subdir/uninterrupteds.txt") {print "Running: $cmd\n" if $verbose; system $cmd}
+ unless (-d $subdir and -f "$subdir/uninterrupteds.txt") {print "Running: $cmd\n" if $verbose; system($cmd) == 0 or die "ERROR: tiger.pl: '$cmd' failed with status $?\n"}  # meth_islands patch 05 (CC-08)
  open IN, "$subdir/uninterrupteds.txt" or die "No output file $subdir/uninterrupteds.txt\n";
  my (%hits, $q1, @align, $q2, @side); 
  while ($q1 = <IN>) {

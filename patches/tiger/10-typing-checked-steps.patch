@@ -1,0 +1,110 @@
+meth_islands TIGER patch 10-typing-checked-steps.patch
+Findings: CC-37
+
+typing.pl ran gff2fa.pl, splitFa.pl, makejobs.pl and the per-island phage.pl/ice.pl job through unchecked
+system() calls ('bash job' returned the status of its final cd), and phage.pl/ice.pl ran tater.pl and
+hmmsearch unchecked, so a failed search typed every island 'other' with exit status 0. Every step is now
+checked, the job runs under 'bash -e', each island must have phage.txt and ICE.txt results, and an input
+without islands gives an empty islesFinal.gff.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/ice.pl
++++ b/bin/ice.pl
+@@ -13,8 +13,10 @@
+ die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
+ 
+ mkdir 'protein';
+-system "$dir/hmmsearch --domtbl protein/${name}_ICE.domtbl $dir/../db/ICE.hmm $file > /dev/null 2>&1";
+-system "perl $dir/tater.pl -extraDoms protein/${name}_ICE.domtbl $file" unless -f "$nick.gff";
++# meth_islands patch 10 (CC-37): both steps are checked
++system("$dir/hmmsearch --domtbl protein/${name}_ICE.domtbl $dir/../db/ICE.hmm $file > /dev/null 2>&1") == 0 or die "ERROR: ice.pl: hmmsearch failed on $file (status $?)\n";
++unless (-f "$nick.gff") {system("perl $dir/tater.pl -extraDoms protein/${name}_ICE.domtbl $file") == 0 or die "ERROR: ice.pl: tater.pl failed on $file (status $?)\n"}
++die "ERROR: ice.pl: $nick.gff missing after annotating $file\n" unless -f "$nick.gff";
+ 
+ for (`cat $dir/../db/ICEhmm.txt`){chomp; my @g = split "\t"; push @ICE_list, $g[0];}
+ 
+@@ -35,6 +37,7 @@
+ 
+ my $len = 0; for (`cat $file`) {next if /^>/; chomp; $len += length $_}
+ $tot = $ICEtot + $HYPtot + $otherTot;
++$tot ||= 1;  # meth_islands patch 10 (CC-37): an island without annotated features is 0 % ICE, not a division by zero
+ $perICE = sprintf'%.0f',100 * $ICEtot/$tot;
+ $perother = sprintf'%.0f',100 * $otherTot/$tot;
+ $perHYP	= sprintf'%.0f',100 * $HYPtot/$tot;
+--- a/bin/phage.pl
++++ b/bin/phage.pl
+@@ -13,7 +13,8 @@
+ warn "$file\n";
+ die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
+ 
+-system("perl $dir/tater.pl $file") unless -f "$nick.gff";
++unless (-f "$nick.gff") {system("perl $dir/tater.pl $file") == 0 or die "ERROR: phage.pl: tater.pl failed on $file (status $?)\n"}  # meth_islands patch 10 (CC-37)
++die "ERROR: phage.pl: $nick.gff missing after annotating $file\n" unless -f "$nick.gff";
+ 
+ for (`cat $dir/../db/PhageStructure.txt`){
+  chomp; 
+--- a/bin/typing.pl
++++ b/bin/typing.pl
+@@ -7,15 +7,25 @@
+ my $study = $ARGV[0]; 
+ my $dir = File::Spec->rel2abs($0); $dir =~ s/\/[^\/]+$//;
+ 
+-system "(mkdir Isles)"; 
+-system "perl $dir/gff2fa.pl $study > isles.fa";
+-system "perl $dir/splitFa.pl";
+-system "perl $dir/makejobs.pl"; 
+-system "bash job"; 
++# meth_islands patch 10 (CC-37): every typing step is checked. A failed phage/ICE search is an error, never a
++# silent fall-through to type 'other'. An input without islands gives an empty islesFinal.gff.
++sub Run {my $cmd = shift; my $rc = system $cmd; die "ERROR: typing.pl: '$cmd' failed with status $rc\n" if $rc}
++open STUDY, $study or die "ERROR: typing.pl: cannot read $study: $!\n";
++my $nStudy = grep {/\S/ and not /^#/} <STUDY>; close STUDY;
++if ($nStudy == 0) {
++ open OUT, ">islesFinal.gff" or die "ERROR: typing.pl: cannot write islesFinal.gff: $!\n"; close OUT;
++ print "typing.pl: no islands in $study; wrote an empty islesFinal.gff\n";
++ exit 0;
++}
++mkdir 'Isles' unless -d 'Isles'; die "ERROR: typing.pl: cannot create Isles/: $!\n" unless -d 'Isles';
++Run("perl $dir/gff2fa.pl $study > isles.fa");
++Run("perl $dir/splitFa.pl");
++Run("perl $dir/makejobs.pl");
++Run("bash -e job");  # -e: the job file's last command is a cd, which would mask a failed ice.pl/phage.pl
+ #system "perl $dir/transposaser.pl $study"; 
+ #system "perl $dir/selfblast.pl isles.fa > isles.invrep";
+-system "cat Isles/*/phage.txt > Isles/phage.txt"; 
+-system "cat Isles/*/ICE.txt > Isles/ICE.txt"; 
++Run("cat Isles/*/phage.txt > Isles/phage.txt");
++Run("cat Isles/*/ICE.txt > Isles/ICE.txt");
+ 
+ my (%isles, %cats, %phage, %ice, %transposases, %invRep, $topSupp);
+ 
+@@ -26,7 +36,7 @@
+ 
+ my (%uniqIsles, %gnmnames);
+ my (%intfams, @outIsles, $lastgnm);
+-open OUT, ">islesFinal.gff";
++open OUT, ">islesFinal.gff" or die "ERROR: typing.pl: cannot write islesFinal.gff: $!\n";
+ for (`cat $study`) {
+  my @f = split "\t";
+  my %i; while ($f[8] =~ s/^([^=;]+)=([^;]*);//g) {$i{$1} = $2}
+@@ -68,6 +78,9 @@
+  $i{source} = $f[1];
+  #$i{tnps} = $transposases{$id};
+  #$i{invRep} = ''; $i{invRep} = $invRep{$id} if defined $invRep{$id};
++ # meth_islands patch 10 (CC-37): every island must have phage and ICE results
++ die "ERROR: typing.pl: no phage.txt result for island $id (each island needs its own Isles/ directory; duplicated island names share one)\n" unless defined $phage{$id};
++ die "ERROR: typing.pl: no ICE.txt result for island $id (each island needs its own Isles/ directory; duplicated island names share one)\n" unless defined $ice{$id};
+  $i{ice} = ''; $i{ice} = $ice{$id} if defined $ice{$id}; 
+  $i{phage} = ''; $i{phage} = $phage{$id} if defined $phage{$id};
+  $id = $i{ID};  
+@@ -112,7 +125,7 @@
+ # my $supp = sprintf("%.2f", 100*$1 /$topSupp) unless $topSupp == 0;
+ # }
+ print OUT join('', @outIsles); @outIsles = ();
+-close OUT;
++close OUT or die "ERROR: typing.pl: cannot close islesFinal.gff: $!\n";
+ 
+ #my %sums;
+ #for (sort {$cats{$b}{ct} <=> $cats{$a}{ct}} keys %cats) {

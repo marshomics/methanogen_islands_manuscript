@@ -1,0 +1,14 @@
+key	value
+scenario	S08_origin_spanning_island
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+result	PASS
+intact_found	no
+circleOrigin_found	yes
+auto_mode	circleOrigin
+intact_status	ok
+auto_status	ok
+intact_mode	intact
+auto_coords	NC_002607.1:2011384-2014239+NC_002607.1:1-3888(TIGER,other)
+intact_coords	
+reference_mapped	NC_002607.1:2011382-2014239+NC_002607.1:1-3884
+note	NRC-1 cut at 751700 inside the reference island (integrase intact); references: the other two H. salinarum genomes

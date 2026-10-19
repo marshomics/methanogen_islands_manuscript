@@ -70,9 +70,12 @@ sub Remove_xers {
  my %fasta = %{$_[0]};
  my $xerct = 0;
  open OUT, ">$base.xer";
- for my $prot (keys %fasta) {
+ for my $prot (sort keys %fasta) {
   my $run = "echo '>$prot\n$fasta{$prot}' | pfscan -f - $xer";
-  next unless `$run`; # To Do: collect score
+  my $hit = `$run`;
+  # meth_islands patch 06 (L12): a pfscan that cannot run is a failure, not 'no Xer match'
+  die "ERROR: integrase_finder.pl: pfscan failed (status $?) on $prot; Xer recombinases cannot be filtered (is pftools installed?)\n" if $?;
+  next unless $hit; # To Do: collect score
   print OUT "$ints{$prot}{line}"; $xerct++; delete $ints{$prot};
  }
  close OUT;

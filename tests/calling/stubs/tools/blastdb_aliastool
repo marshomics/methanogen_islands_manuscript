@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Test stub of blastdb_aliastool (tests/calling): -seqid_file_in/-seqid_file_out copies the id list;
+-db/-seqidlist/-out writes <out>.ids (members of <db>.ids in the list) and <out>.nal."""
+import os, shutil, sys
+a = sys.argv[1:]
+if "-version" in a:
+    print("blastdb_aliastool: 2.16.0+ (stub)"); sys.exit(0)
+opt = lambda k: a[a.index(k) + 1] if k in a else None
+if "-seqid_file_in" in a:
+    shutil.copy(opt("-seqid_file_in"), opt("-seqid_file_out")); sys.exit(0)
+db, lst, out = opt("-db"), opt("-seqidlist"), opt("-out")
+keep = set(open(lst).read().split())
+ids = [i for i in open(db + ".ids").read().split() if i in keep]
+with open(out + ".ids", "w") as fh:
+    fh.write("".join(i + "\n" for i in ids))
+with open(out + ".nal", "w") as fh:
+    fh.write("TITLE %s\nDBLIST %s\nSEQIDLIST %s\n" % (opt("-title"), db, lst))

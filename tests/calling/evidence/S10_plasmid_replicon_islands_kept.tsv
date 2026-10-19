@@ -1,0 +1,14 @@
+key	value
+scenario	S10_plasmid_replicon_islands_kept
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+result	PASS
+plm_island_kept	yes
+replicon_type_recorded	yes
+islands_on_plm_replicon	2
+tiger_input_lines_with_replicon_Plm	2
+genome_stats_type	Plm
+resolve3_rows_patched	2
+resolve3_rows_upstream_logic	1
+status	ok
+coords	NC_002607.1:174976-184992(TIGER,other); NC_002607.1:748843-755584(Islander,TIGER,other)
+note	--assembly-info types NC_002607.1 as 'plasmid' (counterfactual: it is the chromosome), so its islands sit on a Plm replicon; resolve3_rows_upstream_logic = the base commit's resolve3.pl on the same intermediates

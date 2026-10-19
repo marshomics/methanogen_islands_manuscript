@@ -1,0 +1,19 @@
+meth_islands TIGER patch 04-tater-no-rnammer.patch
+Findings: CC-04
+
+Drop prokka --rnammer (RNAmmer is not redistributable); prokka 1.14 then predicts rRNA with barrnap.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/tater.pl
++++ b/bin/tater.pl
+@@ -55,7 +55,7 @@
+   close OUT;
+   my $kingdom = 'Bacteria'; $kingdom = 'Archaea' if $tax =~ /^A/;
+   $nickname = '--locustag ' . $nickname if $nickname;
+-  RunCommand("prokka --rfam --prefix protein --locustag $dna --gcode $outgencode --kingdom $kingdom --cpus $cpu --rnammer --notrna --outdir ./ --force --quiet $nickname ../temp.fa", "protein.gff");
++  RunCommand("prokka --rfam --prefix protein --locustag $dna --gcode $outgencode --kingdom $kingdom --cpus $cpu --notrna --outdir ./ --force --quiet $nickname ../temp.fa", "protein.gff");
+   open OUT, ">../temp.fa"; for (`cat protein.gff`) {print OUT $_ if s/(\S+)\t/$origs{$1}\t/} close OUT;
+   `mv ../temp.fa protein.gff`;
+  }

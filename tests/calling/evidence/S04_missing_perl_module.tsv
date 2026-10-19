@@ -1,0 +1,10 @@
+key	value
+scenario	S04_missing_perl_module
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+result	PASS
+preflight_rc	1
+message_names_module	yes
+preflight_status	FAILED
+reason	missing or unusable: perl-module:IPC::Run3 (see logs/versions.tsv; activate the environment from setup.sh)
+genomes_started	0
+note	PERL5LIB=tests/calling/stubs/perl_hide shadows IPC::Run3 so it cannot be loaded

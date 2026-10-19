@@ -3,59 +3,62 @@
 build_tiger_dbs.py
 ==================
 
-Build per-species reference BLAST databases for TIGER from genomes you already
-have locally, bypassing SmartDBs' NCBI re-download. For an archaea-only TIGER
-run this is the cheapest path: it reuses your downloaded GTDB archaeal genomes
-and never touches the bacterial half.
+Per-taxon reference BLAST databases for TIGER from local genomes (run_pipeline.sh --ref-meta), instead of one
+combined database of all inputs.
 
-TIGER's `-db` is a BLAST database of reference genomes of the query's species.
-This script:
-  1. reads GTDB taxonomy from the ar53 metadata and maps each genome to its
-     local FASTA by GenBank accession;
-  2. groups genomes by GTDB species; for a species with fewer than --min-refs
-     local genomes (e.g. singletons) it climbs the taxonomy (genus -> family ->
-     order -> class) until the group has enough reference genomes, so TIGER can
-     always find an uninterrupted reference;
-  3. caps each group at --max-refs genomes (GTDB representatives first) to keep
-     BLAST fast;
-  4. concatenates the members and runs `makeblastdb -parse_seqids -dbtype nucl`,
-     the exact format SmartDBs produces (so it is drop-in for `tiger.pl -db`),
-     laid out as <outdir>/<class>/<family>/<dbname>;
-  5. writes genome_to_db.tsv mapping every query genome to the db it should use.
+  1. genomes: --genome-list (one path per line; what run_pipeline.sh passes) or --genome-dir + --pattern. The
+     genome id is the file name minus .gz and the sequence extension (contract 2.3), the same id
+     run_one_genome.sh uses; .fna/.fa/.fasta/.fas, optionally gzipped.
+  2. taxonomy: GTDB metadata (accession or ncbi_genbank_assembly_accession + gtdb_taxonomy) or a GTDB-Tk summary
+     (user_genome + classification). A genome is matched to a metadata row by --genome-map (genome_id ->
+     metadata accession), else by its genome id, else by the GCA_/GCF_ accession in its id (exact, then the
+     GCA/GCF twin with the same number and version). GTDB's RS_/GB_ prefixes are ignored.
+  3. reference set per species: the lowest rank, up to --max-level (default genus), whose taxon holds at least
+     --min-refs genomes OTHER than the query (the query is removed again at run time by leave-one-out). When even
+     --max-level has fewer, its taxon is used if it has any other genome and the genome is flagged
+     below_min_refs; with no other genome at all the genome is unplaced (error).
+  4. at most --max-refs members per DB (GTDB representatives first, then by id).
+  5. each DB is built from renamed contigs (<genome_id>__<contig>, contract section 1), every member file
+     normalised (CRLF, missing final newline, gzip), with a members manifest <db>.members.tsv (accession,
+     source_file, sha256, n_contigs); an existing DB is reused only when its manifest is identical.
+  6. genome_to_db.tsv (accession = genome id, gtdb_species, db_level, db_taxon, db_prefix, genome_file, n_refs,
+     below_min_refs, metadata_accession) and db_summary.tsv are removed at the start and written only after every
+     DB was built, so a failed run never leaves a lookup behind.
 
-Note vs SmartDBs: SmartDBs uses Mash distances to pick a diverse, size-tuned
-reference set per species; this uses representatives-first within the taxon,
-which is a reasonable, reproducible approximation but not identical.
+Exit status: 0 success; 1 a DB failed to build, a genome could not be placed or matched, or an input is invalid.
 
-Usage
------
-  python3 build_tiger_dbs.py \
-      --metadata data/metadata/ar53_metadata_r232.tsv \
-      --genome-dir /ebio/abt3_scratch/jmarsh/.../gtdb_archaea/seqs \
-      --outdir /ebio/abt3_scratch/jmarsh/.../gtdb_archaea/tiger_dbs \
-      --min-refs 3 --max-refs 200 --threads 8
-Then per query genome, set TIGER -db to the db_prefix from genome_to_db.tsv.
-
-Requires: makeblastdb (NCBI BLAST+), Python 3. No third-party packages.
+  python3 build_tiger_dbs.py --metadata ar53_metadata.tsv --genome-list logs/genomes.list --outdir tiger_dbs
 """
 
 import argparse
 import csv
 import glob
+import gzip
+import hashlib
 import os
 import re
 import shutil
+import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 
-csv.field_size_limit(10 ** 7)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mi_common import io as mio  # noqa: E402
+
+csv.field_size_limit(10 ** 8)
 RANKS = ["species", "genus", "family", "order", "class"]
 PREFIX = {"species": "s__", "genus": "g__", "family": "f__", "order": "o__", "class": "c__"}
+DEFAULT_PATTERNS = ["*.fna", "*.fa", "*.fasta", "*.fas", "*.fna.gz", "*.fa.gz", "*.fasta.gz", "*.fas.gz"]
+ACC_RE = re.compile(r"GC[AF]_\d+\.\d+")
 
 
-def acc_re(s):
-    m = re.search(r"GC[AF]_\d+\.\d+", s or "")
-    return m.group(0) if m else ""
+def strip_gtdb_prefix(a):
+    a = (a or "").strip()
+    return a[3:] if a[:3] in ("RS_", "GB_") else a
+
+
+def twin(acc):
+    return ("GCF_" + acc[4:]) if acc.startswith("GCA_") else ("GCA_" + acc[4:]) if acc.startswith("GCF_") else ""
 
 
 def sanitize(s):
@@ -72,148 +75,252 @@ def parse_tax(tax):
     return d
 
 
-def main():
+def fasta_records(path):
+    """(line, is_header) of one assembly, normalised exactly as run_one_genome.sh stages it."""
+    opener = gzip.open if path.lower().endswith(".gz") else open
+    with opener(path, "rb") as fh:
+        text = fh.read().decode("latin-1").replace("\r\n", "\n").replace("\r", "\n")
+    for ln in text.split("\n"):
+        if ln.strip():
+            yield (ln.rstrip(), True) if ln.startswith(">") else (ln.strip(), False)
+
+
+def genome_digest(gid, path):
+    """sha256 (same as run_one_genome.sh input_sha256), contig ids; validates the reference-DB identifiers."""
+    h, first, contigs = hashlib.sha256(), True, []
+    for ln, is_header in fasta_records(path):
+        h.update((ln if first else "\n" + ln).encode("latin-1"))
+        first = False
+        if is_header:
+            cid = ln[1:].split(None, 1)[0] if ln[1:].strip() else ""
+            if not cid or "|" in cid or "__" in cid:
+                raise ValueError("%s: contig identifier %r is empty or contains '|' or '__'" % (path, cid))
+            if len(gid) + 2 + len(cid) > 50:
+                raise ValueError("%s: %s__%s exceeds the 50-character makeblastdb -parse_seqids limit" % (path, gid, cid))
+            contigs.append(cid)
+    if not contigs:
+        raise ValueError("%s contains no sequences" % path)
+    if len(set(contigs)) != len(contigs):
+        raise ValueError("%s has duplicate contig identifiers" % path)
+    return h.hexdigest(), len(contigs)
+
+
+def pick_column(header, wanted, candidates, what):
+    if wanted:
+        if wanted not in header:
+            sys.exit("ERROR: --metadata lacks the %s column %r; columns: %s" % (what, wanted, ", ".join(header[:20])))
+        return wanted
+    for c in candidates:
+        if c in header:
+            return c
+    sys.exit("ERROR: --metadata has none of the %s columns %s (set it explicitly)" % (what, ", ".join(candidates)))
+
+
+def build_one(item, makeblastdb):
+    """Build one DB unless its manifest is unchanged. Returns (prefix, status, message)."""
+    prefix, members, manifest_text = item["prefix"], item["members"], item["manifest"]
+    mpath = prefix + ".members.tsv"
+    if os.path.exists(mpath) and open(mpath).read() == manifest_text:
+        chk = subprocess.run(["blastdbcmd", "-db", prefix, "-info"], capture_output=True, text=True)
+        if chk.returncode == 0:
+            return prefix, "reused", "manifest unchanged"
+    d = os.path.dirname(prefix)
+    base = os.path.basename(prefix)
+    if os.path.exists(mpath):
+        os.remove(mpath)
+    for f in os.listdir(d):
+        if f.startswith(base + ".") and f != base + ".members.tsv":
+            os.remove(os.path.join(d, f))
+    fa = prefix + ".build.fna"
+    with open(fa, "w", encoding="latin-1") as out:
+        for gid, path in members:
+            for ln, is_header in fasta_records(path):
+                out.write(">%s__%s\n" % (gid, ln[1:].split(None, 1)[0]) if is_header else ln + "\n")
+    r = subprocess.run([makeblastdb, "-parse_seqids", "-in", fa, "-dbtype", "nucl", "-out", prefix, "-title", base],
+                       capture_output=True, text=True)
+    os.remove(fa)
+    if r.returncode != 0:
+        return prefix, "failed", (r.stderr or r.stdout).strip()[-300:]
+    mio.write_text_atomic(manifest_text, mpath)
+    return prefix, "built", "%d members" % len(members)
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--metadata", default="data/metadata/ar53_metadata_r232.tsv")
-    ap.add_argument("--genome-dir", required=True)
-    ap.add_argument("--pattern", default="*.fna")
+    ap.add_argument("--metadata", required=True, help="GTDB metadata TSV or GTDB-Tk summary")
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--genome-list", help="file with one genome path per line (run_pipeline.sh passes logs/genomes.list)")
+    src.add_argument("--genome-dir", help="directory of genome assemblies")
+    ap.add_argument("--pattern", action="append", default=None,
+                    help="glob in --genome-dir (repeatable; default: %s)" % " ".join(DEFAULT_PATTERNS))
+    ap.add_argument("--genome-map", default="", help="TSV genome_id<TAB>metadata_accession (header line required)")
     ap.add_argument("--outdir", default="tiger_dbs")
-    ap.add_argument("--acc-col", default="ncbi_genbank_assembly_accession")
-    ap.add_argument("--tax-col", default="gtdb_taxonomy")
+    ap.add_argument("--acc-col", default="", help="metadata accession column (default: accession, user_genome or "
+                                                  "ncbi_genbank_assembly_accession)")
+    ap.add_argument("--tax-col", default="", help="taxonomy column (default: gtdb_taxonomy or classification)")
     ap.add_argument("--rep-col", default="gtdb_representative")
-    ap.add_argument("--min-refs", type=int, default=3)
+    ap.add_argument("--min-refs", type=int, default=3, help="reference genomes required besides the query")
     ap.add_argument("--max-refs", type=int, default=200)
+    ap.add_argument("--max-level", default="genus", choices=RANKS, help="highest rank used for a reference set")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--makeblastdb", default="makeblastdb")
-    ap.add_argument("--no-build", action="store_true", help="plan + write tables, skip makeblastdb")
-    args = ap.parse_args()
+    ap.add_argument("--no-build", action="store_true", help="plan and write the tables only")
+    a = ap.parse_args(argv)
+    if a.min_refs < 1 or a.max_refs < 2 or a.threads < 1:
+        ap.error("--min-refs >= 1, --max-refs >= 2 and --threads >= 1 are required")
+    # A lookup from an earlier run must never survive a run that fails or changes the plan (CC-25): remove it first;
+    # it is written again only after every database of this run was built.
+    gtd_path, summ_path = os.path.join(a.outdir, "genome_to_db.tsv"), os.path.join(a.outdir, "db_summary.tsv")
+    for stale in (gtd_path, summ_path):
+        if os.path.exists(stale):
+            os.remove(stale)
 
-    # local genomes by accession
-    file_by_acc = {}
-    for p in glob.glob(os.path.join(args.genome_dir, args.pattern)):
-        a = acc_re(os.path.basename(p))
-        if a:
-            file_by_acc.setdefault(a, p)
-    sys.stderr.write("local genome files: %d\n" % len(file_by_acc))
+    # genomes and their ids (contract 2.3)
+    if a.genome_list:
+        paths = [l.strip() for l in open(a.genome_list) if l.strip()]
+    else:
+        paths = sorted({p for pat in (a.pattern or DEFAULT_PATTERNS)
+                        for p in glob.glob(os.path.join(a.genome_dir, pat)) if os.path.isfile(p)})
+    if not paths:
+        sys.exit("ERROR: no genome files given")
+    files = {}
+    for p in paths:
+        if not os.path.isfile(p):
+            sys.exit("ERROR: genome file not found: %s" % p)
+        gid = mio.norm_acc(p)
+        if gid in files:
+            sys.exit("ERROR: genome id %s comes from two files: %s and %s" % (gid, files[gid], p))
+        files[gid] = os.path.abspath(p)
+    sys.stderr.write("genome files: %d\n" % len(files))
 
-    # metadata: accession -> taxonomy + rep
-    info = {}
-    with open(args.metadata, newline="") as fh:
-        for r in csv.DictReader(fh, delimiter="\t"):
-            a = acc_re(r.get(args.acc_col, ""))
-            if not a or a not in file_by_acc:
-                continue
-            tx = parse_tax(r.get(args.tax_col, ""))
-            if not tx["species"]:
-                continue
-            rep = str(r.get(args.rep_col, "")).strip().lower() in ("t", "true", "1", "yes")
-            info[a] = {"tax": tx, "rep": rep, "file": file_by_acc[a]}
-    sys.stderr.write("genomes with taxonomy + local file: %d\n" % len(info))
-    if not info:
-        sys.exit("no genomes matched between metadata and --genome-dir")
+    # metadata rows by normalised accession
+    with open(a.metadata, newline="") as fh:
+        rd = csv.DictReader((l.replace("\r", "") for l in fh), delimiter="\t")
+        header = rd.fieldnames or []
+        acc_col = pick_column(header, a.acc_col, ["accession", "user_genome", "ncbi_genbank_assembly_accession"], "accession")
+        tax_col = pick_column(header, a.tax_col, ["gtdb_taxonomy", "classification"], "taxonomy")
+        meta = {}
+        for r in rd:
+            k = strip_gtdb_prefix(r.get(acc_col, ""))
+            if k:
+                if k in meta:
+                    sys.exit("ERROR: --metadata lists %s twice" % k)
+                meta[k] = r
+    gmap = {}
+    if a.genome_map:
+        for r in mio.read_tsv(a.genome_map).itertuples(index=False):
+            gmap[mio.norm_acc(r[0])] = strip_gtdb_prefix(r[1])
 
-    # members per taxon at each rank
+    info, unmatched = {}, []
+    for gid, path in sorted(files.items()):
+        keys = [gmap[gid]] if gid in gmap else [gid]
+        m = ACC_RE.search(gid)
+        if gid not in gmap and m:
+            keys += [m.group(0), twin(m.group(0))]
+        row = next((meta[k] for k in keys if k and k in meta), None)
+        if row is None:
+            unmatched.append(gid)
+            continue
+        tx = parse_tax(row.get(tax_col, ""))
+        if not tx["species"]:
+            unmatched.append(gid + "(no species in %s)" % tax_col)
+            continue
+        rep = str(row.get(a.rep_col, "")).strip().lower() in ("t", "true", "1", "yes")
+        info[gid] = {"tax": tx, "rep": rep, "file": path, "meta_acc": strip_gtdb_prefix(row.get(acc_col, ""))}
+    if unmatched:
+        sys.exit("ERROR: %d genome(s) have no taxonomy in %s: %s (use --genome-map genome_id<TAB>accession)"
+                 % (len(unmatched), a.metadata, ", ".join(unmatched[:20])))
+
+    # validate every genome now (identifiers, sha256) so a bad file fails before any build
+    digest = {}
+    for gid, d in info.items():
+        try:
+            digest[gid] = genome_digest(gid, d["file"])
+        except (ValueError, OSError, EOFError) as e:
+            sys.exit("ERROR: %s" % e)
+
     by_rank = {r: {} for r in RANKS}
-    for a, d in info.items():
+    for gid, d in info.items():
         for r in RANKS:
-            t = d["tax"][r]
-            if t:
-                by_rank[r].setdefault(t, []).append(a)
+            if d["tax"][r]:
+                by_rank[r].setdefault(d["tax"][r], []).append(gid)
+    top = RANKS.index(a.max_level)
 
-    # resolve each species to the lowest rank whose taxon has >= min_refs genomes
-    def resolve(species_acc_list, sp_tax):
-        for r in RANKS:
-            t = sp_tax[r]
-            if t and len(by_rank[r].get(t, [])) >= args.min_refs:
-                return r, t
-        # nothing reaches min_refs; use the highest available rank we have
-        for r in reversed(RANKS):
-            if sp_tax[r]:
-                return r, sp_tax[r]
-        return "species", sp_tax["species"]
-
-    # group_key -> set(accessions); and genome -> group_key
-    groups = {}
-    genome_group = {}
-    for sp, accs in by_rank["species"].items():
-        sp_tax = info[accs[0]]["tax"]
-        level, taxon = resolve(accs, sp_tax)
-        gkey = (level, taxon)
-        members = by_rank[level][taxon]
-        groups[gkey] = members
-        for a in accs:
-            genome_group[a] = gkey
-
-    # cap members (reps first, then by accession) and pick a lineage for layout
     def cap(members):
-        members = sorted(members, key=lambda a: (0 if info[a]["rep"] else 1, a))
-        return members[:args.max_refs]
+        return sorted(members, key=lambda g: (0 if info[g]["rep"] else 1, g))[:a.max_refs]
 
-    def dbname(level, taxon):
-        suffix = "" if level == "species" else "__" + level
-        return sanitize(taxon) + suffix
+    groups, placed, unplaced = {}, {}, []
+    for sp in sorted(by_rank["species"]):
+        accs = by_rank["species"][sp]
+        tx = info[accs[0]]["tax"]
+        choice = None
+        for r in RANKS[:top + 1]:
+            t = tx[r]
+            if t and len(by_rank[r][t]) - 1 >= a.min_refs:   # the query itself is not a reference (CC-24)
+                choice = (r, t, False)
+                break
+        if choice is None:
+            r = next((r for r in reversed(RANKS[:top + 1]) if tx[r]), "species")
+            t = tx[r]
+            if len(by_rank[r][t]) - 1 >= 1:
+                choice = (r, t, True)
+        if choice is None:
+            unplaced.extend(accs)
+            continue
+        level, taxon, below = choice
+        groups[(level, taxon)] = cap(by_rank[level][taxon])
+        for g in accs:
+            placed[g] = (level, taxon, below)
+    if unplaced:
+        sys.exit("ERROR: %d genome(s) have no other genome of their taxon up to --max-level %s: %s"
+                 % (len(unplaced), a.max_level, ", ".join(sorted(unplaced)[:20])))
 
-    os.makedirs(args.outdir, exist_ok=True)
-    plan = []  # (gkey, db_prefix, fa_path, members)
-    for (level, taxon), members in groups.items():
-        rep_lin = info[members[0]]["tax"]
-        cls = sanitize(rep_lin["class"] or "NA"); fam = sanitize(rep_lin["family"] or "NA")
-        d = os.path.join(args.outdir, cls, fam)
+    os.makedirs(a.outdir, exist_ok=True)
+    plan = []
+    for (level, taxon), members in sorted(groups.items()):
+        lin = info[members[0]]["tax"]
+        d = os.path.join(a.outdir, sanitize(lin["class"] or "NA"), sanitize(lin["family"] or "NA"))
         os.makedirs(d, exist_ok=True)
-        name = dbname(level, taxon)
-        prefix = os.path.join(d, name)
-        plan.append(((level, taxon), prefix, prefix + ".fa", cap(members)))
+        prefix = os.path.abspath(os.path.join(d, sanitize(taxon) + ("" if level == "species" else "__" + level)))
+        manifest = "accession\tsource_file\tsha256\tn_contigs\n" + "".join(
+            "%s\t%s\t%s\t%d\n" % (g, info[g]["file"], digest[g][0], digest[g][1]) for g in members)
+        plan.append({"key": (level, taxon), "prefix": prefix, "members": [(g, info[g]["file"]) for g in members],
+                     "manifest": manifest})
+    prefix_of = {p["key"]: p["prefix"] for p in plan}
+    members_of = {p["key"]: {g for g, _ in p["members"]} for p in plan}
 
-    # write lookups before building (so they exist even with --no-build)
-    with open(os.path.join(args.outdir, "db_summary.tsv"), "w", newline="") as o:
-        w = csv.writer(o, delimiter="\t", lineterminator="\n")
-        w.writerow(["db_name", "level", "taxon", "n_members", "db_prefix"])
-        for (level, taxon), prefix, fa, mem in plan:
-            w.writerow([os.path.basename(prefix), level, taxon, len(mem), os.path.abspath(prefix)])
-    prefix_by_group = {gkey: prefix for gkey, prefix, fa, mem in plan}
-    with open(os.path.join(args.outdir, "genome_to_db.tsv"), "w", newline="") as o:
-        w = csv.writer(o, delimiter="\t", lineterminator="\n")
-        w.writerow(["accession", "gtdb_species", "db_level", "db_taxon", "db_prefix", "genome_file"])
-        for a, d in sorted(info.items()):
-            gkey = genome_group[a]
-            w.writerow([a, d["tax"]["species"], gkey[0], gkey[1],
-                        os.path.abspath(prefix_by_group[gkey]), d["file"]])
-
-    sys.stderr.write("databases to build: %d (from %d genomes)\n" % (len(plan), len(info)))
     levels = {}
-    for (lvl, _), *_ in plan:
-        levels[lvl] = levels.get(lvl, 0) + 1
-    sys.stderr.write("  by level: %s\n" % levels)
-    if args.no_build:
-        sys.stderr.write("wrote db_summary.tsv + genome_to_db.tsv (--no-build; databases not built)\n")
-        return
+    for p in plan:
+        levels[p["key"][0]] = levels.get(p["key"][0], 0) + 1
+    sys.stderr.write("databases: %d (by level: %s) for %d genomes\n" % (len(plan), levels, len(info)))
+    if not a.no_build:
+        if shutil.which(a.makeblastdb) is None:
+            sys.exit("ERROR: makeblastdb not found (bioconda blast), or use --no-build")
+        with ThreadPoolExecutor(max_workers=a.threads) as ex:
+            results = list(ex.map(lambda it: build_one(it, a.makeblastdb), plan))
+        failed = [(p, msg) for p, st, msg in results if st == "failed"]
+        for p, st, msg in results:
+            sys.stderr.write("  %s %s: %s\n" % (st, os.path.basename(p), msg))
+        if failed:
+            sys.exit("ERROR: %d of %d databases failed to build (no genome_to_db.tsv written): %s"
+                     % (len(failed), len(plan), "; ".join("%s: %s" % (os.path.basename(p), m) for p, m in failed[:5])))
 
-    if shutil.which(args.makeblastdb) is None:
-        sys.exit("makeblastdb not found (conda install -c bioconda blast); or use --no-build")
-
-    def build(item):
-        (level, taxon), prefix, fa, members = item
-        with open(fa, "wb") as out:
-            for a in members:
-                with open(info[a]["file"], "rb") as src:
-                    shutil.copyfileobj(src, out)
-        rc = os.system("%s -parse_seqids -in '%s' -dbtype nucl -out '%s' -title '%s' >/dev/null 2>&1"
-                       % (args.makeblastdb, fa, prefix, os.path.basename(prefix)))
-        if rc == 0:
-            os.remove(fa)            # keep only the BLAST db, drop the concatenated fasta
-        return os.path.basename(prefix), rc, len(members)
-
-    ok = fail = 0
-    with ThreadPoolExecutor(max_workers=args.threads) as ex:
-        for name, rc, n in [f.result() for f in as_completed(ex.submit(build, it) for it in plan)]:
-            ok += rc == 0; fail += rc != 0
-            if rc != 0:
-                sys.stderr.write("  FAILED makeblastdb: %s\n" % name)
-
-    print("\n=== summary ===", file=sys.stderr)
-    print("databases built: %d | failed: %d | genomes used: %d" % (ok, fail, len(info)), file=sys.stderr)
-    print("lookup: %s/genome_to_db.tsv  (per-query TIGER -db)" % args.outdir, file=sys.stderr)
+    rows = ["db_name\tlevel\ttaxon\tn_members\tdb_prefix"]
+    for p in plan:
+        rows.append("%s\t%s\t%s\t%d\t%s" % (os.path.basename(p["prefix"]), p["key"][0], p["key"][1], len(p["members"]), p["prefix"]))
+    mio.write_text_atomic("\n".join(rows) + "\n", summ_path)
+    rows = ["accession\tgtdb_species\tdb_level\tdb_taxon\tdb_prefix\tgenome_file\tn_refs\tbelow_min_refs\tmetadata_accession"]
+    for gid in sorted(placed):
+        level, taxon, below = placed[gid]
+        n_refs = len(members_of[(level, taxon)] - {gid})
+        rows.append("\t".join([gid, info[gid]["tax"]["species"], level, taxon, prefix_of[(level, taxon)],
+                               info[gid]["file"], str(n_refs), "yes" if below else "no", info[gid]["meta_acc"]]))
+    mio.write_text_atomic("\n".join(rows) + "\n", gtd_path)
+    n_below = sum(1 for v in placed.values() if v[2])
+    sys.stderr.write("genome_to_db.tsv: %d genomes; %d with fewer than %d references (below_min_refs=yes)%s\n"
+                     % (len(placed), n_below, a.min_refs, " [--no-build: DBs not built]" if a.no_build else ""))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

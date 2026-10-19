@@ -11,6 +11,7 @@ my $cpu = 1;
 my $tax = 'B';
 my $gencode = 11;
 my $criterion = 'score';
+my $circularity = 'C';  # meth_islands patch 12 (L06, CC-06): circularity for dnaStats.pl (C, L or a per-contig file)
 Options(); # see bottom of script; help and other messages, Getopt
 print $invocation if $verbose;
 my $inDna = File::Spec->rel2abs($ARGV[0]);
@@ -31,7 +32,7 @@ RunCommand("perl $dir/tater.pl -tax $tax -gencode $gencode $extra $verbose $forc
 exit if $tateronly;
 if ($complete) {$extra = "-complete "} else {$extra = ' '}
 if ($virus) {$extra .= "-virus $virus "}
-RunCommand("perl $dir/dnaStats.pl $extra$force $verbose $prefix", "$prefix.stats"); # take stats and prepare DNA subfolders
+RunCommand("perl $dir/dnaStats.pl -circle $circularity $extra$force $verbose $prefix", "$prefix.stats");  # meth_islands patch 12 # take stats and prepare DNA subfolders
 for (@{ReadFile("$prefix.stats")}) {$stats{$1} = $_ if /(\S+)/}
 for (keys %stats) {PerDna($_) unless $_ eq 'all'}
 PrintFinal();
@@ -55,7 +56,7 @@ sub RunCommand {
  if (not $force and ($checkfile and -e $checkfile)) {print "Skipping command: $command\n" if $verbose; return}
  print "Running command: $command\n" if $verbose;
  my $out = system($command);
- if ($out) {print "Command '$command' failed with error message $out\n"; exit}
+ if ($out) {print "Command '$command' failed with error message $out\n"; exit 1}  # meth_islands patch 05 (CC-08): non-zero status, not a bare exit (0)
  else {print "Command '$command' succeeded\n"}
 }
 
@@ -69,19 +70,24 @@ sub ReadFile {
 
 sub PerDna { # Find islands
  my ($entry) = @_;
- chdir($entry); print "Changing to $entry directory\n" if $verbose;
+ chdir($entry) or die "ERROR: islander.pl: cannot enter contig directory $entry: $!\n"; print "Changing to $entry directory\n" if $verbose;
  RunCommand("makeblastdb -in in.fa -out in -dbtype nucl > /dev/null", "in.nsq");
  RunCommand("blastn -query in.trna.fa -db in -outfmt 6 -dust no -task  blastn > in.trnablast", "in.trnablast");
  RunCommand("perl $dir/island_finder.pl in $prefix $nickname $verbose -criterion $criterion > in.islander.log", "in.islander.log");
- chdir('..');
+ chdir('..') or die "ERROR: islander.pl: cannot leave contig directory $entry: $!\n";
 }
 
 sub PrintFinal {
+ # meth_islands patch 05 (CC-08): every contig must have an island_finder.pl result (an empty file is a valid
+ # result); per-contig candidate and island counts are logged; contigs are visited in sorted order so that
+ # duplicate-name serials are reproducible.
  my %serials;
- open OUT, ">$outfolder/islander.gff"; 
- for (keys %stats) {
-  next if $_ eq "all";
-  open IN, "$_/in.island.gff";
+ open OUT, ">$outfolder/islander.gff" or die "ERROR: islander.pl: cannot write $outfolder/islander.gff: $!\n";
+ for my $contig (sort keys %stats) {
+  next if $contig eq "all";
+  open IN, "$contig/in.island.gff" or die "ERROR: islander.pl: $contig/in.island.gff is missing: island_finder.pl did not complete for contig $contig\n";
+  my ($candidates, $written) = ('NA', 0);
+  if (open LOG, "$contig/in.islander.log") {while (<LOG>) {$candidates = $1 if /^(\d+) candidate islands \(blast hits\) initially/} close LOG}
   while (<IN>) {
    chomp;
    next unless /;name=([^;]+)/;
@@ -91,10 +97,12 @@ sub PrintFinal {
    s/ID=[^;]+/ID=$name/;
    s/;name=([^;]+)//;
    print OUT $_ . $taxonomy . "\n";
+   $written ++;
   }
   close IN;
+  print "Islander contig $contig: $candidates candidate(s) from tRNA fragment hits, $written island(s) written\n";
  }
- close OUT;
+ close OUT or die "ERROR: islander.pl: cannot close $outfolder/islander.gff: $!\n";
 }
 
 sub log10 {return log(shift)/log(10);}
@@ -120,6 +128,10 @@ Usage: perl $scriptname [options] GENOME_FASTA_FILE
   -virus:     Comma-separated list of entries assigned as viruses.
   -complete:  Consider genome complete and categorize replicons. Default:
                consider genome incomplete and call all entries contigs.
+  -circle:    C if all sequences are circular, L if all are linear, or a file
+               with one 'contig<TAB>circular|linear' line per sequence (passed
+               to dnaStats.pl; island_finder.pl crosses the origin only of
+               circular sequences). Default: $circularity.
   -force:     Overwrite current output files. Default: leave existing files.
   -cpu:       Number of cpus to use. Default: $cpu.
   -tateronly: Toggle to exit after running tater.pl annotator. Default: off.
@@ -152,6 +164,7 @@ my $options_okay = GetOptions(
  'virus'       => \$virus,
  'tateronly'   => \$tateronly,
  'complete'    => \$complete,
+ 'circle=s'    => \$circularity,
  'cpu=i'       => \$cpu,
 );
 die $help if !$options_okay;

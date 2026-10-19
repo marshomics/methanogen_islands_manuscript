@@ -7,15 +7,25 @@ die "Usage: perl $0 Island File\n" unless @ARGV == 1;
 my $study = $ARGV[0]; 
 my $dir = File::Spec->rel2abs($0); $dir =~ s/\/[^\/]+$//;
 
-system "(mkdir Isles)"; 
-system "perl $dir/gff2fa.pl $study > isles.fa";
-system "perl $dir/splitFa.pl";
-system "perl $dir/makejobs.pl"; 
-system "bash job"; 
+# meth_islands patch 10 (CC-37): every typing step is checked. A failed phage/ICE search is an error, never a
+# silent fall-through to type 'other'. An input without islands gives an empty islesFinal.gff.
+sub Run {my $cmd = shift; my $rc = system $cmd; die "ERROR: typing.pl: '$cmd' failed with status $rc\n" if $rc}
+open STUDY, $study or die "ERROR: typing.pl: cannot read $study: $!\n";
+my $nStudy = grep {/\S/ and not /^#/} <STUDY>; close STUDY;
+if ($nStudy == 0) {
+ open OUT, ">islesFinal.gff" or die "ERROR: typing.pl: cannot write islesFinal.gff: $!\n"; close OUT;
+ print "typing.pl: no islands in $study; wrote an empty islesFinal.gff\n";
+ exit 0;
+}
+mkdir 'Isles' unless -d 'Isles'; die "ERROR: typing.pl: cannot create Isles/: $!\n" unless -d 'Isles';
+Run("perl $dir/gff2fa.pl $study > isles.fa");
+Run("perl $dir/splitFa.pl");
+Run("perl $dir/makejobs.pl");
+Run("bash -e job");  # -e: the job file's last command is a cd, which would mask a failed ice.pl/phage.pl
 #system "perl $dir/transposaser.pl $study"; 
 #system "perl $dir/selfblast.pl isles.fa > isles.invrep";
-system "cat Isles/*/phage.txt > Isles/phage.txt"; 
-system "cat Isles/*/ICE.txt > Isles/ICE.txt"; 
+Run("cat Isles/*/phage.txt > Isles/phage.txt");
+Run("cat Isles/*/ICE.txt > Isles/ICE.txt");
 
 my (%isles, %cats, %phage, %ice, %transposases, %invRep, $topSupp);
 
@@ -26,7 +36,7 @@ for (`cat Isles/ICE.txt`) {chomp; my @f = split "\t"; $ice{$f[0]} = $f[9]}
 
 my (%uniqIsles, %gnmnames);
 my (%intfams, @outIsles, $lastgnm);
-open OUT, ">islesFinal.gff";
+open OUT, ">islesFinal.gff" or die "ERROR: typing.pl: cannot write islesFinal.gff: $!\n";
 for (`cat $study`) {
  my @f = split "\t";
  my %i; while ($f[8] =~ s/^([^=;]+)=([^;]*);//g) {$i{$1} = $2}
@@ -68,6 +78,9 @@ for (`cat $study`) {
  $i{source} = $f[1];
  #$i{tnps} = $transposases{$id};
  #$i{invRep} = ''; $i{invRep} = $invRep{$id} if defined $invRep{$id};
+ # meth_islands patch 10 (CC-37): every island must have phage and ICE results
+ die "ERROR: typing.pl: no phage.txt result for island $id (each island needs its own Isles/ directory; duplicated island names share one)\n" unless defined $phage{$id};
+ die "ERROR: typing.pl: no ICE.txt result for island $id (each island needs its own Isles/ directory; duplicated island names share one)\n" unless defined $ice{$id};
  $i{ice} = ''; $i{ice} = $ice{$id} if defined $ice{$id}; 
  $i{phage} = ''; $i{phage} = $phage{$id} if defined $phage{$id};
  $id = $i{ID};  
@@ -90,7 +103,7 @@ for (`cat $study`) {
  $i{typeok} = $i{type};
  my ($size, $coord) = (0, $i{coord});
  while ($coord =~ s/[^\/]+\/(\d+)-(\d+)//) {
-  $size = abs($2-$1)+1;
+  $size += abs($2-$1)+1;  # meth_islands patch 11 (CC-38): sum all segments (cross / circle islands), not the last one
  }
  if ($i{crossover} and $i{crossover} >= 300) {
   $i{typeok} = 'Reject';
@@ -112,7 +125,7 @@ for (`cat $study`) {
 # my $supp = sprintf("%.2f", 100*$1 /$topSupp) unless $topSupp == 0;
 # }
 print OUT join('', @outIsles); @outIsles = ();
-close OUT;
+close OUT or die "ERROR: typing.pl: cannot close islesFinal.gff: $!\n";
 
 #my %sums;
 #for (sort {$cats{$b}{ct} <=> $cats{$a}{ct}} keys %cats) {

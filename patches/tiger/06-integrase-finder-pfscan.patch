@@ -1,0 +1,27 @@
+meth_islands TIGER patch 06-integrase-finder-pfscan.patch
+Findings: L12
+
+integrase_finder.pl treated a pfscan that could not run (missing pftools, broken profile) as 'not a Xer' and
+kept every Xer recombinase as an island integrase. It now dies when pfscan exits non-zero; candidates are
+screened in sorted order (reproducible Xer serials).
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/integrase_finder.pl
++++ b/bin/integrase_finder.pl
+@@ -70,9 +70,12 @@
+  my %fasta = %{$_[0]};
+  my $xerct = 0;
+  open OUT, ">$base.xer";
+- for my $prot (keys %fasta) {
++ for my $prot (sort keys %fasta) {
+   my $run = "echo '>$prot\n$fasta{$prot}' | pfscan -f - $xer";
+-  next unless `$run`; # To Do: collect score
++  my $hit = `$run`;
++  # meth_islands patch 06 (L12): a pfscan that cannot run is a failure, not 'no Xer match'
++  die "ERROR: integrase_finder.pl: pfscan failed (status $?) on $prot; Xer recombinases cannot be filtered (is pftools installed?)\n" if $?;
++  next unless $hit; # To Do: collect score
+   print OUT "$ints{$prot}{line}"; $xerct++; delete $ints{$prot};
+  }
+  close OUT;

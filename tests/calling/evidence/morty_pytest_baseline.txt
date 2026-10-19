@@ -1,0 +1,57 @@
+pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+host	morty
+command	MI_CALLING_BASELINE=1 MI_ON_MORTY=1 python3 -m pytest -p no:cacheprovider -rA tests/calling/test_calling_morty.py
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_resolve3_keeps_islands_on_plasmid_replicons _______________
+
+tmp_path = PosixPath('/ebio/abt3_scratch/jmarsh/software/science/leaf_calling/tmp_b7cdbfa/pytest-of-jmarsh/pytest-1/test_resolve3_keeps_islands_on0')
+
+    def test_resolve3_keeps_islands_on_plasmid_replicons(tmp_path):
+        """CC-34: islands whose TIGER or Islander line says replicon=Plm (a replicon typed as plasmid from assembly
+        evidence) are kept by resolve3.pl; upstream skipped them silently, so plasmid island load was zero by
+        construction."""
+        work = stage(tmp_path)
+        for f in ("genome.island.merge.gff", "islander.gff"):
+            p = os.path.join(work, f)
+            lines = []
+            for ln in open(p):
+                if ln.startswith("#") or len(ln.split("\t")) < 9:
+                    lines.append(ln)
+                    continue
+                ln = ln.rstrip("\n")
+                ln = ln.replace("replicon=Scf", "replicon=Plm") if "replicon=" in ln else ln.rstrip(";") + ";replicon=Plm;"
+                lines.append(ln + "\n")
+            open(p, "w").write("".join(lines))
+        assert all("replicon=Plm" in l for l in open(os.path.join(work, "genome.island.merge.gff")))
+        rows = resolve3(tmp_path, work, "genome.island.merge.gff", "islander.gff")
+        spans = sorted((int(r[3]), int(r[4])) for r in rows)
+>       assert spans == [(174976, 184992), (748843, 755584)]
+E       assert [] == [(174976, 184...8843, 755584)]
+E         
+E         Right contains 2 more items, first extra item: (174976, 184992)
+E         Use -v to get more diff
+
+tests/calling/test_calling_morty.py:72: AssertionError
+_________________ test_resolve3_writes_zero_valued_attributes __________________
+
+tmp_path = PosixPath('/ebio/abt3_scratch/jmarsh/software/science/leaf_calling/tmp_b7cdbfa/pytest-of-jmarsh/pytest-1/test_resolve3_writes_zero_valu0')
+
+    def test_resolve3_writes_zero_valued_attributes(tmp_path):
+        """CC-36: an Islander-only island has supp=0, and resolve3.pl now writes 'supp=0' (and every other defined
+        zero) instead of dropping the attribute, so true zeros do not reach the tables as blanks."""
+        work = stage(tmp_path)
+        open(os.path.join(work, "no_tiger.gff"), "w").close()
+        rows = resolve3(tmp_path, work, "no_tiger.gff", "islander.gff")
+        assert len(rows) == 1 and (int(rows[0][3]), int(rows[0][4])) == (748843, 755584)
+        attrs = dict(kv.split("=", 1) for kv in rows[0][8].split(";") if "=" in kv)
+>       assert attrs.get("supp") == "0"
+E       AssertionError: assert None == '0'
+E        +  where None = <built-in method get of dict object at 0x7f0c18382600>('supp')
+E        +    where <built-in method get of dict object at 0x7f0c18382600> = {'ID': '.7.K', 'target': 'K', 'coord': 'NC_002607.1/748843-755584', 'compose': 'simple', ...}.get
+
+tests/calling/test_calling_morty.py:83: AssertionError
+=========================== short test summary info ============================
+FAILED tests/calling/test_calling_morty.py::test_resolve3_keeps_islands_on_plasmid_replicons
+FAILED tests/calling/test_calling_morty.py::test_resolve3_writes_zero_valued_attributes
+exit_status	1

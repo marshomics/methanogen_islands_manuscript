@@ -1,0 +1,4 @@
+#!/bin/sh
+# Test stub of TIGER's bundled hmmsearch
+echo "# hmmsearch :: search profile(s) against a sequence database"
+echo "# HMMER 3.1b2 (stub)"

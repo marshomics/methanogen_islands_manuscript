@@ -1,0 +1,20 @@
+meth_islands TIGER patch 08-resolve3-zero-attributes.patch
+Findings: CC-36
+
+resolve3.pl wrote 'cat=value' only for Perl-true values, so supp=0, delta_GC=0, hypoth=0 ... vanished and reached
+the tables as blanks. Defined values, including 0, are now written.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/resolve3.pl
++++ b/bin/resolve3.pl
+@@ -437,7 +437,7 @@
+    my $species = ""; $species = $1 if $org =~ /(species=[^;]*;)/;
+    $line .= "ID=$$span{ID};target=$$span{target};coord=$$span{coord};compose=$$span{compos};$orig$overlap$species";
+    #warn "ints - $$span{ints}; tnps - ";
+-   for my $cat (qw/center supp ints tnps deltaside len deltaint foreign housekeep hypoth delta_GC dinuc overall logscore/) {$line .= "$cat=$$span{$cat};" if $$span{$cat}}
++   for my $cat (qw/center supp ints tnps deltaside len deltaint foreign housekeep hypoth delta_GC dinuc overall logscore/) {$line .= "$cat=$$span{$cat};" if defined $$span{$cat}}  # meth_islands patch 08 (CC-36): keep true zeros
+    $line .= "rejectees=$$span{t_rejectees};rejected_by=$$span{t_rejected_by};tandem=$$span{t_id};tandem_power=$$span{finalCt};tandem_pos=$$span{ct};project=$$span{project};";
+    $lines{$$span{coord}}{line} = $line;
+    $lines{$$span{coord}}{supp} = $$span{normSupp};

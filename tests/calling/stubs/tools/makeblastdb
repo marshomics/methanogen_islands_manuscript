@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Test stub of makeblastdb (tests/calling): records the sequence ids (<out>.ids) and keeps the input FASTA as
+<out>.nsq instead of building a database. Like makeblastdb -parse_seqids it rejects duplicate ids and local ids
+longer than 50 characters. STUB_MAKEBLASTDB_FAIL=1 (or =<substring of -out>) makes it fail."""
+import os, shutil, sys
+a = sys.argv[1:]
+if "-version" in a:
+    print("makeblastdb: 2.16.0+ (stub)"); sys.exit(0)
+opt = lambda k: a[a.index(k) + 1] if k in a else None
+inp, out = opt("-in"), opt("-out")
+fail = os.environ.get("STUB_MAKEBLASTDB_FAIL", "")
+if fail and (fail == "1" or fail in out):
+    sys.stderr.write("BLAST Database creation error: stub failure\n"); sys.exit(1)
+ids = [ln[1:].split()[0] for ln in open(inp) if ln.startswith(">") and ln[1:].split()]
+if "-parse_seqids" in a:
+    if any(len(i) > 50 for i in ids):
+        sys.stderr.write("BLAST options error: local id longer than 50 characters\n"); sys.exit(1)
+    if len(set(ids)) != len(ids):
+        sys.stderr.write("BLAST Database creation error: Duplicate seq_ids are found\n"); sys.exit(1)
+with open(out + ".ids", "w") as fh:
+    fh.write("".join(i + "\n" for i in ids))
+shutil.copy(inp, out + ".nsq")
+print("Adding sequences from FASTA; added %d sequences" % len(ids))

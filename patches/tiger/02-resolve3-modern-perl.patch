@@ -1,0 +1,29 @@
+meth_islands TIGER patch 02-resolve3-modern-perl.patch
+Findings: CC-04
+
+Perl >= 5.24 removed auto-dereferencing of hash-element scalars by keys/values/each; write keys %{...}.
+Applied after 01 so that the restored resolve3.pl is covered on a first install.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/resolve3.pl
++++ b/bin/resolve3.pl
+@@ -72,7 +72,7 @@
+ #  } else {
+ #   #warn "$dna/$$t{id}\n";
+ #  }
+-#  #warn join(',', keys $tandems{$dna}{$tand}) . "\n";
++#  #warn join(',', keys %{$tandems{$dna}{$tand}}) . "\n";
+ # }
+ #}
+ 
+@@ -717,7 +717,7 @@
+     my @ts;
+     push @ts, {dna => $dna, L => $L, R => $R};
+     if ($$t{other}) {
+-     my @otherends = sort {$a <=> $b} keys $$t{other}{ends};
++     my @otherends = sort {$a <=> $b} keys %{$$t{other}{ends}};
+      #warn join(",", @otherends);
+      push @ts, {dna => $$t{other}{dna}, L => $otherends[0], R => $otherends[-1]};
+     }

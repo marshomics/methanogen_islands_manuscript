@@ -1,0 +1,48 @@
+meth_islands TIGER patch 12-islander-circle.patch
+Findings: L06, CC-06
+
+islander.pl ran dnaStats.pl without -circle, so every sequence (also the contigs of a draft assembly) was
+'Cir' and island_finder.pl searched islands across each contig's ends. islander.pl now takes -circle C|L|FILE
+(default C, as before) and passes it on; run_one_genome.sh gives it the same per-contig circularity as TIGER.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/islander.pl
++++ b/bin/islander.pl
+@@ -11,6 +11,7 @@
+ my $tax = 'B';
+ my $gencode = 11;
+ my $criterion = 'score';
++my $circularity = 'C';  # meth_islands patch 12 (L06, CC-06): circularity for dnaStats.pl (C, L or a per-contig file)
+ Options(); # see bottom of script; help and other messages, Getopt
+ print $invocation if $verbose;
+ my $inDna = File::Spec->rel2abs($ARGV[0]);
+@@ -31,7 +32,7 @@
+ exit if $tateronly;
+ if ($complete) {$extra = "-complete "} else {$extra = ' '}
+ if ($virus) {$extra .= "-virus $virus "}
+-RunCommand("perl $dir/dnaStats.pl $extra$force $verbose $prefix", "$prefix.stats"); # take stats and prepare DNA subfolders
++RunCommand("perl $dir/dnaStats.pl -circle $circularity $extra$force $verbose $prefix", "$prefix.stats");  # meth_islands patch 12 # take stats and prepare DNA subfolders
+ for (@{ReadFile("$prefix.stats")}) {$stats{$1} = $_ if /(\S+)/}
+ for (keys %stats) {PerDna($_) unless $_ eq 'all'}
+ PrintFinal();
+@@ -127,6 +128,10 @@
+   -virus:     Comma-separated list of entries assigned as viruses.
+   -complete:  Consider genome complete and categorize replicons. Default:
+                consider genome incomplete and call all entries contigs.
++  -circle:    C if all sequences are circular, L if all are linear, or a file
++               with one 'contig<TAB>circular|linear' line per sequence (passed
++               to dnaStats.pl; island_finder.pl crosses the origin only of
++               circular sequences). Default: $circularity.
+   -force:     Overwrite current output files. Default: leave existing files.
+   -cpu:       Number of cpus to use. Default: $cpu.
+   -tateronly: Toggle to exit after running tater.pl annotator. Default: off.
+@@ -159,6 +164,7 @@
+  'virus'       => \$virus,
+  'tateronly'   => \$tateronly,
+  'complete'    => \$complete,
++ 'circle=s'    => \$circularity,
+  'cpu=i'       => \$cpu,
+ );
+ die $help if !$options_okay;
