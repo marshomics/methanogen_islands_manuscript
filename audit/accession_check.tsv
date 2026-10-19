@@ -1,0 +1,19 @@
+# Accessions named in the audit's bacterial-input advice (meth_islands_AUDIT.md), checked 2026-10-19 on morty:
+# Pfam-A = TIGER/db/Pfam-A.hmm (HMMER3/b, sha256 f0c30add35e8ddbb145a66356005488c133680ea51958928ca7c2238366a3b64), NAME/ACC/DESC records;
+# eggNOG 5.0.2 og = table og of /ebio/abt3_projects2/databases_no-backup/Eggnog/v2.1.6/eggnog.db (description, COG category);
+# arCOG 2014 = hmms/ar14.arCOGdef.tab. All 14 exist and name the family the audit gives them.
+accession	audit_role	source	name	versioned_accession	description
+PF00308	DnaA	Pfam-A	Bac_DnaA	PF00308.12	Bacterial dnaA  protein
+COG0593	DnaA	eggNOG 5.0.2 og	COG0593	-	it binds specifically double-stranded DNA at a 9 bp consensus (dnaA box) ... DnaA binds to ATP and to acidic phospholipids [L]
+PF03796	DnaB	Pfam-A	DnaB_C	PF03796.9	DnaB-like helicase C terminal domain
+COG0305	DnaB	eggNOG 5.0.2 og	COG0305	-	Participates in initiation and elongation during chromosome replication [L]
+PF08275	DnaG	Pfam-A	Toprim_N	PF08275.5	DNA primase catalytic core, N-terminal domain
+PF01807	DnaG	Pfam-A	zf-CHC2	PF01807.14	CHC2 zinc finger
+COG0587	DnaE	eggNOG 5.0.2 og	COG0587	-	DNA-directed DNA polymerase activity [L]
+PF00712	DnaN	Pfam-A	DNA_pol3_beta	PF00712.13	DNA polymerase III beta subunit, N-terminal domain
+COG0592	DnaN	eggNOG 5.0.2 og; arCOG 2014	COG0592	-	DNA-directed DNA polymerase activity [L]; arCOG00488 DnaN, DNA polymerase sliding clamp subunit (PCNA homolog)
+PF01446	plasmid Rep	Pfam-A	Rep_1	PF01446.11	Replication protein
+PF01719	plasmid Rep	Pfam-A	Rep_2	PF01719.11	Plasmid replication protein
+PF01051	plasmid Rep	Pfam-A	Rep_3	PF01051.15	Initiator Replication protein
+PF02486	plasmid Rep	Pfam-A	Rep_trans	PF02486.13	Replication initiation factor
+PF06970	plasmid Rep	Pfam-A	RepA_N	PF06970.5	Replication initiator protein A (RepA) N-terminus
