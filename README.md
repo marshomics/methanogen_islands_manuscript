@@ -18,7 +18,9 @@ input genomes ─▶ preflight: tools, Perl modules, TIGER tree + db, script int
 The wrapper installs TIGER at a pinned upstream commit plus an ordered patch series that makes it run on a
 current system and fail loudly instead of silently (see [Why a wrapper](#why-a-wrapper)), checks that
 installation before every run, and records what every step did. What changed relative to the June 2026 version
-is listed in [CHANGELOG.md](CHANGELOG.md).
+is listed in [CHANGELOG.md](CHANGELOG.md); the resolution of each audit finding is in
+[resolutions/RESOLUTIONS.md](resolutions/RESOLUTIONS.md), and how the changes alter the June 2026 methanogen results
+is in [docs/reports/before_after.md](docs/reports/before_after.md).
 
 ---
 
