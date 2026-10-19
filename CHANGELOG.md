@@ -1,0 +1,355 @@
+# Changelog
+
+## 2026-10-19 — audit fix release
+
+This release resolves the 162 findings of the 2026 audit of the pipeline as it stood in June 2026 (code of
+2026-06-19, commit `ff68960`). Every finding has one record in `resolutions/<module>.json` (id, status, summary,
+files, tests, verification): 159 are `fixed` and 3 are `fixed_guard` (the step now refuses or skips with a reason
+instead of producing a wrong result: MC-19, DC-19, CS-02). Each module's changes are described, with their
+reasons, in `docs/fixes/<module>.md`; the audit itself is in `audit/meth_islands_AUDIT.md` and
+`audit/findings.json`. User-facing documentation (README, output guide, analysis plan) was updated to match.
+
+### Fixes by module
+
+#### Calling: driver, per-genome runner, setup, TIGER, reference databases, cluster jobs
+
+Detail: [docs/fixes/calling.md](docs/fixes/calling.md); records: `resolutions/calling.json` (29).
+
+- Per-genome done marker `per_genome/<gid>/status.tsv`, written atomically as the last action; a genome without
+  islands gets an empty `islesFinal.gff` and outcome `no_islands` and is no longer re-run on every restart; a
+  restart reuses a genome only when its marker says `ok`/`no_islands` and `params.tsv` is unchanged (L01).
+- All paths made absolute; tool exit codes start as `NA`, so a block that did not run never counts as success;
+  configuration errors exit 2 before anything is written for a genome (L10).
+- Leave-one-out uses the staged genome's contig ids, verifies the alias database and fails when it would remove
+  nothing or only part of the genome (L04).
+- Replicon types come from `--assembly-info` (`genome.replicons`, read by the patched `dnaStats.pl`) instead of
+  size thresholds; complete genomes get `-complete`; islands on plasmids are kept by `resolve3.pl` (L05, CC-34).
+- `--tiger-mode auto` chooses `circleOrigin`, `cross` or `intact` per genome; both callers get the same
+  circularity (`islander.pl -circle`, patch 12); the mode is recorded (L06). Islander runs in its own directory,
+  `per_genome/<gid>/islander/`, and both callers get the same nickname (CC-06).
+- `-m` is split into `--ref-meta` (per-taxon reference databases) and `--gtdb-meta` (extra analyses); `-m` remains
+  a deprecated alias of `--ref-meta` (L09).
+- Preflight of every tool, Perl module, Python package, TIGER tree and database and script interface the
+  requested steps need, recorded in `logs/versions.tsv`; `integrase_finder.pl` stops when pfscan cannot run (L12).
+- `--reblast-threads` (default 1) is separate from `-j`; the environments are pinned to the validated versions
+  (L13).
+- `logs/failed.list` is rewritten on every run from this run's exit codes and done markers (CC-00).
+- Every step is recorded in `logs/steps.tsv` (OK / FAILED / SKIPPED / NOT_APPLICABLE with a reason) and printed
+  at the end; any FAILED step makes the run exit 1; no step's failure is hidden; outputs are removed before a
+  step runs; impossible option combinations exit 2 (CC-01).
+- The combined reference database renames contigs `<gid>__<contig>`, normalises every member and is rebuilt
+  whenever its genome set or any genome changes (`refdb/refdb_genomes.tsv`) (CC-02).
+- TIGER is pinned to upstream commit `566651b` plus an ordered patch series; tree and database states are
+  verified by blob hashes (CC-03); patches apply in order without fuzz and every TIGER script the pipeline runs is
+  compile-checked (CC-04).
+- Failures inside TIGER propagate: sub-commands exit 1 instead of 0, `tiger.pl` checks `tigercore.pl`,
+  `rfind.pl` stops on blastn/bedtools errors, `islander.pl` requires every contig's result, and the runner treats
+  any non-zero exit or missing product as a failed genome (CC-08).
+- One genome-id rule everywhere: file name without `.gz` and the sequence extension; duplicate ids are refused
+  (CC-09).
+- `build_tiger_dbs.py` accepts any genome id and extension, GTDB metadata or GTDB-Tk summaries, GCA/GCF twins
+  and `RS_`/`GB_` prefixes (CC-23); its reference count excludes the query, the climb stops at genus, and the
+  database level, taxon and size reach `reference_db.tsv`, `island_calls.tsv` and the genome table as
+  `ref_db_source`, `ref_db_level`, `ref_db_taxon`, `ref_n_genomes` (CC-24); members are written record by record,
+  a failed build exits 1 and leaves no lookup table (CC-25).
+- SGE: batch jobs run `bin/run_one_genome.sh` instead of an embedded copy, record failed genomes per batch and
+  exit 1 on failures, and an aggregation job held on all batches runs `collect_islands.py --genome-list`; the
+  runner, driver and jobs cap thread pools so 1-slot jobs fit the default `h_vmem` (CC-26). No personal e-mail
+  or site paths: mail only with `--email`, required path arguments, `--activate` (CC-27).
+- `--resolve-logic lenient|strict` (default `lenient`, as in June) is recorded in `params.tsv` (CC-35).
+- `resolve3.pl` writes zero-valued attributes (CC-36); `typing.pl`, `phage.pl` and `ice.pl` check every step,
+  and the runner requires one `islesFinal.gff` row per `resolve3.gff` row (CC-37); the 5-kb reject rule sums all
+  segments of multi-segment islands (CC-38).
+- Each extra analysis is its own recorded step and runs only after `--classify-mge` succeeded in the same run
+  (EA-23); the extra analyses get the genome table, `--domain`, the `--compare` design, `--group-cols` and
+  `--allow-missing-metadata`, `--gtdb-meta` goes only to marker sensitivity and genome ecology, and exit 3 is
+  recorded as NOT_APPLICABLE (EA-24); the closing note names the missing input of candidate triage,
+  `besthits_with_confidence.tsv` (EA-25).
+
+#### Aggregation, re-BLAST and plots
+
+Scripts `collect_islands.py`, `island_reblast.py`, `plot_islands.py`, `plot_extras.py`. Detail:
+[docs/fixes/aggregation.md](docs/fixes/aggregation.md); records: `resolutions/aggregation.json` (19).
+
+- The genome table has one row per input genome (`--genome-list`), with status `ok`, `no_islands`, `failed` or
+  `not_run` from the done marker (or the `run.log` of older runs), `status_source`, `status_reason`, the tool exit
+  codes, `n_contigs`, `n50_bp` and `tiger_mode`; `genomes_without_islesFinal.txt` lists only failed and not-run
+  genomes (CC-14).
+- Island identity: `island_uid` (= `accession__island_id`) in every per-island table and as FASTA header;
+  `|` in TIGER ids becomes `_` (original in `tiger_island_id`); the integration site is parsed from TIGER's own
+  attributes, `site_class` knows every tRNA code and `mixed` sites; full IUPAC reverse complement (CC-16).
+- Column 8 of `islesFinal.gff` is exported as `supp_pct_of_genome_max` (formerly `pct_support`) and is no
+  longer used as support; `diag_03_confidence` plots raw `supp` (CC-11).
+- Cargo categories from TIGER's `annot`, a curated Pfam panel checked against TIGER's Pfam release (all domains
+  of a protein), then whole-word product rules; codes `RM`, `TA`, `CAS`, `CONJ`, `MOB`, `REP`, `PAR` with
+  `category_evidence` (CC-12).
+- `replicon_summary.tsv` has a row for every replicon of every analysed genome, with GC and the replicon type
+  from `--assembly-info` when given (CC-13).
+- Gene counts per island (`n_genes`, `n_cds`, `n_rna_genes`, `n_trna_genes`, `n_rrna_genes`, `n_hypothetical`
+  of CDS only); rejected islands never enter tallies (CC-15).
+- Re-BLAST: flanks in island orientation with origin wrap-around; one call per (island, reference genome) from a
+  jointly chosen flank pair; circular references (CC-17); size-relative classes `interrupted_same_size`,
+  `other_insertion`, `rearranged` replace `interrupted`, with `site_state` (CC-18); every island re-classified over
+  a threshold grid, with species strata, flank identities and `--conspecific-only` (CC-19); subjects mapped to
+  reference genomes, self hits dropped, `split_by_contig_break` and `no_hit` per genome (CC-20); BLAST failures,
+  missing databases and unresolvable subjects are statuses and make the script exit 1 (CC-21); complete reference
+  lists, `--max-list` deprecated (CC-22); an empty island table gives header-only outputs and exit 3 (L11).
+- Figures: `bio_10_load_vs_genome_size` uses a count model with genome-length offset instead of regressing
+  islands per Mb on genome size (CC-28); `bio_09_size_ecdf` tests one value per island family, and shows no
+  p-value without families (CC-29); `bio_11_amelioration` became `bio_11_gc_vs_pfam_foreign` without amelioration
+  wording (CC-30); every figure is attempted, skips and failures are reported, a failure exits 1 and old files of
+  a figure are removed before it is drawn (CC-31); Wilson intervals are NaN for empty groups (CC-32); the
+  no-SciPy Spearman fallback handles ties and gives no p-value (CC-33).
+
+#### MGE classifier
+
+Scripts `classify_and_analyze_islands.py`, `classify_islands.py`, `run_mge_screen.sh`. Detail:
+[docs/fixes/mge.md](docs/fixes/mge.md); records: `resolutions/mge.json` (25).
+
+- Module components come from verified profile accessions in geNomad's annotations, geNomad hallmark flags and
+  CONJScan profiles, with negative controls (Rad3/XPD, RPA, DnaA/B/C, SMC/MukB, ParB-like nucleases, …) and no
+  credit for Rad3/RPA/BREX/SMC-identity plasmid hallmarks (MC-00); virion components require distinct major-capsid
+  and large-terminase/portal genes (MC-01); relaxase and MPF components come from CONJScan names and verified
+  accessions (MC-02).
+- Rules: `phage_plasmid` needs a virion module, a plasmid replication module and a supporting plasmid score
+  (MC-03); `ICE` needs ≥ 2 distinct MPF components (MC-04); relaxase without MPF is the new class `IME` (MC-05);
+  `plasmid` needs a replication module, and score-only calls are the new provisional class `plasmid_score_only`,
+  with the island's integrase never counted as plasmid evidence (MC-06); `other` is provisional by default
+  (MC-07); islands without a geNomad record are `unclassified` (MC-11); `--min-plasmid-hallmark 0` means
+  hallmarks are not used (MC-21); geNomad proviruses are ingested as viral corroboration (MC-22).
+- geNomad's score type is taken from the data (raw aggregated scores unless calibration ran;
+  `--genomad-calibrate` calibrates only with ≥ 1,000 sequences) (MC-08); figures name the cutoff, score type and
+  method, and texts follow `--domain` (MC-09).
+- Every decision variable is written and every call is re-derived from the written table after writing (MC-10).
+- Comparisons are genome-level over the analysed genomes (count models with genome-length offset, stratified
+  carriage tests) (MC-12); cargo enrichment uses island families, or permutes class labels within genomes
+  (MC-13), against every other classified island (MC-14); class load and carriage include genomes without the
+  class or without islands (MC-15).
+- `mobility` never claims "non-mobilizable" (MC-16); `rep_family` comes from the same genes as `rep_gene`
+  (MC-17); the cargo heatmap masks zero and infinite odds ratios (MC-18).
+- Inputs are checked (single geNomad run, sequence sets and lengths, manifest checksums, contract island ids);
+  tables with pre-fix island ids are read only through `--legacy-island-ids` (MC-19, fixed with a guard);
+  ICE/IME evidence counts distinct conjugation genes without an integrase layer (MC-20).
+- `run_mge_screen.sh` removes previous outputs, fails when geNomad fails and writes a checksum manifest
+  (MC-23); the legacy `classify_islands.py` imports the fixed detection and rules (MC-24).
+
+#### Defense, cargo and replication
+
+Scripts `defense_islands.py`, `adaptive_cargo.py`, `annotate_cargo.sh`, `island_replication_arcogs.py` and the
+panels in `hmms/`. Detail: [docs/fixes/defense.md](docs/fixes/defense.md); records: `resolutions/defense.json`
+(31).
+
+- `defense_islands.py`: every CDS indexed under all its aliases within its own genome and counted once (DC-00);
+  the gene-level table is descriptive and enrichment is tested at system level against random placement on the
+  own genome (DC-01); DefenseFinder's `activity` separates defense from anti-defense (DC-02); `fig_def_07`
+  colours enriched, depleted and non-significant subtypes (DC-03); defense load per genome with a count model,
+  zero-load genomes included (DC-04); composition tested on the full subtype table (DC-05); species and location
+  tested within strata of each other (DC-06); subtype enrichment on family acquisitions or stratified by genome
+  (DC-07); only `--group-cols` are factors (DC-08); DefenseFinder geography kept as `df_country`/`df_location`
+  (DC-09); one-to-one contig mapping, including by sequence (DC-10); unplaced systems excluded and counted, with
+  a minimum placed fraction (DC-11); protein ids keyed by genome (DC-12); the forest-plot reference is labelled
+  as the pooled rate (DC-13); `--island-rule majority` by default (DC-14).
+- `island_replication_arcogs.py`: every profile of the database competes (DC-15); E-values on the genome's
+  proteome size (DC-16); coverage as the union of accepted domains (DC-17); carriers collapsed to copy groups,
+  tested only with ≥ 5 (DC-18); replication-tier profiles not tested against classes defined by replication
+  evidence (DC-19, fixed with a guard); conditional-MLE odds ratios (DC-20); searched-island universe and
+  `unclassified` islands (DC-21).
+- `adaptive_cargo.py`: an anchored, validated panel (exact Pfam, word-boundary terms, case-sensitive symbols;
+  no `functional_tags` scan) (DC-22); Pfam and curated evidence per island (DC-23); all islands and genomes as
+  denominators (DC-24); genome-level carriage tests (DC-25); rectangular outputs and the `methanogenesis_core`
+  category (DC-26).
+- `annotate_cargo.sh`: the DefenseFinder systems table parsed by column name (DC-27); DefenseFinder per island
+  with AntiDefenseFinder, or reuse of `defense_islands.py`'s placed systems (DC-28); AMRFinderPlus `--plus` on
+  the islands' own Prokka proteins (DC-29); tool versions, exit codes and failures recorded, exit 1 on a failing
+  tool (DC-30).
+
+#### Comparative statistics
+
+Scripts `compare_groups.py`, `cluster_islands.py`, `family_occupancy.py`, `crispr_match.py`, `run_crispr.sh`,
+`island_betadiv.py`, `island_rda.py`, `island_phylo.py`, `genome_distance.py`. Detail:
+[docs/fixes/stats.md](docs/fixes/stats.md); records: `resolutions/stats.json` (35).
+
+- Island families: keyed by `island_uid` (CS-00); edges need ANI ≥ 95 and aligned fraction ≥ 50% on both
+  islands, families are complete-linkage clusters, skani uses small-genome parameters (CS-01); a missing or
+  failing skani is an error and no placeholder families are written; an empty island set is not applicable
+  (CS-02, fixed with a guard).
+- `compare_groups.py`: zero-island genomes included (L02); island load tested with a count model with
+  genome-length offset instead of rank tests on islands per Mb (L03, CS-05); metadata joins with a join report
+  and `stats/analysis_universe.tsv` (L08); PERMANOVA with marginal terms and restricted permutations, plus
+  PERMDISP (CS-03); Jaccard distances only between family-carrying genomes (CS-04); composition tested at genome
+  level (CS-06); single-category columns not tested (CS-07); family sharing against a permutation null (CS-08);
+  island ANI vs genome distance on every within-family pair (CS-09); one-sided distance-decay Mantel with more
+  than 3 sites (CS-10).
+- `family_occupancy.py`: carriers from the island calls, occupants of every occupied site verified (CS-11);
+  carriage tested as present vs empty-site absent (CS-12); reference genomes from `ref_accession` (CS-13).
+- CRISPR: targets keyed by `island_uid`, `--families` (CS-14); differences counted over the whole spacer
+  (CS-15); distinct spacers and host genomes counted (CS-16); matches inside island-borne arrays removed (CS-17);
+  one directory per genome with status records (CS-18); tool failures exit 1, BLAST is ungapped `blastn-short`
+  (CS-19).
+- `island_rda.py`: environment only from `--env-cols` (`--rda-env-cols`), coordinates only from `--coord-cols`
+  (L07); each unique fraction tested by partial db-RDA (CS-20); sqrt(Jaccard) distances (CS-21); no imputation
+  (CS-22).
+- `island_betadiv.py`: genome-level permutation test with jackknife CI instead of pairwise Mann–Whitney (CS-23);
+  genomes without families excluded from the Baselga partition (CS-24); endemism against a permutation null and
+  rarefaction (CS-25); co-occurrence permuted within strata with Mantel–Haenszel odds ratios (CS-26).
+- `island_phylo.py`: explicit root state and honest labels (CS-27); Sankoff parsimony exact on polytomies and
+  explicit rooting (CS-28); one-sided codivergence tests, inconclusive instead of horizontal (CS-29).
+- `genome_distance.py`: the Mash matrix starts empty, a missing pair is an error, ids follow the genome-id rule
+  (CS-30).
+
+#### Extra analyses
+
+Scripts `island_marker_sensitivity.py`, `island_genome_ecology.py`, `island_mge_cooccurrence.py`,
+`island_phylo_signal.py`. Detail: [docs/fixes/extra.md](docs/fixes/extra.md); records:
+`resolutions/extra.json` (23).
+
+- Marker sensitivity: a reference set defined without the markers (EA-00); no hard-coded finding (EA-01);
+  joins on the pipeline genome id, unmapped hosts reported as such (EA-02); source clades as a parameter and
+  divergence from a tree instead of host GC (EA-03); a cluster-robust divergence model and a genome-level
+  permutation test (EA-04); grouping by phylum × source status (EA-05).
+- Genome ecology: one metadata row per genome (EA-06); every analysed genome with a count model and
+  genome-length offset (EA-07); species and location as covariates, species-marker traits not fitted (EA-08);
+  descriptive, BH-adjusted Spearman correlations (EA-09); failed fits reported, not swallowed (EA-10); a self-test
+  that detects simulated effects (EA-11).
+- MGE co-occurrence: joins through the genome table and design (EA-12); a null that holds each genome's island
+  count fixed within strata (EA-13); BH q over the pairs (EA-14); titles from the data (EA-15); strata from the
+  design (EA-16); omitted classes listed with their counts (EA-17).
+- Phylogenetic signal: tips matched to genome ids (EA-18); every analysed genome with D, K and lambda (EA-19);
+  zero-length branches collapsed without a ridge (EA-20); the tree pruned before any matrix is built (EA-21);
+  lambda tested against the boundary mixture (EA-22).
+
+#### Shared library
+
+`bin/mi_common/`, new in this release and used by the fixed scripts; conventions in [CONTRACT.md](CONTRACT.md),
+tests in `tests/common/`.
+
+- `keys` (CONTRACT.md section 1; CS-00, CS-11, CS-13, CS-14, DC-12): island identity (`island_uid`,
+  `split_uid`, `add_uid`, `assert_unique`, `sanitize_nickname`, and `safe_island_id`, the canonical id rule of
+  CC-16).
+- `io` (sections 2 and 3; L01, L02, L08, CC-09, CS-04, CS-12, CS-22, CS-24, DC-04, DC-09, DC-24, MC-12, MC-15,
+  EA-02, EA-06, EA-12): the genome-id rule, the genome table and its analysed universe, metadata joins with join
+  reports, and atomic writes.
+- `stats` (section 5; L02, L03, CS-03, CS-05, CS-06, CS-23, DC-01, DC-06, DC-07, DC-18, DC-25, MC-12, MC-13,
+  EA-04, EA-08, EA-14, EA-16): Benjamini–Hochberg, Wilson intervals, exact 2×2 and stratified tests, count models
+  with offset, PERMANOVA/PERMDISP, Mantel, genome-level permutation tests, cluster bootstrap, PCoA and Jaccard,
+  validated against R reference values (`tests/fixtures/r_reference/`).
+- `match` (section 0; MC-00, MC-01, MC-02, CC-12, DC-22, DC-23): accession and word-boundary annotation matching
+  without substring false positives.
+- `status` (section 6; CC-01, CC-08, CC-21, CC-25, CC-31, CC-37, CS-02, CS-19, DC-30, EA-10, EA-23, L11, L12,
+  MC-19, MC-23): exit codes, `NOT_APPLICABLE` and domain checks of the Python scripts; the shell and Perl parts
+  of section 6 follow the same exit-code convention.
+- `unvalidated`: the guard of the standalone helpers ([docs/UNVALIDATED_HELPERS.md](docs/UNVALIDATED_HELPERS.md)).
+
+#### Tests and tooling
+
+- Test suites per module in `tests/calling/`, `tests/aggregation/`, `tests/mge/`, `tests/defense/`,
+  `tests/stats/`, `tests/extra/` and `tests/common/`; each resolution record lists the tests that cover its
+  finding. `python3 tools/run_all_tests.py` runs the suite (tests marked for the cluster run only with
+  `MI_ON_MORTY=1`).
+- Real-tool calling scenarios (`tests/calling/morty/scenarios.py`, checked by `tools/check_calling_evidence.py`)
+  cover L01, L04, L05, L06, L10, L12, L13, CC-00, CC-06, CC-08, CC-26 and CC-34, and the comparison of the two
+  resolve logics covers CC-35 (`tests/calling/evidence/`).
+- Module evidence on the June 2026 data in `tests/*/evidence/` (for example the aggregation scripts on all June
+  genomes, `tests/aggregation/evidence/june_validation_morty.tsv`).
+- Checks across modules: `tools/check_interfaces.py` (every script accepts the options the driver passes; CC-01,
+  EA-24), `tools/offline_regression.py` (the June tables), `tools/check_signatures.py` and `tools/check_run.py`
+  (recorded runs), `tools/check_revert_sensitivity.py` (tests fail when a fix is reverted),
+  `tools/make_resolution_table.py` (a resolution table generated from the records and the commit history).
+- `tools/run_recorded.sh` invokes the driver as documented (`bash run_pipeline.sh`).
+
+### Behaviour and output changes
+
+What a user of the June 2026 version will see differently:
+
+- **Options.** New: `--ref-meta`, `--gtdb-meta`, `--assembly-info`, `--tiger-mode`, `--resolve-logic`,
+  `--reblast-threads`, `--group-cols`, `--allow-missing-metadata`, `--conjscan-profiles`, `--rda-env-cols`,
+  `--defensefinder-models`, `--amrfinder-db`. `-m` still works as `--ref-meta`, with a deprecation warning, and no
+  longer feeds `--extra-analyses`. `--extra-analyses` needs `--classify-mge` (not GTDB metadata); without
+  `--gtdb-meta` its marker-sensitivity survey is SKIPPED. `-t` is checked (`A`, `B`, `M`, `G`) and passed to the
+  analysis scripts as `--domain`. `.fas` inputs are found by default. Impossible option combinations exit 2.
+- **Run behaviour.** A preflight stops the run before any work when a tool, Perl module, database or TIGER patch
+  state is missing. Every step is recorded in `logs/steps.tsv`; the run exits 1 when any requested step failed
+  (including a single failed genome), so "complete" no longer hides skipped or failed analyses. New run records:
+  `logs/versions.tsv`, `logs/genome_check.tsv`, `logs/calling_exit_codes.tsv`; `logs/failed.list` is no longer
+  cumulative across runs. Each requested step deletes its previous outputs before it runs.
+- **Calling.** TIGER failures that were silent now fail the genome. `--tiger-mode auto` runs draft genomes in
+  `cross` mode and genomes whose contigs are all circular (per `--assembly-info`) in `circleOrigin` mode (June:
+  `intact` for every genome), so island sets change on a re-run. Islands on plasmid replicons are kept. Island ids
+  use the genome id as nickname (for example `G0010_i1.7.K` instead of `NoNick.7.K`). Islander's files moved to
+  `per_genome/<gid>/islander/`. Each genome directory has `status.tsv`, `params.tsv` and `reference_db.tsv`; a
+  restart reuses a genome only when the marker and the parameters agree, and a change in the combined reference
+  database re-runs every genome.
+- **Tables.** Genome-table statuses are `ok`, `no_islands`, `failed`, `not_run` (June: `completed`,
+  `MISSING_islesFinal`), with one row per input genome. `island_calls.tsv` gains `island_uid`, `tiger_island_id`,
+  safe `island_id`s, new gene counts, `qc_pass` and the `ref_db_*` columns; `pct_support` is renamed
+  `supp_pct_of_genome_max`. `island_genes.tsv` uses the category codes `RM`, `TA`, `CAS`, `CONJ`, `MOB`, `REP`,
+  `PAR` with evidence. `replicon_summary.tsv` covers every replicon of every analysed genome. FASTA headers are
+  island uids. `genomes_without_islesFinal.txt` no longer lists zero-island genomes.
+- **Re-BLAST.** One row per (island, reference genome) with `ref_accession` and `site_state`; the June class
+  `interrupted` is replaced by `interrupted_same_size`, `other_insertion` and `rearranged` (`rearranged` also
+  takes co-oriented flanks in the wrong order); new summary columns and the
+  `_sensitivity` and `_flank_identity` tables; BLAST failures are recorded and fail the step instead of counting
+  as zero hits.
+- **Families and comparisons.** Island families use 95% ANI with the aligned fraction on both islands and
+  complete linkage (June: 80% ANI, connected components), so families change. Island load is tested with a count
+  model (`stats/load_tests.tsv`, `stats/load_count_glm.tsv`, `stats/load_descriptive.tsv`,
+  `stats/load_quality_diagnostic.tsv` replace `stats/load_negbinom_glm.tsv` and the Kruskal–Wallis /
+  Mann–Whitney rows); composition, sharing, beta-diversity, occupancy and co-occurrence tests are genome-level and
+  conditional on the other factors; the db-RDA fits an environment fraction only with `--rda-env-cols` (June: any
+  extra numeric metadata column) and coordinates only with `island_rda.py --coord-cols`; `island_phylo.py`
+  reports `gains`, `losses` and `min_changes` (June: `fitch_*`) with new labels; CRISPR summaries count distinct
+  spacers; `--island-families` is now `--families`.
+- **MGE classes.** Eight classes: new `IME` (relaxase without MPF, formerly `ICE`), `plasmid_score_only`
+  (formerly `plasmid` without a replication gene) and `unclassified`; `other` is provisional by default;
+  `genomad_call` is blank unless geNomad is confident; `conj_full` and `relaxase` replace `conjugation` and
+  `t4ss`; geNomad scores are labelled raw; `per_genome_class_counts.tsv` includes zero-island genomes and
+  `n_islands`.
+- **Defense and cargo.** Anti-defense systems are reported separately; a system is island-borne by the majority
+  rule; enrichment is tested at system level; DefenseFinder geography appears as `df_*` columns; the
+  `defense_by_group_{gc,cds,genome_size}.tsv` tables are gone. Adaptive-cargo tags come from the curated panel,
+  replication arCOGs from full-database competition.
+- **Extra analyses.** They now run on pipeline genome ids with the genome table; renamed outputs (`nb_glm_*` →
+  `count_glm_*`, `per_tip_load.tsv` → `per_tip_traits.tsv`, figure renames), the logistic co-occurrence table is
+  removed, and "not applicable" is a recorded status.
+- **Figures.** `bio_09_size_ecdf`, `bio_10_load_vs_genome_size` (with its GLM table), `bio_11_gc_vs_pfam_foreign`
+  (formerly `bio_11_amelioration`) and `bio_12_coding_density`; a failed figure makes the `plots` step FAILED.
+
+### Known limitations
+
+- **TIGER never types an island as ICE.** TIGER's `makejobs.pl` runs `perl ice.pl genome.fa` for each island,
+  and `ice.pl` searches the protein profiles of `TIGER/db/ICE.hmm` against that island nucleotide sequence, so no
+  ICE domain is found and TIGER's `type` (and the classifier's `tiger_type`) is not `ICE` (no ICE calls in the
+  June or October 2026 runs). The fixed MGE classifier calls `ICE` from its own mating-pair-formation evidence
+  and keeps `tiger_type` as a note only. This upstream defect is not patched in this release (see
+  [docs/output_guide.md](docs/output_guide.md#known-limitation-tiger-never-types-an-island-as-ice)).
+- **Unvalidated helpers.** Four standalone scripts (`aggregate_island_presence_absence.py`,
+  `plot_presence_absence_evolution.py`, `make_main_figures.py`, `island_defense_synthesis.py`) were not ported to
+  the fixed outputs; they refuse to run without `--unvalidated` (exit 2) and list their known issues
+  ([docs/UNVALIDATED_HELPERS.md](docs/UNVALIDATED_HELPERS.md)). Other standalone scripts that the pipeline does
+  not call were not reviewed and are not guarded (listed in the same document).
+- **Calling.** The preflight checks the BioPerl modules prokka actually loads instead of `Bio::Perl` (absent from
+  the validated environment). The pinned BLAST+ 2.16.0 hangs with more than one thread, hence
+  `--reblast-threads 1` by default. The real-tool calling scenarios in `tests/calling/evidence/` were all recorded
+  at commit `b7cdbfa`, before the module fixes were merged; the seven that ran downstream scripts (S01, S02, S03,
+  S05, S07, S11, S12) used the June versions of those scripts with `MI_ALLOW_SCRIPT_SKEW=1`, as their files
+  note. Repeating the full set with the current scripts (`tests/calling/morty/scenarios.py all --no-skew`) is
+  outstanding.
+- **Re-BLAST.** An insertion of the island's size (`interrupted_same_size`) is not compared with the island's
+  sequence; the default thresholds are not tuned values (use the sensitivity table).
+- **MGE classification.** Module detection depends on geNomad's annotation of island genes, which is sparse
+  (13% of the June genes carry a description), so calls without a module are mostly provisional:
+  `plasmid_score_only` always, a score-based `virus` always for `-t A` (strong for other domains only when at
+  least 2 tools agree), and `other` unless geNomad is confidently chromosome with at least half of the genes
+  annotated; within-genome permutation does not remove homology between islands of different genomes (only
+  island families do); categories carried by every unit are reported, not tested.
+- **Defense and cargo.** Family-level defense tests were verified on synthetic data only (the June families
+  table has duplicated island keys and is refused); the adaptive-cargo panel favours precision (transporter
+  recall 0.7 on the labelled set).
+- **Comparative statistics.** CRISPR matches are sequence matches without a PAM check; codivergence uses a
+  distance-correlation test (ParaFit/PACo are not implemented).
+- **Extra analyses.** No mixed or phylogenetic GLM is available, so species and location enter as fixed effects;
+  co-occurrence does not collapse homologous islands into families; the marker-sensitivity reference set depends on
+  geNomad's scores; the divergence contrast needs a tree with source-clade tips, for which `run_pipeline.sh` has
+  no option (run `island_marker_sensitivity.py --tree` directly); `plasmid_score_only` results are flagged, not
+  withheld. Some helpers are duplicated across the four scripts (kept identical by
+  `tests/extra/test_shared_helpers.py`) pending a move into `bin/mi_common/`.
