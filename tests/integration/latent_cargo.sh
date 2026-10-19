@@ -9,6 +9,12 @@
 # with HOME=<dest>/home whose .macsyfinder/models links DF_MODELS; only DF_ENV/bin, /usr/bin and /bin are on PATH, so
 # neither script finds AMRFinderPlus or ISEScan. Both use prodigal proteins (the fixed script without --island-genes),
 # so the two sides differ only in how DefenseFinder is run and parsed.
+# Before side only: tests/integration/shims/defense-finder is first on PATH. The baseline calls DefenseFinder with its
+# default -w 0 (a worker per core of the node) and discards the call's output; in the SGE job (5c09ae3 evidence) that
+# call wrote no tables, so the baseline parser was never exercised (NOT_MEASURABLE). The shim adds -w NSLOTS to a 'run'
+# call without a worker count (a resource setting: -w 0 and -w 4 wrote byte-identical genes, systems and hmmer tables on
+# 181 proteins of six control islands) and records each call (before_defense_finder_calls.tsv) and DefenseFinder's
+# own output (before_defense_finder.log).
 set -u
 src=$1; dest=$2
 REPO=$(cd "$(dirname "$0")/../.." && pwd -P)
@@ -17,8 +23,9 @@ DF_MODELS=${DF_MODELS:-/ebio/abt3_scratch/jmarsh/software/science/integration/df
 BASE=${BASE:-ff6896083f8d3c8c87743e119aa4513664061481}
 fa=$src/results/island_sequences.fna
 [ -s "$fa" ] || { echo "no island sequences at $fa" >&2; exit 2; }
-rm -rf "$dest" && mkdir -p "$dest/bin" "$dest/home/.macsyfinder" || exit 2
+rm -rf "$dest" && mkdir -p "$dest/bin" "$dest/home/.macsyfinder" "$dest/shim" || exit 2
 dest=$(cd "$dest" && pwd -P)
+cp "$REPO/tests/integration/shims/defense-finder" "$dest/shim/defense-finder" && chmod +x "$dest/shim/defense-finder" || exit 2
 ln -s "$DF_MODELS" "$dest/home/.macsyfinder/models"
 git -C "$REPO" show "$BASE:bin/annotate_cargo.sh" > "$dest/bin/annotate_cargo.baseline.sh" || exit 2
 grep '^>' "$fa" | sed 's/^>//; s/[[:space:]].*//' > "$dest/island_ids.txt"
@@ -32,8 +39,11 @@ P="$DF_ENV/bin:/usr/bin:/bin"
   printf 'defense_finder\t%s\n' "$(PATH=$P defense-finder version 2>&1 | tail -1)"
   printf 'models\t%s\n' "$(ls -l "$DF_MODELS" | awk 'NR>1{print $9"->"$11}' | tr '\n' ' ')"
   printf 'host\t%s\n' "$(hostname -s)"
+  printf 'before_shim\t%s\n' "defense-finder shim first on the before side's PATH: adds -w ${NSLOTS:-4} to a run call without a worker count; calls in before_defense_finder_calls.tsv"
 } > "$dest/environment.tsv"
-( export PATH="$P" HOME="$dest/home"; bash "$dest/bin/annotate_cargo.baseline.sh" -f "$fa" -o "$dest/before" -t "${NSLOTS:-4}" ) \
+( export PATH="$dest/shim:$P" HOME="$dest/home" DF_REAL="$DF_ENV/bin/defense-finder" DF_SHIM_WORKERS="${NSLOTS:-4}" \
+         DF_SHIM_LOG="$dest/before_defense_finder_calls.tsv" DF_SHIM_OUT="$dest/before_defense_finder.log"
+  bash "$dest/bin/annotate_cargo.baseline.sh" -f "$fa" -o "$dest/before" -t "${NSLOTS:-4}" ) \
   > "$dest/before.log" 2>&1; echo "rc=$?" >> "$dest/before.log"
 ( export PATH="$P"; bash "$REPO/bin/annotate_cargo.sh" -f "$fa" -o "$dest/after" -t "${NSLOTS:-4}" --tools defensefinder \
     --defensefinder-models "$DF_MODELS" ) > "$dest/after.log" 2>&1; echo "rc=$?" >> "$dest/after.log"

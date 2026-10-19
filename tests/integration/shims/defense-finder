@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# defense-finder shim for the BEFORE side of tests/integration/latent_cargo.sh only.
+# The baseline annotate_cargo.sh calls 'defense-finder run -o DIR PROT' with DefenseFinder's default -w 0 (one worker
+# per core of the node) and discards the call's output and exit status. Inside the SGE job that call wrote no tables
+# (latent cargo evidence of 5c09ae3: before side NOT_MEASURABLE), so the baseline's parser (DC-27) was never reached.
+# This shim adds '-w $DF_SHIM_WORKERS' to a 'run' call that sets no worker count - a resource setting: -w 0 and -w 4
+# give byte-identical genes/systems/hmmer tables - and records every call. Nothing else is changed.
+#   DF_REAL          the real defense-finder executable
+#   DF_SHIM_WORKERS  workers to add when the call sets none
+#   DF_SHIM_LOG      call log (TSV: arguments, added options, exit status)
+#   DF_SHIM_OUT      DefenseFinder's own stdout and stderr (which the baseline discards)
+set -u
+: "${DF_REAL:?}" "${DF_SHIM_WORKERS:?}" "${DF_SHIM_LOG:?}" "${DF_SHIM_OUT:?}"
+add=()
+if [ "${1:-}" = run ]; then
+  has_w=0
+  for a in "$@"; do
+    case "$a" in -w|--workers|--workers=*|-w[0-9]*) has_w=1;; esac
+  done
+  [ "$has_w" = 0 ] && add=(-w "$DF_SHIM_WORKERS")
+fi
+[ -s "$DF_SHIM_LOG" ] || printf 'arguments\tadded\texit_status\n' > "$DF_SHIM_LOG"
+"$DF_REAL" "$@" ${add[@]+"${add[@]}"} >> "$DF_SHIM_OUT" 2>&1    # (portable empty-array expansion, bash < 4.4)
+rc=$?
+printf '%s\t%s\t%s\n' "$*" "${add[*]:-}" "$rc" >> "$DF_SHIM_LOG"
+exit "$rc"
