@@ -49,6 +49,13 @@ def june_sigs():
     if "GIT_DIR" not in os.environ and os.path.isdir(sandbox_gitdir):
         os.environ["GIT_DIR"] = sandbox_gitdir
         os.environ["GIT_WORK_TREE"] = REPO
+    # the baseline detectors re-render baseline scripts read with 'git show <BASELINE>': a git-archive copy of the
+    # repository (no history, e.g. the Aggregation leaf's morty validation job) cannot run them
+    import subprocess
+    probe = subprocess.run(["git", "cat-file", "-e", S.BASELINE + "^{commit}"], cwd=REPO, capture_output=True)
+    if probe.returncode != 0:
+        pytest.skip(f"baseline commit {S.BASELINE[:10]} is not available here (no git history): the signature "
+                    "oracles need it")
     return S.run_detectors(S.Material(JUNE, metadata=META))
 
 
