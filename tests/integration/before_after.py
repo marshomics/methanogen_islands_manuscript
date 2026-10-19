@@ -575,8 +575,9 @@ def m_rda(t):
         return "not run"
     pcol = "p_perm" if "p_perm" in d.columns else ("p" if "p" in d.columns else None)
     r2 = "adj_R2" if "adj_R2" in d.columns else ("adj_r2" if "adj_r2" in d.columns else None)
-    key = d.columns[0]
-    return "; ".join(f"{r[key]} adjR2={g(r[r2]) if r2 else NA} p={g(r[pcol]) if pcol else NA}"
+    def label(r):  # fixed table: one row per test type (marginal / conditional / full) and predictor set
+        return f"{r['test_type']} {r['predictor_set']}" if "test_type" in d.columns else str(r[d.columns[0]])
+    return "; ".join(f"{label(r)} adjR2={g(r[r2]) if r2 else NA} p={g(r[pcol]) if pcol else NA}"
                      for _, r in d.iterrows())
 
 
@@ -865,6 +866,8 @@ def main():
                                           "re-BLAST on the June per-genome calls (optional)")
     ap.add_argument("--signatures-offline", help="tools/offline_regression.py --report TSV")
     ap.add_argument("--signatures-run", help="tools/check_signatures.py --report TSV")
+    ap.add_argument("--notes", help="hand-written review of the changed rows (markdown), appended under 'Review'; "
+                                    "its numbers must be quoted from the tables above")
     ap.add_argument("--out", default=os.path.join(REPO, "docs", "reports", "before_after.md"))
     ap.add_argument("--tsv", default=os.path.join(REPO, "docs", "reports", "before_after.tsv"))
     a = ap.parse_args()
@@ -974,6 +977,10 @@ def main():
     n2 = int((R["fixed_to_v2"] == "attributed").sum())
     L.append(f"{len(R)} headline rows; {n1} change June -> fixed, {n2} change fixed -> v2; "
              f"unattributed or unreadable: {', '.join(bad) if bad else 'none'}.\n")
+    if a.notes:
+        L.append("## Review\n")
+        L.append("Written by the reviewer after reading the tables above (not generated).\n")
+        L.append(open(a.notes).read().rstrip() + "\n")
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w") as fh:
         fh.write("\n".join(L))
