@@ -352,8 +352,8 @@ def judge_cargo(side_dir, ids, fixed):
     if not os.path.exists(cur_p):
         return S.unmeasurable("curated_cargo.tsv not written")
     df_dir = os.path.join(side_dir, "cargo_raw", "defensefinder")
-    genes = sum(len(t) for t in _tables(df_dir, "*genes*.tsv"))
-    systems = sum(len(t) for t in _tables(df_dir, "*systems*.tsv"))
+    genes = sum(len(t.drop_duplicates()) for t in _tables(df_dir, "*genes*.tsv"))
+    systems = sum(len(t.drop_duplicates()) for t in _tables(df_dir, "*systems*.tsv"))   # DefenseFinder 3.0.0 repeats lines
     rows, uid = _df_rows(S.read_tsv(cur_p))
     bad = sorted(set(uid[~uid.isin(ids)]))
     if not genes and not systems:
