@@ -1,0 +1,85 @@
+# Provenance of the integration-run inputs (gates I1-I3)
+
+All paths are on morty. The control genomes were downloaded from NCBI RefSeq during the audit (job
+74229608-29b5-42d6-ae04-e4ff08d5ae9b); the derived inputs below were produced on 2026-10-18 by three
+morty jobs whose scripts remain in `/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/<id>/cmd.sh`:
+
+| job | started | what it did |
+|---|---|---|
+| d3ffda13-96ab-4cad-8d50-a92a9b01b36f | 21:36 | prokka per control genome (`--kingdom` Bacteria for E. coli, Archaea for H. salinarum; `--prefix`/`--locustag` per genome), GFFs copied to `control_inputs/gff/`; a first DefenseFinder pass with the user's default models dir did not start (two CasFinder versions in `~/.macsyfinder/models`) |
+| ae20f1a3-2553-47cd-9801-468ea01b2961 | 22:07 | DefenseFinder `-a --models-dir integration/df_models` with defense-finder-models and CasFinder 3.1.1 linked |
+| e1a20834-6065-4ce5-a1c9-8e5e460868b7 | 22:10 | retry with `df_models/CasFinder` linked to CASFinder 3.1.0; per-genome systems tables combined into `control_inputs/defense_systems_combined.tsv` (genome, country, location columns appended) |
+
+The user's `~/.macsyfinder` was not modified; `integration/df_models` holds symlinks only:
+
+| link | target |
+|---|---|
+| `CasFinder` | `/ebio/abt3/jmarsh/.macsyfinder/models/CASFinder` |
+| `defense-finder-models` | `/ebio/abt3/jmarsh/.macsyfinder/models/defense-finder-models` |
+
+`control_inputs/versions.txt` (verbatim):
+
+```
+prokka 1.14.6
+Using DefenseFinder version 3.0.0
+vers: 3.1.0
+Using DefenseFinder version 3.0.0
+models: defense-finder-models vers: 3.1.0 CasFinder vers: 3.1.1
+flags: -a --models-dir /ebio/abt3_scratch/jmarsh/software/science/integration/df_models
+models (retry): defense-finder-models vers: 3.1.0 CasFinder->CASFinder vers: 3.1.0
+```
+
+## Control genomes (`.../jobs/74229608-29b5-42d6-ae04-e4ff08d5ae9b/`)
+
+| sha256 | file |
+|---|---|
+| `53bb6a51b6e92139ced1e38f74b7938781027c52200922ff03718c2237d23bb4` | `genomes_bact/GCF_000005845.2_ASM584v2.fna` |
+| `75da516700784524cb92a5d61116f0c7d05ae50d8e6431670b858ac82c231e03` | `genomes_bact/GCF_000007445.1_ASM744v1.fna` |
+| `71c2e5c364293c9ba36fc2c7acbcaa75cd6884295fe06260ba198826a8b1ddd3` | `genomes_bact/GCF_000008865.2_ASM886v2.fna` |
+| `68319392e5ea6cb477d6a4908298e936c8f8f0d1cff85054d956c17891589534` | `genomes_bact/GCF_000013305.1_ASM1330v1.fna` |
+| `3655c20ed99f1b630b6ede174eccd9e42d4f821913ce4e72d07b5f6f2683573e` | `genomes_arch/GCF_000006805.1_ASM680v1.fna` |
+| `5fe1f437df758515400bbb097f740b9fa390e2d045981fc16746b92a45e7d738` | `genomes_arch/GCF_000069025.1_ASM6902v1.fna` |
+| `47ee7168eefc1222314d38befc5993dd3329bf1f9020324766e579a0e70ed0f8` | `genomes_arch/GCF_004799605.1_ASM479960v1.fna` |
+
+## Derived inputs (`/ebio/abt3_scratch/jmarsh/software/science/integration/control_inputs/`)
+
+| sha256 | file |
+|---|---|
+| `4e77d154f1e9f4352ef25981b242e8847f54e0549f0a96cf88ebf059a62e1681` | `defense_systems_combined.tsv` |
+| `eb2d9f7a3e438b0f28d1540897dffbe1e72532e917fe6b4b45135cd41d26cc61` | `gff/GCF_000005845.2_ASM584v2.gff` |
+| `ed49fe5184d17f4a7b1a09e84eb1f68ce2f2222164edb8cdf7d56cd917e374ed` | `gff/GCF_000006805.1_ASM680v1.gff` |
+| `59ab0e093e32b79928b1788e36ab3513a903ef193494947c40db9bd589c59ea6` | `gff/GCF_000007445.1_ASM744v1.gff` |
+| `236aa166c1bf2b06615b3500e056f6de90b7f190976508f3da332941e43a25ef` | `gff/GCF_000008865.2_ASM886v2.gff` |
+| `f30c4142ed2a45ad784de60aa46d0b7e531e6ebcbda8acf7c3ce70c457d305bc` | `gff/GCF_000013305.1_ASM1330v1.gff` |
+| `08e551e2ac9dce7c96fd3d79567247dad4c91b568d5a8e364502dfa362149cec` | `gff/GCF_000069025.1_ASM6902v1.gff` |
+| `67e0324f7ed5895e3e29bb71ba04e9c2c16f930ef2ea43070bd6aabf05b252a7` | `gff/GCF_004799605.1_ASM479960v1.gff` |
+
+DefenseFinder systems per genome and activity in `defense_systems_combined.tsv`:
+
+| kind | value | systems |
+|---|---|---|
+| activity | Antidefense | 27 |
+| activity | Defense | 67 |
+| genome | GCF_000005845.2_ASM584v2 | 12 |
+| genome | GCF_000006805.1_ASM680v1 | 7 |
+| genome | GCF_000007445.1_ASM744v1 | 20 |
+| genome | GCF_000008865.2_ASM886v2 | 25 |
+| genome | GCF_000013305.1_ASM1330v1 | 16 |
+| genome | GCF_000069025.1_ASM6902v1 | 11 |
+| genome | GCF_004799605.1_ASM479960v1 | 3 |
+
+## Methanogen run inputs
+
+The 73 June assemblies (`/ebio/abt3_projects2/methanogen_defense/data/fna_combined/`), their prokka GFFs
+(`.../data/gff_combined/`) and the June DefenseFinder table (`.../data/defensefinder/defense_systems_combined.txt`)
+are used unchanged; the baseline `defense_islands.py` reproduces all 14 June defense tables from them (audit job
+ffd749d3-e945-4271-8839-419c87e3b0fe). Local copies used by `tools/offline_regression.py` were verified against
+checksums computed on morty: the 73 GFFs and the DefenseFinder table (74 files), and the 73 assemblies.
+Genome attributes: `tests/fixtures/june/derived/`.
+
+## VirSorter2
+
+June used virsorter 2.2.4 with `DBDIR: /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/virsorter/db/db`
+(June `results/mge/vs2/config.yaml`, line 83). The same version is in `env/tiger_islander_mge`, whose own
+configuration has no database; the regenerated runs pass the June database explicitly.
+
