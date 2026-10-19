@@ -33,9 +33,9 @@ P="$DF_ENV/bin:/usr/bin:/bin"
   printf 'models\t%s\n' "$(ls -l "$DF_MODELS" | awk 'NR>1{print $9"->"$11}' | tr '\n' ' ')"
   printf 'host\t%s\n' "$(hostname -s)"
 } > "$dest/environment.tsv"
-( export PATH="$P" HOME="$dest/home"; bash "$dest/bin/annotate_cargo.baseline.sh" -f "$fa" -o "$dest/before" -t 4 ) \
+( export PATH="$P" HOME="$dest/home"; bash "$dest/bin/annotate_cargo.baseline.sh" -f "$fa" -o "$dest/before" -t "${NSLOTS:-4}" ) \
   > "$dest/before.log" 2>&1; echo "rc=$?" >> "$dest/before.log"
-( export PATH="$P"; bash "$REPO/bin/annotate_cargo.sh" -f "$fa" -o "$dest/after" -t 4 --tools defensefinder \
+( export PATH="$P"; bash "$REPO/bin/annotate_cargo.sh" -f "$fa" -o "$dest/after" -t "${NSLOTS:-4}" --tools defensefinder \
     --defensefinder-models "$DF_MODELS" ) > "$dest/after.log" 2>&1; echo "rc=$?" >> "$dest/after.log"
 # keep the tables and logs only (proteins and DefenseFinder scratch are large)
 find "$dest/before" "$dest/after" -type f ! -name '*.tsv' ! -name '*.log' -delete 2>/dev/null

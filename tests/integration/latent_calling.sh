@@ -5,10 +5,11 @@
 #           repository's history into <work>/base_tree, every file's mode copied from the original tree ORIG and its
 #           content compared with ORIG file by file (info.tsv); TIGER/db links this checkout's TIGER/db
 #   after   this checkout (HEAD)
-# Run on morty inside one SGE job with 4 slots, then download <dest> to tests/integration/runs/latent_calling/:
-#   qsub -b y -pe parallel 4 -l h_vmem=10G ... bash <repo>/tests/integration/latent_calling.sh <work> <dest>
-# Signatures and triggers (phase 1 runs L10-before and the four CC runs at once, phase 2 runs L10-after with -j 3):
-#   L10    run_pipeline.sh -i arch -o rel -j 3 -c 1 -t A --no-plots, started inside <work>/L10/<side>/ (relative -i/-o),
+# Run on morty inside one SGE job, then download <dest> to tests/integration/runs/latent_calling/:
+#   qsub -b y -pe parallel N -l h_vmem=10G ... bash <repo>/tests/integration/latent_calling.sh <work> <dest>
+# At most N (NSLOTS) runs at a time: phase 1 = L10-before and the four CC runs, phase 2 = L10-after.
+# Signatures and triggers (J = min(3, N), the same on both sides):
+#   L10    run_pipeline.sh -i arch -o rel -j J -c 1 -t A --no-plots, started inside <work>/L10/<side>/ (relative -i/-o),
 #          on the three H. salinarum control genomes
 #   CC-08  bin/run_one_genome.sh on NRC-1 with OUTBASE, TAX=A, CPU=1, LEAVE_ONE_OUT=1 and TIGER_DB = one raw-id BLAST DB
 #          of the three H. salinarum genomes (built as the original driver builds its combined DB); a prokka shim first
@@ -36,6 +37,7 @@ G26=${G26:-V107_i2}
 JUNE_FNA=${JUNE_FNA:-/ebio/abt3_projects2/methanogen_defense/data/fna_combined}
 JUNE_DB=${JUNE_DB:-$ORIG/output/refdb/all_genomes}
 P0="$ENV/bin:/usr/bin:/bin"
+N=${NSLOTS:-4}; J=$(( N < 3 ? N : 3 ))
 unset MI_ALLOW_SCRIPT_SKEW MI_PIPELINE_COMMIT OUTBASE TIGER_DB GENOME_TO_DB ASSEMBLY_INFO TIGER_MODE LEAVE_ONE_OUT PERL5LIB
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1
 export TMPDIR=/tmp/${USER}/mi_latent_${JOB_ID:-$$}; mkdir -p "$TMPDIR"
@@ -110,8 +112,8 @@ chmod +x "$work/shim/prokka"
 run_l10() {   # run_l10 SIDE TREE
   local d=$work/L10/$1 t=$2; mkdir -p "$d/arch"; cp "$ARCH"/*.fna "$d/arch/"
   ls "$d/arch" | sed 's/\.fna$//' > "$d/genomes.txt"
-  echo "cd L10/$1 && bash $t/run_pipeline.sh -i arch -o rel -j 3 -c 1 -t A --no-plots" > "$d/cmd.txt"
-  ( cd "$d" && export PATH="$P0" && bash "$t/run_pipeline.sh" -i arch -o rel -j 3 -c 1 -t A --no-plots ) > "$d/driver.log" 2>&1
+  echo "cd L10/$1 && bash $t/run_pipeline.sh -i arch -o rel -j $J -c 1 -t A --no-plots" > "$d/cmd.txt"
+  ( cd "$d" && export PATH="$P0" && bash "$t/run_pipeline.sh" -i arch -o rel -j "$J" -c 1 -t A --no-plots ) > "$d/driver.log" 2>&1
   echo $? > "$d/rc.txt"; rm -rf "$d/arch"
 }
 run_cc08() {  # run_cc08 SIDE RUNNER [TIGER_BIN-on-PATH]
@@ -143,13 +145,22 @@ run_cc26_after() {
   echo $? > "$d/rc.txt"
 }
 
-run_l10 before "$BT" &
-run_cc08 before "$BT/bin/run_one_genome.sh" "$BT/TIGER/bin" &
-run_cc08 after "$REPO/bin/run_one_genome.sh" &
-run_cc26_before &
-run_cc26_after &
+task() {
+  case $1 in
+    L10b) run_l10 before "$BT";;
+    CC08b) run_cc08 before "$BT/bin/run_one_genome.sh" "$BT/TIGER/bin";;
+    CC08a) run_cc08 after "$REPO/bin/run_one_genome.sh";;
+    CC26b) run_cc26_before;;
+    CC26a) run_cc26_after;;
+  esac
+}
+for t in CC08b CC08a CC26b CC26a L10b; do       # phase 1, at most N at a time
+  while [ "$(jobs -rp | wc -l)" -ge "$N" ]; do sleep 10; done
+  task "$t" &
+done
 wait
-run_l10 after "$REPO"
+run_l10 after "$REPO"                          # phase 2, -j J
+printf 'slots_used\t%s (L10 -j %s)\n' "$N" "$J" >> "$dest/info.tsv"
 printf 'finished\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$dest/info.tsv"
 
 # ------------------------------------------------------------------ harvest
