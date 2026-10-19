@@ -285,8 +285,9 @@ What a user of the June 2026 version will see differently:
   `supp_pct_of_genome_max`. `island_genes.tsv` uses the category codes `RM`, `TA`, `CAS`, `CONJ`, `MOB`, `REP`,
   `PAR` with evidence. `replicon_summary.tsv` covers every replicon of every analysed genome. FASTA headers are
   island uids. `genomes_without_islesFinal.txt` no longer lists zero-island genomes.
-- **Re-BLAST.** One row per (island, reference genome) with `ref_accession` and `site_state`; `interrupted` is
-  split into `interrupted_same_size`, `other_insertion` and `rearranged`; new summary columns and the
+- **Re-BLAST.** One row per (island, reference genome) with `ref_accession` and `site_state`; the June class
+  `interrupted` is replaced by `interrupted_same_size`, `other_insertion` and `rearranged` (`rearranged` also
+  takes co-oriented flanks in the wrong order); new summary columns and the
   `_sensitivity` and `_flank_identity` tables; BLAST failures are recorded and fail the step instead of counting
   as zero hits.
 - **Families and comparisons.** Island families use 95% ANI with the aligned fraction on both islands and
