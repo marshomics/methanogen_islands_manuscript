@@ -1,0 +1,7 @@
+# Tool versions of the June 2026 run that are not in tests/fixtures/june (read on morty 2026-10-19 from the June output; sha256 of the file read).
+# CheckV and VirSorter2 versions are not recorded in the June outputs.
+component	version	evidence	source	sha256
+genomad	1.12.0	Executing geNomad annotate (v1.12.0)	/ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/mge/genomad/island_seqs.renamed_annotate.log	13ac5ed5894cf8a540f4619e9396149cf5fa6505ac70b3320c25f33080281440
+genomad	1.12.0	Executing geNomad summary (v1.12.0)	/ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/mge/genomad/island_seqs.renamed_summary.log	48bf198bd9681382de0e4f1676f60f5525e1f878abeb1724c2ede1bb17d13293
+genomad_db	1.9	geNomad database (v1.9)	/ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/mge/genomad/island_seqs.renamed_annotate.log	13ac5ed5894cf8a540f4619e9396149cf5fa6505ac70b3320c25f33080281440
+genomad_db	1.9	version.txt of the database directory the June and v2 runs name	/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/genomad/db/genomad_db/version.txt	afc6e13a0622e1444a83d4eeafdfab6021e1ea26a4f16e8d8f2448f81b4dfa30

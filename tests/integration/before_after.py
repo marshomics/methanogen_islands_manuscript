@@ -246,7 +246,10 @@ def _load_test(t, factor):
         d = lt[(lt["factor"] == factor) & (lt["test"] == "Kruskal-Wallis")]
         parts = [f"KW {r.metric} p={g(r.p)}" for r in d.itertuples() if r.metric in ("islands_per_Mb", "n_islands")]
         n = d["n"].iloc[0] if len(d) else NA
-        return "; ".join(parts) + f" (n={n}; zero-island genomes excluded)"
+        s = t.t("results/island_summary_per_genome.tsv")
+        nm = int(s["accession"].isin(meta().index).sum()) if s is not None else 0
+        used = sum(int(f(x)) for x in str(n).split(";") if not math.isnan(f(x)))
+        return "; ".join(parts) + f" (n={n}: {used} of the {nm} genomes with metadata)"
     d = lt[lt["factor"] == factor]
     if not len(d):
         return NA
@@ -388,7 +391,20 @@ def m_def_subtypes(t):
 def m_def_load(t):
     d = t.t("results/defense_islands/defense_island_load_tests.tsv")
     if d is None:
-        return "not tabulated (KW on carriers only; audit DC-04: p=0.484, n=46)"
+        # June wrote no table (figure only). Recomputed from its systems table as the June code did: island-borne
+        # systems counted per genome over genomes with >= 1 such system (DC-04), Kruskal-Wallis across species.
+        a = t.t("results/defense_islands/defense_systems_annotated.tsv")
+        if a is None:
+            return NA
+        from scipy.stats import kruskal
+        md = meta()
+        per = a[a["on_island"].isin(["yes", "True", "true", "1"])].groupby("genome").size()
+        per = per[per.index.isin(md.index)]
+        sp = md.loc[per.index, "species"]
+        grp = {k: per[sp == k] for k in sorted(set(sp))}
+        desc = ", ".join(f"{k} n={len(v)} mean {v.mean():.3f}" for k, v in grp.items())
+        return (f"no table (figure only); recomputed as coded: KW species p={g(kruskal(*grp.values()).pvalue)} "
+                f"over the {len(per)} genomes with >=1 island-borne system ({desc})")
     out = [f"{r.term} p={g(r.p)}" for r in d.itertuples() if r.term not in ("", "Residual")]
     return f"{d['family'].iloc[0]} GLM on {d['n'].iloc[0]} genomes: " + "; ".join(out)
 
@@ -632,8 +648,7 @@ def m_ea_cooc(t):
 UP_SOURCES = {
     "ISLANDS": "island sets (calling: L06 TIGER mode, CC-06 caller circularity, CC-38 Reject rule, CC-34/L05 replicon "
                "typing, CC-03/CC-04 pinned TIGER and patch series, CC-02/L04 reference DB)",
-    "MGESCREEN": "MGE screen re-run (geNomad 1.12.0 -> 1.13.0 on the same database v1.9; MC-02 CONJScan search; "
-                 "MC-23 clean re-runs)",
+    "MGESCREEN": "MGE screen re-run (geNomad version as measured; MC-02 CONJScan search; MC-23 clean re-runs)",
     "FAMILIES": "family clustering of all islands (CS-00; the offline tree uses provisional island-id families)",
     "REBLAST": "re-BLAST statuses from the fixed island_reblast.py (CC-17, CC-18, CC-19, CC-20, CC-22; the offline "
                "tree uses the June table through --legacy-status)",
@@ -715,6 +730,27 @@ ROWS = [
 
 
 # ------------------------------------------------------------------------------------------- upstream comparisons
+JUNE_VERSIONS = os.path.join(REPO, "tests", "integration", "june_tool_versions.tsv")
+
+
+def tool_version_june(component):
+    """Version of a June tool from tests/integration/june_tool_versions.tsv (read from the June logs)."""
+    if not os.path.isfile(JUNE_VERSIONS):
+        return "not recorded"
+    d = pd.read_csv(JUNE_VERSIONS, sep="\t", dtype=str, comment="#", keep_default_na=False)
+    v = sorted(set(d.loc[d["component"] == component, "version"]))
+    return "/".join(v) if v else "not recorded"
+
+
+def tool_version_run(tree, component):
+    """Version of a tool from a run's logs/versions.tsv (preflight record)."""
+    d = tree.t("logs/versions.tsv")
+    if d is None or "component" not in d.columns:
+        return "not recorded"
+    v = d[d["component"].str.lower() == component.lower()]
+    return v["version"].iloc[0] if len(v) else "not recorded"
+
+
 def upstream(fixed, v2):
     """Which upstream sources differ between the offline tree and v2, with the evidence."""
     out = {}
@@ -737,7 +773,8 @@ def upstream(fixed, v2):
                         diffs.append(abs(x - y) if not (math.isnan(x) or math.isnan(y)) else float("inf"))
     mx = max(diffs) if diffs else float("nan")
     out["MGESCREEN"] = (bool(diffs) and mx > 1e-3,
-                        f"geNomad scores of {len(ident)} identical islands: max |difference| {g(mx)}")
+                        f"geNomad scores of {len(ident)} identical islands: max |difference| {g(mx)}; "
+                        f"geNomad June {tool_version_june('genomad')} vs v2 {tool_version_run(v2, 'genomad')}")
     fa, fb = fixed.t("results/families/island_families.tsv"), v2.t("results/families/island_families.tsv")
     if fa is not None and fb is not None and ident:
         la = dict(zip(fa["accession"] + "\t" + fa["island_id"], fa["family_id"]))
@@ -869,7 +906,9 @@ def main():
     L = []
     L.append("# Before/after: June 2026 methanogen run vs the fixed pipeline\n")
     L.append(f"Generated by `tests/integration/before_after.py` on {datetime.date.today().isoformat()}. "
-             "Numbers are read from the three trees below; nothing is typed in by hand.\n")
+             "Every value in the tables is computed by the script from the three trees below and from "
+             "`tests/integration/june_tool_versions.tsv` (June tool versions read from the June logs); "
+             "method descriptions name code parameters, not results.\n")
     L.append("| tree | what | source |\n|---|---|---|")
     L.append(f"| June | the June run's output tables (baseline code, June 2026) | `{os.path.relpath(a.june, REPO)}` |")
     L.append("| fixed | fixed downstream scripts on the June island calls, MGE screen and re-BLAST table "
@@ -908,7 +947,7 @@ def main():
                                         {"tree": "fixed re-BLAST, June calls", "statuses": m_reblast(ag)},
                                         {"tree": "v2", "statuses": m_reblast(v2)}])))
     if trans_jf:
-        L.append("## MGE class transitions, June -> fixed (same 76 islands)\n")
+        L.append(f"## MGE class transitions, June -> fixed (the same {sum(trans_jf.values())} islands)\n")
         L.append(md_table(pd.DataFrame([{"June": k[0], "fixed": k[1], "islands": v}
                                         for k, v in sorted(trans_jf.items())])))
     if trans_fv:
