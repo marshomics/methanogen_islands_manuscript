@@ -358,8 +358,9 @@ What a user of the June 2026 version will see differently:
 - **Calling.** The preflight checks the BioPerl modules prokka actually loads instead of `Bio::Perl` (absent from
   the validated environment). The pinned BLAST+ 2.16.0 hangs with more than one thread, hence
   `--reblast-threads 1` by default. The 14 real-tool calling scenarios and the CC-35 comparison in
-  `tests/calling/evidence/` were re-run with the merged scripts and no script skew at commit `3ab80a0`
-  (`tests/calling/morty/scenarios.py all --no-skew`, 2026-10-19); all pass (`tools/check_calling_evidence.py`).
+  `tests/calling/evidence/` were re-run with the final scripts and no script skew at commit `2addb4e`
+  (`tests/calling/morty/scenarios.py all --no-skew`, 2026-10-19); all pass (`tools/check_calling_evidence.py`), as
+  does the test suite on an SGE node with the morty-marked tests (`tests/calling/morty/run_tests.sh`: 219 passed).
 - **VirSorter2 needs `conda` and its own `python`.** Its Snakemake rules run in the environments `virsorter setup`
   built, so a `conda` command must be on PATH, and they call a bare `python` that must be VirSorter2's own (activate
   its environment last, or wrap `virsorter`); the preflight checks only that `virsorter` runs.
