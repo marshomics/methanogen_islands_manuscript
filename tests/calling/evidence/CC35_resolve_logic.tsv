@@ -1,6 +1,6 @@
 key	value
 scenario	CC35_resolve_logic
-pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
 genomes	60
 resolve3_calls_lenient	87
 resolve3_calls_strict	87

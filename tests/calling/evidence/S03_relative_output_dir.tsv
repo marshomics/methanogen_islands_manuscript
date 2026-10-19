@@ -1,13 +1,13 @@
 key	value
 scenario	S03_relative_output_dir
-pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
 result	PASS
 run_rc	0
 n_islands_relative	6
 same_as_absolute	yes
-seconds	1170
+seconds	1244
 command	cd WORK; run_pipeline.sh -i arch_gz -o A2_rel -j 3 -t A --assembly-info arch_info.tsv
 differences	
 note	relative -i/-o (and relative --assembly-info); compared per genome with the absolute run A1
 note	the inputs of this run are the gzipped copies (also scenario S07)
-note	downstream scripts that predate contract rev 1 ran with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence)
+note	run_pipeline.sh ran without MI_ALLOW_SCRIPT_SKEW (merged scripts, --no-skew)

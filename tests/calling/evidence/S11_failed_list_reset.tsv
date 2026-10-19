@@ -1,10 +1,10 @@
 key	value
 scenario	S11_failed_list_reset
-pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
 result	PASS
 stale_entries_after_rerun	0
 failed_before_rerun	3
 failed_after_rerun	0
 rerun_rc	0
 note	run A3 (prokka shim: every genome failed) then A1 in the same output directory
-note	downstream scripts that predate contract rev 1 ran with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence)
+note	run_pipeline.sh ran without MI_ALLOW_SCRIPT_SKEW (merged scripts, --no-skew)

@@ -1,6 +1,6 @@
 key	value
 scenario	S01_nrc1_reference_island
-pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
 result	PASS
 status	ok
 reference_island_found	yes
@@ -11,4 +11,4 @@ reference	NC_002607.1:748843-755584
 run	A1
 note	run_pipeline.sh -t A -j 3 --assembly-info (complete, circular) on the 3 H. salinarum assemblies
 note	found = an islesFinal.gff island with >= 80% reciprocal overlap
-note	downstream scripts that predate contract rev 1 ran with MI_ALLOW_SCRIPT_SKEW=1 (pre-merge evidence)
+note	run_pipeline.sh ran without MI_ALLOW_SCRIPT_SKEW (merged scripts, --no-skew)

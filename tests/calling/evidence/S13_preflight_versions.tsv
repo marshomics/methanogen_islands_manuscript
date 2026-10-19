@@ -1,9 +1,9 @@
 key	value
 scenario	S13_preflight_versions
-pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
+pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
 result	PASS
 missing_tools	none
-versions_rows	60
+versions_rows	59
 preflight_status	OK
 tiger_state	patched
 tiger_db	ok
