@@ -131,3 +131,12 @@ def test_superseded_needs_fixed_target(leafrepo):
     (tree / "resolutions" / "extra.json").write_text(json.dumps({"leaf": "extra", "contract_revision": 1, "records": recs}))
     rc, out = _run(tree, env, base, "records")
     assert rc == 1 and "superseded by EA-14, which is not fixed" in out
+
+
+def test_calling_evidence_seconds_zero_is_a_measurement():
+    """G6 oracle: a measured 0 s (sub-second re-BLAST) satisfies '< 1800'; a missing or non-numeric value does not."""
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    import check_calling_evidence as cce
+    cond = {k: f for k, _, f in cce.SCENARIOS["S12_reblast_threads"][2]}["seconds"]
+    assert cond("0") and cond("1799")
+    assert not cond("1800") and not cond("") and not cond("NA") and not cond("-1")
