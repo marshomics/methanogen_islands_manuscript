@@ -175,13 +175,69 @@ def section_C(root):
     raise NotImplementedError("section C reader is written when the calling evidence format is fixed")
 
 
+def _manifest_ok(d):
+    import hashlib
+    mf = os.path.join(d, "MANIFEST.sha256")
+    if not os.path.exists(mf):
+        return ["MANIFEST.sha256 missing"]
+    bad, listed = [], set()
+    for ln in open(mf):
+        h, _, rel = ln.rstrip("\n").partition("  ")
+        listed.add(rel)
+        p = os.path.join(d, rel)
+        if not os.path.exists(p) or hashlib.sha256(open(p, "rb").read()).hexdigest() != h:
+            bad.append(rel)
+    extra = [os.path.relpath(os.path.join(r, f), d) for r, _, fs in os.walk(d) for f in fs
+             if f != "MANIFEST.sha256" and os.path.relpath(os.path.join(r, f), d) not in listed]
+    return [f"checksum mismatch or missing: {bad[:3]}"] * bool(bad) + [f"unlisted files: {extra[:3]}"] * bool(extra)
+
+
+def _df_rows(cur):
+    t = cur[cur["tool"].isin(["DefenseFinder", "AntiDefenseFinder"])].copy()
+    uid = t["island_uid"] if "island_uid" in t.columns else t["accession"] + "__" + t["island_id"]
+    return t, uid
+
+
+def _tables(d, pattern):
+    import glob
+    return [S.read_tsv(p) for p in sorted(glob.glob(os.path.join(d, "**", pattern), recursive=True))]
+
+
+def judge_cargo(side_dir, ids, fixed):
+    """DC-27 on one side of the latent-cargo evidence."""
+    cur_p = os.path.join(side_dir, "curated_cargo.tsv")
+    if not os.path.exists(cur_p):
+        return S.unmeasurable("curated_cargo.tsv not written")
+    df_dir = os.path.join(side_dir, "cargo_raw", "defensefinder")
+    genes = sum(len(t) for t in _tables(df_dir, "*genes*.tsv"))
+    systems = sum(len(t) for t in _tables(df_dir, "*systems*.tsv"))
+    rows, uid = _df_rows(S.read_tsv(cur_p))
+    bad = sorted(set(uid[~uid.isin(ids)]))
+    if not genes and not systems:
+        return S.unmeasurable("DefenseFinder reported nothing on these islands: no positive to parse")
+    if bad:
+        return S.detected(f"{int((~uid.isin(ids)).sum())} of {len(rows)} DefenseFinder rows name no island of the "
+                          f"FASTA (e.g. {bad[:3]}); {genes} gene hits, {systems} systems", n_bad=len(bad))
+    if not len(rows):
+        return S.detected(f"DefenseFinder reported {genes} gene hits / {systems} systems but no curated row survived")
+    if fixed and len(rows) != systems:
+        return S.detected(f"{len(rows)} curated rows for {systems} DefenseFinder systems (one row per system expected)")
+    return S.absent(f"{len(rows)} DefenseFinder rows, all on islands of the FASTA ({len(set(uid))} islands); "
+                    f"{systems} systems, {genes} gene hits")
+
+
 def section_D(root):
     ev = os.path.join(root, "latent_cargo")
     if not os.path.isdir(ev):
         return [{"section": "D", "id": "DC-27", "before_state": "", "before_detail": "", "after_state": "",
                  "after_detail": "", "verdict": "FAIL"}], [f"no cargo-parser evidence at {ev}"]
-    raise NotImplementedError("section D reader is written when the control run's cargo outputs are harvested")
-
+    problems = [f"latent_cargo: {x}" for x in _manifest_ok(ev)]
+    ids = set(x.strip() for x in open(os.path.join(ev, "island_ids.txt")) if x.strip())
+    b = judge_cargo(os.path.join(ev, "before"), ids, fixed=False)
+    a = judge_cargo(os.path.join(ev, "after"), ids, fixed=True)
+    ok = b.state == S.DETECTED and a.state == S.ABSENT
+    return [{"section": "D", "id": "DC-27", "before_state": b.state, "before_detail": b.detail,
+             "after_state": a.state, "after_detail": a.detail, "verdict": "PASS" if ok else "FAIL"}], problems
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
