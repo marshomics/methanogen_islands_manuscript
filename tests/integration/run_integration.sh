@@ -8,7 +8,9 @@
 # tools), the MGE environment after it (geNomad, CheckV, VirSorter2); no MI_ALLOW_SCRIPT_SKEW.
 set -u
 run=$1; root=$2
-REPO=$(cd "$(dirname "$0")/../.." && pwd -P)
+REPO=${MI_REPO:-$(cd "$(dirname "$0")/../.." && pwd -P)}
+# qsub copies a submitted script to its spool directory: submit with 'qsub -b y bash <this script>' or set MI_REPO
+[ -f "$REPO/run_pipeline.sh" ] && [ -f "$REPO/tools/run_recorded.sh" ] || { echo "not a pipeline checkout: $REPO (set MI_REPO)" >&2; exit 2; }
 S=/ebio/abt3_scratch/jmarsh/software/science
 ENV=$S/env/tiger_islander; ENVM=$S/env/tiger_islander_mge
 DB=/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db

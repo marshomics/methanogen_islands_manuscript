@@ -10,8 +10,8 @@ outabs=$(cd "$outdir" && pwd -P)
 commit=$(git -C "$repo" rev-parse HEAD 2>/dev/null || echo unknown)
 dirty=$(git -C "$repo" status --porcelain --untracked-files=no 2>/dev/null | grep -c . || true)
 started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-cmd=$(printf '%q ' "$repo/run_pipeline.sh" -o "$outabs" "$@")
-"$repo/run_pipeline.sh" -o "$outabs" "$@"
+cmd=$(printf '%q ' bash "$repo/run_pipeline.sh" -o "$outabs" "$@")
+bash "$repo/run_pipeline.sh" -o "$outabs" "$@"   # as documented (README: bash run_pipeline.sh ...)
 rc=$?
 finished=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 {
