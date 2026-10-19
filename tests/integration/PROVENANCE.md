@@ -93,6 +93,25 @@ version that produced `control_inputs/defense_systems_combined.tsv`) with that e
 `hmmsearch`, `prodigal` and `macsyfinder` are the ones used for the control inputs. The methanogen run has no
 `--annotate-cargo` (June module set) and no wrapper. `MI_ALLOW_SCRIPT_SKEW` is unset in every run.
 
+## Latent calling signatures (gate I3 section C; `tests/integration/latent_calling.sh`)
+
+L10, CC-08 and CC-26 are not visible in the June outputs (absolute paths, no failed Islander sub-command: 0 of 73
+June `run.log` files contain 'failed with error message' and all record `rc islander=0`; no cluster run). Each is
+reproduced as a matched pair on morty: the same trigger, inputs and database on the original tree and on the current
+tree. The original tree is commit ff68960 (the import of the June tree) checked out from this repository, every file's
+mode copied from `/ebio/abt3_scratch/jmarsh/software/meth_islands` and its content compared with it (counts in
+`info.tsv`); its `TIGER/db` links the current checkout's, so both sides read the same database.
+
+| signature | trigger | input |
+|---|---|---|
+| L10 | driver started inside the run directory with relative `-i arch -o rel` | the 3 H. salinarum control genomes |
+| CC-08 | prokka shim that fails when `islander.pl` is an ancestor (Islander's annotation via `tater.pl`) | NRC-1, raw-id BLAST DB of the 3 H. salinarum genomes, leave-one-out |
+| CC-26 | the cluster path's runner on a genome without an Islander call | V107_i2 (June: empty `islander.gff`, 3 TIGER merge rows, 2 TIGER islands), June `refdb/all_genomes`, leave-one-out |
+
+The original cluster generator's SGE wrapper (`. ~/.bashrc`, `mamba activate`) is written with `--email ""` and
+harvested but not run; its embedded runner is run with the wrapper's exports. `tools/check_signatures.py` judges
+both sides of each pair with the same rule from the harvested files.
+
 ## Metadata tables given to the integration runs (`tests/integration/`)
 
 | file | run | content |
