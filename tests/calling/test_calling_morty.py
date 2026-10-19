@@ -20,10 +20,15 @@ OCT = ("/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/74229608
 DB = os.path.join(REPO, "TIGER", "db")
 
 
-def tiger_bin(tmp):
-    """TIGER/bin under test with the installed db/ next to it (baseline: the base commit's TIGER/bin)."""
+def require_morty_inputs():
+    """Skip (as pytest.ini declares for the 'morty' marker) before anything reads the morty-only inputs."""
     if not os.path.isfile(os.path.join(DB, "housekeep_enrich.txt")) or not os.path.isdir(OCT):
         pytest.skip("needs TIGER/db and the October NRC-1 run (morty)")
+
+
+def tiger_bin(tmp):
+    """TIGER/bin under test with the installed db/ next to it (baseline: the base commit's TIGER/bin)."""
+    require_morty_inputs()
     if not BASELINE:
         return os.path.join(REPO, "TIGER", "bin")
     root = os.path.join(str(tmp), "base")
@@ -33,6 +38,7 @@ def tiger_bin(tmp):
 
 
 def stage(tmp):
+    require_morty_inputs()
     work = os.path.join(str(tmp), "work")
     os.makedirs(os.path.join(work, "trna"))
     for f in ("genome.fa", "genome.gff", "genome.stats", "genome.island.merge.gff", "islander.gff"):

@@ -11,6 +11,7 @@ the working tree, which is how each test is shown to fail on the code the audit 
 
     MI_CALLING_BASELINE=1 python -m pytest tests/calling -m "not morty"
 """
+import atexit
 import gzip
 import os
 import shutil
@@ -18,6 +19,7 @@ import stat
 import subprocess
 import sys
 import tarfile
+import tempfile
 import io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -106,14 +108,49 @@ def make_tigerbin(tmp):
     return d
 
 
+SYSTEM_DIRS = ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]
+# every tool a stand-in replaces; a clean environment must find no other copy of these names
+STUBBED_TOOLS = frozenset(VERSION_TOOLS) | {"makeblastdb", "blastdbcmd", "blastdb_aliastool"}
+# thread pools vs h_vmem, as the pipeline's job scripts set them (CC-26): a Python child that imports numpy
+# (bin/build_tiger_dbs.py, ...) exits 1 at load on a many-core host under a virtual-memory limit without them
+CLEAN_ENV_THREAD_CAPS = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
+                         "MALLOC_ARENA_MAX": "4"}
+_SYSTEM_BIN = []
+
+
+def system_bin():
+    """The system directories as one directory of symlinks, without the stubbed tools (first occurrence wins, as on
+    PATH). Some hosts install BLAST+, HMMER, Infernal or pftools under /usr/bin (morty's compute nodes do); on PATH
+    directly, those copies would stand in for an omitted tool and for the stubs. Built once per test process."""
+    if not _SYSTEM_BIN:
+        d = tempfile.mkdtemp(prefix="mi_sysbin_")
+        atexit.register(shutil.rmtree, d, True)
+        seen = set()
+        for sd in SYSTEM_DIRS:
+            try:
+                names = sorted(os.listdir(sd))
+            except OSError:
+                continue
+            for n in names:
+                p = os.path.join(sd, n)
+                if n in seen or n in STUBBED_TOOLS or not (os.path.isfile(p) and os.access(p, os.X_OK)):
+                    continue
+                os.symlink(p, os.path.join(d, n))
+                seen.add(n)
+        _SYSTEM_BIN.append(d)
+    return _SYSTEM_BIN[0]
+
+
 def base_env(tmp, toolbin, tigerbin=None, perl5=True, **extra):
-    """A clean environment: stand-in tools first (toolbin/python3 is this Python), then the system directories only,
-    so the real tools of a conda environment (pfscan, BLAST+, ...) can never stand in for a stub or a missing tool."""
+    """A clean environment: stand-in tools first (toolbin/python3 is this Python), then the system tools only (minus
+    every stubbed name, see system_bin), so neither the real tools of a conda environment nor system copies of
+    pfscan, BLAST+, ... can stand in for a stub or a missing tool. Thread pools are capped as in the pipeline's job
+    scripts; values in ``extra`` win."""
     tmpdir = os.path.join(tmp, "tmpdir")
     os.makedirs(tmpdir, exist_ok=True)
-    path = [toolbin] + ([tigerbin] if tigerbin else []) + ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]
+    path = [toolbin] + ([tigerbin] if tigerbin else []) + [system_bin()]
     env = {"PATH": os.pathsep.join(path), "HOME": os.environ.get("HOME", tmp), "LANG": "C", "LC_ALL": "C",
-           "TMPDIR": tmpdir, "STUB_LOG": os.path.join(tmp, "stub.log")}
+           "TMPDIR": tmpdir, "STUB_LOG": os.path.join(tmp, "stub.log"), **CLEAN_ENV_THREAD_CAPS}
     if perl5:
         env["PERL5LIB"] = os.path.join(STUBS, "perl5")
     env.update({k: str(v) for k, v in extra.items()})
