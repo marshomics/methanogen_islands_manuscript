@@ -175,6 +175,15 @@ table and `island_calls.tsv` agreeing with each `status.tsv` (`n_islands + n_rej
 `collect_islands.py` leaves rejected islands out unless `--include-rejects`; `DIR2/merged_check.tsv`, not part of the
 evidence).
 
+Test environment (integration). The stubbed tests build their environment with `calling_helpers.base_env`: the
+stand-in tools first, then the system directories as one symlink mirror without any stubbed tool name, because
+morty's compute nodes install pfscan, Infernal, HMMER and BLAST+ under `/usr/bin` (on PATH directly, those copies
+replaced an omitted tool, so the preflight tests passed a 'missing' tool). Thread pools are capped as in the
+pipeline's job scripts (a Python child that imports numpy exits 1 in OpenBLAS under a node's virtual-memory limit).
+The tests marked `morty` skip before they read their inputs. `run_tests.sh` caps the same thread pools, keeps
+pytest's full verbose log in the evidence and records whether pytest printed its result line. The suite gives the
+same result on a workstation (morty-marked tests skipped) and on an SGE node (all run).
+
 ## Deviations and limits
 
 * L12 asked for `perl -MBio::Perl -e1`; `Bio/Perl.pm` is absent from the validated environment although prokka
