@@ -934,33 +934,35 @@ Four standalone helpers in `bin/` refuse to run without `--unvalidated`
 
 ## Citation
 
-If you use this pipeline, cite the underlying tools:
+If you use this pipeline, cite the underlying tools (references and DOIs checked against CrossRef, 2026-10-19):
 
-- TIGER2: Mageeney CM, Trubl G, Williams KP. *Front Bioinform* 2022; Mageeney CM
-  et al. *Nucleic Acids Res* 2020;48:4052.
-- Islander: Hudson CM, Lau BY, Williams KP. *Nucleic Acids Res* 2015;43:D48.
-- Reference-DB design (SmartDBs): Yu SL et al. *PLoS One* 2024;19:e0298641.
-- Prokka: Seemann T. *Bioinformatics* 2014;30:2068.
-- tRNAscan-SE 2.0: Chan PP, Lowe TM. *Methods Mol Biol* 2019.
-- Infernal: Nawrocki EP, Eddy SR. *Bioinformatics* 2013;29:2933.
-- BLAST+: Camacho C et al. *BMC Bioinformatics* 2009;10:421.
-- bedtools: Quinlan AR, Hall IM. *Bioinformatics* 2010;26:841.
+- TIGER2: Mageeney CM, Trubl G, Williams KP. *Front Bioinform* 2022;2:866850
+  (doi:10.3389/fbinf.2022.866850); Mageeney CM et al. *Nucleic Acids Res* 2020;48:4052 (doi:10.1093/nar/gkaa156).
+- Islander: Hudson CM, Lau BY, Williams KP. *Nucleic Acids Res* 2015;43:D48 (doi:10.1093/nar/gku1072).
+- Reference-DB design (SmartDBs): Yu SL et al. *PLoS One* 2024;19:e0298641 (doi:10.1371/journal.pone.0298641).
+- Prokka: Seemann T. *Bioinformatics* 2014;30:2068 (doi:10.1093/bioinformatics/btu153).
+- tRNAscan-SE 2.0: Chan PP, Lowe TM. *Methods Mol Biol* 2019:1-14 (doi:10.1007/978-1-4939-9173-0_1).
+- Infernal: Nawrocki EP, Eddy SR. *Bioinformatics* 2013;29:2933 (doi:10.1093/bioinformatics/btt509).
+- BLAST+: Camacho C et al. *BMC Bioinformatics* 2009;10:421 (doi:10.1186/1471-2105-10-421).
+- bedtools: Quinlan AR, Hall IM. *Bioinformatics* 2010;26:841 (doi:10.1093/bioinformatics/btq033).
 
 If you use `--classify-mge`, also cite the classifiers you enable:
 
-- geNomad: Camargo AP et al. *Nat Biotechnol* 2024;42:1303.
-- CheckV: Nayfach S et al. *Nat Biotechnol* 2021;39:578.
-- VirSorter2: Guo J et al. *Microbiome* 2021;9:37.
+- geNomad: Camargo AP et al. *Nat Biotechnol* 2024;42:1303 (doi:10.1038/s41587-023-01953-y).
+- CheckV: Nayfach S et al. *Nat Biotechnol* 2021;39:578 (doi:10.1038/s41587-020-00774-7).
+- VirSorter2: Guo J et al. *Microbiome* 2021;9:37 (doi:10.1186/s40168-020-00990-y).
 
 If you use the ecological/evolutionary add-ons, also cite the methods:
 
-- Distance-based RDA: Legendre P, Anderson MJ. *Ecol Monogr* 1999;69:1; McArdle BH, Anderson MJ. *Ecology*
-  2001;82:290; variance partitioning adjusted R²: Peres-Neto PR et al. *Ecology* 2006;87:2614.
-- Turnover/nestedness partition: Baselga A. *Glob Ecol Biogeogr* 2010;19:134.
-- Parsimony on trees with polytomies: Hartigan JA. *Biometrics* 1973;29:53.
-- Codivergence test: Hommola K et al. *Mol Biol Evol* 2009;26:1457.
-- Island-family ANI threshold (MIUViG convention): Roux S et al. *Nat Biotechnol* 2019;37:29.
-- minced (CRISPR detection): Bland C et al. *BMC Bioinformatics* 2007;8:209.
+- Distance-based RDA: Legendre P, Anderson MJ. *Ecol Monogr* 1999;69:1
+  (doi:10.1890/0012-9615(1999)069[0001:DBRATM]2.0.CO;2); McArdle BH, Anderson MJ. *Ecology* 2001;82:290
+  (doi:10.1890/0012-9658(2001)082[0290:FMMTCD]2.0.CO;2); variance partitioning adjusted R²: Peres-Neto PR et al.
+  *Ecology* 2006;87:2614 (doi:10.1890/0012-9658(2006)87[2614:VPOSDM]2.0.CO;2).
+- Turnover/nestedness partition: Baselga A. *Glob Ecol Biogeogr* 2010;19:134 (doi:10.1111/j.1466-8238.2009.00490.x).
+- Parsimony on trees with polytomies: Hartigan JA. *Biometrics* 1973;29:53 (doi:10.2307/2529676).
+- Codivergence test: Hommola K et al. *Mol Biol Evol* 2009;26:1457 (doi:10.1093/molbev/msp062).
+- Island-family ANI threshold (MIUViG convention): Roux S et al. *Nat Biotechnol* 2019;37:29 (doi:10.1038/nbt.4306).
+- minced (CRISPR detection): Bland C et al. *BMC Bioinformatics* 2007;8:209 (doi:10.1186/1471-2105-8-209).
 
 ## License
 
