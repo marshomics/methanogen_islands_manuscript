@@ -17,3 +17,18 @@ issues to stderr. The guard is `bin/mi_common/unvalidated.py`; tests: `tests/com
 To bring one into the pipeline: port it to the contract (`island_uid`, the genome table's `genome_length_bp`, the
 classifier's class list, `site_state`, `mi_common.keys` for metadata joins, `mi_common.stats.bh`), add tests on the
 June fixtures, and remove its `guard(...)` call.
+
+## Other standalone scripts
+
+`run_pipeline.sh` does not call the following scripts in `bin/` either. They are not among the scripts reviewed in
+the 2026 audit (`audit/findings.json` lists the reviewed scripts), are unchanged since the June 2026 code, and carry
+no guard, so their results are not validated against the fixed tables: `build_nuccore_assembly_map.py`,
+`finish_resolve_typing.sh`, `integrase_analysis.py`, `integrase_phylogeny.py`, `integrase_tiger.py`,
+`island_candidate_triage.py`, `island_ice_lineage.py`, `island_phage_plasmid.py`, `island_plasmid_known_lineage.py`,
+`island_polymorphic_species.py`, `make_integrated_island_figure.py`, `make_pipeline_figure.py`,
+`plasmid_integrase_vs_island_lineage.py`, `plot_presence_absence.py`, `rep_backbone_phylo.py` and
+`run_presence_absence.sh`. The last one ends by calling `aggregate_island_presence_absence.py` without
+`--unvalidated`, so that step refuses to run.
+
+`classify_islands.py` is not in this group: it is a legacy entry point of the fixed MGE classifier and imports its
+module detection, rules and input checks from `classify_and_analyze_islands.py`.
