@@ -486,3 +486,51 @@ def test_conflicting_defensefinder_rows_still_stop_the_run(tmp_path):
     p = _run(paths, str(tmp_path / "out"), check=False)
     assert p.returncode != 0 and "duplicated DefenseFinder (genome, sys_id)" in p.stdout + p.stderr
 
+
+
+def _ncbi_named(paths, tmp):
+    """The same inputs with NCBI-style names: genome ids GCF_00000000k.1_ASMkv1 (GFF file names, DefenseFinder
+    'genome' column) and accessions GCF_00000000k.1 (genome table, island calls, replicons, metadata)."""
+    gid = {f"G{k}": f"GCF_00000000{k}.1_ASM{k}v1" for k in range(10)}
+    acc = {f"G{k}": f"GCF_00000000{k}.1" for k in range(10)}
+    out = dict(paths)
+    gdir = os.path.join(tmp, "gff_ncbi")
+    os.makedirs(gdir)
+    for f in os.listdir(paths["gff_dir"]):
+        stem = f.split(".")[0]
+        with open(os.path.join(paths["gff_dir"], f)) as src, open(os.path.join(gdir, gid[stem] + ".gff"), "w") as dst:
+            dst.write(src.read())
+    out["gff_dir"] = gdir
+    for key, cols in (("defensefinder", {"genome": gid}), ("genome_table", {"genome": gid, "accession": acc}),
+                      ("island_calls", {"genome": gid, "accession": acc}),
+                      ("replicon_summary", {"genome": gid, "accession": acc}), ("metadata", {"accession": acc})):
+        d = T.read(paths[key])
+        for c, m in cols.items():
+            if c in d.columns:
+                d[c] = d[c].map(lambda v: m.get(v, v))
+        out[key] = os.path.join(tmp, "ncbi_" + os.path.basename(paths[key]))
+        d.to_csv(out[key], sep="\t", index=False)
+    return out, gid, acc
+
+
+def test_inputs_named_by_ncbi_genome_id_map_to_the_accession(tmp_path):
+    """Integration (no audit id): with NCBI file names the genome table keys genomes by the assembly accession
+    (GCF_000005845.2) while GFF files and DefenseFinder name them by the genome id (GCF_000005845.2_ASM584v2). The
+    defense step maps the ids to the accessions: every table equals the run on the same data with plain names."""
+    paths = T.defense_inputs(str(tmp_path))
+    ref = str(tmp_path / "ref")
+    _run(paths, ref)
+    npaths, gid, acc = _ncbi_named(paths, str(tmp_path))
+    out = str(tmp_path / "ncbi")
+    _run(npaths, out)
+    assert _qc(out, "analysed_genomes_with_gff") == _qc(ref, "analysed_genomes_with_gff") == 6
+    back = {v: k for m in (gid, acc) for k, v in m.items()}
+    for name in ("defense_systems_annotated.tsv", "defense_by_island_class.tsv", "defense_enrichment.tsv",
+                 "defense_mapping_qc.tsv"):
+        a = T.read(os.path.join(out, name))
+        for c in a.columns:
+            if a[c].dtype == object:
+                a[c] = a[c].replace(back, regex=False)
+                for v, k in sorted(back.items(), key=lambda kv: -len(kv[0])):
+                    a[c] = a[c].str.replace(v, k, regex=False)
+        pd.testing.assert_frame_equal(a, T.read(os.path.join(ref, name)), check_dtype=False)

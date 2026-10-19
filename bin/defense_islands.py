@@ -498,7 +498,9 @@ def parse_gff(path, stem):
     return g
 
 
-def load_gff_dir(gff_dir, wanted=None):
+def load_gff_dir(gff_dir, wanted=None, alias=None):
+    """{genome: parsed GFF}; a file is keyed by its stem mapped through ``alias`` (genome id -> table accession)."""
+    alias = alias or {}
     files = []
     for ext in ("*.gff", "*.gff3", "*.gff.gz", "*.gff3.gz"):
         files += glob.glob(os.path.join(gff_dir, ext))
@@ -506,7 +508,8 @@ def load_gff_dir(gff_dir, wanted=None):
         raise ValueError(f"--gff-dir {gff_dir}: no *.gff/*.gff3[.gz] files")
     stems = collections.defaultdict(list)
     for fp in files:
-        stems[mio.norm_acc(re.sub(r"\.gff3?(\.gz)?$", "", os.path.basename(fp)))].append(fp)
+        stem = mio.norm_acc(re.sub(r"\.gff3?(\.gz)?$", "", os.path.basename(fp)))
+        stems[alias.get(stem, stem)].append(fp)
     dup = {k: v for k, v in stems.items() if len(v) > 1}
     if dup:
         raise ValueError(f"--gff-dir: several GFF files for the same genome: {dict(list(dup.items())[:5])}")
@@ -634,6 +637,15 @@ def resolve_system_genomes(sysdf, gffs):
 
 
 # ================================================================================ genomes and islands
+def genome_aliases(gt):
+    """{genome id: table accession} where they differ. The genome table keys genomes by the GCA_/GCF_ accession
+    inside the genome id (GCF_000005845.2_ASM584v2 -> GCF_000005845.2); GFF files and DefenseFinder tables are
+    usually named by the genome id (the input file stem)."""
+    if "genome" not in gt.columns:
+        return {}
+    return {mio.norm_acc(g): a for g, a in zip(gt["genome"], gt["accession"]) if mio.norm_acc(g) and mio.norm_acc(g) != a}
+
+
 def load_universe(genome_table):
     gt = mio.load_genome_table(genome_table)
     an = mio.analysed_genomes(gt)
@@ -729,8 +741,9 @@ def load_families(path, islands):
 
 
 # ================================================================================ contig mapping
-def read_replicons(replicon_summary, islands, genome_list):
+def read_replicons(replicon_summary, islands, genome_list, alias=None):
     """{genome: {replicon: length or None}} and {genome: {replicon: md5}} from the pipeline's own tables."""
+    alias = alias or {}
     lens = collections.defaultdict(dict)
     hashes = collections.defaultdict(dict)
     if replicon_summary and os.path.isfile(replicon_summary):
@@ -744,7 +757,7 @@ def read_replicons(replicon_summary, islands, genome_list):
         with open(genome_list) as fh:
             paths = [ln.strip() for ln in fh if ln.strip()]
         for p in paths:
-            g = mio.norm_acc(p)
+            g = alias.get(mio.norm_acc(p), mio.norm_acc(p))
             if not os.path.isfile(p):
                 status.warn(f"--genome-list: {p} not found; no sequence-based contig mapping for {g}")
                 continue
@@ -1565,21 +1578,23 @@ def run(args):
     gt, an, excluded = load_universe(args.genome_table)
     universe = set(an["accession"])
     note(f"genome table: {len(gt)} genomes, {len(an)} analysed, {len(excluded)} excluded by status")
+    alias = genome_aliases(gt)                     # GFF / DefenseFinder genome ids -> table accessions
     stems = _gff_stems(args.gff_dir)
     if not stems:
         raise ValueError(f"--gff-dir {args.gff_dir}: no GFF files")
     sysdf = read_defensefinder(args.defensefinder, stems)
     n_df_dup = int(sysdf.attrs.get("exact_duplicate_rows_dropped", 0))
+    sysdf["genome"] = sysdf["genome"].map(lambda g: alias.get(g, g))
     need_all = (sysdf["genome"] == "").any()
-    wanted = None if need_all else ((set(sysdf["genome"]) | universe) & stems)
-    gffs, _ = load_gff_dir(args.gff_dir, wanted)
+    wanted = None if need_all else ((set(sysdf["genome"]) | universe) & {alias.get(s, s) for s in stems})
+    gffs, _ = load_gff_dir(args.gff_dir, wanted, alias)
     sysdf = resolve_system_genomes(sysdf, gffs)
     islands = load_islands(args.island_calls, args.island_classification, universe)
     families, n_fam_missing = (load_families(args.families, islands) if args.families else (None, 0))
     genomes_with_islands = set(islands["accession"])
     isl_idx = island_index(islands)
     isl_class = dict(zip(islands["island_uid"], islands["mge_class"]))
-    rep_len, rep_hash = read_replicons(args.replicon_summary, islands, args.genome_list)
+    rep_len, rep_hash = read_replicons(args.replicon_summary, islands, args.genome_list, alias)
     explicit = read_contig_map(args.contig_map)
     need = genomes_with_islands & set(gffs)
     cmap, cmap_rows = build_contig_map(gffs, need, rep_len, rep_hash, explicit)

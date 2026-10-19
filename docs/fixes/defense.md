@@ -149,3 +149,13 @@ GCF_000069025.1 `N6_RM_Type_IIG_9`), and `defense_islands.py` stopped on the dup
   for each repeated line. Test: `test_exact_duplicate_defensefinder_lines_are_counted_once`
   (tests/defense/test_defense_annotate_cargo.py).
 
+## Integration addendum: genome ids and accessions (NCBI file names)
+
+Found in the archaeal control run (no audit id): for an input such as `GCF_000006805.1_ASM680v1.fna` the genome
+table keys the genome by the assembly accession `GCF_000006805.1` (`collect_islands.genome_accession`, unchanged from
+June), while the Prokka GFF (`GCF_000006805.1_ASM680v1.gff`) and the DefenseFinder `genome` column use the genome id.
+`defense_islands.py` matched neither and reported `NOT_APPLICABLE` (no analysed genome with a GFF). It now maps genome
+ids to accessions with the genome table (`genome` -> `accession`) for the GFF files, the DefenseFinder genome names and
+the `--genome-list` sequence hashes; two files that map to one accession stop the run. Test:
+`test_inputs_named_by_ncbi_genome_id_map_to_the_accession` (the same data with NCBI-style names give identical tables).
+
