@@ -100,6 +100,9 @@ Scripts `collect_islands.py`, `island_reblast.py`, `plot_islands.py`, `plot_extr
   wording (CC-30); every figure is attempted, skips and failures are reported, a failure exits 1 and old files of
   a figure are removed before it is drawn (CC-31); Wilson intervals are NaN for empty groups (CC-32); the
   no-SciPy Spearman fallback handles ties and gives no p-value (CC-33).
+- Found while re-running the methanogens (no audit finding): islands that TIGER infers across a contig break in
+  `-cross` mode (source `Inferred`) were in `n_islands` but in no caller column of the genome table; they are now
+  counted in the new column `n_inferred` (integration addendum in [docs/fixes/aggregation.md](docs/fixes/aggregation.md)).
 
 #### MGE classifier
 

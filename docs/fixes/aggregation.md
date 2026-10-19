@@ -235,3 +235,18 @@ with the June tables: `tests/aggregation/evidence/june_validation_morty.tsv` (`t
   `--assembly-info`, and `--subject-map-from-outbase` for DBs with old subject ids. Pass `--genome-table`,
   `--domain`, `--taxonomy`/`--allow-missing-metadata` and `--families` to plot_islands.py. Treat exit 3 as
   NOT_APPLICABLE.
+
+## Integration addendum: islands TIGER infers across contig breaks
+
+Found in the methanogen re-run of the merged pipeline (no audit id): with `--tiger-mode auto` the 13 draft
+assemblies run TIGER in `-cross` mode (L06), and resolve3.pl gives an island it infers across a contig break the
+source `Inferred` (two islands, in G0315_i2 and G0391_i2). The genome table counted them in `n_islands` but in none
+of `n_tiger_only`, `n_islander_only` and `n_both` (82 of 84 islands); `island_calls.tsv` (`source`, `source_class`)
+and the analyses that read it were not affected.
+
+- `bin/collect_islands.py`: new genome-table column `n_inferred` (after `n_both`); every QC-passing island is
+  counted in exactly one caller column, and an island of any other source class is reported on stderr instead of
+  disappearing from them.
+- Test: `test_inferred_islands_have_their_own_caller_column` (tests/aggregation/test_agg_collect.py); it fails on
+  the previous script.
+

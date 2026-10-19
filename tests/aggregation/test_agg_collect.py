@@ -272,3 +272,23 @@ def test_reference_db_level_reaches_calls_and_genome_table(tmp_path):
     assert list(s.loc["G3", cols]) == ["NA"] * 4
     for g in ("G1", "G2", "G3"):
         assert list(c.loc[g, cols]) == list(s.loc[g, cols])   # every call carries its genome's reference DB
+
+
+def test_inferred_islands_have_their_own_caller_column(tmp_path):
+    """Integration finding (October 2026 methanogen run, TIGER -cross on draft assemblies): resolve3.pl labels an
+    island it infers across a contig break with source 'Inferred'; the genome table counted it in n_islands but in
+    none of the caller columns (n_tiger_only + n_islander_only + n_both = 82 of 84 islands). It now has n_inferred,
+    and an island of an unknown source class is reported instead of vanishing from the caller columns."""
+    ob = tmp_path / "pg"
+    seq = rand_seq(60000, 9)
+    isles = [isles_line("GI_c1", 5001, 15000, "GI.1.K", gnmok="GI"),
+             isles_line("GI_c1", 20001, 30000, "GI.2.CMD", gnmok="GI", source="Inferred",
+                        coord="GI_c1/20001-25000+GI_c2/1-5000"),
+             isles_line("GI_c1", 40001, 50000, "GI.3.HYP", gnmok="GI", source="SomethingNew")]
+    make_genome(str(ob), "GI", contigs={"GI_c1": seq, "GI_c2": rand_seq(8000, 10)}, isles=isles,
+                marker={"n_islands": "3"})
+    p, out = collect(str(ob), str(tmp_path), genome_list=_list(str(tmp_path / "gl"), ["GI"]))
+    g = read_table(out["summary"]).iloc[0]
+    assert (g["n_islands"], g["n_tiger_only"], g["n_inferred"], g["n_islander_only"], g["n_both"]) == \
+        ("3", "1", "1", "0", "0")
+    assert "1 island(s) with source class SomethingNew are in n_islands but in no caller column" in p.stderr

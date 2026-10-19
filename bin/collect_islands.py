@@ -869,14 +869,17 @@ _REFDB_KEYS = (("db_source", "ref_db_source"), ("db_level", "ref_db_level"), ("d
 
 SUMMARY_COLS = [
     "genome", "accession", "status", "n_islands", "n_phage", "n_phage_ICE", "n_ICE",
-    "n_other", "n_islander_only", "n_tiger_only", "n_both", "n_tRNA_site",
+    "n_other", "n_islander_only", "n_tiger_only", "n_both", "n_inferred", "n_tRNA_site",
     "n_protein_site", "total_island_bp", "genome_length_bp", "n_replicons",
     "islands_per_Mb", "pct_genome_in_islands", "n_rejected",
     "n_mixed_site", "n_contigs", "n50_bp", "tiger_mode", "status_source", "status_reason",
     "rc_islander", "rc_tiger", "rc_resolve", "rc_typing",
 ] + REFDB_COLS
 COUNT_COLS = ["n_islands", "n_phage", "n_phage_ICE", "n_ICE", "n_other", "n_islander_only", "n_tiger_only",
-              "n_both", "n_tRNA_site", "n_protein_site", "n_mixed_site", "total_island_bp", "n_rejected"]
+              "n_both", "n_inferred", "n_tRNA_site", "n_protein_site", "n_mixed_site", "total_island_bp", "n_rejected"]
+# caller columns of the genome table: every QC-passing island is counted in exactly one of them. 'Inferred' is
+# resolve3.pl's source for an island it infers across a contig break or the origin (TIGER -cross mode, L06).
+CALLER_COLS = {"Islander": "n_islander_only", "TIGER": "n_tiger_only", "both": "n_both", "Inferred": "n_inferred"}
 GENES_OUT_COLS = [
     "genome", "accession", "island_uid", "island_id", "island_type", "island_source", "replicon",
     "gene_id", "gene_type", "gene_start", "gene_end", "gene_strand", "category", "category_evidence",
@@ -1114,6 +1117,7 @@ def main(argv=None):
             continue
 
         g.update({k: 0 for k in COUNT_COLS})
+        uncounted = {}                    # QC-passing islands whose source class has no caller column
         by_rep = None
         if not args.no_genes and isles:
             gffp = os.path.join(gdir, args.gff_name)
@@ -1196,9 +1200,10 @@ def main(argv=None):
             g["n_phage_ICE"] += tc == "phage_ICE"
             g["n_ICE"] += tc == "ICE"
             g["n_other"] += tc == "other"
-            g["n_both"] += sc == "both"
-            g["n_islander_only"] += sc == "Islander"
-            g["n_tiger_only"] += sc == "TIGER"
+            if sc in CALLER_COLS:
+                g[CALLER_COLS[sc]] += 1
+            else:
+                uncounted[sc] = uncounted.get(sc, 0) + 1
             g["n_tRNA_site"] += stc == "tRNA/tmRNA"
             g["n_protein_site"] += stc == "protein/other"
             g["n_mixed_site"] += stc == "mixed"
@@ -1207,6 +1212,10 @@ def main(argv=None):
             except (ValueError, TypeError):
                 pass
 
+        if uncounted:
+            print("WARNING: %s: %d island(s) with source class %s are in n_islands but in no caller column (%s)"
+                  % (gid, sum(uncounted.values()), ", ".join(sorted(uncounted)), ", ".join(CALLER_COLS.values())),
+                  file=sys.stderr)
         g["status"] = "ok" if g["n_islands"] > 0 else "no_islands"
         if g["status"] == "no_islands" and g["n_rejected"]:
             g["status_reason"] += "; 0 QC-passing islands (%d rejected)" % g["n_rejected"]
