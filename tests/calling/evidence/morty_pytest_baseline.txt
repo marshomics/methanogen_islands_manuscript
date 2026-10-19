@@ -1,11 +1,19 @@
-pipeline_commit	b7cdbfa6794f14509690babecc762e769589532e
-host	morty
-command	MI_CALLING_BASELINE=1 MI_ON_MORTY=1 python3 -m pytest -p no:cacheprovider -rA tests/calling/test_calling_morty.py
-FF                                                                       [100%]
+pipeline_commit	2addb4ed46d9c016b7d4532cbbffbc61119a2de0
+host	node607
+command	MI_CALLING_BASELINE=1 MI_ON_MORTY=1 python3 -m pytest -o addopts= -v -p no:cacheprovider -ra tests/calling/test_calling_morty.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0 -- /ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python3
+rootdir: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_scen_3ab80a0
+configfile: pytest.ini
+collecting ... collected 2 items
+
+tests/calling/test_calling_morty.py::test_resolve3_keeps_islands_on_plasmid_replicons FAILED [ 50%]
+tests/calling/test_calling_morty.py::test_resolve3_writes_zero_valued_attributes FAILED [100%]
+
 =================================== FAILURES ===================================
 _______________ test_resolve3_keeps_islands_on_plasmid_replicons _______________
 
-tmp_path = PosixPath('/ebio/abt3_scratch/jmarsh/software/science/leaf_calling/tmp_b7cdbfa/pytest-of-jmarsh/pytest-1/test_resolve3_keeps_islands_on0')
+tmp_path = PosixPath('/ebio/abt3_scratch/jmarsh/tmp/pytest-of-jmarsh/pytest-15/test_resolve3_keeps_islands_on0')
 
     def test_resolve3_keeps_islands_on_plasmid_replicons(tmp_path):
         """CC-34: islands whose TIGER or Islander line says replicon=Plm (a replicon typed as plasmid from assembly
@@ -27,15 +35,21 @@ tmp_path = PosixPath('/ebio/abt3_scratch/jmarsh/software/science/leaf_calling/tm
         rows = resolve3(tmp_path, work, "genome.island.merge.gff", "islander.gff")
         spans = sorted((int(r[3]), int(r[4])) for r in rows)
 >       assert spans == [(174976, 184992), (748843, 755584)]
-E       assert [] == [(174976, 184...8843, 755584)]
+E       AssertionError: assert [] == [(174976, 184...8843, 755584)]
 E         
 E         Right contains 2 more items, first extra item: (174976, 184992)
-E         Use -v to get more diff
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     (...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
 
-tests/calling/test_calling_morty.py:72: AssertionError
+tests/calling/test_calling_morty.py:78: AssertionError
 _________________ test_resolve3_writes_zero_valued_attributes __________________
 
-tmp_path = PosixPath('/ebio/abt3_scratch/jmarsh/software/science/leaf_calling/tmp_b7cdbfa/pytest-of-jmarsh/pytest-1/test_resolve3_writes_zero_valu0')
+tmp_path = PosixPath('/ebio/abt3_scratch/jmarsh/tmp/pytest-of-jmarsh/pytest-15/test_resolve3_writes_zero_valu0')
 
     def test_resolve3_writes_zero_valued_attributes(tmp_path):
         """CC-36: an Islander-only island has supp=0, and resolve3.pl now writes 'supp=0' (and every other defined
@@ -47,11 +61,13 @@ tmp_path = PosixPath('/ebio/abt3_scratch/jmarsh/software/science/leaf_calling/tm
         attrs = dict(kv.split("=", 1) for kv in rows[0][8].split(";") if "=" in kv)
 >       assert attrs.get("supp") == "0"
 E       AssertionError: assert None == '0'
-E        +  where None = <built-in method get of dict object at 0x7f0c18382600>('supp')
-E        +    where <built-in method get of dict object at 0x7f0c18382600> = {'ID': '.7.K', 'target': 'K', 'coord': 'NC_002607.1/748843-755584', 'compose': 'simple', ...}.get
+E        +  where None = <built-in method get of dict object at 0x14c2d028ab40>('supp')
+E        +    where <built-in method get of dict object at 0x14c2d028ab40> = {'ID': '.7.K', 'target': 'K', 'coord': 'NC_002607.1/748843-755584', 'compose': 'simple', ...}.get
 
-tests/calling/test_calling_morty.py:83: AssertionError
+tests/calling/test_calling_morty.py:89: AssertionError
 =========================== short test summary info ============================
 FAILED tests/calling/test_calling_morty.py::test_resolve3_keeps_islands_on_plasmid_replicons
 FAILED tests/calling/test_calling_morty.py::test_resolve3_writes_zero_valued_attributes
+============================== 2 failed in 0.68s ===============================
+pytest_summary	present
 exit_status	1

@@ -1,6 +1,6 @@
 key	value
 scenario	S04_missing_perl_module
-pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
+pipeline_commit	2addb4ed46d9c016b7d4532cbbffbc61119a2de0
 result	PASS
 preflight_rc	1
 message_names_module	yes

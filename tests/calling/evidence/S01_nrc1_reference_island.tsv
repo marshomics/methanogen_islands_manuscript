@@ -1,6 +1,6 @@
 key	value
 scenario	S01_nrc1_reference_island
-pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
+pipeline_commit	2addb4ed46d9c016b7d4532cbbffbc61119a2de0
 result	PASS
 status	ok
 reference_island_found	yes

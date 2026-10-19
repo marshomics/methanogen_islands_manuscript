@@ -1,6 +1,6 @@
 key	value
 scenario	S08_origin_spanning_island
-pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
+pipeline_commit	2addb4ed46d9c016b7d4532cbbffbc61119a2de0
 result	PASS
 intact_found	no
 circleOrigin_found	yes

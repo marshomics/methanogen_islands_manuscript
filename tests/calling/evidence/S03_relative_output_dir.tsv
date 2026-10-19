@@ -1,11 +1,11 @@
 key	value
 scenario	S03_relative_output_dir
-pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
+pipeline_commit	2addb4ed46d9c016b7d4532cbbffbc61119a2de0
 result	PASS
 run_rc	0
 n_islands_relative	6
 same_as_absolute	yes
-seconds	1244
+seconds	1116
 command	cd WORK; run_pipeline.sh -i arch_gz -o A2_rel -j 3 -t A --assembly-info arch_info.tsv
 differences	
 note	relative -i/-o (and relative --assembly-info); compared per genome with the absolute run A1

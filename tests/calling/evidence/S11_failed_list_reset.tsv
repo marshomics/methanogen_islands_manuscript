@@ -1,6 +1,6 @@
 key	value
 scenario	S11_failed_list_reset
-pipeline_commit	3ab80a08edf200769944349adbe9ef37c027caf1
+pipeline_commit	2addb4ed46d9c016b7d4532cbbffbc61119a2de0
 result	PASS
 stale_entries_after_rerun	0
 failed_before_rerun	3
