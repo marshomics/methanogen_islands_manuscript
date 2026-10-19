@@ -448,22 +448,27 @@
    "id": "CC-26",
    "status": "fixed",
    "files": [
-    "cluster/make_tiger_batches.py"
+    "cluster/make_tiger_batches.py",
+    "bin/run_one_genome.sh",
+    "run_pipeline.sh"
    ],
-   "summary": "The SGE batch jobs call bin/run_one_genome.sh (the embedded stale runner is gone), record each genome's exit status and failures per batch, exit 1 on failures, and a collect job held on all batches runs collect_islands.py --genome-list.",
+   "summary": "The SGE batch jobs call bin/run_one_genome.sh (the embedded stale runner is gone), record each genome's exit status and failures per batch, exit 1 on failures, and a collect job held on all batches runs collect_islands.py --genome-list. The runner, the driver and the batch/collect jobs cap thread pools (OPENBLAS_NUM_THREADS=1, MKL_NUM_THREADS=1, MALLOC_ARENA_MAX=4; the runner and driver also JAVA_TOOL_OPTIONS for prokka's minced) unless the caller sets them, so 1-slot jobs fit the default h_vmem 8G.",
    "tests": [
     "tests/calling/test_calling_cluster.py::test_batch_jobs_run_the_pipeline_runner",
     "tests/calling/test_calling_cluster.py::test_batch_failures_are_recorded_and_fail_the_job",
-    "tests/calling/test_calling_cluster.py::test_submit_all_holds_the_collect_job"
+    "tests/calling/test_calling_cluster.py::test_submit_all_holds_the_collect_job",
+    "tests/calling/test_calling_cluster.py::test_batch_and_collect_jobs_cap_thread_pools",
+    "tests/calling/test_calling_runner.py::test_thread_pools_are_capped_for_sge_memory_limits",
+    "tests/calling/test_calling_driver.py::test_thread_pools_are_capped_for_python_steps"
    ],
    "evidence": [
     "tests/calling/evidence/S14_sge_batch_runner.tsv"
    ],
-   "verification": "Batch scripts run with stubs give done markers and keep TIGER-only calls; a failing genome is listed and fails the job and the collect job. Morty S14: the generated batch script submitted with qsub runs run_one_genome.sh and keeps the TIGER calls.",
-   "rationale": "",
+   "verification": "Batch scripts run with stubs give done markers and keep TIGER-only calls; a failing genome is listed and fails the job and the collect job; the stubbed steps of the runner, the driver and the collect job see the thread caps, and the caller's values win. Morty S14: the generated batch script submitted with qsub (1 slot, h_vmem 8G) runs run_one_genome.sh and keeps the TIGER calls; the 1-slot runner jobs S06, S08, S09 and S10 finish.",
+   "rationale": "Found on morty: without the caps every 1-slot job under h_vmem 8G failed (OpenBLAS allocation in the prepare step, EAGAIN in minced's JVM inside prokka), while 3- and 4-slot jobs passed. Defaults rather than a larger --h-vmem, so the batch generator's documented resources work.",
    "behaviour_change": true,
    "depends_on": [],
-   "residual_risk": ""
+   "residual_risk": "Other threaded tools started under a tighter address-space limit could still fail; they fail loudly (CC-08)."
   },
   {
    "id": "CC-27",

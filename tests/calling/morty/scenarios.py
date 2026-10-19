@@ -812,7 +812,8 @@ def merged(work, repo, src):
     """Supplementary check of run_pipeline.sh against the merged scripts of all leaves: copies of the leaf run's A1
     and B1 output directories (SRC = WORK of 'all') are restarted with REPO's run_pipeline.sh without
     MI_ALLOW_SCRIPT_SKEW. Every genome must be reused ('[skip]': identical params.tsv), no step may fail, and the
-    genome table and island_calls.tsv must agree with per_genome/<gid>/status.tsv. Writes WORK/merged_check.tsv."""
+    genome table and island_calls.tsv must agree with per_genome/<gid>/status.tsv (status, tiger_mode; n_islands +
+    n_rejected = the islesFinal.gff rows, island_calls.tsv rows = n_islands). Writes WORK/merged_check.tsv."""
     os.makedirs(os.path.join(work, "runs"), exist_ok=True)
     sha, out, all_ok = commit(repo), [], True
     for name, ind, info, tax, extra in MERGED_RUNS:
@@ -843,12 +844,21 @@ def merged(work, repo, src):
                 if row is None:
                     mism.append("%s missing from the genome table" % g)
                     continue
-                for k, sk in (("status", "outcome"), ("n_islands", "n_islands"), ("tiger_mode", "tiger_mode")):
+                for k, sk in (("status", "outcome"), ("tiger_mode", "tiger_mode")):
                     if not same(row.get(k, ""), s.get(sk, "")):
                         mism.append("%s %s=%s (status.tsv %s)" % (g, k, row.get(k, ""), s.get(sk, "")))
-                if not same(per.get(g, 0), s.get("n_islands") or 0):
-                    mism.append("%s island_calls rows %d (status.tsv n_islands %s)" % (g, per.get(g, 0),
-                                                                                      s.get("n_islands")))
+                # collect_islands.py leaves rejected islands out of island_calls.tsv (n_rejected) unless
+                # --include-rejects; together they are the islesFinal.gff rows that status.tsv counts
+                try:
+                    n_tab, n_rej = int(float(row.get("n_islands") or 0)), int(float(row.get("n_rejected") or 0))
+                except ValueError:
+                    n_tab, n_rej = -1, 0
+                if not same(n_tab + n_rej, s.get("n_islands") or 0):
+                    mism.append("%s n_islands %s + n_rejected %s (status.tsv n_islands %s)" % (
+                        g, row.get("n_islands"), row.get("n_rejected", 0), s.get("n_islands")))
+                if per.get(g, 0) != n_tab:
+                    mism.append("%s island_calls rows %d (genome table n_islands %s)" % (g, per.get(g, 0),
+                                                                                       row.get("n_islands")))
             cols = [c for c in ("n_contigs", "n50_bp", "tiger_mode") if gtab and c in gtab[0]]
             keys = {"rc": rc, "genomes": len(st), "reused": len(reused), "failed_steps": ",".join(bad) or "none",
                     "steps": ",".join("%s:%s" % (r.get("step", "?"), r.get("status", "?")) for r in steps),

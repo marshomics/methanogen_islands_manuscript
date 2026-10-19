@@ -126,6 +126,14 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
   copy), keep a per-batch exit-code ledger and failed list and exit 1 on failures; `collect.sh` runs
   `collect_islands.py --genome-list` after all batches (`submit_all.sh` holds it on every batch job). Paths are
   required arguments, `--email` is empty by default (no `-m/-M`), `--activate` replaces `~/.bashrc` + mamba.
+* Thread-pool caps (CC-26). SGE's per-slot `h_vmem` (default `--h-vmem 8G`) is an address-space limit, and
+  OpenBLAS (numpy) and the JVM size their thread pools by the node's cores. In 1-slot jobs on morty the runner's
+  prepare step stopped with `OpenBLAS error: Memory allocation still failed`, and prokka's minced JVM with
+  `pthread_create failed (EAGAIN)`; prokka then read that warning as GFF, and Islander failed (loudly, CC-08).
+  `run_one_genome.sh` and `run_pipeline.sh` export `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`,
+  `MALLOC_ARENA_MAX=4` and `JAVA_TOOL_OPTIONS=-XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g` (minced is the only
+  JVM on the calling path) before their first Python step, and the batch and collect jobs export the first three.
+  These are defaults only: values in the caller's environment win.
 * `bin/build_tiger_dbs.py` (CC-23, CC-24, CC-25): any genome id/extension (.gz decompressed), GTDB metadata or
   GTDB-Tk summary, `--genome-map`, GCA/GCF twins, RS_/GB_ prefixes; the reference count excludes the query; the
   climb stops at `--max-level` (default genus); `genome_to_db.tsv` records `db_level, db_taxon, n_refs,
@@ -160,7 +168,9 @@ runs every scenario with the merged scripts and without `MI_ALLOW_SCRIPT_SKEW`. 
 `scenarios.py merged --work DIR2 --repo MERGED_REPO --from DIR` restarts copies of the A1 and B1 output
 directories with a merged tree's `run_pipeline.sh` (no skew): every genome must be reused from its done marker
 and `collect_islands.py`/`island_reblast.py` of the merged leaves must run without a failed step, with the genome
-table and `island_calls.tsv` agreeing with each `status.tsv` (`DIR2/merged_check.tsv`, not part of the evidence).
+table and `island_calls.tsv` agreeing with each `status.tsv` (`n_islands + n_rejected` = islesFinal rows, since
+`collect_islands.py` leaves rejected islands out unless `--include-rejects`; `DIR2/merged_check.tsv`, not part of the
+evidence).
 
 ## Deviations and limits
 
