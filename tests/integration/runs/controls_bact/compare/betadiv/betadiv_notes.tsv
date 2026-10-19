@@ -1,0 +1,4 @@
+analysis	note
+baselga	0 of 4 genomes carry no island family and are excluded from the partition and the co-occurrence tests (undefined for empty genomes; CS-24); by species: {}
+baselga	species: fewer than 2 levels among family-carrying genomes; not compared
+baselga	location: fewer than 2 levels among family-carrying genomes; not compared

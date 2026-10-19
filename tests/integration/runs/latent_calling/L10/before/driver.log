@@ -1,0 +1,32 @@
+==> 3 genome assemblies found
+==> building one combined reference DB from all input genomes
+==> running TIGER2 + Islander on 3 genomes (2 parallel, leave-one-out)
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/base_tree/bin/run_one_genome.sh: line 84: rel/per_genome/GCF_000069025.1_ASM6902v1/run.log: No such file or directory
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/base_tree/bin/run_one_genome.sh: line 84: rel/per_genome/GCF_000006805.1_ASM680v1/run.log: No such file or directory
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/base_tree/bin/run_one_genome.sh: line 84: rel/per_genome/GCF_004799605.1_ASM479960v1/run.log: No such file or directory
+==> aggregating islands (collect_islands.py)
+
+=== island collection summary ===
+genome dirs found:        3
+with islesFinal.gff:      0
+missing islesFinal.gff:   3  (-> rel/results/genomes_without_islesFinal.txt)
+genomes with >=1 island:  0
+QC-passing islands:       0
+rejected islands:         0
+by type:    -
+by source:  -
+by site:    -
+island-gene (cargo) rows: 0  (-> rel/results/island_genes.tsv)
+per-replicon rows:        (-> rel/results/replicon_summary.tsv)
+island sequences written: 0  (-> rel/results/island_sequences.fna)
+
+table:    rel/results/island_calls.tsv
+summary:  rel/results/island_summary_per_genome.tsv
+genes:    rel/results/island_genes.tsv
+replicons:rel/results/replicon_summary.tsv
+missing:  rel/results/genomes_without_islesFinal.txt
+
+==================== pipeline complete ====================
+genomes processed : 3   (failed: 0 — see rel/logs/failed.list)
+tables + sequences: rel/results/
+===========================================================

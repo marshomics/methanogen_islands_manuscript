@@ -1,0 +1,9 @@
+family_id	focal_island_uid	target_accession	target_contig	reblast_status	site_state	gap_start	gap_end	gap_wraps_origin	occupant_island_uids	occupant_families	verdict	note
+fam_00002	GCF_000006805.1__GCF_000006805_1_ASM680v1.10.GSPII_E	GCF_000069025.1	NC_010364.1	island_absent	empty	175138	175139	False			empty	
+fam_00002	GCF_000006805.1__GCF_000006805_1_ASM680v1.10.GSPII_E	GCF_004799605.1	NZ_CP038631.1	island_absent	empty	356185	356186	False			empty	
+fam_00001	GCF_000006805.1__GCF_000006805_1_ASM680v1.7.K	GCF_000069025.1	NC_010364.1	other_insertion	occupied_other	739106	748635	False	GCF_000069025.1__GCF_000069025_1_ASM6902v1.10.K	fam_00001	same	
+fam_00001	GCF_000006805.1__GCF_000006805_1_ASM680v1.7.K	GCF_004799605.1	NZ_CP038631.1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00001	GCF_000069025.1__GCF_000069025_1_ASM6902v1.10.K	GCF_000006805.1	NC_002607.1	other_insertion	occupied_other	748843	755584	False	GCF_000006805.1__GCF_000006805_1_ASM680v1.7.K	fam_00001	same	
+fam_00001	GCF_000069025.1__GCF_000069025_1_ASM6902v1.10.K	GCF_004799605.1	NZ_CP038631.1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00003	GCF_004799605.1__GCF_004799605_1_ASM479960v1.8.G	GCF_000006805.1	NC_002607.1	island_absent	empty			False			empty	
+fam_00003	GCF_004799605.1__GCF_004799605_1_ASM479960v1.8.G	GCF_000069025.1	NC_010364.1	island_absent	empty			False			empty	

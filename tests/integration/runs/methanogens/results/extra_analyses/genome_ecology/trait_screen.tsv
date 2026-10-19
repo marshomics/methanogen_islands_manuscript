@@ -1,0 +1,6 @@
+trait	label	n	sd	r_with_taxon	r_with_design	decision	reason
+genome_size	genome size (log10 bp)	73	0.029154242780684576	0.898196836546521	0.9323267399824791	dropped	collinear with species (R = 0.90 > 0.8): a species marker in this design
+gc_percentage	GC (%)	73	0.43972822642730985	0.9614199681342788	0.9615001072013926	dropped	collinear with species (R = 0.96 > 0.8): a species marker in this design
+coding_density	coding density	73	0.011280256242522985	0.08429409071111604	0.16171712535918975	fitted	
+contig_count	contig count (log10)	73	0.4028681882236146	0.17190381519301348	0.2142371745392095	fitted	
+completeness	completeness (%)	0				not available	no source column (genome table, --meta, --design)

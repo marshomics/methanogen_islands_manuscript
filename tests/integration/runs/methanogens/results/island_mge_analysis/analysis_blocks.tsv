@@ -1,0 +1,24 @@
+block	status	reason
+group comparisons (genome level)	OK	
+cargo enrichment by class	OK	
+per-class FASTA export	OK	
+fig composition	OK	
+fig geNomad scores	OK	
+fig decision space	OK	
+fig class vs TIGER	OK	
+fig size	OK	
+fig size ECDF	OK	
+fig cargo by class	OK	
+fig cargo enrichment	OK	
+fig length spectrum	OK	
+fig coding density	OK	
+fig integration sites	OK	
+fig tRNA sites	SKIPPED	no tRNA/tmRNA integration sites
+fig cargo co-occurrence	OK	
+fig load per genome	OK	
+fig replicon context	OK	
+fig amelioration	OK	
+fig class per genome	OK	
+fig group comparisons	OK	
+plasmid block	SKIPPED	no plasmid-class islands
+ICE block	SKIPPED	no ICE-class islands

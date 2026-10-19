@@ -1,0 +1,10 @@
+parameter	value
+genomad_min_score	0.7
+vs2_min_score	0.5
+min_virus_hallmark	1
+min_plasmid_hallmark	1
+min_annotation_coverage	0.5
+domain	A
+classification_method	geNomad
+genomad_score_type	raw aggregated score (uncalibrated)
+conjugation_search	geNomad CONJscan annotations + CONJscan HMM search (0 proteins with hits)

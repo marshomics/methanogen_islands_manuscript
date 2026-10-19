@@ -1,0 +1,500 @@
+sys_id	type	subtype	genome	contig	span_start	span_end	n_genes_mapped	n_genes_total	on_island	island_mge_class	island_id	accession	island_uid	activity	activity_source	genome_source	replicon	contig_map_method	n_genes_on_contig	n_genes_in_island	frac_genes_in_island	placement	on_island_any	island_rule	n_proteins_ambiguous	n_proteins_unmapped	multi_contig	placement_status	df_country	df_location
+G0349_i1_RM_Type_I_7	RM	RM_Type_I	G0349_i1	1	313215	322684	4	4	yes	plasmid_score_only	G0349_i1.10.Methylase_S	G0349_i1	G0349_i1__G0349_i1.10.Methylase_S	Defense	column	table	G0349_i1_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0349_i1_CAS_Class1-Subtype-I-B_10	Cas	CAS_Class1-Subtype-I-B	G0349_i1	1	325204	333206	8	8	no			G0349_i1		Defense	column	table	G0349_i1_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0349_i1_CAS_Class1-Subtype-III-A_11	Cas	CAS_Class1-Subtype-III-A	G0349_i1	1	561499	573969	10	10	no			G0349_i1		Defense	column	table	G0349_i1_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0349_i1_Prometheus_3	Prometheus	Prometheus	G0349_i1	1	621776	628393	1	1	no			G0349_i1		Defense	column	table	G0349_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0349_i1_Pycsar_4	Pycsar	Pycsar	G0349_i1	1	779306	780787	2	2	no			G0349_i1		Defense	column	table	G0349_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0349_i1_Gabija_2	Gabija	Gabija	G0349_i1	1	1073242	1079658	3	3	no			G0349_i1		Defense	column	table	G0349_i1_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0349_i1_RM_Type_II_8	RM	RM_Type_II	G0349_i1	1	1080410	1082637	2	2	no			G0349_i1		Defense	column	table	G0349_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0349_i1_SEFIR_5	SEFIR	SEFIR	G0349_i1	1	1084390	1085874	1	1	no			G0349_i1		Defense	column	table	G0349_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0349_i1_RM_Type_IV_1_9	RM	RM_Type_IV_1	G0349_i1	1	1787710	1789491	1	1	no			G0349_i1		Defense	column	table	G0349_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0349_i1_Avs_IV_1	Avs	Avs_IV	G0349_i1	1	1961720	1966387	1	1	no			G0349_i1		Defense	column	table	G0349_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0354_i4_RM_Type_IV_1_7	RM	RM_Type_IV_1	G0354_i4	1	559243	561024	1	1	no			G0354_i4		Defense	column	table	G0354_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0354_i4_TIR-IV_2	TIR-IV	TIR-IV	G0354_i4	1	742188	743341	2	2	no			G0354_i4		Defense	column	table	G0354_i4_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0354_i4_RM_Type_I_5	RM	RM_Type_I	G0354_i4	1	1129229	1146849	7	7	yes	plasmid_score_only	G0354_i4.10.uxaC_HYP	G0354_i4	G0354_i4__G0354_i4.10.uxaC_HYP	Defense	column	table	G0354_i4_c1	sequence	7	4	0.5714	partial	yes	majority	0	0	no	ok	gabon	african
+G0354_i4_CAS_Cluster_10	Cas	CAS_Cluster	G0354_i4	1	1314463	1315746	3	3	no			G0354_i4		Defense	column	table	G0354_i4_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0354_i4_RM_Type_I_6	RM	RM_Type_I	G0354_i4	1	1365620	1376069	5	5	no			G0354_i4		Defense	column	table	G0354_i4_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0354_i4_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	G0354_i4	1	1383431	1392457	9	9	no			G0354_i4		Defense	column	table	G0354_i4_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0354_i4_Prometheus_1	Prometheus	Prometheus	G0354_i4	1	1439266	1445757	1	1	no			G0354_i4		Defense	column	table	G0354_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0363_i4_RM_Type_IV_1_6	RM	RM_Type_IV_1	G0363_i4	1	245310	247091	1	1	no			G0363_i4		Defense	column	table	G0363_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0363_i4_Prometheus_1	Prometheus	Prometheus	G0363_i4	1	1386273	1392827	1	1	no			G0363_i4		Defense	column	table	G0363_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0363_i4_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	G0363_i4	1	1442698	1451724	9	9	no			G0363_i4		Defense	column	table	G0363_i4_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0363_i4_RM_Type_I_4	RM	RM_Type_I	G0363_i4	1	1456733	1466330	5	5	no			G0363_i4		Defense	column	table	G0363_i4_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0363_i4_CAS_Cluster_12	Cas	CAS_Cluster	G0363_i4	1	1515011	1516296	2	2	no			G0363_i4		Defense	column	table	G0363_i4_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0363_i4_CAS_Class1-Subtype-I-B_7	Cas	CAS_Class1-Subtype-I-B	G0363_i4	1	1749834	1757836	8	8	no			G0363_i4		Defense	column	table	G0363_i4_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0363_i4_RM_Type_I_5	RM	RM_Type_I	G0363_i4	1	1760408	1769816	4	4	yes	plasmid_score_only	G0363_i4.10.uxaC_HYP	G0363_i4	G0363_i4__G0363_i4.10.uxaC_HYP	Defense	column	table	G0363_i4_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0366_i3_Prometheus_2	Prometheus	Prometheus	G0366_i3	1	166950	173627	1	1	no			G0366_i3		Defense	column	table	G0366_i3_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0366_i3_CAS_Class1-Subtype-III-A_7	Cas	CAS_Class1-Subtype-III-A	G0366_i3	1	216956	225982	9	9	no			G0366_i3		Defense	column	table	G0366_i3_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0366_i3_RM_Type_I_4	RM	RM_Type_I	G0366_i3	1	232009	241475	5	5	no			G0366_i3		Defense	column	table	G0366_i3_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0366_i3_CAS_Cluster_10	Cas	CAS_Cluster	G0366_i3	1	287031	288316	2	2	no			G0366_i3		Defense	column	table	G0366_i3_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0366_i3_CAS_Cluster_11	Cas	CAS_Cluster	G0366_i3	1	452428	456710	5	5	no			G0366_i3		Defense	column	table	G0366_i3_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0366_i3_RM_Type_II_5	RM	RM_Type_II	G0366_i3	1	550134	563623	3	3	no			G0366_i3		Defense	column	table	G0366_i3_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0366_i3_PD-T4-7_1	PD-T4-7	PD-T4-7	G0366_i3	1	636536	637426	1	1	yes	other	G0366_i3.19.CMD	G0366_i3	G0366_i3__G0366_i3.19.CMD	Defense	column	table	G0366_i3_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0366_i3_RM_Type_IV_1_6	RM	RM_Type_IV_1	G0366_i3	1	1024679	1026460	1	1	no			G0366_i3		Defense	column	table	G0366_i3_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0370_i3_Dodola_1	Dodola	Dodola	G0370_i3	1	74322	76164	2	2	no			G0370_i3		Defense	column	table	G0370_i3_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0370_i3_Prometheus_2	Prometheus	Prometheus	G0370_i3	1	277441	283977	1	1	no			G0370_i3		Defense	column	table	G0370_i3_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0370_i3_CAS_Class1-Subtype-III-A_7	Cas	CAS_Class1-Subtype-III-A	G0370_i3	1	333399	347335	10	10	no			G0370_i3		Defense	column	table	G0370_i3_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0370_i3_CAS_Class1-Subtype-I-B_6	Cas	CAS_Class1-Subtype-I-B	G0370_i3	1	579589	587591	8	8	no			G0370_i3		Defense	column	table	G0370_i3_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0370_i3_RM_Type_I_4	RM	RM_Type_I	G0370_i3	1	590165	599481	4	4	yes	plasmid_score_only	G0370_i3.9.DUF11_HYP	G0370_i3	G0370_i3__G0370_i3.9.DUF11_HYP	Defense	column	table	G0370_i3_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0370_i3_RM_Type_IV_1_5	RM	RM_Type_IV_1	G0370_i3	1	1129310	1131091	1	1	no			G0370_i3		Defense	column	table	G0370_i3_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0380_i2_RM_Type_I_5	RM	RM_Type_I	G0380_i2	1	300305	309621	4	4	yes	plasmid_score_only	G0380_i2.9.DUF11_HYP	G0380_i2	G0380_i2__G0380_i2.9.DUF11_HYP	Defense	column	table	G0380_i2_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0380_i2_CAS_Class1-Subtype-I-B_8	Cas	CAS_Class1-Subtype-I-B	G0380_i2	1	312195	320197	8	8	no			G0380_i2		Defense	column	table	G0380_i2_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0380_i2_RM_Type_I_6	RM	RM_Type_I	G0380_i2	1	548185	557968	4	4	no			G0380_i2		Defense	column	table	G0380_i2_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0380_i2_CAS_Class1-Subtype-III-A_9	Cas	CAS_Class1-Subtype-III-A	G0380_i2	1	563420	572446	9	9	no			G0380_i2		Defense	column	table	G0380_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0380_i2_Prometheus_2	Prometheus	Prometheus	G0380_i2	1	621866	628402	1	1	no			G0380_i2		Defense	column	table	G0380_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0380_i2_Dodola_1	Dodola	Dodola	G0380_i2	1	804066	805908	2	2	no			G0380_i2		Defense	column	table	G0380_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0380_i2_RM_Type_IV_1_7	RM	RM_Type_IV_1	G0380_i2	1	1746478	1748259	1	1	no			G0380_i2		Defense	column	table	G0380_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0384_i2_Prometheus_1	Prometheus	Prometheus	G0384_i2	1	1344946	1351623	1	1	no			G0384_i2		Defense	column	table	G0384_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0384_i2_CAS_Class1-Subtype-III-A_5	Cas	CAS_Class1-Subtype-III-A	G0384_i2	1	1396334	1405362	9	9	no			G0384_i2		Defense	column	table	G0384_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0384_i2_RM_Type_I_3	RM	RM_Type_I	G0384_i2	1	1410086	1419633	5	5	no			G0384_i2		Defense	column	table	G0384_i2_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0384_i2_CAS_Cluster_8	Cas	CAS_Cluster	G0384_i2	1	1465189	1466474	2	2	no			G0384_i2		Defense	column	table	G0384_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0384_i2_RM_Type_II_4	RM	RM_Type_II	G0384_i2	1	1724594	1738083	3	3	no			G0384_i2		Defense	column	table	G0384_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0400_i4_PD-Lambda-1_2	PD-Lambda-1	PD-Lambda-1	G0400_i4	1	469783	471348	1	1	yes	virus	G0400_i4.52.gltX	G0400_i4	G0400_i4__G0400_i4.52.gltX	Defense	column	table	G0400_i4_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0400_i4_Prometheus_3	Prometheus	Prometheus	G0400_i4	1	704565	711179	1	1	no			G0400_i4		Defense	column	table	G0400_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0400_i4_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	G0400_i4	1	758015	764675	8	8	no			G0400_i4		Defense	column	table	G0400_i4_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0400_i4_RM_Type_I_5	RM	RM_Type_I	G0400_i4	1	770426	780009	5	5	no			G0400_i4		Defense	column	table	G0400_i4_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0400_i4_RM_Type_IV_1_7	RM	RM_Type_IV_1	G0400_i4	1	790468	793779	1	1	no			G0400_i4		Defense	column	table	G0400_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0400_i4_CAS_Cluster_11	Cas	CAS_Cluster	G0400_i4	1	826116	827385	2	2	no			G0400_i4		Defense	column	table	G0400_i4_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0400_i4_RM_Type_II_6	RM	RM_Type_II	G0400_i4	1	1076438	1078933	2	2	no			G0400_i4		Defense	column	table	G0400_i4_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0400_i4_Avs_II_1	Avs	Avs_II	G0400_i4	1	1081196	1085770	1	1	no			G0400_i4		Defense	column	table	G0400_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0403_i3_Prometheus_1	Prometheus	Prometheus	G0403_i3	1	212218	218832	1	1	no			G0403_i3		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0403_i3_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	G0403_i3	1	262157	271182	9	9	no			G0403_i3		Defense	column	table		not_needed	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0403_i3_RM_Type_I_4	RM	RM_Type_I	G0403_i3	1	276838	282701	3	3	no			G0403_i3		Defense	column	table		not_needed	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0403_i3_CAS_Cluster_11	Cas	CAS_Cluster	G0403_i3	1	327713	328998	2	2	no			G0403_i3		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0403_i3_RM_Type_I_5	RM	RM_Type_I	G0403_i3	1	781253	787455	3	3	no			G0403_i3		Defense	column	table		not_needed	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0403_i3_RM_Type_II_6	RM	RM_Type_II	G0403_i3	1	857385	860537	3	3	no			G0403_i3		Defense	column	table		not_needed	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0403_i3_RM_Type_II_7	RM	RM_Type_II	G0403_i3	1	1051092	1053870	2	2	no			G0403_i3		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_Avs_IV_1	Avs	Avs_IV	G0411_i1	1	64383	69050	1	1	no			G0411_i1		Defense	column	table	G0411_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_RM_Type_IV_1_9	RM	RM_Type_IV_1	G0411_i1	1	241278	243059	1	1	no			G0411_i1		Defense	column	table	G0411_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_SEFIR_5	SEFIR	SEFIR	G0411_i1	1	947172	948656	1	1	no			G0411_i1		Defense	column	table	G0411_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_RM_Type_II_8	RM	RM_Type_II	G0411_i1	1	950409	952636	2	2	no			G0411_i1		Defense	column	table	G0411_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_Gabija_2	Gabija	Gabija	G0411_i1	1	953388	959804	3	3	no			G0411_i1		Defense	column	table	G0411_i1_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_Pycsar_4	Pycsar	Pycsar	G0411_i1	1	1252258	1253739	2	2	no			G0411_i1		Defense	column	table	G0411_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_Prometheus_3	Prometheus	Prometheus	G0411_i1	1	1404652	1411269	1	1	no			G0411_i1		Defense	column	table	G0411_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_CAS_Class1-Subtype-III-A_11	Cas	CAS_Class1-Subtype-III-A	G0411_i1	1	1459076	1471546	10	10	no			G0411_i1		Defense	column	table	G0411_i1_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_CAS_Class1-Subtype-I-B_10	Cas	CAS_Class1-Subtype-I-B	G0411_i1	1	1699839	1707841	8	8	no			G0411_i1		Defense	column	table	G0411_i1_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0411_i1_RM_Type_I_7	RM	RM_Type_I	G0411_i1	1	1710361	1719830	4	4	yes	plasmid_score_only	G0411_i1.10.Methylase_S	G0411_i1	G0411_i1__G0411_i1.10.Methylase_S	Defense	column	table	G0411_i1_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0415_i1b_RM_Type_IV_1_5	RM	RM_Type_IV_1	G0415_i1b	1	384760	386541	1	1	no			G0415_i1b		Defense	column	table	G0415_i1b_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0415_i1b_Prometheus_1	Prometheus	Prometheus	G0415_i1b	1	1370824	1377501	1	1	no			G0415_i1b		Defense	column	table	G0415_i1b_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0415_i1b_CAS_Class1-Subtype-III-A_6	Cas	CAS_Class1-Subtype-III-A	G0415_i1b	1	1422216	1431242	9	9	no			G0415_i1b		Defense	column	table	G0415_i1b_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0415_i1b_RM_Type_I_3	RM	RM_Type_I	G0415_i1b	1	1436850	1446316	5	5	no			G0415_i1b		Defense	column	table	G0415_i1b_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0415_i1b_CAS_Cluster_9	Cas	CAS_Cluster	G0415_i1b	1	1494651	1495936	2	2	no			G0415_i1b		Defense	column	table	G0415_i1b_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0415_i1b_RM_Type_II_4	RM	RM_Type_II	G0415_i1b	1	1751333	1764822	3	3	no			G0415_i1b		Defense	column	table	G0415_i1b_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+T002_i2_RM_Type_IV_1_4	RM	RM_Type_IV_1	T002_i2	1	93391	95175	1	1	no			T002_i2		Defense	column	table	T002_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T002_i2_Gabija_1	Gabija	Gabija	T002_i2	1	519198	522693	2	2	no			T002_i2		Defense	column	table	T002_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T002_i2_Prometheus_3	Prometheus	Prometheus	T002_i2	1	1126423	1133103	1	1	no			T002_i2		Defense	column	table	T002_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T002_i2_PD-T4-7_2	PD-T4-7	PD-T4-7	T002_i2	1	1495746	1496633	1	1	yes	other	T002_i2.19.CMD	T002_i2	T002_i2__T002_i2.19.CMD	Defense	column	table	T002_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	germany	eurasian
+T026_i4_Prometheus_1	Prometheus	Prometheus	T026_i4	1	892782	899459	1	1	no			T026_i4		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T026_i4_ShosTA_2	ShosTA	ShosTA	T026_i4	1	949917	952950	2	2	no			T026_i4		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T026_i4_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	T026_i4	1	954371	967987	10	10	no			T026_i4		Defense	column	table		not_needed	10	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T026_i4_RM_Type_IV_1_5	RM	RM_Type_IV_1	T026_i4	1	972245	973537	1	1	no			T026_i4		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T026_i4_RM_Type_II_3	RM	RM_Type_II	T026_i4	1	975917	987907	2	2	no			T026_i4		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T026_i4_CAS_Cluster_12	Cas	CAS_Cluster	T026_i4	1	1034260	1035545	2	2	no			T026_i4		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T026_i4_CAS_Class1-Subtype-I-B_7	Cas	CAS_Class1-Subtype-I-B	T026_i4	1	1174613	1182617	8	8	no			T026_i4		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T026_i4_RM_Type_II_4	RM	RM_Type_II	T026_i4	1	1524478	1526705	2	2	no			T026_i4		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T026_i4_RM_Type_IV_1_6	RM	RM_Type_IV_1	T026_i4	1	1696015	1697799	1	1	no			T026_i4		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T046_i1_Prometheus_1	Prometheus	Prometheus	T046_i1	1	46149	52829	1	1	no			T046_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T046_i1_CAS_Cluster_6	Cas	CAS_Cluster	T046_i1	1	147023	148308	2	2	no			T046_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T046_i1_RloC_2	RloC	RloC	T046_i1	1	630785	633157	1	1	no			T046_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T046_i1_RM_Type_I_4	RM	RM_Type_I	T046_i1	1	636938	641912	3	3	no			T046_i1		Defense	column	table		not_needed	3	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T046_i1_RM_Type_IV_1_5	RM	RM_Type_IV_1	T046_i1	1	804758	806542	1	1	no			T046_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T061_i1_BREX_III_2	BREX	BREX_III	T061_i1	1	101034	112406	4	4	yes	other	T061_i1.28.trm5b_dphB	T061_i1	T061_i1__T061_i1.28.trm5b_dphB	Defense	column	table	T061_i1_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	germany	eurasian
+T061_i1_Prometheus_3	Prometheus	Prometheus	T061_i1	1	392339	399016	1	1	no			T061_i1		Defense	column	table	T061_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T061_i1_CAS_Class1-Subtype-III-A_5	Cas	CAS_Class1-Subtype-III-A	T061_i1	1	450868	465665	10	10	no			T061_i1		Defense	column	table	T061_i1_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T061_i1_CAS_Cluster_8	Cas	CAS_Cluster	T061_i1	1	515859	517144	2	2	no			T061_i1		Defense	column	table	T061_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T061_i1_RM_Type_IV_1_4	RM	RM_Type_IV_1	T061_i1	1	1144819	1146603	1	1	no			T061_i1		Defense	column	table	T061_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T112_i1a_BREX_III_2	BREX	BREX_III	T112_i1a	1	185377	196749	4	4	yes	other	T112_i1a.28.trm5b_dphB	T112_i1a	T112_i1a__T112_i1a.28.trm5b_dphB	Defense	column	table	T112_i1a_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	germany	eurasian
+T112_i1a_Prometheus_3	Prometheus	Prometheus	T112_i1a	1	476682	483359	1	1	no			T112_i1a		Defense	column	table	T112_i1a_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T112_i1a_CAS_Class1-Subtype-III-A_5	Cas	CAS_Class1-Subtype-III-A	T112_i1a	1	535211	550008	10	10	no			T112_i1a		Defense	column	table	T112_i1a_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T112_i1a_CAS_Cluster_8	Cas	CAS_Cluster	T112_i1a	1	600201	601486	2	2	no			T112_i1a		Defense	column	table	T112_i1a_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T112_i1a_RM_Type_IV_1_4	RM	RM_Type_IV_1	T112_i1a	1	1229167	1230951	1	1	no			T112_i1a		Defense	column	table	T112_i1a_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T198_i1_RM_Type_II_6	RM	RM_Type_II	T198_i1	1	217693	219525	2	2	no			T198_i1		Defense	column	table	T198_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T198_i1_Prometheus_4	Prometheus	Prometheus	T198_i1	1	1196369	1202986	1	1	no			T198_i1		Defense	column	table	T198_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T198_i1_PD-T7-4_3	PD-T7-4	PD-T7-4	T198_i1	1	1254767	1255423	1	1	no			T198_i1		Defense	column	table	T198_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T198_i1_RM_Type_III_7	RM	RM_Type_III	T198_i1	1	1268887	1277745	4	4	no			T198_i1		Defense	column	table	T198_i1_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T198_i1_ShosTA_5	ShosTA	ShosTA	T198_i1	1	1278581	1280363	2	2	no			T198_i1		Defense	column	table	T198_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T198_i1_CAS_Cluster_8	Cas	CAS_Cluster	T198_i1	1	1328339	1329624	2	2	no			T198_i1		Defense	column	table	T198_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T198_i1_CBASS_I_2	CBASS	CBASS_I	T198_i1	1	1591341	1593277	2	2	yes	other	T198_i1.11.CMD	T198_i1	T198_i1__T198_i1.11.CMD	Defense	column	table	T198_i1_c1	sequence	2	2	1.0	full	yes	majority	0	0	no	ok	germany	eurasian
+T253_i1_RM_Type_I_6	RM	RM_Type_I	T253_i1	1	19879	35328	5	5	yes	plasmid_score_only	T253_i1.12.DUF11_HYP	T253_i1	T253_i1__T253_i1.12.DUF11_HYP	Defense	column	table	T253_i1_c1	sequence	5	4	0.8	partial	yes	majority	0	0	no	ok	germany	eurasian
+T253_i1_PD-T4-7_2	PD-T4-7	PD-T4-7	T253_i1	1	170207	171097	1	1	yes	other	T253_i1.19.CMD	T253_i1	T253_i1__T253_i1.19.CMD	Defense	column	table	T253_i1_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	germany	eurasian
+T253_i1_RM_Type_IV_1_8	RM	RM_Type_IV_1	T253_i1	1	554152	555936	1	1	no			T253_i1		Defense	column	table	T253_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T253_i1_Prometheus_3	Prometheus	Prometheus	T253_i1	1	1562174	1568854	1	1	no			T253_i1		Defense	column	table	T253_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T253_i1_ShosTA_4	ShosTA	ShosTA	T253_i1	1	1620911	1623989	2	2	no			T253_i1		Defense	column	table	T253_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T253_i1_CAS_Class1-Subtype-III-A_9	Cas	CAS_Class1-Subtype-III-A	T253_i1	1	1625338	1634364	9	9	no			T253_i1		Defense	column	table	T253_i1_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T253_i1_RM_Type_III_7	RM	RM_Type_III	T253_i1	1	1649965	1658707	4	4	no			T253_i1		Defense	column	table	T253_i1_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T253_i1_CAS_Cluster_12	Cas	CAS_Cluster	T253_i1	1	1713676	1714925	2	2	no			T253_i1		Defense	column	table	T253_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T253_i1_Gabija_1	Gabija	Gabija	T253_i1	1	1837235	1840730	2	2	no			T253_i1		Defense	column	table	T253_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T262_i2_RM_Type_II_4	RM	RM_Type_II	T262_i2	1	381550	384330	2	2	no			T262_i2		Defense	column	table	T262_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T262_i2_Prometheus_2	Prometheus	Prometheus	T262_i2	1	1505184	1511915	1	1	yes	other	T262_i2.171.Chlam_PMP_DUF772	T262_i2	T262_i2__T262_i2.171.Chlam_PMP_DUF772	Defense	column	table	T262_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	germany	eurasian
+T262_i2_ShosTA_3	ShosTA	ShosTA	T262_i2	1	1558851	1561929	2	2	yes	other	T262_i2.171.Chlam_PMP_DUF772	T262_i2	T262_i2__T262_i2.171.Chlam_PMP_DUF772	Defense	column	table	T262_i2_c1	sequence	2	2	1.0	full	yes	majority	0	0	no	ok	germany	eurasian
+T262_i2_Dodola_1	Dodola	Dodola	T262_i2	1	1618736	1620589	2	2	yes	other	T262_i2.171.Chlam_PMP_DUF772	T262_i2	T262_i2__T262_i2.171.Chlam_PMP_DUF772	Defense	column	table	T262_i2_c1	sequence	2	2	1.0	full	yes	majority	0	0	no	ok	germany	eurasian
+T270_i1_Prometheus_1	Prometheus	Prometheus	T270_i1	1	255955	262635	1	1	no			T270_i1		Defense	column	table	T270_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T270_i1_CAS_Class1-Subtype-III-A_6	Cas	CAS_Class1-Subtype-III-A	T270_i1	1	311831	320851	9	9	no			T270_i1		Defense	column	table	T270_i1_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T270_i1_RM_Type_III_3	RM	RM_Type_III	T270_i1	1	332617	344180	5	5	no			T270_i1		Defense	column	table	T270_i1_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T270_i1_ShosTA_2	ShosTA	ShosTA	T270_i1	1	344362	346144	2	2	no			T270_i1		Defense	column	table	T270_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T270_i1_CAS_Cluster_10	Cas	CAS_Cluster	T270_i1	1	397537	398822	2	2	no			T270_i1		Defense	column	table	T270_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T270_i1_CAS_Class1-Subtype-I-B_5	Cas	CAS_Class1-Subtype-I-B	T270_i1	1	535735	544028	8	8	no			T270_i1		Defense	column	table	T270_i1_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T270_i1_RM_Type_IV_1_4	RM	RM_Type_IV_1	T270_i1	1	1058859	1060643	1	1	no			T270_i1		Defense	column	table	T270_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+V013_i1_DS-24_1	DS-24	DS-24	V013_i1	1	167338	168126	1	1	no			V013_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V013_i1_RM_Type_II_6	RM	RM_Type_II	V013_i1	1	812285	814730	2	2	no			V013_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V013_i1_CAS_Class1-Subtype-I-B_7	Cas	CAS_Class1-Subtype-I-B	V013_i1	1	1327521	1335814	8	8	no			V013_i1		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V013_i1_CAS_Cluster_12	Cas	CAS_Cluster	V013_i1	1	1475220	1476505	2	2	no			V013_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V013_i1_RM_Type_I_5	RM	RM_Type_I	V013_i1	1	1527123	1538892	6	6	no			V013_i1		Defense	column	table		not_needed	6	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V013_i1_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	V013_i1	1	1543688	1552659	9	9	no			V013_i1		Defense	column	table		not_needed	9	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V013_i1_ShosTA_3	ShosTA	ShosTA	V013_i1	1	1554078	1557222	2	2	no			V013_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V013_i1_Prometheus_2	Prometheus	Prometheus	V013_i1	1	1608257	1614700	1	1	no			V013_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V033_i4_CAS_Class1-Subtype-I-B_6	Cas	CAS_Class1-Subtype-I-B	V033_i4	1	72031	80036	8	8	no			V033_i4		Defense	column	table	V033_i4_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V033_i4_CAS_Cluster_9	Cas	CAS_Cluster	V033_i4	1	213879	215164	2	2	no			V033_i4		Defense	column	table	V033_i4_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V033_i4_RM_Type_I_3	RM	RM_Type_I	V033_i4	1	261777	271288	5	5	no			V033_i4		Defense	column	table	V033_i4_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V033_i4_Prometheus_1	Prometheus	Prometheus	V033_i4	1	325136	331813	1	1	no			V033_i4		Defense	column	table	V033_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V033_i4_RM_Type_II_4	RM	RM_Type_II	V033_i4	1	1335011	1336843	2	2	no			V033_i4		Defense	column	table	V033_i4_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V033_i4_RM_Type_IIG_5	RM	RM_Type_IIG	V033_i4	1	1559455	1561353	1	1	no			V033_i4		Defense	column	table	V033_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_PD-Lambda-1_1	PD-Lambda-1	PD-Lambda-1	V057_i1	1	327159	328724	1	1	yes	virus	V057_i1.51.zitB	V057_i1	V057_i1__V057_i1.51.zitB	Defense	column	table	V057_i1_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_Prometheus_2	Prometheus	Prometheus	V057_i1	1	376475	383155	1	1	no			V057_i1		Defense	column	table	V057_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_CAS_Class1-Subtype-III-A_12	Cas	CAS_Class1-Subtype-III-A	V057_i1	1	435018	444044	9	9	no			V057_i1		Defense	column	table	V057_i1_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_RM_Type_I_7	RM	RM_Type_I	V057_i1	1	454380	460203	3	3	no			V057_i1		Defense	column	table	V057_i1_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_RM_Type_I_8	RM	RM_Type_I	V057_i1	1	564656	572084	4	4	no			V057_i1		Defense	column	table	V057_i1_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_Pycsar_3	Pycsar	Pycsar	V057_i1	1	787677	788952	2	2	yes	other	V057_i1.10.CMD	V057_i1	V057_i1__V057_i1.10.CMD	Defense	column	table	V057_i1_c1	sequence	2	2	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_RM_Type_IIG_10	RM	RM_Type_IIG	V057_i1	1	1020339	1021850	1	1	no			V057_i1		Defense	column	table	V057_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_RM_Type_IV_1_11	RM	RM_Type_IV_1	V057_i1	1	1185338	1187122	1	1	no			V057_i1		Defense	column	table	V057_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_Pycsar_4	Pycsar	Pycsar	V057_i1	1	1822445	1823659	2	2	no			V057_i1		Defense	column	table	V057_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V057_i1_RM_Type_II_9	RM	RM_Type_II	V057_i1	1	1829972	1832468	2	2	no			V057_i1		Defense	column	table	V057_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V107_i2_Prometheus_3	Prometheus	Prometheus	V107_i2	1	589624	596304	1	1	no			V107_i2		Defense	column	table	V107_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V107_i2_RM_Type_III_5	RM	RM_Type_III	V107_i2	1	701588	708357	3	3	no			V107_i2		Defense	column	table	V107_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V107_i2_CAS_Class1-Subtype-I-B_6	Cas	CAS_Class1-Subtype-I-B	V107_i2	1	886020	894020	9	9	no			V107_i2		Defense	column	table	V107_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V107_i2_CBASS_I_2	CBASS	CBASS_I	V107_i2	1	1031281	1033217	2	2	yes	other	V107_i2.11.CMD	V107_i2	V107_i2__V107_i2.11.CMD	Defense	column	table	V107_i2_c1	sequence	2	2	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V107_i2_RM_Type_II_4	RM	RM_Type_II	V107_i2	1	1398448	1400280	2	2	no			V107_i2		Defense	column	table	V107_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V115_i2_RM_Type_IV_1_7	RM	RM_Type_IV_1	V115_i2	1	303497	305281	1	1	no			V115_i2		Defense	column	table	V115_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V115_i2_RM_Type_IIG_6	RM	RM_Type_IIG	V115_i2	1	470898	473612	1	1	no			V115_i2		Defense	column	table	V115_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V115_i2_SEFIR_4	SEFIR	SEFIR	V115_i2	1	695683	698622	1	1	yes	other	V115_i2.9.CMD	V115_i2	V115_i2__V115_i2.9.CMD	Defense	column	table	V115_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V115_i2_BREX_I_2	BREX	BREX_I	V115_i2	1	947145	962964	7	7	no			V115_i2		Defense	column	table	V115_i2_c1	sequence	7	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V115_i2_ShosTA_5	ShosTA	ShosTA	V115_i2	1	963183	965181	2	2	no			V115_i2		Defense	column	table	V115_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V115_i2_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	V115_i2	1	1051509	1060535	9	9	no			V115_i2		Defense	column	table	V115_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V115_i2_Prometheus_3	Prometheus	Prometheus	V115_i2	1	1111716	1118396	1	1	no			V115_i2		Defense	column	table	V115_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V137_i1_CAS_Class1-Subtype-I-B_7	Cas	CAS_Class1-Subtype-I-B	V137_i1	1	47438	55731	8	8	no			V137_i1		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V137_i1_RM_Type_II_6	RM	RM_Type_II	V137_i1	1	568184	570965	2	2	no			V137_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V137_i1_DS-24_1	DS-24	DS-24	V137_i1	1	1215123	1215911	1	1	no			V137_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V137_i1_Prometheus_2	Prometheus	Prometheus	V137_i1	1	1547351	1554028	1	1	no			V137_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V137_i1_ShosTA_3	ShosTA	ShosTA	V137_i1	1	1605065	1608209	2	2	no			V137_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V137_i1_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	V137_i1	1	1611932	1618597	8	8	no			V137_i1		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V137_i1_RM_Type_I_5	RM	RM_Type_I	V137_i1	1	1623393	1635162	6	6	no			V137_i1		Defense	column	table		not_needed	6	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V137_i1_CAS_Cluster_13	Cas	CAS_Cluster	V137_i1	1	1685782	1687067	2	2	no			V137_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V157_i2_BREX_IV_1	BREX	BREX_IV	V157_i2	1	508387	518549	4	4	no			V157_i2		Defense	column	table	V157_i2_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V157_i2_Prometheus_2	Prometheus	Prometheus	V157_i2	1	612205	618882	1	1	no			V157_i2		Defense	column	table	V157_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V157_i2_CAS_Class1-Subtype-III-A_6	Cas	CAS_Class1-Subtype-III-A	V157_i2	1	672055	687873	10	10	no			V157_i2		Defense	column	table	V157_i2_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V157_i2_CAS_Cluster_9	Cas	CAS_Cluster	V157_i2	1	739117	740349	3	3	no			V157_i2		Defense	column	table	V157_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V157_i2_Pycsar_3	Pycsar	Pycsar	V157_i2	1	1001657	1002932	2	2	yes	other	V157_i2.8.CMD	V157_i2	V157_i2__V157_i2.8.CMD	Defense	column	table	V157_i2_c1	sequence	2	2	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V157_i2_RM_Type_II_4	RM	RM_Type_II	V157_i2	1	1224589	1236435	4	4	no			V157_i2		Defense	column	table	V157_i2_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V157_i2_RM_Type_IV_1_5	RM	RM_Type_IV_1	V157_i2	1	1417537	1418301	1	1	no			V157_i2		Defense	column	table	V157_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V187_i2_Prometheus_2	Prometheus	Prometheus	V187_i2	1	14354	21031	1	1	no			V187_i2		Defense	column	table	V187_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V187_i2_PD-Lambda-1_1	PD-Lambda-1	PD-Lambda-1	V187_i2	1	250384	251949	1	1	yes	virus	V187_i2.38.gltX	V187_i2	V187_i2__V187_i2.38.gltX	Defense	column	table	V187_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V187_i2_RM_Type_IV_1_4	RM	RM_Type_IV_1	V187_i2	1	1046307	1048091	1	1	no			V187_i2		Defense	column	table	V187_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V187_i2_RM_Type_IIG_3	RM	RM_Type_IIG	V187_i2	1	1280124	1282022	1	1	no			V187_i2		Defense	column	table	V187_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V187_i2_CAS_Cluster_6	Cas	CAS_Cluster	V187_i2	1	1709806	1711091	2	2	no			V187_i2		Defense	column	table	V187_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V187_i2_RM_Type_IV_1_5	RM	RM_Type_IV_1	V187_i2	1	1767210	1768847	1	1	no			V187_i2		Defense	column	table	V187_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V209_i2_RM_Type_IV_1_5	RM	RM_Type_IV_1	V209_i2	1	268296	270080	1	1	no			V209_i2		Defense	column	table	V209_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V209_i2_RM_Type_I_3	RM	RM_Type_I	V209_i2	1	1002860	1010508	4	4	no			V209_i2		Defense	column	table	V209_i2_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V209_i2_CAS_Class1-Subtype-III-A_6	Cas	CAS_Class1-Subtype-III-A	V209_i2	1	1020322	1029348	9	9	no			V209_i2		Defense	column	table	V209_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V209_i2_Prometheus_1	Prometheus	Prometheus	V209_i2	1	1080691	1087368	1	1	no			V209_i2		Defense	column	table	V209_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V209_i2_RM_Type_II_4	RM	RM_Type_II	V209_i2	1	1199530	1201232	2	2	no			V209_i2		Defense	column	table	V209_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V229_i1_Aditi_1	Aditi	Aditi	V229_i1	1	501159	503719	2	2	no			V229_i1		Defense	column	table	V229_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V229_i1_Avs_II_2	Avs	Avs_II	V229_i1	1	517551	519971	1	1	no			V229_i1		Defense	column	table	V229_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V229_i1_BREX_I_5	BREX	BREX_I	V229_i1	1	520019	532846	6	6	no			V229_i1		Defense	column	table	V229_i1_c1	sequence	6	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V229_i1_ShosTA_8	ShosTA	ShosTA	V229_i1	1	1075924	1077922	2	2	no			V229_i1		Defense	column	table	V229_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V229_i1_BREX_I_6	BREX	BREX_I	V229_i1	1	1078141	1093572	8	8	no			V229_i1		Defense	column	table	V229_i1_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V229_i1_CAS_Class1-Subtype-III-A_10	Cas	CAS_Class1-Subtype-III-A	V229_i1	1	1100531	1109556	8	8	no			V229_i1		Defense	column	table	V229_i1_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V229_i1_ShosTA_9	ShosTA	ShosTA	V229_i1	1	1110975	1114110	2	2	no			V229_i1		Defense	column	table	V229_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V229_i1_Prometheus_7	Prometheus	Prometheus	V229_i1	1	1165143	1171823	1	1	no			V229_i1		Defense	column	table	V229_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V269_i2_RM_Type_IV_1_5	RM	RM_Type_IV_1	V269_i2	1	851	2635	1	1	no			V269_i2		Defense	column	table	V269_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V269_i2_RM_Type_I_3	RM	RM_Type_I	V269_i2	1	735415	743063	4	4	no			V269_i2		Defense	column	table	V269_i2_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V269_i2_CAS_Class1-Subtype-III-A_6	Cas	CAS_Class1-Subtype-III-A	V269_i2	1	752877	761903	9	9	no			V269_i2		Defense	column	table	V269_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V269_i2_Prometheus_1	Prometheus	Prometheus	V269_i2	1	813246	819923	1	1	no			V269_i2		Defense	column	table	V269_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V269_i2_RM_Type_II_4	RM	RM_Type_II	V269_i2	1	932084	933786	2	2	no			V269_i2		Defense	column	table	V269_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V279_i1_Prometheus_2	Prometheus	Prometheus	V279_i1	1	570453	577130	1	1	no			V279_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V279_i1_CAS_Class1-Subtype-III-A_6	Cas	CAS_Class1-Subtype-III-A	V279_i1	1	629000	641317	10	10	no			V279_i1		Defense	column	table		not_needed	10	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V279_i1_RM_Type_II_3	RM	RM_Type_II	V279_i1	1	686569	699542	3	3	no			V279_i1		Defense	column	table		not_needed	3	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V279_i1_Dodola_1	Dodola	Dodola	V279_i1	1	708424	710278	2	2	no			V279_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V279_i1_CAS_Cluster_10	Cas	CAS_Cluster	V279_i1	1	718393	719677	3	3	no			V279_i1		Defense	column	table		not_needed	3	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V279_i1_CAS_Class1-Subtype-I-B_5	Cas	CAS_Class1-Subtype-I-B	V279_i1	1	859901	869250	8	8	no			V279_i1		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V279_i1_RM_Type_IV_1_4	RM	RM_Type_IV_1	V279_i1	1	1371867	1373651	1	1	no			V279_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_RM_Type_IV_1_8	RM	RM_Type_IV_1	V287_i2	1	800492	802276	1	1	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_SEFIR_3	SEFIR	SEFIR	V287_i2	1	1183976	1186915	1	1	yes	plasmid_score_only	V287_i2.9.CMD	V287_i2	V287_i2__V287_i2.9.CMD	Defense	column	table	V287_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_Avs_II_1	Avs	Avs_II	V287_i2	1	1240837	1245411	1	1	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_RM_Type_II_7	RM	RM_Type_II	V287_i2	1	1247673	1250169	2	2	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_CAS_Class1-Subtype-I-B_9	Cas	CAS_Class1-Subtype-I-B	V287_i2	1	1332572	1338466	6	6	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	6	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_CAS_Cluster_14	Cas	CAS_Cluster	V287_i2	1	1484384	1485273	2	2	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_RM_Type_I_6	RM	RM_Type_I	V287_i2	1	1539969	1545756	3	3	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_CAS_Class1-Subtype-III-A_10	Cas	CAS_Class1-Subtype-III-A	V287_i2	1	1551647	1560643	9	9	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_ShosTA_4	ShosTA	ShosTA	V287_i2	1	1562062	1565200	2	2	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_Prometheus_2	Prometheus	Prometheus	V287_i2	1	1616230	1622910	1	1	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V325_i1_RM_Type_IV_1_2	RM	RM_Type_IV_1	V325_i1	1	503912	505696	1	1	no			V325_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V325_i1_CAS_Class1-Subtype-I-B_3	Cas	CAS_Class1-Subtype-I-B	V325_i1	1	1012567	1020569	8	8	no			V325_i1		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V325_i1_CAS_Class1-Subtype-III-A_4	Cas	CAS_Class1-Subtype-III-A	V325_i1	1	1197724	1206720	9	9	no			V325_i1		Defense	column	table		not_needed	9	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V325_i1_Prometheus_1	Prometheus	Prometheus	V325_i1	1	1258591	1265271	1	1	no			V325_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V345_i1_RM_Type_II_2	RM	RM_Type_II	V345_i1	1	465279	466981	2	2	no			V345_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V345_i1_Prometheus_1	Prometheus	Prometheus	V345_i1	1	539047	545724	1	1	no			V345_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V345_i1_CAS_Cluster_7	Cas	CAS_Cluster	V345_i1	1	663536	664821	2	2	no			V345_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V345_i1_CAS_Class1-Subtype-I-B_5	Cas	CAS_Class1-Subtype-I-B	V345_i1	1	802694	810987	8	8	no			V345_i1		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V345_i1_RM_Type_IIG_3	RM	RM_Type_IIG	V345_i1	1	1089004	1090902	1	1	no			V345_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V345_i1_RM_Type_IV_1_4	RM	RM_Type_IV_1	V345_i1	1	1313665	1315449	1	1	no			V345_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V365_i3_TIR-IV_4	TIR-IV	TIR-IV	V365_i3	1	358623	359779	2	2	no			V365_i3		Defense	column	table	V365_i3_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V365_i3_Prometheus_1	Prometheus	Prometheus	V365_i3	1	745883	752563	1	1	no			V365_i3		Defense	column	table	V365_i3_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V365_i3_ShosTA_3	ShosTA	ShosTA	V365_i3	1	803609	806747	2	2	no			V365_i3		Defense	column	table	V365_i3_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V365_i3_CAS_Class1-Subtype-III-A_7	Cas	CAS_Class1-Subtype-III-A	V365_i3	1	808166	812716	4	4	no			V365_i3		Defense	column	table	V365_i3_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V365_i3_CAS_Cluster_11	Cas	CAS_Cluster	V365_i3	1	850712	851700	2	2	no			V365_i3		Defense	column	table	V365_i3_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V365_i3_CAS_Class1-Subtype-I-B_6	Cas	CAS_Class1-Subtype-I-B	V365_i3	1	985113	994429	8	8	no			V365_i3		Defense	column	table	V365_i3_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V365_i3_Pycsar_2	Pycsar	Pycsar	V365_i3	1	1129614	1130889	2	2	no			V365_i3		Defense	column	table	V365_i3_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V365_i3_RM_Type_II_5	RM	RM_Type_II	V365_i3	1	1503615	1505447	2	2	no			V365_i3		Defense	column	table	V365_i3_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V416_i1_RM_Type_IV_1_3	RM	RM_Type_IV_1	V416_i1	1	784573	786357	1	1	no			V416_i1		Defense	column	table	V416_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V416_i1_CAS_Cluster_6	Cas	CAS_Cluster	V416_i1	1	1472281	1473566	2	2	no			V416_i1		Defense	column	table	V416_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V416_i1_CAS_Class1-Subtype-III-A_4	Cas	CAS_Class1-Subtype-III-A	V416_i1	1	1527962	1546029	10	10	no			V416_i1		Defense	column	table	V416_i1_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V416_i1_ShosTA_2	ShosTA	ShosTA	V416_i1	1	1547449	1550518	2	2	no			V416_i1		Defense	column	table	V416_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V416_i1_Prometheus_1	Prometheus	Prometheus	V416_i1	1	1601282	1607776	1	1	no			V416_i1		Defense	column	table	V416_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_Pycsar_4	Pycsar	Pycsar	V193_i1	1	71749	73230	2	2	no			V193_i1		Defense	column	table	V193_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_Prometheus_3	Prometheus	Prometheus	V193_i1	1	224143	230760	1	1	no			V193_i1		Defense	column	table	V193_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_CAS_Class1-Subtype-III-A_11	Cas	CAS_Class1-Subtype-III-A	V193_i1	1	278567	291037	10	10	no			V193_i1		Defense	column	table	V193_i1_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_CAS_Class1-Subtype-I-B_10	Cas	CAS_Class1-Subtype-I-B	V193_i1	1	519330	527332	8	8	no			V193_i1		Defense	column	table	V193_i1_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_RM_Type_I_7	RM	RM_Type_I	V193_i1	1	529852	539321	4	4	yes	plasmid_score_only	V193_i1.10.Methylase_S	V193_i1	V193_i1__V193_i1.10.Methylase_S	Defense	column	table	V193_i1_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_Avs_IV_1	Avs	Avs_IV	V193_i1	1	933885	938552	1	1	no			V193_i1		Defense	column	table	V193_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_RM_Type_IV_1_9	RM	RM_Type_IV_1	V193_i1	1	1110781	1112562	1	1	no			V193_i1		Defense	column	table	V193_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_SEFIR_5	SEFIR	SEFIR	V193_i1	1	1814398	1815882	1	1	no			V193_i1		Defense	column	table	V193_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_RM_Type_II_8	RM	RM_Type_II	V193_i1	1	1817635	1819862	2	2	no			V193_i1		Defense	column	table	V193_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V193_i1_Gabija_2	Gabija	Gabija	V193_i1	1	1820614	1827030	3	3	no			V193_i1		Defense	column	table	V193_i1_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+G0315_i2_Prometheus_1	Prometheus	Prometheus	G0315_i2	contig_125	3306	8516	1	1	no			G0315_i2		Defense	column	table	G0315_i2_c30	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0075_i4_RM_Type_IV_1_4	RM	RM_Type_IV_1	G0075_i4	contig_1	491849	493630	1	1	no			G0075_i4		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0075_i4_Prometheus_1	Prometheus	Prometheus	G0075_i4	contig_1	1643096	1649713	1	1	no			G0075_i4		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0075_i4_CAS_Class1-Subtype-III-A_6	Cas	CAS_Class1-Subtype-III-A	G0075_i4	contig_1	1698237	1707263	9	9	no			G0075_i4		Defense	column	table		not_needed	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0075_i4_RM_Type_I_3	RM	RM_Type_I	G0075_i4	contig_1	1714766	1724409	5	5	no			G0075_i4		Defense	column	table		not_needed	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0075_i4_CAS_Class1-Subtype-I-B_5	Cas	CAS_Class1-Subtype-I-B	G0075_i4	contig_1	1956739	1964741	8	8	no			G0075_i4		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0220_i2_RM_Type_I_5	RM	RM_Type_I	G0220_i2	contig_1	110838	117019	3	3	no			G0220_i2		Defense	column	table	G0220_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0220_i2_RM_Type_IV_1_8	RM	RM_Type_IV_1	G0220_i2	contig_1	362687	364468	1	1	no			G0220_i2		Defense	column	table	G0220_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0220_i2_Prometheus_1	Prometheus	Prometheus	G0220_i2	contig_1	1397694	1404308	1	1	no			G0220_i2		Defense	column	table	G0220_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0220_i2_CAS_Class1-Subtype-III-A_9	Cas	CAS_Class1-Subtype-III-A	G0220_i2	contig_1	1447635	1456661	9	9	no			G0220_i2		Defense	column	table	G0220_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0220_i2_RM_Type_I_6	RM	RM_Type_I	G0220_i2	contig_1	1462607	1468452	3	3	no			G0220_i2		Defense	column	table	G0220_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0220_i2_CAS_Cluster_12	Cas	CAS_Cluster	G0220_i2	contig_1	1518814	1520082	2	2	no			G0220_i2		Defense	column	table	G0220_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0220_i2_RM_Type_I_7	RM	RM_Type_I	G0220_i2	contig_1	1688400	1693802	3	3	no			G0220_i2		Defense	column	table	G0220_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0315_i1_Prometheus_1	Prometheus	Prometheus	G0315_i1	contig_1	58989	65666	1	1	no			G0315_i1		Defense	column	table	G0315_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0315_i1_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	G0315_i1	contig_1	117164	126190	9	9	no			G0315_i1		Defense	column	table	G0315_i1_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0315_i1_RM_Type_I_4	RM	RM_Type_I	G0315_i1	contig_2	253008	268361	5	5	yes	plasmid_score_only	G0315_i1.9.DUF11_HYP	G0315_i1	G0315_i1__G0315_i1.9.DUF11_HYP	Defense	column	table	G0315_i1_c2	sequence	5	4	0.8	partial	yes	majority	0	0	no	ok	gabon	african
+G0315_i1_ShosTA_2	ShosTA	ShosTA	G0315_i1	contig_2	445927	447709	2	2	no			G0315_i1		Defense	column	table	G0315_i1_c2	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0315_i1_RM_Type_III_6	RM	RM_Type_III	G0315_i1	contig_2	447893	452286	2	2	no			G0315_i1		Defense	column	table	G0315_i1_c2	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0315_i1_RM_Type_IV_1_7	RM	RM_Type_IV_1	G0315_i1	contig_4	160756	162402	1	1	no			G0315_i1		Defense	column	table	G0315_i1_c4	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0315_i1_RM_Type_IIG_5	RM	RM_Type_IIG	G0315_i1	contig_4	827880	831062	1	1	no			G0315_i1		Defense	column	table	G0315_i1_c4	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0317_i1_RM_Type_IV_1_8	RM	RM_Type_IV_1	G0317_i1	contig_3	941882	943663	1	1	no			G0317_i1		Defense	column	table	G0317_i1_c3	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0317_i1_RM_Type_I_4	RM	RM_Type_I	G0317_i1	contig_3	1473186	1482559	4	4	yes	plasmid_score_only	G0317_i1.10.DUF11_HYP	G0317_i1	G0317_i1__G0317_i1.10.DUF11_HYP	Defense	column	table	G0317_i1_c3	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0317_i1_CAS_Cluster_11	Cas	CAS_Cluster	G0317_i1	contig_3	1658977	1660262	2	2	no			G0317_i1		Defense	column	table	G0317_i1_c3	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0317_i1_RM_Type_III_7	RM	RM_Type_III	G0317_i1	contig_3	1716278	1721162	2	2	no			G0317_i1		Defense	column	table	G0317_i1_c3	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0317_i1_RM_Type_IIG_2_6	RM	RM_Type_IIG_2	G0317_i1	contig_4	633	3179	1	1	no			G0317_i1		Defense	column	table	G0317_i1_c4	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0317_i1_PD-Lambda-1_1	PD-Lambda-1	PD-Lambda-1	G0317_i1	contig_4	154073	155638	1	1	yes	virus	G0317_i1.26.zitB	G0317_i1	G0317_i1__G0317_i1.26.zitB	Defense	column	table	G0317_i1_c4	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0317_i1_CAS_Class1-Subtype-III-A_9	Cas	CAS_Class1-Subtype-III-A	G0317_i1	contig_5	10295	19321	9	9	no			G0317_i1		Defense	column	table	G0317_i1_c5	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0317_i1_Prometheus_2	Prometheus	Prometheus	G0317_i1	contig_5	66652	73269	1	1	no			G0317_i1		Defense	column	table	G0317_i1_c5	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0361_i1_Aditi_1	Aditi	Aditi	G0361_i1	contig_1	374613	377157	2	2	no			G0361_i1		Defense	column	table	G0361_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0361_i1_RM_Type_II_3	RM	RM_Type_II	G0361_i1	contig_1	527497	529329	2	2	no			G0361_i1		Defense	column	table	G0361_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0361_i1_CAS_Class1-Subtype-III-A_5	Cas	CAS_Class1-Subtype-III-A	G0361_i1	contig_2	30546	48403	10	10	no			G0361_i1		Defense	column	table	G0361_i1_c2	sequence	10	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0361_i1_CAS_Cluster_9	Cas	CAS_Cluster	G0361_i1	contig_2	106857	108142	2	2	no			G0361_i1		Defense	column	table	G0361_i1_c2	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0361_i1_CAS_Class1-Subtype-I-B_4	Cas	CAS_Class1-Subtype-I-B	G0361_i1	contig_3	920	7973	6	6	no			G0361_i1		Defense	column	table	G0361_i1_c3	sequence	6	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0361_i1_Prometheus_2	Prometheus	Prometheus	G0361_i1	contig_4	16777	23457	1	1	no			G0361_i1		Defense	column	table	G0361_i1_c4	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0385_i1_RM_Type_IIG_2_7	RM	RM_Type_IIG_2	G0385_i1	contig_1	880484	883861	1	1	no			G0385_i1		Defense	column	table	G0385_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0385_i1_Prometheus_3	Prometheus	Prometheus	G0385_i1	contig_1	1041431	1048048	1	1	no			G0385_i1		Defense	column	table	G0385_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0385_i1_CAS_Class1-Subtype-III-A_10	Cas	CAS_Class1-Subtype-III-A	G0385_i1	contig_1	1098205	1107231	9	9	no			G0385_i1		Defense	column	table	G0385_i1_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0385_i1_RM_Type_I_5	RM	RM_Type_I	G0385_i1	contig_1	1111515	1123659	5	5	no			G0385_i1		Defense	column	table	G0385_i1_c1	sequence	5	2	0.4	partial	yes	majority	0	0	no	ok	gabon	african
+G0385_i1_CAS_Class1-Subtype-I-B_9	Cas	CAS_Class1-Subtype-I-B	G0385_i1	contig_1	1353305	1361307	8	8	no			G0385_i1		Defense	column	table	G0385_i1_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0385_i1_PD-T4-7_2	PD-T4-7	PD-T4-7	G0385_i1	contig_1	1556290	1557180	1	1	yes	other	G0385_i1.20.CMD	G0385_i1	G0385_i1__G0385_i1.20.CMD	Defense	column	table	G0385_i1_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0385_i1_Aditi_1	Aditi	Aditi	G0385_i1	contig_1	1802694	1805238	2	2	no			G0385_i1		Defense	column	table	G0385_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0385_i1_RM_Type_IV_1_8	RM	RM_Type_IV_1	G0385_i1	contig_1	1963827	1965608	1	1	no			G0385_i1		Defense	column	table	G0385_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_Prometheus_2	Prometheus	Prometheus	G0391_i2	contig_11	50843	57379	1	1	no			G0391_i2		Defense	column	table	G0391_i2_c3	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_TIR-IV_4	TIR-IV	TIR-IV	G0391_i2	contig_12	3908	5061	2	2	no			G0391_i2		Defense	column	table	G0391_i2_c4	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_RM_Type_IV_1_10	RM	RM_Type_IV_1	G0391_i2	contig_2	153974	155755	1	1	no			G0391_i2		Defense	column	table	G0391_i2_c6	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_SEFIR_3	SEFIR	SEFIR	G0391_i2	contig_4	688166	689650	1	1	no			G0391_i2		Defense	column	table	G0391_i2_c8	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_RM_Type_II_9	RM	RM_Type_II	G0391_i2	contig_4	691403	693630	2	2	no			G0391_i2		Defense	column	table	G0391_i2_c8	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_Gabija_1	Gabija	Gabija	G0391_i2	contig_4	694382	700798	3	3	no			G0391_i2		Defense	column	table	G0391_i2_c8	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_RM_Type_I_7	RM	RM_Type_I	G0391_i2	contig_6	69858	79264	4	4	yes	plasmid_score_only	G0391_i2.10.Methylase_S	G0391_i2	G0391_i2__G0391_i2.10.Methylase_S	Defense	column	table	G0391_i2_c10	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0391_i2_CAS_Class1-Subtype-I-B_11	Cas	CAS_Class1-Subtype-I-B	G0391_i2	contig_6	81785	89787	8	8	no			G0391_i2		Defense	column	table	G0391_i2_c10	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_CAS_Cluster_16	Cas	CAS_Cluster	G0391_i2	contig_6	262775	264058	3	3	no			G0391_i2		Defense	column	table	G0391_i2_c10	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_RM_Type_I_8	RM	RM_Type_I	G0391_i2	contig_6	308428	314279	3	3	no			G0391_i2		Defense	column	table	G0391_i2_c10	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0391_i2_CAS_Class1-Subtype-III-A_12	Cas	CAS_Class1-Subtype-III-A	G0391_i2	contig_6	320011	329037	9	9	no			G0391_i2		Defense	column	table	G0391_i2_c10	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0393_i1_CAS_Class1-Subtype-I-B_6	Cas	CAS_Class1-Subtype-I-B	G0393_i1	contig_1	69490	76515	6	6	no			G0393_i1		Defense	column	table	G0393_i1_c1	sequence	6	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0393_i1_Aditi_1	Aditi	Aditi	G0393_i1	contig_3	135619	138163	2	2	no			G0393_i1		Defense	column	table	G0393_i1_c3	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0393_i1_RM_Type_IV_1_5	RM	RM_Type_IV_1	G0393_i1	contig_3	290286	292067	1	1	no			G0393_i1		Defense	column	table	G0393_i1_c3	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0393_i1_Prometheus_2	Prometheus	Prometheus	G0393_i1	contig_3	1416918	1423598	1	1	no			G0393_i1		Defense	column	table	G0393_i1_c3	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0393_i1_CAS_Class1-Subtype-III-A_7	Cas	CAS_Class1-Subtype-III-A	G0393_i1	contig_3	1470421	1488505	10	10	no			G0393_i1		Defense	column	table	G0393_i1_c3	sequence	10	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0393_i1_CAS_Cluster_12	Cas	CAS_Cluster	G0393_i1	contig_3	1546961	1548246	2	2	no			G0393_i1		Defense	column	table	G0393_i1_c3	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0393_i1_RM_Type_I_4	RM	RM_Type_I	G0393_i1	contig_3	1625018	1632431	4	4	no			G0393_i1		Defense	column	table	G0393_i1_c3	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0393_i1_CAS_Cluster_13	Cas	CAS_Cluster	G0393_i1	contig_3	1793905	1794971	2	2	no			G0393_i1		Defense	column	table	G0393_i1_c3	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0416_i3_Prometheus_1	Prometheus	Prometheus	G0416_i3	contig_1	257540	264094	1	1	no			G0416_i3		Defense	column	table	G0416_i3_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0416_i3_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	G0416_i3	contig_1	310426	319452	9	9	no			G0416_i3		Defense	column	table	G0416_i3_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0416_i3_RM_Type_I_4	RM	RM_Type_I	G0416_i3	contig_1	325331	333572	4	4	no			G0416_i3		Defense	column	table	G0416_i3_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0416_i3_CAS_Cluster_12	Cas	CAS_Cluster	G0416_i3	contig_1	379213	380496	3	3	no			G0416_i3		Defense	column	table	G0416_i3_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0416_i3_CAS_Class1-Subtype-I-B_7	Cas	CAS_Class1-Subtype-I-B	G0416_i3	contig_1	553613	561615	8	8	no			G0416_i3		Defense	column	table	G0416_i3_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0416_i3_RM_Type_I_5	RM	RM_Type_I	G0416_i3	contig_1	564136	573542	4	4	yes	plasmid_score_only	G0416_i3.10.Methylase_S	G0416_i3	G0416_i3__G0416_i3.10.Methylase_S	Defense	column	table	G0416_i3_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0416_i3_RM_Type_IV_1_6	RM	RM_Type_IV_1	G0416_i3	contig_6	16479	18260	1	1	no			G0416_i3		Defense	column	table	G0416_i3_c5	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+LL_i39_Prometheus_1	Prometheus	Prometheus	LL_i39	contig_1	54839	61381	1	1	no			LL_i39		Defense	column	table	LL_i39_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+LL_i39_CAS_Class1-Subtype-III-A_4	Cas	CAS_Class1-Subtype-III-A	LL_i39	contig_1	107289	116315	9	9	no			LL_i39		Defense	column	table	LL_i39_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+LL_i39_RM_Type_III_2	RM	RM_Type_III	LL_i39	contig_1	126544	133402	3	3	no			LL_i39		Defense	column	table	LL_i39_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+LL_i39_RM_Type_IV_1_3	RM	RM_Type_IV_1	LL_i39	contig_2	490905	492686	1	1	no			LL_i39		Defense	column	table	LL_i39_c2	sequence	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T150_i1_CAS_Class1-Subtype-I-B_4	Cas	CAS_Class1-Subtype-I-B	T150_i1	contig_1	75174	83176	8	8	no			T150_i1		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T150_i1_CAS_Cluster_9	Cas	CAS_Cluster	T150_i1	contig_1	243090	244375	2	2	no			T150_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T150_i1_CAS_Class1-Subtype-III-A_5	Cas	CAS_Class1-Subtype-III-A	T150_i1	contig_1	305337	319230	10	10	no			T150_i1		Defense	column	table		not_needed	10	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T150_i1_ShosTA_2	ShosTA	ShosTA	T150_i1	contig_1	320578	323749	2	2	no			T150_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T150_i1_Prometheus_1	Prometheus	Prometheus	T150_i1	contig_1	376054	382734	1	1	no			T150_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+T150_i1_RM_Type_IV_1_3	RM	RM_Type_IV_1	T150_i1	contig_2	1058436	1060217	1	1	no			T150_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	germany	eurasian
+V043_i2_CAS_Class1-Subtype-I-B_7	Cas	CAS_Class1-Subtype-I-B	V043_i2	V043_i2	157	1829278	7	7	no			V043_i2		Defense	column	table	V043_i2_c1	sequence	7	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V043_i2_RM_Type_IIG_4	RM	RM_Type_IIG	V043_i2	V043_i2	187903	194711	2	2	yes	virus	V043_i2.48.DZR_SAP	V043_i2	V043_i2__V043_i2.48.DZR_SAP	Defense	column	table	V043_i2_c1	sequence	2	2	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V043_i2_ShosTA_2	ShosTA	ShosTA	V043_i2	V043_i2	241560	243342	2	2	no			V043_i2		Defense	column	table	V043_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V043_i2_RM_Type_III_6	RM	RM_Type_III	V043_i2	V043_i2	243524	250321	3	3	no			V043_i2		Defense	column	table	V043_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V043_i2_Prometheus_1	Prometheus	Prometheus	V043_i2	V043_i2	320342	327019	1	1	no			V043_i2		Defense	column	table	V043_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V043_i2_RM_Type_II_3	RM	RM_Type_II	V043_i2	V043_i2	1335122	1337903	2	2	no			V043_i2		Defense	column	table	V043_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V221_i4_RM_Type_I_3	RM	RM_Type_I	V221_i4	1	59027	66059	4	4	yes	other	V221_i4.21.CMD	V221_i4	V221_i4__V221_i4.21.CMD	Defense	column	table	V221_i4_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V221_i4_RM_Type_IV_1_5	RM	RM_Type_IV_1	V221_i4	1	448210	449994	1	1	no			V221_i4		Defense	column	table	V221_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V221_i4_Prometheus_1	Prometheus	Prometheus	V221_i4	2	340506	347123	1	1	no			V221_i4		Defense	column	table	V221_i4_c2	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V221_i4_CAS_Cluster_6	Cas	CAS_Cluster	V221_i4	2	437620	438905	2	2	no			V221_i4		Defense	column	table	V221_i4_c2	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V221_i4_RM_Type_II_4	RM	RM_Type_II	V221_i4	2	664671	666397	2	2	no			V221_i4		Defense	column	table	V221_i4_c2	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V356_i4_CAS_Class1-Subtype-I-B_4	Cas	CAS_Class1-Subtype-I-B	V356_i4	contig_1	186585	194587	8	8	no			V356_i4		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V356_i4_CAS_Class1-Subtype-III-A_5	Cas	CAS_Class1-Subtype-III-A	V356_i4	contig_1	399314	414705	10	10	no			V356_i4		Defense	column	table		not_needed	10	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V356_i4_ShosTA_2	ShosTA	ShosTA	V356_i4	contig_1	416125	419194	2	2	no			V356_i4		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V356_i4_Prometheus_1	Prometheus	Prometheus	V356_i4	contig_1	469966	476643	1	1	no			V356_i4		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V356_i4_RM_Type_IV_1_3	RM	RM_Type_IV_1	V356_i4	contig_1	1458364	1460148	1	1	no			V356_i4		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+G0115_i2_Prometheus_1	Prometheus	Prometheus	G0115_i2	contig_110	37657	44211	1	1	no			G0115_i2		Defense	column	table	G0115_i2_c14	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0115_i2_CAS_Cluster_5	Cas	CAS_Cluster	G0115_i2	contig_63	6060	15516	4	4	no			G0115_i2		Defense	column	table	G0115_i2_c69	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0115_i2_CAS_Cluster_6	Cas	CAS_Cluster	G0115_i2	contig_71	25415	26700	2	2	no			G0115_i2		Defense	column	table	G0115_i2_c78	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0115_i2_RM_Type_I_3	RM	RM_Type_I	G0115_i2	contig_79	911	10317	4	4	yes	plasmid_score_only	G0115_i2.10.Methylase_S	G0115_i2	G0115_i2__G0115_i2.10.Methylase_S	Defense	column	table	G0115_i2_c86	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0115_i2_RM_Type_IV_1_4	RM	RM_Type_IV_1	G0115_i2	contig_82	24898	26679	1	1	no			G0115_i2		Defense	column	table	G0115_i2_c90	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0010_i1_RM_Type_IIG_8	RM	RM_Type_IIG	G0010_i1	1	148961	151795	1	1	no			G0010_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0010_i1_PrrC_5	PrrC	PrrC	G0010_i1	1	365092	370173	3	3	no			G0010_i1		Defense	column	table		not_needed	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0010_i1_CAS_Class1-Subtype-I-B_9	Cas	CAS_Class1-Subtype-I-B	G0010_i1	1	511406	519408	8	8	no			G0010_i1		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0010_i1_CAS_Cluster_14	Cas	CAS_Cluster	G0010_i1	1	668988	670257	2	2	no			G0010_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0010_i1_ShosTA_4	ShosTA	ShosTA	G0010_i1	1	719425	721423	2	2	no			G0010_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0010_i1_BREX_I_2	BREX	BREX_I	G0010_i1	1	721644	737064	7	7	no			G0010_i1		Defense	column	table		not_needed	7	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0010_i1_CAS_Class1-Subtype-III-A_10	Cas	CAS_Class1-Subtype-III-A	G0010_i1	1	743147	752173	9	9	no			G0010_i1		Defense	column	table		not_needed	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0010_i1_Prometheus_3	Prometheus	Prometheus	G0010_i1	1	808668	815348	1	1	no			G0010_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0010_i1_RM_Type_II_7	RM	RM_Type_II	G0010_i1	1	1842528	1845309	2	2	no			G0010_i1		Defense	column	table		not_needed	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0023_i2_BREX_IV_1	BREX	BREX_IV	G0023_i2	1	150150	160312	4	4	no			G0023_i2		Defense	column	table	G0023_i2_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0023_i2_Prometheus_2	Prometheus	Prometheus	G0023_i2	1	253969	260646	1	1	no			G0023_i2		Defense	column	table	G0023_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0023_i2_CAS_Class1-Subtype-III-A_6	Cas	CAS_Class1-Subtype-III-A	G0023_i2	1	313819	329637	10	10	no			G0023_i2		Defense	column	table	G0023_i2_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0023_i2_CAS_Cluster_9	Cas	CAS_Cluster	G0023_i2	1	380881	382113	3	3	no			G0023_i2		Defense	column	table	G0023_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0023_i2_Pycsar_3	Pycsar	Pycsar	G0023_i2	1	643620	644895	2	2	yes	other	G0023_i2.8.CMD	G0023_i2	G0023_i2__G0023_i2.8.CMD	Defense	column	table	G0023_i2_c1	sequence	2	2	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0023_i2_RM_Type_II_4	RM	RM_Type_II	G0023_i2	1	866552	878398	4	4	no			G0023_i2		Defense	column	table	G0023_i2_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0023_i2_RM_Type_IV_1_5	RM	RM_Type_IV_1	G0023_i2	1	1059500	1060264	1	1	no			G0023_i2		Defense	column	table	G0023_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0032_i2_SEFIR_5	SEFIR	SEFIR	G0032_i2	1	488875	490359	1	1	no			G0032_i2		Defense	column	table	G0032_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0032_i2_RM_Type_II_8	RM	RM_Type_II	G0032_i2	1	492112	494339	2	2	no			G0032_i2		Defense	column	table	G0032_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0032_i2_Gabija_2	Gabija	Gabija	G0032_i2	1	495091	501507	3	3	no			G0032_i2		Defense	column	table	G0032_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0032_i2_Pycsar_4	Pycsar	Pycsar	G0032_i2	1	793961	795442	2	2	no			G0032_i2		Defense	column	table	G0032_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0032_i2_Prometheus_3	Prometheus	Prometheus	G0032_i2	1	946355	952972	1	1	no			G0032_i2		Defense	column	table	G0032_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0032_i2_CAS_Class1-Subtype-III-A_11	Cas	CAS_Class1-Subtype-III-A	G0032_i2	1	1000779	1013249	10	10	no			G0032_i2		Defense	column	table	G0032_i2_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0032_i2_CAS_Class1-Subtype-I-B_10	Cas	CAS_Class1-Subtype-I-B	G0032_i2	1	1241542	1249544	8	8	no			G0032_i2		Defense	column	table	G0032_i2_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0032_i2_RM_Type_I_7	RM	RM_Type_I	G0032_i2	1	1252064	1261533	4	4	yes	plasmid_score_only	G0032_i2.10.Methylase_S	G0032_i2	G0032_i2__G0032_i2.10.Methylase_S	Defense	column	table	G0032_i2_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0032_i2_Avs_IV_1	Avs	Avs_IV	G0032_i2	1	1656098	1660765	1	1	no			G0032_i2		Defense	column	table	G0032_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0032_i2_RM_Type_IV_1_9	RM	RM_Type_IV_1	G0032_i2	1	1832993	1834774	1	1	no			G0032_i2		Defense	column	table	G0032_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0038_i2_Gabija_3	Gabija	Gabija	G0038_i2	1	81984	85527	2	2	no			G0038_i2		Defense	column	table	G0038_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0038_i2_RM_Type_II_8	RM	RM_Type_II	G0038_i2	1	747650	749482	2	2	no			G0038_i2		Defense	column	table	G0038_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0038_i2_RM_Type_I_7	RM	RM_Type_I	G0038_i2	1	1313533	1328989	5	5	no			G0038_i2		Defense	column	table	G0038_i2_c1	sequence	5	2	0.4	partial	yes	majority	0	0	no	ok	gabon	african
+G0038_i2_CAS_Cluster_11	Cas	CAS_Cluster	G0038_i2	1	1491510	1492795	2	2	no			G0038_i2		Defense	column	table	G0038_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0038_i2_ShosTA_5	ShosTA	ShosTA	G0038_i2	1	1539132	1541130	2	2	no			G0038_i2		Defense	column	table	G0038_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0038_i2_BREX_I_2	BREX	BREX_I	G0038_i2	1	1541351	1560598	8	8	no			G0038_i2		Defense	column	table	G0038_i2_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0038_i2_CAS_Class1-Subtype-III-A_9	Cas	CAS_Class1-Subtype-III-A	G0038_i2	1	1566644	1575670	9	9	no			G0038_i2		Defense	column	table	G0038_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0038_i2_Prometheus_4	Prometheus	Prometheus	G0038_i2	1	1620723	1627337	1	1	no			G0038_i2		Defense	column	table	G0038_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0046_i2_Dodola_1	Dodola	Dodola	G0046_i2	1	575012	576854	2	2	no			G0046_i2		Defense	column	table	G0046_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0046_i2_Prometheus_2	Prometheus	Prometheus	G0046_i2	1	778131	784667	1	1	no			G0046_i2		Defense	column	table	G0046_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0046_i2_CAS_Class1-Subtype-III-A_7	Cas	CAS_Class1-Subtype-III-A	G0046_i2	1	834089	848025	10	10	no			G0046_i2		Defense	column	table	G0046_i2_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0046_i2_CAS_Class1-Subtype-I-B_6	Cas	CAS_Class1-Subtype-I-B	G0046_i2	1	1080279	1088281	8	8	no			G0046_i2		Defense	column	table	G0046_i2_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0046_i2_RM_Type_I_4	RM	RM_Type_I	G0046_i2	1	1090855	1100171	4	4	yes	plasmid_score_only	G0046_i2.9.DUF11_HYP	G0046_i2	G0046_i2__G0046_i2.9.DUF11_HYP	Defense	column	table	G0046_i2_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0046_i2_RM_Type_IV_1_5	RM	RM_Type_IV_1	G0046_i2	1	1630000	1631781	1	1	no			G0046_i2		Defense	column	table	G0046_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i1_RM_Type_II_3	RM	RM_Type_II	G0055_i1	1	56911	60063	3	3	no			G0055_i1		Defense	column	table	G0055_i1_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i1_RM_Type_IV_1_5	RM	RM_Type_IV_1	G0055_i1	1	223048	224832	1	1	no			G0055_i1		Defense	column	table	G0055_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i1_Prometheus_1	Prometheus	Prometheus	G0055_i1	1	1272866	1279543	1	1	no			G0055_i1		Defense	column	table	G0055_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i1_CAS_Class1-Subtype-III-A_6	Cas	CAS_Class1-Subtype-III-A	G0055_i1	1	1324244	1333270	9	9	no			G0055_i1		Defense	column	table	G0055_i1_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i1_RM_Type_III_4	RM	RM_Type_III	G0055_i1	1	1347912	1356001	4	4	no			G0055_i1		Defense	column	table	G0055_i1_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i1_ShosTA_2	ShosTA	ShosTA	G0055_i1	1	1356185	1357967	2	2	no			G0055_i1		Defense	column	table	G0055_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i1_CAS_Cluster_9	Cas	CAS_Cluster	G0055_i1	1	1399888	1401171	3	3	no			G0055_i1		Defense	column	table	G0055_i1_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i2_Prometheus_1	Prometheus	Prometheus	G0055_i2	1	1352952	1359629	1	1	no			G0055_i2		Defense	column	table	G0055_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i2_CAS_Class1-Subtype-III-A_4	Cas	CAS_Class1-Subtype-III-A	G0055_i2	1	1405535	1414561	9	9	no			G0055_i2		Defense	column	table	G0055_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i2_RM_Type_III_3	RM	RM_Type_III	G0055_i2	1	1429937	1438553	4	4	no			G0055_i2		Defense	column	table	G0055_i2_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i2_ShosTA_2	ShosTA	ShosTA	G0055_i2	1	1438737	1440519	2	2	no			G0055_i2		Defense	column	table	G0055_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0055_i2_CAS_Cluster_7	Cas	CAS_Cluster	G0055_i2	1	1482440	1483723	3	3	no			G0055_i2		Defense	column	table	G0055_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0065_i2_RM_Type_IV_1_6	RM	RM_Type_IV_1	G0065_i2	1	926748	928529	1	1	no			G0065_i2		Defense	column	table	G0065_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0065_i2_RM_Type_I_4	RM	RM_Type_I	G0065_i2	1	1523312	1532720	4	4	yes	plasmid_score_only	G0065_i2.10.uxaC_HYP	G0065_i2	G0065_i2__G0065_i2.10.uxaC_HYP	Defense	column	table	G0065_i2_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0065_i2_CAS_Class1-Subtype-I-B_7	Cas	CAS_Class1-Subtype-I-B	G0065_i2	1	1535292	1543294	8	8	no			G0065_i2		Defense	column	table	G0065_i2_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0065_i2_CAS_Cluster_12	Cas	CAS_Cluster	G0065_i2	1	1776832	1778117	2	2	no			G0065_i2		Defense	column	table	G0065_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0065_i2_RM_Type_I_5	RM	RM_Type_I	G0065_i2	1	1826798	1836395	5	5	no			G0065_i2		Defense	column	table	G0065_i2_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0065_i2_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	G0065_i2	1	1841332	1850358	9	9	no			G0065_i2		Defense	column	table	G0065_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0065_i2_Prometheus_1	Prometheus	Prometheus	G0065_i2	1	1900229	1906783	1	1	no			G0065_i2		Defense	column	table	G0065_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0078_i1_Gabija_2	Gabija	Gabija	G0078_i1	1	252402	258818	3	3	no			G0078_i1		Defense	column	table	G0078_i1_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0078_i1_RM_Type_II_8	RM	RM_Type_II	G0078_i1	1	259570	261797	2	2	no			G0078_i1		Defense	column	table	G0078_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0078_i1_SEFIR_5	SEFIR	SEFIR	G0078_i1	1	263550	265034	1	1	no			G0078_i1		Defense	column	table	G0078_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0078_i1_RM_Type_IV_1_9	RM	RM_Type_IV_1	G0078_i1	1	966869	968650	1	1	no			G0078_i1		Defense	column	table	G0078_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0078_i1_Avs_IV_1	Avs	Avs_IV	G0078_i1	1	1140878	1145545	1	1	no			G0078_i1		Defense	column	table	G0078_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0078_i1_RM_Type_I_7	RM	RM_Type_I	G0078_i1	1	1540109	1549578	4	4	yes	plasmid_score_only	G0078_i1.10.Methylase_S	G0078_i1	G0078_i1__G0078_i1.10.Methylase_S	Defense	column	table	G0078_i1_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0078_i1_CAS_Class1-Subtype-I-B_10	Cas	CAS_Class1-Subtype-I-B	G0078_i1	1	1552098	1560100	8	8	no			G0078_i1		Defense	column	table	G0078_i1_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0078_i1_CAS_Class1-Subtype-III-A_11	Cas	CAS_Class1-Subtype-III-A	G0078_i1	1	1788393	1800863	10	10	no			G0078_i1		Defense	column	table	G0078_i1_c1	sequence	10	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0078_i1_Prometheus_3	Prometheus	Prometheus	G0078_i1	1	1848670	1855287	1	1	no			G0078_i1		Defense	column	table	G0078_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0078_i1_Pycsar_4	Pycsar	Pycsar	G0078_i1	1	2006200	2007681	2	2	no			G0078_i1		Defense	column	table	G0078_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+V073_i4_Prometheus_3	Prometheus	Prometheus	V073_i4	contig_1	942490	949170	1	1	no			V073_i4		Defense	column	table	V073_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V073_i4_PD-T4-7_2	PD-T4-7	PD-T4-7	V073_i4	contig_1	1297727	1298617	1	1	yes	other	V073_i4.19.CMD	V073_i4	V073_i4__V073_i4.19.CMD	Defense	column	table	V073_i4_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V073_i4_Avs_II_1	Avs	Avs_II	V073_i4	contig_1	1539609	1544282	1	1	no			V073_i4		Defense	column	table	V073_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+V073_i4_RM_Type_IV_1_4	RM	RM_Type_IV_1	V073_i4	contig_1	1708788	1710566	1	1	no			V073_i4		Defense	column	table	V073_i4_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
+G0120_i1_Prometheus_3	Prometheus	Prometheus	G0120_i1	1	581849	588463	1	1	no			G0120_i1		Defense	column	table	G0120_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i1_CAS_Cluster_7	Cas	CAS_Cluster	G0120_i1	1	647682	648967	2	2	no			G0120_i1		Defense	column	table	G0120_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i1_PD-T7-4_2	PD-T7-4	PD-T7-4	G0120_i1	1	935179	935865	1	1	yes	other	G0120_i1.19.CMD	G0120_i1	G0120_i1__G0120_i1.19.CMD	Defense	column	table	G0120_i1_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0120_i1_RM_Type_I_5	RM	RM_Type_I	G0120_i1	1	937719	945354	4	4	yes	other	G0120_i1.19.CMD	G0120_i1	G0120_i1__G0120_i1.19.CMD	Defense	column	table	G0120_i1_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0120_i1_Avs_IV_1	Avs	Avs_IV	G0120_i1	1	1188199	1192866	1	1	no			G0120_i1		Defense	column	table	G0120_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i1_RM_Type_IV_1_6	RM	RM_Type_IV_1	G0120_i1	1	1356262	1358043	1	1	no			G0120_i1		Defense	column	table	G0120_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i2_RM_Type_II_8	RM	RM_Type_II	G0120_i2	1	204391	206223	2	2	no			G0120_i2		Defense	column	table	G0120_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i2_Gabija_3	Gabija	Gabija	G0120_i2	1	866620	870163	2	2	no			G0120_i2		Defense	column	table	G0120_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i2_Prometheus_4	Prometheus	Prometheus	G0120_i2	1	1231742	1238356	1	1	no			G0120_i2		Defense	column	table	G0120_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i2_CAS_Class1-Subtype-III-A_9	Cas	CAS_Class1-Subtype-III-A	G0120_i2	1	1283409	1292435	9	9	no			G0120_i2		Defense	column	table	G0120_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i2_BREX_I_2	BREX	BREX_I	G0120_i2	1	1298481	1317728	8	8	no			G0120_i2		Defense	column	table	G0120_i2_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i2_ShosTA_5	ShosTA	ShosTA	G0120_i2	1	1317949	1319947	2	2	no			G0120_i2		Defense	column	table	G0120_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i2_CAS_Cluster_12	Cas	CAS_Cluster	G0120_i2	1	1366284	1367569	2	2	no			G0120_i2		Defense	column	table	G0120_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0120_i2_RM_Type_I_7	RM	RM_Type_I	G0120_i2	1	1528899	1544355	5	5	no			G0120_i2		Defense	column	table	G0120_i2_c1	sequence	5	2	0.4	partial	yes	majority	0	0	no	ok	gabon	african
+G0162_i2_RM_Type_IV_1_4	RM	RM_Type_IV_1	G0162_i2	1	235250	237034	1	1	no			G0162_i2		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0162_i2_Prometheus_1	Prometheus	Prometheus	G0162_i2	1	1231848	1238462	1	1	no			G0162_i2		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0162_i2_CAS_Class1-Subtype-III-A_5	Cas	CAS_Class1-Subtype-III-A	G0162_i2	1	1283602	1292628	9	9	no			G0162_i2		Defense	column	table		not_needed	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0162_i2_RM_Type_I_3	RM	RM_Type_I	G0162_i2	1	1300807	1310273	5	5	no			G0162_i2		Defense	column	table		not_needed	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0162_i2_CAS_Cluster_8	Cas	CAS_Cluster	G0162_i2	1	1356596	1357879	3	3	no			G0162_i2		Defense	column	table		not_needed	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0174_i2_RM_Type_I_4	RM	RM_Type_I	G0174_i2	1	808	2059984	3	3	no			G0174_i2		Defense	column	table	G0174_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0174_i2_RM_Type_II_5	RM	RM_Type_II	G0174_i2	1	649777	651609	2	2	no			G0174_i2		Defense	column	table	G0174_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0174_i2_Prometheus_1	Prometheus	Prometheus	G0174_i2	1	1838709	1845320	1	1	no			G0174_i2		Defense	column	table	G0174_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0174_i2_Prometheus_2	Prometheus	Prometheus	G0174_i2	1	1871346	1873763	1	1	no			G0174_i2		Defense	column	table	G0174_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0174_i2_CAS_Class1-Subtype-III-A_7	Cas	CAS_Class1-Subtype-III-A	G0174_i2	1	1895103	1904123	9	9	no			G0174_i2		Defense	column	table	G0174_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0174_i2_RM_Type_III_6	RM	RM_Type_III	G0174_i2	1	1915331	1923421	4	4	no			G0174_i2		Defense	column	table	G0174_i2_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0174_i2_CAS_Cluster_10	Cas	CAS_Cluster	G0174_i2	1	1977622	1978905	3	3	no			G0174_i2		Defense	column	table	G0174_i2_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0228_i3_Prometheus_1	Prometheus	Prometheus	G0228_i3	1	259635	266249	1	1	no			G0228_i3		Defense	column	table	G0228_i3_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0228_i3_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	G0228_i3	1	310962	319988	9	9	no			G0228_i3		Defense	column	table	G0228_i3_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0228_i3_RM_Type_I_4	RM	RM_Type_I	G0228_i3	1	323398	329223	3	3	no			G0228_i3		Defense	column	table	G0228_i3_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0228_i3_CAS_Cluster_11	Cas	CAS_Cluster	G0228_i3	1	374779	376064	2	2	no			G0228_i3		Defense	column	table	G0228_i3_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0228_i3_RM_Type_I_5	RM	RM_Type_I	G0228_i3	1	540429	549901	4	4	yes	plasmid_score_only	G0228_i3.10.Methylase_S	G0228_i3	G0228_i3__G0228_i3.10.Methylase_S	Defense	column	table	G0228_i3_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0228_i3_RM_Type_II_6	RM	RM_Type_II	G0228_i3	1	638764	652253	3	3	no			G0228_i3		Defense	column	table	G0228_i3_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0228_i3_RM_Type_II_7	RM	RM_Type_II	G0228_i3	1	1150500	1152332	2	2	no			G0228_i3		Defense	column	table	G0228_i3_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0262_i1b_Prometheus_3	Prometheus	Prometheus	G0262_i1b	1	230342	236956	1	1	no			G0262_i1b		Defense	column	table	G0262_i1b_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0262_i1b_CAS_Class1-Subtype-III-A_9	Cas	CAS_Class1-Subtype-III-A	G0262_i1b	1	281361	290387	9	9	no			G0262_i1b		Defense	column	table	G0262_i1b_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0262_i1b_RM_Type_I_5	RM	RM_Type_I	G0262_i1b	1	294450	304106	5	5	no			G0262_i1b		Defense	column	table	G0262_i1b_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0262_i1b_Dodola_2	Dodola	Dodola	G0262_i1b	1	348670	350524	2	2	no			G0262_i1b		Defense	column	table	G0262_i1b_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0262_i1b_CAS_Class1-Subtype-I-B_8	Cas	CAS_Class1-Subtype-I-B	G0262_i1b	1	508380	516472	8	8	no			G0262_i1b		Defense	column	table	G0262_i1b_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0262_i1b_Avs_II_1	Avs	Avs_II	G0262_i1b	1	904335	908939	1	1	no			G0262_i1b		Defense	column	table	G0262_i1b_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0262_i1b_RM_Type_III_7	RM	RM_Type_III	G0262_i1b	1	908988	913821	2	2	no			G0262_i1b		Defense	column	table	G0262_i1b_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0262_i1b_RM_Type_II_6	RM	RM_Type_II	G0262_i1b	1	1071356	1073188	2	2	no			G0262_i1b		Defense	column	table	G0262_i1b_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0305_i3_RM_Type_I_5	RM	RM_Type_I	G0305_i3	1	192672	202312	4	4	no			G0305_i3		Defense	column	table		not_needed	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0305_i3_CAS_Class1-Subtype-III-A_8	Cas	CAS_Class1-Subtype-III-A	G0305_i3	1	210231	219257	9	9	no			G0305_i3		Defense	column	table		not_needed	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0305_i3_Prometheus_2	Prometheus	Prometheus	G0305_i3	1	264304	270918	1	1	no			G0305_i3		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0305_i3_RM_Type_IV_1_7	RM	RM_Type_IV_1	G0305_i3	1	1254333	1256117	1	1	no			G0305_i3		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0305_i3_Avs_IV_1	Avs	Avs_IV	G0305_i3	1	1419676	1424346	1	1	no			G0305_i3		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0305_i3_RM_Type_I_6	RM	RM_Type_I	G0305_i3	1	1503382	1509563	3	3	no			G0305_i3		Defense	column	table		not_needed	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0321_i2_RM_Type_II_8	RM	RM_Type_II	G0321_i2	1	869780	871612	2	2	no			G0321_i2		Defense	column	table	G0321_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0321_i2_Avs_IV_1	Avs	Avs_IV	G0321_i2	1	1047974	1052641	1	1	no			G0321_i2		Defense	column	table	G0321_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0321_i2_RM_Type_I_6	RM	RM_Type_I	G0321_i2	1	1424694	1434132	4	4	yes	plasmid_score_only	G0321_i2.10.DUF11_HYP	G0321_i2	G0321_i2__G0321_i2.10.DUF11_HYP	Defense	column	table	G0321_i2_c1	sequence	4	4	1.0	full	yes	majority	0	0	no	ok	gabon	african
+G0321_i2_CAS_Cluster_11	Cas	CAS_Cluster	G0321_i2	1	1609520	1610805	2	2	no			G0321_i2		Defense	column	table	G0321_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0321_i2_RM_Type_I_7	RM	RM_Type_I	G0321_i2	1	1661956	1672399	5	5	no			G0321_i2		Defense	column	table	G0321_i2_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0321_i2_CAS_Class1-Subtype-III-A_9	Cas	CAS_Class1-Subtype-III-A	G0321_i2	1	1677202	1686228	9	9	no			G0321_i2		Defense	column	table	G0321_i2_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0321_i2_Prometheus_2	Prometheus	Prometheus	G0321_i2	1	1734042	1740785	1	1	no			G0321_i2		Defense	column	table	G0321_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0321_i2_Pycsar_3	Pycsar	Pycsar	G0321_i2	1	1875496	1876977	2	2	no			G0321_i2		Defense	column	table	G0321_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_RM_Type_II_8	RM	RM_Type_II	G0333_i1	1	221044	226351	4	4	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	4	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_TIR-IV_5	TIR-IV	TIR-IV	G0333_i1	1	228989	230142	2	2	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_RM_Type_IV_1_10	RM	RM_Type_IV_1	G0333_i1	1	413868	415649	1	1	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_SEFIR_4	SEFIR	SEFIR	G0333_i1	1	1127126	1128610	1	1	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_RM_Type_II_9	RM	RM_Type_II	G0333_i1	1	1130365	1132592	2	2	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_Gabija_1	Gabija	Gabija	G0333_i1	1	1133344	1139760	3	3	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	3	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_Pycsar_3	Pycsar	Pycsar	G0333_i1	1	1400187	1401668	2	2	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_Prometheus_2	Prometheus	Prometheus	G0333_i1	1	1561431	1567985	1	1	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_CAS_Class1-Subtype-III-A_12	Cas	CAS_Class1-Subtype-III-A	G0333_i1	1	1627704	1636730	9	9	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	9	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_RM_Type_I_7	RM	RM_Type_I	G0333_i1	1	1640651	1651097	5	5	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	5	0	0.0	none	no	majority	0	0	no	ok	gabon	african
+G0333_i1_CAS_Class1-Subtype-I-B_11	Cas	CAS_Class1-Subtype-I-B	G0333_i1	1	1876465	1884467	8	8	no			G0333_i1		Defense	column	table	G0333_i1_c1	sequence	8	0	0.0	none	no	majority	0	0	no	ok	gabon	african

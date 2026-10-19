@@ -1,0 +1,4 @@
+family_id	n_genomes	n_sites	sites	category	n_genomes_control
+fam_00001	2	1	control	private	2
+fam_00002	1	1	control	singleton (1 genome)	1
+fam_00003	1	1	control	singleton (1 genome)	1

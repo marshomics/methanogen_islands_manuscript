@@ -1,0 +1,5 @@
+accession	status	n_islands	in_design	reason_not_in_design	load_model	n_families	family_distance_tests
+GCF_000005845.2	ok	5	yes		yes	5	yes
+GCF_000007445.1	ok	10	yes		yes	10	yes
+GCF_000008865.2	ok	14	yes		yes	13	yes
+GCF_000013305.1	ok	6	yes		yes	6	yes

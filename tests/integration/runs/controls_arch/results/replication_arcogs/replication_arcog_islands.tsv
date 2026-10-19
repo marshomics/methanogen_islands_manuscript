@@ -1,0 +1,5 @@
+accession	island_id	island_uid	mge_class	n_genes	n_proteins_searched	proteome_found	searched	class_call_used_replication_genes	family_id
+GCF_000006805.1	GCF_000006805_1_ASM680v1.10.GSPII_E	GCF_000006805.1__GCF_000006805_1_ASM680v1.10.GSPII_E	other	10	0	no	no	no	fam_00002
+GCF_000006805.1	GCF_000006805_1_ASM680v1.7.K	GCF_000006805.1__GCF_000006805_1_ASM680v1.7.K	plasmid_score_only	4	0	no	no	no	fam_00001
+GCF_000069025.1	GCF_000069025_1_ASM6902v1.10.K	GCF_000069025.1__GCF_000069025_1_ASM6902v1.10.K	plasmid_score_only	6	0	no	no	no	fam_00001
+GCF_004799605.1	GCF_004799605_1_ASM479960v1.8.G	GCF_004799605.1__GCF_004799605_1_ASM479960v1.8.G	other	7	0	no	no	no	fam_00003

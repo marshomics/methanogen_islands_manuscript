@@ -1,0 +1,9 @@
+class	genomes_present_analysed	prevalence_analysed	islands_analysed	genomes_present_tested	islands_tested	n_genomes_analysed	n_genomes_tested	tested	reason	provisional
+virus	33	0.4583333333333333	35	16	18	72	18	yes		no
+phage_plasmid	0	0.0	0	0	0	72	18	no	carried by 0 < 3 tested genomes (--min-class-genomes)	no
+ICE	0	0.0	0	0	0	72	18	no	carried by 0 < 3 tested genomes (--min-class-genomes)	no
+IME	0	0.0	0	0	0	72	18	no	carried by 0 < 3 tested genomes (--min-class-genomes)	no
+plasmid	0	0.0	0	0	0	72	18	no	carried by 0 < 3 tested genomes (--min-class-genomes)	no
+plasmid_score_only	22	0.3055555555555556	22	12	12	72	18	yes		yes
+other	24	0.3333333333333333	25	11	12	72	18	yes		no
+unclassified	0	0.0	0	0	0	72	18	no	excluded by --exclude-classes	no

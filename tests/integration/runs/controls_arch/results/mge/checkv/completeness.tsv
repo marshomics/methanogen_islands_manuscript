@@ -1,0 +1,5 @@
+contig_id	contig_length	viral_length	aai_expected_length	aai_completeness	aai_confidence	aai_error	aai_num_hits	aai_top_hit	aai_id	aai_af	hmm_completeness_lower	hmm_completeness_upper	hmm_num_hits	kmer_freq
+isl000001	10017	NA	63962.29316818702	15.66078935547321	low	12.5453716678203	7	CheckV-001704	28.5	29.99	2.74	26.7	1	1.0
+isl000002	6742	NA	33067.096811332005	20.388847676792523	low	16.354663036079	3	CheckV-000211	41.2	19.85	NA	NA	0	1.0
+isl000003	9530	NA	33067.096811332005	28.82018961136647	low	18.6356392398109	3	CheckV-000211	41.2	13.6	NA	NA	0	1.17
+isl000004	7561	NA	75783.29924288801	9.97713226467845	low	12.3818071879646	17	CheckV-059154	45.6	21.04	NA	NA	0	1.0

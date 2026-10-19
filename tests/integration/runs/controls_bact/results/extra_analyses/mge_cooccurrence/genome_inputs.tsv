@@ -1,0 +1,5 @@
+accession	n_islands	n_classified	stratum	used	why_not_used	input_note
+GCF_000005845.2	5	5.0	species=Escherichia coli|location=control	yes		
+GCF_000007445.1	10	10.0	species=Escherichia coli|location=control	yes		
+GCF_000008865.2	14	14.0	species=Escherichia coli|location=control	yes		
+GCF_000013305.1	6	6.0	species=Escherichia coli|location=control	yes		

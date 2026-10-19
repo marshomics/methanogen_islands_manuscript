@@ -1,0 +1,15 @@
+seq_name	length	topology	n_genes	genetic_code	plasmid_score	fdr	n_hallmarks	marker_enrichment	conjugation_genes	amr_genes
+isl000014	104600	No terminal repeats	105	11	0.9942	NA	1	33.0597	F_traE	NA
+isl000012	52137	No terminal repeats	61	11	0.9941	NA	1	20.1047	NA	NA
+isl000035	48730	No terminal repeats	49	11	0.9940	NA	0	14.3365	NA	NA
+isl000031	68078	No terminal repeats	66	11	0.9939	NA	1	16.2583	F_traE	NA
+isl000029	5089	No terminal repeats	8	11	0.9937	NA	0	4.5189	NA	NA
+isl000034	102183	No terminal repeats	100	11	0.9935	NA	1	28.5899	G_tfc19;G_tfc19;F_traE	NA
+isl000011	113534	No terminal repeats	123	11	0.9932	NA	2	23.3201	F_traE	NA
+isl000028	86248	No terminal repeats	95	11	0.9929	NA	1	15.5411	F_traE	NA
+isl000013	22507	No terminal repeats	25	11	0.9881	NA	3	5.5030	NA	NA
+isl000032	22511	No terminal repeats	25	11	0.9880	NA	3	5.5030	NA	NA
+isl000004	34308	No terminal repeats	43	11	0.9839	NA	0	1.8540	NA	NA
+isl000025	10236	No terminal repeats	10	11	0.9787	NA	0	1.5222	NA	NA
+isl000030	5999	No terminal repeats	6	11	0.9774	NA	0	1.2334	NA	NA
+isl000009	6000	No terminal repeats	6	11	0.9774	NA	0	1.2334	NA	NA

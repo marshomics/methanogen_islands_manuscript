@@ -1,0 +1,11 @@
+key	value
+input	/ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/arch/GCF_000069025.1_ASM6902v1.fna
+input_sha256	5485938b145eb6294412c1e06bf17d0050268e8455d6650eab22a5593c0425db
+tax	A
+nickname	GCF_000069025_1_ASM6902v1
+tiger_mode	cross
+resolve_logic	lenient
+leave_one_out	1
+refdb_digest	d5a220a4beb8183374430f021237c9070dd803d986d2ae818c773397c215a479
+assembly_info_digest	none
+tiger_code	manifest:9998c54e3c174261ef5f4074ba42934634c249626f5864076739a7826ebf884e

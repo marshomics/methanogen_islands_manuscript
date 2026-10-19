@@ -1,0 +1,4 @@
+seq_name	chromosome_score	plasmid_score	virus_score
+isl000064|provirus_338_47978	0.3064	0.1552	0.5385
+isl000066|provirus_1_47650	0.2573	0.2662	0.4765
+isl000069|provirus_1_35652	0.3629	0.2665	0.3705

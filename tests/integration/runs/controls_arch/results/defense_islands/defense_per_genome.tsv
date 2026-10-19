@@ -1,0 +1,4 @@
+accession	status	n_islands	genome_length_bp	genome_length_source	n_defense_systems	n_defense_unplaced	n_defense_on_island	any_defense_on_island	n_antidefense_systems	n_antidefense_on_island	in_metadata
+GCF_000006805.1	ok	2	2571010.0	genome_table	7	0	0	0	0	0	yes
+GCF_000069025.1	ok	1	2668776.0	genome_table	10	0	0	0	0	0	yes
+GCF_004799605.1	ok	1	2429680.0	genome_table	3	0	0	0	0	0	yes

@@ -1,0 +1,14 @@
+key	value
+gid	GCF_004799605.1_ASM479960v1
+input	/ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/arch/GCF_004799605.1_ASM479960v1.fna
+tax	A
+nickname	GCF_004799605_1_ASM479960v1
+tiger_mode	cross
+rc_islander	0
+rc_tiger	0
+rc_resolve	0
+rc_typing	0
+n_islands	3
+outcome	ok
+finished_at	2026-10-19T20:37:38Z
+pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341

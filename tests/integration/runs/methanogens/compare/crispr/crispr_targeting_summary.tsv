@@ -1,0 +1,15 @@
+family_id	n_distinct_spacers	n_distinct_host_genomes	n_spacer_island_pairs	n_target_islands	n_target_genomes	n_spacers_self	n_hosts_self	n_spacers_cross_genome_same_species	n_hosts_cross_genome_same_species	n_spacers_cross_species	n_hosts_cross_species	n_spacers_cross_genome_unknown	n_hosts_cross_genome_unknown	family_size	family_n_genomes	frac_copies_targeted	spacer_island_pairs_per_copy
+fam_00021	163	44	163	1	1	0	0	110	18	53	26	0	0	1	1	1.0	163.0
+fam_00007	152	48	338	3	3	4	2	85	27	67	21	0	0	3	3	1.0	112.66666666666667
+fam_00002	143	47	625	10	10	2	2	107	38	85	36	0	0	10	10	1.0	62.5
+fam_00030	109	34	109	1	1	1	1	86	22	22	11	0	0	1	1	1.0	109.0
+fam_00005	101	37	294	4	4	0	0	85	32	62	32	0	0	4	4	1.0	73.5
+fam_00003	93	33	291	7	7	3	2	79	33	55	27	0	0	7	7	1.0	41.57142857142857
+fam_00019	59	32	59	1	1	0	0	0	0	0	0	59	32	1	1	1.0	59.0
+fam_00012	57	32	101	2	2	1	1	16	13	40	18	0	0	2	2	1.0	50.5
+fam_00020	52	23	52	1	1	0	0	18	9	34	14	0	0	1	1	1.0	52.0
+fam_00011	43	25	86	2	2	0	0	28	14	15	11	0	0	2	2	1.0	43.0
+fam_00013	38	25	73	2	2	0	0	13	9	25	16	0	0	2	2	1.0	36.5
+fam_00008	18	15	36	2	2	0	0	3	1	15	14	0	0	2	2	1.0	18.0
+fam_00017	8	8	8	1	1	0	0	5	5	3	3	0	0	1	1	1.0	8.0
+fam_00025	3	3	3	1	1	0	0	3	3	0	0	0	0	1	1	1.0	3.0

@@ -1,0 +1,7 @@
+stratum	genomes_analysed	genomes_tested	islands_tested	informative
+species=intestini|location=gabon	20	7	18	yes
+species=intestini|location=germany	3	0	0	no
+species=intestini|location=vietnam	1	0	0	no
+species=smithii|location=gabon	19	6	13	yes
+species=smithii|location=germany	8	1	2	no
+species=smithii|location=vietnam	21	4	9	yes

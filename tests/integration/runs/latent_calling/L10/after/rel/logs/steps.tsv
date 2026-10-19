@@ -1,0 +1,5 @@
+step	status	rc	reason	seconds
+preflight	OK	0	3 genomes; versions in logs/versions.tsv	9
+refdb	OK	0	built /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/refdb/all_genomes: 3 genomes, 11 sequences	0
+calling	OK	0	3 with islands, 0 without islands, 0 failed (logs/failed.list)	2160
+collect	OK	0		1

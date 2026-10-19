@@ -1,0 +1,74 @@
+accession	status	n_islands	in_design	reason_not_in_design	load_model	n_families	family_distance_tests
+G0010_i1	no_islands	0	yes		yes	0	no (no families)
+G0023_i2	ok	1	yes		yes	1	yes
+G0032_i2	ok	1	yes		yes	1	yes
+G0038_i2	ok	2	yes		yes	2	yes
+G0046_i2	ok	1	yes		yes	1	yes
+G0055_i1	ok	2	yes		yes	2	yes
+G0055_i2	ok	1	yes		yes	1	yes
+G0065_i2	ok	4	yes		yes	4	yes
+G0075_i4	no_islands	0	yes		yes	0	no (no families)
+G0078_i1	ok	1	yes		yes	1	yes
+G0115_i2	ok	2	yes		yes	2	yes
+G0120_i1	ok	1	yes		yes	1	yes
+G0120_i2	ok	2	yes		yes	2	yes
+G0162_i2	no_islands	0	yes		yes	0	no (no families)
+G0174_i2	ok	1	yes		yes	1	yes
+G0220_i2	ok	1	yes		yes	1	yes
+G0228_i3	ok	2	yes		yes	2	yes
+G0262_i1b	ok	1	yes		yes	1	yes
+G0305_i3	no_islands	0	yes		yes	0	no (no families)
+G0315_i1	ok	3	yes		yes	3	yes
+G0315_i2	ok	2	no	no metadata			
+G0317_i1	ok	2	yes		yes	2	yes
+G0321_i2	ok	2	yes		yes	2	yes
+G0333_i1	ok	1	yes		yes	1	yes
+G0349_i1	ok	1	yes		yes	1	yes
+G0354_i4	ok	1	yes		yes	1	yes
+G0361_i1	ok	1	yes		yes	1	yes
+G0363_i4	ok	4	yes		yes	4	yes
+G0366_i3	ok	1	yes		yes	1	yes
+G0370_i3	ok	1	yes		yes	1	yes
+G0380_i2	ok	1	yes		yes	1	yes
+G0384_i2	ok	1	yes		yes	1	yes
+G0385_i1	ok	2	yes		yes	2	yes
+G0391_i2	ok	2	yes		yes	2	yes
+G0393_i1	ok	1	yes		yes	1	yes
+G0400_i4	ok	1	yes		yes	1	yes
+G0403_i3	no_islands	0	yes		yes	0	no (no families)
+G0411_i1	ok	1	yes		yes	1	yes
+G0415_i1b	ok	1	yes		yes	1	yes
+G0416_i3	ok	2	yes		yes	2	yes
+LL_i39	ok	1	yes		yes	1	yes
+T002_i2	ok	1	yes		yes	1	yes
+T026_i4	no_islands	0	yes		yes	0	no (no families)
+T046_i1	no_islands	0	yes		yes	0	no (no families)
+T061_i1	ok	1	yes		yes	1	yes
+T112_i1a	ok	1	yes		yes	1	yes
+T150_i1	no_islands	0	yes		yes	0	no (no families)
+T198_i1	ok	1	yes		yes	1	yes
+T253_i1	ok	2	yes		yes	2	yes
+T262_i2	ok	1	yes		yes	1	yes
+T270_i1	ok	1	yes		yes	1	yes
+V013_i1	no_islands	0	yes		yes	0	no (no families)
+V033_i4	ok	1	yes		yes	1	yes
+V043_i2	ok	1	yes		yes	1	yes
+V057_i1	ok	2	yes		yes	2	yes
+V073_i4	ok	1	yes		yes	1	yes
+V107_i2	ok	2	yes		yes	2	yes
+V115_i2	ok	3	yes		yes	3	yes
+V137_i1	no_islands	0	yes		yes	0	no (no families)
+V157_i2	ok	1	yes		yes	1	yes
+V187_i2	ok	1	yes		yes	1	yes
+V193_i1	ok	1	yes		yes	1	yes
+V209_i2	ok	1	yes		yes	1	yes
+V221_i4	ok	1	yes		yes	1	yes
+V229_i1	ok	1	yes		yes	1	yes
+V269_i2	ok	1	yes		yes	1	yes
+V279_i1	no_islands	0	yes		yes	0	no (no families)
+V287_i2	ok	2	yes		yes	2	yes
+V325_i1	no_islands	0	yes		yes	0	no (no families)
+V345_i1	no_islands	0	yes		yes	0	no (no families)
+V356_i4	no_islands	0	yes		yes	0	no (no families)
+V365_i3	ok	1	yes		yes	1	yes
+V416_i1	ok	1	yes		yes	1	yes

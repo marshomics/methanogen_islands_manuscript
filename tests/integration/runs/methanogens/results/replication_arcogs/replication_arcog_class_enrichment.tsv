@@ -1,0 +1,7 @@
+profile_id	arCOG	subsystem	tier	mge_class	n_carry_in_class	n_class	prevalence	unit	carrier_groups_in_class	carrier_groups_other	noncarrier_units_in_class	noncarrier_units_other	mixed_carrier_groups	min_attainable_p	odds_ratio	ci_low	ci_high	p	test	status	note	q_BH
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	virus	2	36	0.0556	island family	1	0	12	16	0	0.4482758620689655					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	plasmid_score_only	0	22	0.0	island family	0	1	3	25	0	0.10344827586206898					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	other	0	26	0.0	island family	0	1	13	15	0	0.4482758620689655					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	virus	0	36	0.0	island family	0	1	13	15	0	0.4482758620689655					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	plasmid_score_only	0	22	0.0	island family	0	1	3	25	0	0.10344827586206898					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	other	1	26	0.0385	island family	1	0	12	16	0	0.4482758620689655					not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	

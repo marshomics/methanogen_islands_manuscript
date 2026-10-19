@@ -140,3 +140,28 @@ Source tables (sha256):
 |---|---|
 | `d12b610bdbf674a7461f2d769e4ed86d9dd62f9f262956c8731f002ccbfe8a49` | `/ebio/abt3_projects2/databases_no-backup/GTDB/release207/metadata/bac120_metadata_r207.tsv` |
 | `1ea838781efe91adffe0ca0a5cd8f04741c6db5f13769b228e6a9ff8ae9623b3` | `/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/ar53_metadata.tsv` |
+
+## Final runs (gates I1-I4; harvested into `tests/integration/runs/`)
+
+Every run below used the pipeline at commit `7234c7c5dee7` (no tracked changes in the morty checkout; later commits
+change only tests, tools and documentation, so `tools/check_run.py` accepts them as fresh). Values are read from each
+harvest's `logs/run_info.tsv`, `environment.tsv` or `info.tsv`; "job" is the id of the morty job that ran it.
+
+| harvest | job | host | started - finished (UTC, 2026-10-19) | checker |
+|---|---|---|---|---|
+| `methanogens` (73 genomes, June module set) | `ee267104` | node526 | 15:45:18 - 19:30:42 | `check_run.py --run methanogens`: RUN_METHANOGENS_OK |
+| `controls_bact` (4 E. coli, `-t B`) | `bcbc0a15` | node609 | 16:46:18 - 19:37:15 | `check_run.py --run controls`: RUN_CONTROLS_OK (baseline-call recall 35/38) |
+| `controls_arch` (3 H. salinarum, `-t A`) | `4cce0248` | node515 | 19:32:19 - 20:32:06 | as above (4/6: the 2 others are TIGER-only calls of 3.2 and 4.8 kb in GCF_004799605.1 that typing.pl marks `typeok=Reject`; counted in `n_rejected`) |
+| `latent_cargo` (DC-27, section D) | `bcbc0a15` | node528 | after `controls_bact` | `check_signatures.py` section D |
+| `latent_calling` (L10, CC-08, CC-26, section C) | `1e07d39d` (SGE 6255942) | node522 | 19:32:21 - 20:37:39 | `check_signatures.py` section C |
+
+`tools/check_signatures.py` on these harvests: SIGNATURES_ABSENT_OK, 32 signatures. The re-renders it uses
+(defense and extra analyses, run locally on the harvested inputs) equal the harvested tables cell by cell; 11 tables
+only within rtol 1e-9 (host floating point) and the NB-vs-Poisson statistic at its boundary (the tool lists them).
+
+The Aggregation June validation (`tests/aggregation/june_validation_job.sh`, job `7302027f`, SGE 6255939, node515,
+code of commit `29f6e03`) is summarised in `tests/aggregation/evidence/june_validation_morty.tsv`.
+
+TIGER calls differ by 1-3 bp between runs of identical calling code (`tiger_replicates.tsv`; CHANGELOG, known
+limitations): the methanogen run is one draw, and its V115_i2 `.9.CMD` call is the only island boundary that
+differs from the June calls.

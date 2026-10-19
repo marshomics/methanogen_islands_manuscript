@@ -1,0 +1,6 @@
+factor	level	n_genomes	n_zero_island_genomes	n_islands_total	mean_islands_per_genome	sd_islands_per_genome	median_islands_per_genome	mean_islands_per_Mb	median_islands_per_Mb	mean_pct_genome_in_islands	median_genome_Mb	in_count_model	note
+species	intestini	24	2	33	1.375	0.9696480760071398	1.0	0.6697188072196877	0.5006000429451403	1.8283305417329931	2.044773	yes	descriptive; ratios are not tested (L03)
+species	smithii	48	12	49	1.0208333333333333	0.7852248176060135	1.0	0.5524651674960716	0.5427932885621374	1.6618374971585006	1.8405655	yes	descriptive; ratios are not tested (L03)
+location	gabon	39	5	52	1.3333333333333333	0.9271726499455307	1.0	0.6739365927865202	0.5332210014423628	1.7461372709858034	1.977651	yes	descriptive; ratios are not tested (L03)
+location	germany	11	3	9	0.8181818181818182	0.6030226891555273	1.0	0.44662553515284426	0.5393248731238236	1.6262629265359931	1.788725	yes	descriptive; ratios are not tested (L03)
+location	vietnam	22	6	21	0.9545454545454546	0.7854190708679774	1.0	0.5179623367149256	0.5424711208078823	1.711813050220801	1.827901	yes	descriptive; ratios are not tested (L03)

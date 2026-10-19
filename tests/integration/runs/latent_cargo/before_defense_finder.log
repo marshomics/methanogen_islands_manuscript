@@ -1,0 +1,37 @@
+ 2026-10-19 19:38:35 | [32mINFO    [0m | [32mReceived file /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_7234c7c/before/cargo_raw/island_proteins.faa[0m
+ 2026-10-19 19:38:35 | [32mINFO    [0m | [32mAwesome, you are using the last version of the defense-finder-models : 3.1.0[0m
+ 2026-10-19 19:38:35 | [32mINFO    [0m | [32mRunning DefenseFinder version 3.0.0[0m
+ 2026-10-19 19:38:35 | [32mINFO    [0m | [32mUsing the following models:
+
+                                    /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_7234c7c/home/.macsyfinder/models/CasFinder	3.1.0
+                                /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_7234c7c/home/.macsyfinder/models/defense-finder-models	3.1.0
+    [0m
+ 2026-10-19 19:38:51 | [32mINFO    [0m | [32mPost-treatment of the data[0m
+ 2026-10-19 19:38:51 | [32mINFO    [0m | [32mAnalysis results were written to /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_7234c7c/before/cargo_raw/defensefinder[0m
+ 2026-10-19 19:38:52 | [32mINFO    [0m | [32mAnalysis done. Please cite :
+
+Tesson F., Hervé A. , Mordret E., Touchon M., d’Humières C., Cury J., Bernheim A., 2022, Nature Communication
+Systematic and quantitative view of the antiviral arsenal of prokaryotes
+
+Using DefenseFinder version 3.0.0.
+
+DefenseFinder relies on MacSyFinder : 
+
+Macsydata 2.1.4 
+Python 3.13.11 | packaged by conda-forge | (main, Dec  6 2025, 11:24:03) [GCC 14.3.0]
+
+MacsyFinder is distributed under the terms of the GNU General Public License (GPLv3).
+See the COPYING file for details.
+
+If you use this software please cite:
+Néron, Bertrand; Denise, Rémi; Coluzzi, Charles; Touchon, Marie; Rocha, Eduardo P.C.; Abby, Sophie S.
+MacSyFinder v2: Improved modelling and search engine to identify molecular systems in genomes.
+Peer Community Journal, Volume 3 (2023), article no. e28. doi : 10.24072/pcjournal.250.
+https://peercommunityjournal.org/articles/10.24072/pcjournal.250/
+
+
+Using the following models:
+
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_7234c7c/home/.macsyfinder/models/CasFinder	3.1.0
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_7234c7c/home/.macsyfinder/models/defense-finder-models	3.1.0
+[0m

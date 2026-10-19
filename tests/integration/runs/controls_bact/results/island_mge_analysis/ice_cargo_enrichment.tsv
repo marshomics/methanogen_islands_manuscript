@@ -1,0 +1,8 @@
+mge_class	category	unit	n_units_class	n_units_rest	with_class	with_rest	n_islands_class	n_islands_rest	n_families_class	n_families_rest	odds_ratio	or_ci_low	or_ci_high	p	p_method	notes	q_BH
+ICE	CONJ	island family	1	30	1	1	1	34	1	30						too few units (with < 3 or a side < 2)	
+ICE	PAR	island family	1	30	0	3	1	34	1	30						too few units (with < 3 or a side < 2)	
+ICE	REP	island family	1	30	0	4	1	34	1	30						too few units (with < 3 or a side < 2)	
+ICE	RM	island family	1	30	1	3	1	34	1	30						too few units (with < 3 or a side < 2)	
+ICE	TA	island family	1	30	1	8	1	34	1	30						too few units (with < 3 or a side < 2)	
+ICE	recombinase	island family	1	30	0	1	1	34	1	30						too few units (with < 3 or a side < 2)	
+ICE	transposase	island family	1	30	1	21	1	34	1	30						too few units (with < 3 or a side < 2)	

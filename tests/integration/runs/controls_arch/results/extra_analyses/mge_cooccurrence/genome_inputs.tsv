@@ -1,0 +1,4 @@
+accession	n_islands	n_classified	stratum	used	why_not_used	input_note
+GCF_000006805.1	2	2.0	species=Halobacterium salinarum|location=control	yes		
+GCF_000069025.1	1	1.0	species=Halobacterium salinarum|location=control	no	fewer than 2 classified islands	
+GCF_004799605.1	1	1.0	species=Halobacterium salinarum|location=control	no	fewer than 2 classified islands	

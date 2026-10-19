@@ -1,0 +1,5 @@
+tool	version	status	rc	seconds	n_records	command	log
+island_proteins	prokka	ok	0	0	27	Prokka proteins of --island-genes	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_7234c7c/controls_arch/results/cargo_raw/logs/island_proteins.log
+defensefinder	genome-level	reused	0	0	0	defense_islands.py tables in /ebio/abt3_scratch/jmarsh/software/science/integration/runs_7234c7c/controls_arch/results/defense_islands	
+amrfinder	NA	skipped_not_installed	NA	0	0		
+isescan	NA	skipped_not_installed	NA	0	0		

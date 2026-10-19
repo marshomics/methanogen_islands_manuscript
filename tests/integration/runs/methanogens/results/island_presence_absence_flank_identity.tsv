@@ -1,0 +1,4 @@
+stratum	n_flank_hits	min	q05	q25	median	q75	max	cutoff	frac_below_cutoff
+all	10046	85.28	89.31	93.41	97.75	98.95	100.0	90.0	0.0646
+same_species	5731	87.97	93.25	98.05	98.8	99.2	100.0	90.0	0.0045
+cross_species	3935	85.28	88.45	92.0	93.06	96.2	100.0	90.0	0.1403

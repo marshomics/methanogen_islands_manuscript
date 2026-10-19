@@ -1,0 +1,2 @@
+island_uid_a	island_uid_b	accession_a	accession_b	island_id_a	island_id_b	ANI	af_a	af_b	align_frac	skani_reported	passes_edge_rule	family_id
+GCF_000006805.1__GCF_000006805_1_ASM680v1.7.K	GCF_000069025.1__GCF_000069025_1_ASM6902v1.10.K	GCF_000006805.1	GCF_000069025.1	GCF_000006805_1_ASM680v1.7.K	GCF_000069025_1_ASM6902v1.10.K	99.94	99.07	70.08	70.08	yes	yes	fam_00001

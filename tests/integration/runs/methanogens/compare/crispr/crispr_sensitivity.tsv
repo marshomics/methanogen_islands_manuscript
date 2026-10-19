@@ -1,0 +1,4 @@
+max_differences	allow_gaps	n_spacer_island_pairs	n_distinct_spacers	n_target_islands	n_host_genomes	n_families	used
+0	False	1285	387	36	59	13	no
+1	False	1858	555	38	59	14	no
+2	False	2238	657	38	59	14	yes

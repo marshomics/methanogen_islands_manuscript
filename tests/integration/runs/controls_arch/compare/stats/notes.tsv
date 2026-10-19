@@ -1,0 +1,10 @@
+block	note
+mge_class	mge_class from island_mge_classification.tsv (keyed by island_uid); replaces the island_calls.tsv column (0 island(s) differ)
+load	no grouping factor with >= 2 testable levels; count model not fitted
+load	quality diagnostic for n50_bp skipped: 3 genome(s) with a positive value
+load	quality diagnostic for n_contigs skipped: 3 genome(s) with a positive value
+type	type_class has a single category ['other'] (4 islands): no enrichment test (CS-07)
+mge_class	mge_class 'plasmid_score_only' (2 islands) is a provisional class: tested on its own (provisional = yes), never merged into another class
+family	0 of 3 design genomes carry no island family and are excluded from Jaccard-based tests (distance between empty sets is undefined; CS-04); by species: {}
+family	3 family-carrying genome(s) with testable groups: PERMANOVA not run
+distance	needs --within-family-ani and --genome-distances; island-vs-genome distance skipped

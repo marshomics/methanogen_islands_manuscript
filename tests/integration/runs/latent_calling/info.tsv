@@ -1,0 +1,22 @@
+key	value
+pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341
+tracked_changes	0
+baseline_commit	ff6896083f8d3c8c87743e119aa4513664061481
+original_tree	/ebio/abt3_scratch/jmarsh/software/meth_islands
+base_tree_files_identical_to_original	107
+base_tree_files_differing_from_original	0
+base_tree_files_not_in_original	1
+tiger_db	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/db
+environment	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander
+prokka	prokka 1.14.6
+genomes_L10	3 H. salinarum control genomes (/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/74229608-29b5-42d6-ae04-e4ff08d5ae9b/genomes_arch)
+genome_CC08	GCF_000006805.1_ASM680v1
+genome_CC26	V107_i2
+db_CC08	makeblastdb -dbtype nucl -parse_seqids of the 3 H. salinarum genomes (refdb_arch)
+db_CC26	/ebio/abt3_scratch/jmarsh/software/meth_islands/output/refdb/all_genomes
+host	node522
+sge_job	6255942
+slots	2
+started	2026-10-19T19:32:21Z
+slots_used	2 (L10 -j 2)
+finished	2026-10-19T20:37:39Z

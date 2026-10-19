@@ -1,0 +1,73 @@
+accession	species	location	n_families	used	reason_excluded
+G0010_i1	smithii	gabon	0	no	no island family
+G0023_i2	smithii	gabon	1	yes	
+G0032_i2	intestini	gabon	1	yes	
+G0038_i2	smithii	gabon	2	yes	
+G0046_i2	intestini	gabon	1	yes	
+G0055_i1	smithii	gabon	2	yes	
+G0055_i2	smithii	gabon	1	yes	
+G0065_i2	intestini	gabon	4	yes	
+G0075_i4	intestini	gabon	0	no	no island family
+G0078_i1	intestini	gabon	1	yes	
+G0115_i2	smithii	gabon	2	yes	
+G0120_i1	smithii	gabon	1	yes	
+G0120_i2	smithii	gabon	2	yes	
+G0162_i2	smithii	gabon	0	no	no island family
+G0174_i2	intestini	gabon	1	yes	
+G0220_i2	smithii	gabon	1	yes	
+G0228_i3	smithii	gabon	2	yes	
+G0262_i1b	smithii	gabon	1	yes	
+G0305_i3	smithii	gabon	0	no	no island family
+G0315_i1	smithii	gabon	3	yes	
+G0317_i1	intestini	gabon	2	yes	
+G0321_i2	intestini	gabon	2	yes	
+G0333_i1	intestini	gabon	1	yes	
+G0349_i1	intestini	gabon	1	yes	
+G0354_i4	intestini	gabon	1	yes	
+G0361_i1	intestini	gabon	1	yes	
+G0363_i4	intestini	gabon	4	yes	
+G0366_i3	smithii	gabon	1	yes	
+G0370_i3	intestini	gabon	1	yes	
+G0380_i2	intestini	gabon	1	yes	
+G0384_i2	smithii	gabon	1	yes	
+G0385_i1	intestini	gabon	2	yes	
+G0391_i2	intestini	gabon	2	yes	
+G0393_i1	intestini	gabon	1	yes	
+G0400_i4	smithii	gabon	1	yes	
+G0403_i3	smithii	gabon	0	no	no island family
+G0411_i1	intestini	gabon	1	yes	
+G0415_i1b	smithii	gabon	1	yes	
+G0416_i3	intestini	gabon	2	yes	
+LL_i39	intestini	germany	1	yes	
+T002_i2	smithii	germany	1	yes	
+T026_i4	smithii	germany	0	no	no island family
+T046_i1	smithii	germany	0	no	no island family
+T061_i1	smithii	germany	1	yes	
+T112_i1a	smithii	germany	1	yes	
+T150_i1	intestini	germany	0	no	no island family
+T198_i1	smithii	germany	1	yes	
+T253_i1	smithii	germany	2	yes	
+T262_i2	intestini	germany	1	yes	
+T270_i1	smithii	germany	1	yes	
+V013_i1	smithii	vietnam	0	no	no island family
+V033_i4	smithii	vietnam	1	yes	
+V043_i2	smithii	vietnam	1	yes	
+V057_i1	smithii	vietnam	2	yes	
+V073_i4	smithii	vietnam	1	yes	
+V107_i2	smithii	vietnam	2	yes	
+V115_i2	smithii	vietnam	3	yes	
+V137_i1	smithii	vietnam	0	no	no island family
+V157_i2	smithii	vietnam	1	yes	
+V187_i2	smithii	vietnam	1	yes	
+V193_i1	intestini	vietnam	1	yes	
+V209_i2	smithii	vietnam	1	yes	
+V221_i4	smithii	vietnam	1	yes	
+V229_i1	smithii	vietnam	1	yes	
+V269_i2	smithii	vietnam	1	yes	
+V279_i1	smithii	vietnam	0	no	no island family
+V287_i2	smithii	vietnam	2	yes	
+V325_i1	smithii	vietnam	0	no	no island family
+V345_i1	smithii	vietnam	0	no	no island family
+V356_i4	smithii	vietnam	0	no	no island family
+V365_i3	smithii	vietnam	1	yes	
+V416_i1	smithii	vietnam	1	yes	

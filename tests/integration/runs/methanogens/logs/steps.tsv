@@ -1,0 +1,21 @@
+step	status	rc	reason	seconds
+preflight	OK	0	73 genomes; versions in logs/versions.tsv	45
+refdb	OK	0	built /ebio/abt3_scratch/jmarsh/software/science/integration/runs_7234c7c/output_v2/refdb/all_genomes: 73 genomes, 382 sequences	6
+calling	OK	0	62 with islands, 11 without islands, 0 failed (logs/failed.list)	11251
+collect	OK	0		7
+reblast	OK	0		11
+cluster	OK	0		1
+family_occupancy	OK	0		18
+mge_screen	OK	0		1950
+classify_mge	OK	0		14
+defense	OK	0		39
+replication_arcogs	OK	0		31
+compare	OK	0		24
+adaptive_cargo	OK	0		18
+rda	OK	0		3
+betadiv	OK	0		7
+crispr	OK	0		53
+marker_sensitivity	NOT_APPLICABLE	3	marker sensitivity: source-vs-other contrast not testable: 0 source-clade and 22 other host genome(s) with reference islands (need >= 3 each); divergence model not testable: no --tree (patristic distance to the source clades needs a tree containing them)	23
+genome_ecology	OK	0		5
+mge_cooccurrence	OK	0		5
+plots	OK	0		12

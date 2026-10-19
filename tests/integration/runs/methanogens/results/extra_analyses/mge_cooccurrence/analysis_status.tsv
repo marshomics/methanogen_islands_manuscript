@@ -1,0 +1,23 @@
+key	value
+script	island_mge_cooccurrence.py
+status	ok
+reason	
+domain	A (archaeal)
+genomes_in_table	73
+genomes_analysed	73
+genomes_excluded_by_status	0
+genomes_in_counts_not_analysed	0
+genomes_without_class_counts	0
+genomes_without_stratum	1
+strata	species x location
+genomes_tested	18
+classes_tested	virus,plasmid_score_only,other
+classes_omitted	omitted: phage_plasmid (n=0), ICE (n=0), IME (n=0), plasmid (n=0), unclassified (n=0)
+min_islands	2
+min_class_genomes	3
+permutations	9999
+seed	0
+informative_strata	3
+pairs_tested	3
+pairs_significant_q	1
+alpha	0.05

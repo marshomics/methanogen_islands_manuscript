@@ -1,0 +1,15 @@
+isl000028_95 # 84884 # 86086 # -1 # ID=28_95;partial=00;start_type=ATG;rbs_motif=GGA/GAG/AGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.490	PRK09692	1.467E-51	179
+isl000012_1 # 210 # 1472 # 1 # ID=12_1;partial=00;start_type=ATG;rbs_motif=AGxAGG/AGGxGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.490	PRK09692	6.923E-66	222
+isl000031_66 # 66590 # 67909 # -1 # ID=31_66;partial=00;start_type=ATG;rbs_motif=GGA/GAG/AGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.393	PRK09692	1.821E-20	85
+isl000011_123 # 112170 # 113372 # -1 # ID=11_123;partial=00;start_type=ATG;rbs_motif=GGA/GAG/AGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.488	PRK09692	6.946E-51	177
+isl000015_1 # 393 # 1436 # 1 # ID=15_1;partial=00;start_type=ATG;rbs_motif=GGA/GAG/AGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.529	PRK09692	1.805E-47	165
+isl000014_1 # 210 # 1475 # 1 # ID=14_1;partial=00;start_type=ATG;rbs_motif=AGxAGG/AGGxGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.486	PRK09692	7.139E-66	222
+isl000003_1 # 58 # 1221 # -1 # ID=3_1;partial=00;start_type=ATG;rbs_motif=GGAG/GAGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.467	PF00589.seed	2.809E-40	145
+isl000020_61 # 48583 # 49602 # 1 # ID=20_61;partial=00;start_type=ATG;rbs_motif=GGAG/GAGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.445	PF00589.RP35	9.652E-11	53
+isl000004_43 # 32792 # 34117 # -1 # ID=4_43;partial=00;start_type=ATG;rbs_motif=GGAG/GAGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.446	PF00589.RP35	1.390E-18	79
+isl000015_29 # 45001 # 46272 # 1 # ID=15_29;partial=00;start_type=ATG;rbs_motif=GGAG/GAGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.513	PRK09692	3.633E-65	220
+isl000033_23 # 44297 # 45568 # 1 # ID=33_23;partial=00;start_type=ATG;rbs_motif=GGAG/GAGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.513	PRK09692	3.633E-65	220
+isl000031_1 # 57 # 1217 # -1 # ID=31_1;partial=00;start_type=ATG;rbs_motif=AGGAG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.492	PF00589.seed	4.577E-28	108
+isl000034_1 # 199 # 1461 # 1 # ID=34_1;partial=00;start_type=ATG;rbs_motif=GGAGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.458	PRK09692	2.587E-70	235
+isl000035_1 # 210 # 1475 # 1 # ID=35_1;partial=00;start_type=ATG;rbs_motif=AGxAGG/AGGxGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.479	PRK09692	1.490E-66	224
+isl000033_1 # 393 # 1436 # 1 # ID=33_1;partial=00;start_type=ATG;rbs_motif=GGA/GAG/AGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.529	PRK09692	1.805E-47	165

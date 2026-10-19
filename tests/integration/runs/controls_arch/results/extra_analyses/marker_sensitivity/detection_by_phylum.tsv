@@ -1,0 +1,4 @@
+phylum	source_status	marker	n_islands	n_genomes	k	rate	wilson_lo	wilson_hi	ci_note	reference_islands_total	reference_islands_host_unmapped
+Halobacteriota	source clade	Rep/Par gene	2	2	0	0.0	0.0	0.6576197724933469	island-level Wilson interval (descriptive; islands of a genome are not independent)	2	0
+Halobacteriota	source clade	Rep/Par/hallmark	2	2	0	0.0	0.0	0.6576197724933469	island-level Wilson interval (descriptive; islands of a genome are not independent)	2	0
+Halobacteriota	source clade	relaxase (MOB)	2	2	0	0.0	0.0	0.6576197724933469	island-level Wilson interval (descriptive; islands of a genome are not independent)	2	0

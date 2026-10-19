@@ -1,0 +1,3 @@
+factor	test	F	p	permutations	n_genomes	mean_distance_to_centroid	levels_n	q_BH
+species	PERMDISP (betadisper, centroid)	15.499915519041357	0.002	999	58	intestini: 0.521; smithii: 0.664	intestini: 22; smithii: 36	0.004
+location	PERMDISP (betadisper, centroid)	1.5875996027826773	0.23	999	58	gabon: 0.610; germany: 0.648; vietnam: 0.659	gabon: 34; germany: 8; vietnam: 16	0.23

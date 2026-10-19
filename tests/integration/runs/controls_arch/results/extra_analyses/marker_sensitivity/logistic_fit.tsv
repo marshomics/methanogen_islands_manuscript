@@ -1,0 +1,4 @@
+marker	outcome	note
+Rep/Par gene	reppar	not tested: no --tree (patristic distance to the source clades needs a tree containing them)
+Rep/Par/hallmark	maint	not tested: no --tree (patristic distance to the source clades needs a tree containing them)
+relaxase (MOB)	mob	not tested: no --tree (patristic distance to the source clades needs a tree containing them)

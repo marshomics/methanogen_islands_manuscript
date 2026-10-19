@@ -1,0 +1,14 @@
+key	value
+gid	GCF_000006805.1_ASM680v1
+input	/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/74229608-29b5-42d6-ae04-e4ff08d5ae9b/genomes_arch/GCF_000006805.1_ASM680v1.fna
+tax	A
+nickname	GCF_000006805_1_ASM680v1
+tiger_mode	cross
+rc_islander	1
+rc_tiger	NA
+rc_resolve	NA
+rc_typing	NA
+n_islands	NA
+outcome	failed
+finished_at	2026-10-19T19:33:50Z
+pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341

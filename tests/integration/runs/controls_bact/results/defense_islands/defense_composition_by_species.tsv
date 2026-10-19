@@ -1,0 +1,9 @@
+factor	level	n_genomes	subtype	n_island_borne_systems	prop_of_island_borne_systems	n_carrier_genomes
+species	Escherichia coli	4	Aristaios	1	0.1	1
+species	Escherichia coli	4	DNA_met_RM_Type_II_HATPase	1	0.1	1
+species	Escherichia coli	4	DS-34	1	0.1	1
+species	Escherichia coli	4	Mokosh_TypeII	2	0.2	2
+species	Escherichia coli	4	PD-T4-3	1	0.1	1
+species	Escherichia coli	4	PhiR5.1_DUF1327_DUF1823	1	0.1	1
+species	Escherichia coli	4	SanaTA	1	0.1	1
+species	Escherichia coli	4	Thoeris_II	2	0.2	2

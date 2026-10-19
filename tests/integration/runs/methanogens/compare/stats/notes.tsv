@@ -1,0 +1,7 @@
+block	note
+mge_class	mge_class from island_mge_classification.tsv (keyed by island_uid); replaces the island_calls.tsv column (0 island(s) differ)
+mge_class	mge_class 'plasmid_score_only' (22 islands) is a provisional class: tested on its own (provisional = yes), never merged into another class
+sites	no tRNA/tmRNA integration sites among the islands; site figure skipped
+family	14 of 72 design genomes carry no island family and are excluded from Jaccard-based tests (distance between empty sets is undefined; CS-04); by species: {'intestini': 2, 'smithii': 12}
+distance_decay	no lat/lon columns in the metadata: distance-decay Mantel not run (location is tested by the PERMANOVA term; CS-10)
+distance	needs --within-family-ani and --genome-distances; island-vs-genome distance skipped

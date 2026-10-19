@@ -1,0 +1,5 @@
+contig_id	contig_length	provirus	proviral_length	gene_count	viral_genes	host_genes	checkv_quality	miuvig_quality	completeness	completeness_method	contamination	kmer_freq	warnings
+isl000001	10017	No	NA	12	1	0	Low-quality	Genome-fragment	2.74	HMM-based (lower-bound)	0.0	1.0	
+isl000002	6742	No	NA	8	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000003	9530	No	NA	9	0	3	Not-determined	Genome-fragment	NA	NA	0.0	1.17	no viral genes detected
+isl000004	7561	No	NA	10	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected

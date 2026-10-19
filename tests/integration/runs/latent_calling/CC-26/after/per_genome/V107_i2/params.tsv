@@ -1,0 +1,11 @@
+key	value
+input	/ebio/abt3_projects2/methanogen_defense/data/fna_combined/V107_i2.fna
+input_sha256	0c5cae93a84ee9bf375586a994e9a6a0cab40225f4a00e025af7f601fef66e3d
+tax	A
+nickname	V107_i2
+tiger_mode	intact
+resolve_logic	lenient
+leave_one_out	1
+refdb_digest	external:/ebio/abt3_scratch/jmarsh/software/meth_islands/output/refdb/all_genomes
+assembly_info_digest	none
+tiger_code	manifest:9998c54e3c174261ef5f4074ba42934634c249626f5864076739a7826ebf884e

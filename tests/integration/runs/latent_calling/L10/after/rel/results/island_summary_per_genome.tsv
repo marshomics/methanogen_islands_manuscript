@@ -1,0 +1,4 @@
+genome	accession	status	n_islands	n_phage	n_phage_ICE	n_ICE	n_other	n_islander_only	n_tiger_only	n_both	n_inferred	n_tRNA_site	n_protein_site	total_island_bp	genome_length_bp	n_replicons	islands_per_Mb	pct_genome_in_islands	n_rejected	n_mixed_site	n_contigs	n50_bp	tiger_mode	status_source	status_reason	rc_islander	rc_tiger	rc_resolve	rc_typing	ref_db_source	ref_db_level	ref_db_taxon	ref_n_genomes
+GCF_000006805.1_ASM680v1	GCF_000006805.1	ok	2	0	0	0	2	0	1	1	0	1	1	16759	2571010	3	0.778	0.652	0	0	3	2014239	cross	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	2
+GCF_000069025.1_ASM6902v1	GCF_000069025.1	ok	1	0	0	0	1	0	0	1	0	1	0	9530	2668776	5	0.375	0.357	0	0	5	2000962	cross	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	2
+GCF_004799605.1_ASM479960v1	GCF_004799605.1	ok	1	0	0	0	1	0	0	1	0	1	0	7561	2429680	3	0.412	0.311	2	0	3	2178608	cross	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	2

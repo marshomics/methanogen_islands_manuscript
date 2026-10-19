@@ -1,0 +1,4 @@
+mge_class	islands_with_system	islands_total	fraction	ci_low	ci_high	n_island_borne_systems	families_total	families_with_system
+virus	12	36	0.3333333333333333	0.2021461882430531	0.4966600212884348	12	13	5
+plasmid_score_only	0	22	0.0	0.0	0.14865487460862087	0	4	0
+other	0	26	0.0	0.0	0.1287289218592153	0	14	0

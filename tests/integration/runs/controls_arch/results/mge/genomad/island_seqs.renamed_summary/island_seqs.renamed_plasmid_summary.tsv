@@ -1,0 +1,3 @@
+seq_name	length	topology	n_genes	genetic_code	plasmid_score	fdr	n_hallmarks	marker_enrichment	conjugation_genes	amr_genes
+isl000003	9530	No terminal repeats	9	11	0.9833	NA	0	2.4141	NA	NA
+isl000002	6742	No terminal repeats	8	11	0.9655	NA	0	1.3707	NA	NA

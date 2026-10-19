@@ -1,0 +1,19 @@
+key	value
+fasta	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_7234c7c/controls_bact/results/island_sequences.fna
+n_islands	35
+n_genomes	4
+min_ani	95.0
+min_af	50.0
+af_rule	both
+min_len_ratio	0.5
+linkage	complete
+skani_version	skani 0.4.0
+skani_command	skani triangle --sparse -t 4 -c 30 -m 200 -l <list> -o _skani_edges.tsv.tmp
+skani_preset	small
+n_skani_pairs	43
+n_edges_passing	4
+n_families	31
+n_singleton_families	27
+n_multi_genome_families	3
+status	ok
+pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341

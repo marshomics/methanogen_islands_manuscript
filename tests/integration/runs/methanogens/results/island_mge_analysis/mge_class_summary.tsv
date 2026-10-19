@@ -1,0 +1,5 @@
+mge_class	mge_confidence	decision_rule	n
+other	provisional	R7 no_mge_module	26
+plasmid_score_only	provisional	R6 genomad_plasmid_score_only	22
+virus	provisional	R4 viral_signal_no_module	8
+virus	strong	R1b virion_module	28

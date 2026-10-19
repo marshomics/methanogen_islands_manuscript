@@ -1,0 +1,6 @@
+factor	level	n_genomes	n_carriers	mean_island_borne_systems	median_island_borne_systems	total_island_borne_systems	tested
+species	intestini	24	17	0.8333333333333334	1.0	20	yes
+species	smithii	48	21	0.5	0.0	24	yes
+location	gabon	39	22	0.6153846153846154	1.0	24	yes
+location	germany	11	6	0.8181818181818182	1.0	9	yes
+location	vietnam	22	10	0.5	0.0	11	yes

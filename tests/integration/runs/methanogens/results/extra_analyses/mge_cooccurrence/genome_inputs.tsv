@@ -1,0 +1,74 @@
+accession	n_islands	n_classified	stratum	used	why_not_used	input_note
+G0010_i1	0	0.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0023_i2	1	1.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0032_i2	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0038_i2	2	2.0	species=smithii|location=gabon	yes		
+G0046_i2	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0055_i1	2	2.0	species=smithii|location=gabon	yes		
+G0055_i2	1	1.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0065_i2	4	4.0	species=intestini|location=gabon	yes		
+G0075_i4	0	0.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0078_i1	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0115_i2	2	2.0	species=smithii|location=gabon	yes		
+G0120_i1	1	1.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0120_i2	2	2.0	species=smithii|location=gabon	yes		
+G0162_i2	0	0.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0174_i2	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0220_i2	1	1.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0228_i3	2	2.0	species=smithii|location=gabon	yes		
+G0262_i1b	1	1.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0305_i3	0	0.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0315_i1	3	3.0	species=smithii|location=gabon	yes		
+G0315_i2	2	2.0		no	no stratum (design metadata missing or empty)	
+G0317_i1	2	2.0	species=intestini|location=gabon	yes		
+G0321_i2	2	2.0	species=intestini|location=gabon	yes		
+G0333_i1	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0349_i1	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0354_i4	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0361_i1	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0363_i4	4	4.0	species=intestini|location=gabon	yes		
+G0366_i3	1	1.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0370_i3	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0380_i2	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0384_i2	1	1.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0385_i1	2	2.0	species=intestini|location=gabon	yes		
+G0391_i2	2	2.0	species=intestini|location=gabon	yes		
+G0393_i1	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0400_i4	1	1.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0403_i3	0	0.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0411_i1	1	1.0	species=intestini|location=gabon	no	fewer than 2 classified islands	
+G0415_i1b	1	1.0	species=smithii|location=gabon	no	fewer than 2 classified islands	
+G0416_i3	2	2.0	species=intestini|location=gabon	yes		
+LL_i39	1	1.0	species=intestini|location=germany	no	fewer than 2 classified islands	
+T002_i2	1	1.0	species=smithii|location=germany	no	fewer than 2 classified islands	
+T026_i4	0	0.0	species=smithii|location=germany	no	fewer than 2 classified islands	
+T046_i1	0	0.0	species=smithii|location=germany	no	fewer than 2 classified islands	
+T061_i1	1	1.0	species=smithii|location=germany	no	fewer than 2 classified islands	
+T112_i1a	1	1.0	species=smithii|location=germany	no	fewer than 2 classified islands	
+T150_i1	0	0.0	species=intestini|location=germany	no	fewer than 2 classified islands	
+T198_i1	1	1.0	species=smithii|location=germany	no	fewer than 2 classified islands	
+T253_i1	2	2.0	species=smithii|location=germany	yes		
+T262_i2	1	1.0	species=intestini|location=germany	no	fewer than 2 classified islands	
+T270_i1	1	1.0	species=smithii|location=germany	no	fewer than 2 classified islands	
+V013_i1	0	0.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V033_i4	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V043_i2	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V057_i1	2	2.0	species=smithii|location=vietnam	yes		
+V073_i4	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V107_i2	2	2.0	species=smithii|location=vietnam	yes		
+V115_i2	3	3.0	species=smithii|location=vietnam	yes		
+V137_i1	0	0.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V157_i2	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V187_i2	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V193_i1	1	1.0	species=intestini|location=vietnam	no	fewer than 2 classified islands	
+V209_i2	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V221_i4	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V229_i1	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V269_i2	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V279_i1	0	0.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V287_i2	2	2.0	species=smithii|location=vietnam	yes		
+V325_i1	0	0.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V345_i1	0	0.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V356_i4	0	0.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V365_i3	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	
+V416_i1	1	1.0	species=smithii|location=vietnam	no	fewer than 2 classified islands	

@@ -1,0 +1,165 @@
+accession	island_id	island_uid	gene_id	category	evidence	product	pfam
+G0032_i2	G0032_i2.10.Methylase_S	G0032_i2__G0032_i2.10.Methylase_S	G0032_i2_01110	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0032_i2	G0032_i2.10.Methylase_S	G0032_i2__G0032_i2.10.Methylase_S	G0032_i2_01111	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0032_i2	G0032_i2.10.Methylase_S	G0032_i2__G0032_i2.10.Methylase_S	G0032_i2_01113	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0032_i2	G0032_i2.10.Methylase_S	G0032_i2__G0032_i2.10.Methylase_S	G0032_i2_01114	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0032_i2	G0032_i2.10.Methylase_S	G0032_i2__G0032_i2.10.Methylase_S	G0032_i2_01115	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0032_i2	G0032_i2.10.Methylase_S	G0032_i2__G0032_i2.10.Methylase_S	G0032_i2_01117	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0038_i2	G0038_i2.8.Methylase_S	G0038_i2__G0038_i2.8.Methylase_S	G0038_i2_01274	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0038_i2	G0038_i2.8.Methylase_S	G0038_i2__G0038_i2.8.Methylase_S	G0038_i2_01276	crispr_cas	pfam:Cas_Cas6	hypothetical protein	Cas_Cas6;Cas_Cas6
+G0038_i2	G0038_i2.8.Methylase_S	G0038_i2__G0038_i2.8.Methylase_S	G0038_i2_01278	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0046_i2	G0046_i2.9.DUF11_HYP	G0046_i2__G0046_i2.9.DUF11_HYP	G0046_i2_00975	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0046_i2	G0046_i2.9.DUF11_HYP	G0046_i2__G0046_i2.9.DUF11_HYP	G0046_i2_00977	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0046_i2	G0046_i2.9.DUF11_HYP	G0046_i2__G0046_i2.9.DUF11_HYP	G0046_i2_00978	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0046_i2	G0046_i2.9.DUF11_HYP	G0046_i2__G0046_i2.9.DUF11_HYP	G0046_i2_00979	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0046_i2	G0046_i2.9.DUF11_HYP	G0046_i2__G0046_i2.9.DUF11_HYP	G0046_i2_00981	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0055_i1	G0055_i1.18.CMD	G0055_i1__G0055_i1.18.CMD	G0055_i1_01589	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+G0065_i2	G0065_i2.10.uxaC_HYP	G0065_i2__G0065_i2.10.uxaC_HYP	G0065_i2_01435	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0065_i2	G0065_i2.10.uxaC_HYP	G0065_i2__G0065_i2.10.uxaC_HYP	G0065_i2_01437	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0065_i2	G0065_i2.10.uxaC_HYP	G0065_i2__G0065_i2.10.uxaC_HYP	G0065_i2_01438	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0065_i2	G0065_i2.10.uxaC_HYP	G0065_i2__G0065_i2.10.uxaC_HYP	G0065_i2_01439	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0065_i2	G0065_i2.10.uxaC_HYP	G0065_i2__G0065_i2.10.uxaC_HYP	G0065_i2_01441	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0078_i1	G0078_i1.10.Methylase_S	G0078_i1__G0078_i1.10.Methylase_S	G0078_i1_01435	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0078_i1	G0078_i1.10.Methylase_S	G0078_i1__G0078_i1.10.Methylase_S	G0078_i1_01437	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0078_i1	G0078_i1.10.Methylase_S	G0078_i1__G0078_i1.10.Methylase_S	G0078_i1_01438	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0078_i1	G0078_i1.10.Methylase_S	G0078_i1__G0078_i1.10.Methylase_S	G0078_i1_01439	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0078_i1	G0078_i1.10.Methylase_S	G0078_i1__G0078_i1.10.Methylase_S	G0078_i1_01440	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0078_i1	G0078_i1.10.Methylase_S	G0078_i1__G0078_i1.10.Methylase_S	G0078_i1_01442	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0115_i2	G0115_i2.10.Methylase_S	G0115_i2__G0115_i2.10.Methylase_S	G0115_i2_01262	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0115_i2	G0115_i2.10.Methylase_S	G0115_i2__G0115_i2.10.Methylase_S	G0115_i2_01264	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0115_i2	G0115_i2.10.Methylase_S	G0115_i2__G0115_i2.10.Methylase_S	G0115_i2_01265	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0115_i2	G0115_i2.10.Methylase_S	G0115_i2__G0115_i2.10.Methylase_S	G0115_i2_01266	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0115_i2	G0115_i2.10.Methylase_S	G0115_i2__G0115_i2.10.Methylase_S	G0115_i2_01268	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0120_i1	G0120_i1.19.CMD	G0120_i1__G0120_i1.19.CMD	G0120_i1_00907	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0120_i1	G0120_i1.19.CMD	G0120_i1__G0120_i1.19.CMD	G0120_i1_00908	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase
+G0120_i1	G0120_i1.19.CMD	G0120_i1__G0120_i1.19.CMD	G0120_i1_00909	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,UPF0020
+G0120_i1	G0120_i1.19.CMD	G0120_i1__G0120_i1.19.CMD	G0120_i1_00910	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0120_i1	G0120_i1.19.CMD	G0120_i1__G0120_i1.19.CMD	G0120_i1_00911	restriction_modification	pfam:HSDR_N	hypothetical protein	HSDR_N;HSDR_N,ResIII,DEAD
+G0120_i2	G0120_i2.8.Methylase_S	G0120_i2__G0120_i2.8.Methylase_S	G0120_i2_01411	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0120_i2	G0120_i2.8.Methylase_S	G0120_i2__G0120_i2.8.Methylase_S	G0120_i2_01413	crispr_cas	pfam:Cas_Cas6	hypothetical protein	Cas_Cas6;Cas_Cas6
+G0120_i2	G0120_i2.8.Methylase_S	G0120_i2__G0120_i2.8.Methylase_S	G0120_i2_01415	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0228_i3	G0228_i3.53.HYP_DUF11	G0228_i3__G0228_i3.53.HYP_DUF11	G0228_i3_00856	restriction_modification	pfam:HSDR_N	hypothetical protein	HSDR_N;HSDR_N
+G0228_i3	G0228_i3.10.Methylase_S	G0228_i3__G0228_i3.10.Methylase_S	G0228_i3_00500	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0228_i3	G0228_i3.10.Methylase_S	G0228_i3__G0228_i3.10.Methylase_S	G0228_i3_00502	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0228_i3	G0228_i3.10.Methylase_S	G0228_i3__G0228_i3.10.Methylase_S	G0228_i3_00503	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0228_i3	G0228_i3.10.Methylase_S	G0228_i3__G0228_i3.10.Methylase_S	G0228_i3_00504	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0228_i3	G0228_i3.10.Methylase_S	G0228_i3__G0228_i3.10.Methylase_S	G0228_i3_00506	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0262_i1b	G0262_i1b.18.CMD	G0262_i1b__G0262_i1b.18.CMD	G0262_i1b_00602	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+G0315_i1	G0315_i1.19.CMD	G0315_i1__G0315_i1.19.CMD	G0315_i1_00256	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+G0315_i1	G0315_i1.9.DUF11_HYP	G0315_i1__G0315_i1.9.DUF11_HYP	G0315_i1_00380	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0315_i1	G0315_i1.9.DUF11_HYP	G0315_i1__G0315_i1.9.DUF11_HYP	G0315_i1_00383	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0315_i1	G0315_i1.9.DUF11_HYP	G0315_i1__G0315_i1.9.DUF11_HYP	G0315_i1_00384	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0315_i1	G0315_i1.9.DUF11_HYP	G0315_i1__G0315_i1.9.DUF11_HYP	G0315_i1_00385	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0315_i1	G0315_i1.9.DUF11_HYP	G0315_i1__G0315_i1.9.DUF11_HYP	G0315_i1_00387	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0315_i2	G0315_i2.13.CMD	G0315_i2__G0315_i2.13.CMD	G0315_i2_00829	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+G0317_i1	G0317_i1.10.DUF11_HYP	G0317_i1__G0317_i1.10.DUF11_HYP	G0317_i1_01411	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0317_i1	G0317_i1.10.DUF11_HYP	G0317_i1__G0317_i1.10.DUF11_HYP	G0317_i1_01413	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0317_i1	G0317_i1.10.DUF11_HYP	G0317_i1__G0317_i1.10.DUF11_HYP	G0317_i1_01414	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0317_i1	G0317_i1.10.DUF11_HYP	G0317_i1__G0317_i1.10.DUF11_HYP	G0317_i1_01415	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0317_i1	G0317_i1.10.DUF11_HYP	G0317_i1__G0317_i1.10.DUF11_HYP	G0317_i1_01417	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0321_i2	G0321_i2.47.DUF1724	G0321_i2__G0321_i2.47.DUF1724	G0321_i2_00099	transporter	term:transporter	queuosine precursor transporter	DUF165;DUF165
+G0321_i2	G0321_i2.10.DUF11_HYP	G0321_i2__G0321_i2.10.DUF11_HYP	G0321_i2_01377	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0321_i2	G0321_i2.10.DUF11_HYP	G0321_i2__G0321_i2.10.DUF11_HYP	G0321_i2_01379	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0321_i2	G0321_i2.10.DUF11_HYP	G0321_i2__G0321_i2.10.DUF11_HYP	G0321_i2_01380	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0321_i2	G0321_i2.10.DUF11_HYP	G0321_i2__G0321_i2.10.DUF11_HYP	G0321_i2_01381	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0321_i2	G0321_i2.10.DUF11_HYP	G0321_i2__G0321_i2.10.DUF11_HYP	G0321_i2_01384	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0333_i1	G0333_i1.53.HYP_DUF11	G0333_i1__G0333_i1.53.HYP_DUF11	G0333_i1_00132	restriction_modification	pfam:HSDR_N	hypothetical protein	HSDR_N;HSDR_N
+G0349_i1	G0349_i1.10.Methylase_S	G0349_i1__G0349_i1.10.Methylase_S	G0349_i1_00300	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0349_i1	G0349_i1.10.Methylase_S	G0349_i1__G0349_i1.10.Methylase_S	G0349_i1_00302	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0349_i1	G0349_i1.10.Methylase_S	G0349_i1__G0349_i1.10.Methylase_S	G0349_i1_00303	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0349_i1	G0349_i1.10.Methylase_S	G0349_i1__G0349_i1.10.Methylase_S	G0349_i1_00304	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0349_i1	G0349_i1.10.Methylase_S	G0349_i1__G0349_i1.10.Methylase_S	G0349_i1_00305	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0349_i1	G0349_i1.10.Methylase_S	G0349_i1__G0349_i1.10.Methylase_S	G0349_i1_00307	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0354_i4	G0354_i4.10.uxaC_HYP	G0354_i4__G0354_i4.10.uxaC_HYP	G0354_i4_01050	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0354_i4	G0354_i4.10.uxaC_HYP	G0354_i4__G0354_i4.10.uxaC_HYP	G0354_i4_01052	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0354_i4	G0354_i4.10.uxaC_HYP	G0354_i4__G0354_i4.10.uxaC_HYP	G0354_i4_01053	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0354_i4	G0354_i4.10.uxaC_HYP	G0354_i4__G0354_i4.10.uxaC_HYP	G0354_i4_01054	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0354_i4	G0354_i4.10.uxaC_HYP	G0354_i4__G0354_i4.10.uxaC_HYP	G0354_i4_01056	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0363_i4	G0363_i4.10.uxaC_HYP	G0363_i4__G0363_i4.10.uxaC_HYP	G0363_i4_01598	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0363_i4	G0363_i4.10.uxaC_HYP	G0363_i4__G0363_i4.10.uxaC_HYP	G0363_i4_01600	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0363_i4	G0363_i4.10.uxaC_HYP	G0363_i4__G0363_i4.10.uxaC_HYP	G0363_i4_01601	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0363_i4	G0363_i4.10.uxaC_HYP	G0363_i4__G0363_i4.10.uxaC_HYP	G0363_i4_01602	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0363_i4	G0363_i4.10.uxaC_HYP	G0363_i4__G0363_i4.10.uxaC_HYP	G0363_i4_01604	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0366_i3	G0366_i3.19.CMD	G0366_i3__G0366_i3.19.CMD	G0366_i3_00577	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+G0370_i3	G0370_i3.9.DUF11_HYP	G0370_i3__G0370_i3.9.DUF11_HYP	G0370_i3_00490	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0370_i3	G0370_i3.9.DUF11_HYP	G0370_i3__G0370_i3.9.DUF11_HYP	G0370_i3_00492	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0370_i3	G0370_i3.9.DUF11_HYP	G0370_i3__G0370_i3.9.DUF11_HYP	G0370_i3_00493	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0370_i3	G0370_i3.9.DUF11_HYP	G0370_i3__G0370_i3.9.DUF11_HYP	G0370_i3_00494	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0370_i3	G0370_i3.9.DUF11_HYP	G0370_i3__G0370_i3.9.DUF11_HYP	G0370_i3_00496	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0380_i2	G0380_i2.9.DUF11_HYP	G0380_i2__G0380_i2.9.DUF11_HYP	G0380_i2_00306	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0380_i2	G0380_i2.9.DUF11_HYP	G0380_i2__G0380_i2.9.DUF11_HYP	G0380_i2_00308	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0380_i2	G0380_i2.9.DUF11_HYP	G0380_i2__G0380_i2.9.DUF11_HYP	G0380_i2_00309	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0380_i2	G0380_i2.9.DUF11_HYP	G0380_i2__G0380_i2.9.DUF11_HYP	G0380_i2_00310	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0380_i2	G0380_i2.9.DUF11_HYP	G0380_i2__G0380_i2.9.DUF11_HYP	G0380_i2_00312	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0385_i1	G0385_i1.20.CMD	G0385_i1__G0385_i1.20.CMD	G0385_i1_01340	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+G0385_i1	G0385_i1.6.Methylase_S	G0385_i1__G0385_i1.6.Methylase_S	G0385_i1_00968	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0385_i1	G0385_i1.6.Methylase_S	G0385_i1__G0385_i1.6.Methylase_S	G0385_i1_00971	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0391_i2	G0391_i2.10.Methylase_S	G0391_i2__G0391_i2.10.Methylase_S	G0391_i2_01493	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0391_i2	G0391_i2.10.Methylase_S	G0391_i2__G0391_i2.10.Methylase_S	G0391_i2_01495	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0391_i2	G0391_i2.10.Methylase_S	G0391_i2__G0391_i2.10.Methylase_S	G0391_i2_01496	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0391_i2	G0391_i2.10.Methylase_S	G0391_i2__G0391_i2.10.Methylase_S	G0391_i2_01497	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0391_i2	G0391_i2.10.Methylase_S	G0391_i2__G0391_i2.10.Methylase_S	G0391_i2_01499	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0411_i1	G0411_i1.10.Methylase_S	G0411_i1__G0411_i1.10.Methylase_S	G0411_i1_01525	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0411_i1	G0411_i1.10.Methylase_S	G0411_i1__G0411_i1.10.Methylase_S	G0411_i1_01527	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0411_i1	G0411_i1.10.Methylase_S	G0411_i1__G0411_i1.10.Methylase_S	G0411_i1_01528	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0411_i1	G0411_i1.10.Methylase_S	G0411_i1__G0411_i1.10.Methylase_S	G0411_i1_01529	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0411_i1	G0411_i1.10.Methylase_S	G0411_i1__G0411_i1.10.Methylase_S	G0411_i1_01530	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0411_i1	G0411_i1.10.Methylase_S	G0411_i1__G0411_i1.10.Methylase_S	G0411_i1_01532	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+G0416_i3	G0416_i3.10.Methylase_S	G0416_i3__G0416_i3.10.Methylase_S	G0416_i3_00486	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+G0416_i3	G0416_i3.10.Methylase_S	G0416_i3__G0416_i3.10.Methylase_S	G0416_i3_00488	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+G0416_i3	G0416_i3.10.Methylase_S	G0416_i3__G0416_i3.10.Methylase_S	G0416_i3_00489	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+G0416_i3	G0416_i3.10.Methylase_S	G0416_i3__G0416_i3.10.Methylase_S	G0416_i3_00490	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+G0416_i3	G0416_i3.10.Methylase_S	G0416_i3__G0416_i3.10.Methylase_S	G0416_i3_00492	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+T002_i2	T002_i2.19.CMD	T002_i2__T002_i2.19.CMD	T002_i2_01399	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+T061_i1	T061_i1.28.trm5b_dphB	T061_i1__T061_i1.28.trm5b_dphB	T061_i1_00103	restriction_modification	pfam:N6_N4_Mtase	hypothetical protein	N6_N4_Mtase;N6_N4_Mtase
+T112_i1a	T112_i1a.28.trm5b_dphB	T112_i1a__T112_i1a.28.trm5b_dphB	T112_i1a_00184	restriction_modification	pfam:N6_N4_Mtase	hypothetical protein	N6_N4_Mtase;N6_N4_Mtase
+T198_i1	T198_i1.11.CMD	T198_i1__T198_i1.11.CMD	T198_i1_01526	toxin_antitoxin	pfam:PIN	tRNA(fMet)-specific endonuclease VapC	PIN;PIN
+T253_i1	T253_i1.19.CMD	T253_i1__T253_i1.19.CMD	T253_i1_00160	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+T253_i1	T253_i1.12.DUF11_HYP	T253_i1__T253_i1.12.DUF11_HYP	T253_i1_00027	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+T253_i1	T253_i1.12.DUF11_HYP	T253_i1__T253_i1.12.DUF11_HYP	T253_i1_00029	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S,Methylase_S
+T253_i1	T253_i1.12.DUF11_HYP	T253_i1__T253_i1.12.DUF11_HYP	T253_i1_00030	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+T253_i1	T253_i1.12.DUF11_HYP	T253_i1__T253_i1.12.DUF11_HYP	T253_i1_00031	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+T253_i1	T253_i1.12.DUF11_HYP	T253_i1__T253_i1.12.DUF11_HYP	T253_i1_00033	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01379	transporter	pfam:ABC_tran	Vitamin B12 import ATP-binding protein BtuD	ABC_tran;ABC_tran
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01379	cobalamin_corrinoid	term:Vitamin B12	Vitamin B12 import ATP-binding protein BtuD	ABC_tran;ABC_tran
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01380	transporter	pfam:ABC2_membrane	hypothetical protein	ABC2_membrane;ABC2_membrane
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01400	heavy_metal_resistance	term:Copper-exporting	Copper-exporting P-type ATPase B	Hydrolase;Hydrolase,E1-E2_ATPase,HAD
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01400	transporter	term:P-type ATPase	Copper-exporting P-type ATPase B	Hydrolase;Hydrolase,E1-E2_ATPase,HAD
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01405	transporter	term:transport protein	Cobalt transport protein CbiM	CbiM;CbiM
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01406	transporter	term:transport protein	Cobalt transport protein CbiN	CbiN;CbiN
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01407	transporter	term:transporter	Energy-coupling factor transporter transmembrane protein EcfT	CbiQ;CbiQ
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01408	transporter	pfam:ABC_tran	Vitamin B12 import ATP-binding protein BtuD	ABC_tran;ABC_tran,CoABC_C
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01408	cobalamin_corrinoid	term:Vitamin B12	Vitamin B12 import ATP-binding protein BtuD	ABC_tran;ABC_tran,CoABC_C
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01424	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01429	transporter	pfam:Cation_efflux	Zinc transporter ZitB	Cation_efflux;Cation_efflux
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01437	transporter	pfam:ABC_tran	Vitamin B12 import ATP-binding protein BtuD	ABC_tran;ABC_tran,ABC_tran
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01437	cobalamin_corrinoid	term:Vitamin B12	Vitamin B12 import ATP-binding protein BtuD	ABC_tran;ABC_tran,ABC_tran
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01458	transporter	term:transporter	H(+)/Cl(-) exchange transporter ClcA	Voltage_CLC;Voltage_CLC,TrkA_C
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2_01474	transporter	pfam:Xan_ur_permease	hypothetical protein	Xan_ur_permease;Xan_ur_permease
+V043_i2	V043_i2.48.DZR_SAP	V043_i2__V043_i2.48.DZR_SAP	V043_i2_00187	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,Eco57I,UPF0020
+V043_i2	V043_i2.48.DZR_SAP	V043_i2__V043_i2.48.DZR_SAP	V043_i2_00189	restriction_modification	pfam:Eco57I	hypothetical protein	Eco57I;Eco57I,TaqI_C
+V043_i2	V043_i2.48.DZR_SAP	V043_i2__V043_i2.48.DZR_SAP	V043_i2_00206	transporter	pfam:ABC_tran	Vitamin B12 import ATP-binding protein BtuD	ABC_tran;ABC_tran
+V043_i2	V043_i2.48.DZR_SAP	V043_i2__V043_i2.48.DZR_SAP	V043_i2_00206	cobalamin_corrinoid	term:Vitamin B12	Vitamin B12 import ATP-binding protein BtuD	ABC_tran;ABC_tran
+V073_i4	V073_i4.19.CMD	V073_i4__V073_i4.19.CMD	V073_i4_01210	toxin_antitoxin	pfam:PIN	hypothetical protein	PIN;PIN
+V107_i2	V107_i2.11.CMD	V107_i2__V107_i2.11.CMD	V107_i2_01027	toxin_antitoxin	pfam:PIN	tRNA(fMet)-specific endonuclease VapC	PIN;PIN
+V115_i2	V115_i2.9.CMD	V115_i2__V115_i2.9.CMD	V115_i2_00689	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,SEFIR
+V115_i2	V115_i2.9.CMD	V115_i2__V115_i2.9.CMD	V115_i2_00690	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+V115_i2	V115_i2.79.UPF0020	V115_i2__V115_i2.79.UPF0020	V115_i2_00566	transporter	pfam:MatE	hypothetical protein	MatE;MatE,MatE
+V115_i2	V115_i2.79.UPF0020	V115_i2__V115_i2.79.UPF0020	V115_i2_00583	transporter	pfam:Xan_ur_permease	hypothetical protein	Xan_ur_permease;Xan_ur_permease
+V115_i2	V115_i2.79.UPF0020	V115_i2__V115_i2.79.UPF0020	V115_i2_00593	transporter	term:symporter	Cation/acetate symporter ActP	SSF;SSF
+V115_i2	V115_i2.79.UPF0020	V115_i2__V115_i2.79.UPF0020	V115_i2_00595	cobalamin_corrinoid	pfam:B12-binding	hypothetical protein	Radical_SAM;Radical_SAM,B12-binding
+V115_i2	V115_i2.79.UPF0020	V115_i2__V115_i2.79.UPF0020	V115_i2_00620	hydrogenase	pfam:HycI	hypothetical protein	HycI;HycI
+V115_i2	V115_i2.79.UPF0020	V115_i2__V115_i2.79.UPF0020	V115_i2_00630	restriction_modification	pfam:N6_N4_Mtase	tRNA (guanine(10)-N2)-dimethyltransferase	UPF0020;UPF0020,THUMP,N6_N4_Mtase
+V193_i1	V193_i1.10.Methylase_S	V193_i1__V193_i1.10.Methylase_S	V193_i1_00437	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+V193_i1	V193_i1.10.Methylase_S	V193_i1__V193_i1.10.Methylase_S	V193_i1_00438	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+V193_i1	V193_i1.10.Methylase_S	V193_i1__V193_i1.10.Methylase_S	V193_i1_00440	restriction_modification	pfam:Methylase_S	Type-1 restriction enzyme MjaXIP specificity protein	Methylase_S;Methylase_S,Methylase_S
+V193_i1	V193_i1.10.Methylase_S	V193_i1__V193_i1.10.Methylase_S	V193_i1_00441	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,MTS,UPF0020
+V193_i1	V193_i1.10.Methylase_S	V193_i1__V193_i1.10.Methylase_S	V193_i1_00442	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+V193_i1	V193_i1.10.Methylase_S	V193_i1__V193_i1.10.Methylase_S	V193_i1_00444	restriction_modification	pfam:EcoR124_C	hypothetical protein	EcoR124_C;EcoR124_C,HSDR_N,ResIII,DEAD
+V221_i4	V221_i4.21.CMD	V221_i4__V221_i4.21.CMD	V221_i4_00047	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S
+V221_i4	V221_i4.21.CMD	V221_i4__V221_i4.21.CMD	V221_i4_00048	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase
+V221_i4	V221_i4.21.CMD	V221_i4__V221_i4.21.CMD	V221_i4_00049	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,HsdM_N,UPF0020
+V221_i4	V221_i4.21.CMD	V221_i4__V221_i4.21.CMD	V221_i4_00050	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase
+V221_i4	V221_i4.21.CMD	V221_i4__V221_i4.21.CMD	V221_i4_00052	restriction_modification	pfam:HSDR_N	hypothetical protein	HSDR_N;HSDR_N,ResIII,DEAD
+V287_i2	V287_i2.9.CMD	V287_i2__V287_i2.9.CMD	V287_i2_01151	restriction_modification	pfam:N6_Mtase	hypothetical protein	N6_Mtase;N6_Mtase,SEFIR
+V287_i2	V287_i2.9.CMD	V287_i2__V287_i2.9.CMD	V287_i2_01152	restriction_modification	pfam:Methylase_S	hypothetical protein	Methylase_S;Methylase_S

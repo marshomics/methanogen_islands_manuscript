@@ -1,0 +1,20 @@
+key	value
+script	island_mge_cooccurrence.py
+status	not_applicable
+reason	only 1 genome(s) carry >= 2 classified islands (need >= 3); only 0 class(es) are carried by >= 3 tested genomes (need >= 2; omitted: virus (n=0), phage_plasmid (n=0), ICE (n=0), IME (n=0), plasmid (n=0), plasmid_score_only (n=1), other (n=1), unclassified (n=0))
+domain	A (archaeal)
+genomes_in_table	3
+genomes_analysed	3
+genomes_excluded_by_status	0
+genomes_in_counts_not_analysed	0
+genomes_without_class_counts	0
+genomes_without_stratum	0
+strata	species x location
+genomes_tested	1
+classes_tested	
+classes_omitted	omitted: virus (n=0), phage_plasmid (n=0), ICE (n=0), IME (n=0), plasmid (n=0), plasmid_score_only (n=1), other (n=1), unclassified (n=0)
+min_islands	2
+min_class_genomes	3
+permutations	9999
+seed	0
+informative_strata	0

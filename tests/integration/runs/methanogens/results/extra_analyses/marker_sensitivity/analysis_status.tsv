@@ -1,0 +1,19 @@
+key	value
+script	island_marker_sensitivity.py
+status	not_applicable
+reason	source-vs-other contrast not testable: 0 source-clade and 22 other host genome(s) with reference islands (need >= 3 each); divergence model not testable: no --tree (patristic distance to the source clades needs a tree containing them)
+domain	A
+score_threshold	0.7
+source_clades	c__Halobacteria,o__Sulfolobales
+source_clades_from	default for domain A
+islands_analysed	84
+islands_without_score	0
+reference_islands	22
+hosts	59
+hosts_mapped	58
+islands_unmapped_host	2
+cluster_level	GTDB species
+source_genomes	0
+other_genomes	22
+contrast_source_vs_other	not tested: 0 source-clade and 22 other host genome(s) with reference islands (need >= 3 each)
+contrast_divergence	not tested: no --tree (patristic distance to the source clades needs a tree containing them)

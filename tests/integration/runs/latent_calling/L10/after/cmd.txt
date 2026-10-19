@@ -1,0 +1,1 @@
+cd L10/after && bash /ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/run_pipeline.sh -i arch -o rel -j 2 -c 1 -t A --no-plots

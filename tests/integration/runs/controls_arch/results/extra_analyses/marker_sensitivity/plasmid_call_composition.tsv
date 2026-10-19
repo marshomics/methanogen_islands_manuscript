@@ -1,0 +1,3 @@
+mge_class	decision_rule	n_islands	n_genomes	with_reppar	with_rep_par_hallmark	with_relaxase	in_reference_set	median_genomad_plasmid_score	note	class_note
+other	R7 no_mge_module	2	2	0	0	0	0	0.5095000000000001	classifier composition: how calls split by decision rule and marker status; not a marker-sensitivity estimate	
+plasmid_score_only	R6 genomad_plasmid_score_only	2	2	0	0	0	2	0.9743999999999999	classifier composition: how calls split by decision rule and marker status; not a marker-sensitivity estimate	provisional class: geNomad plasmid score without plasmid marker support; reported on its own rows, never merged into plasmid

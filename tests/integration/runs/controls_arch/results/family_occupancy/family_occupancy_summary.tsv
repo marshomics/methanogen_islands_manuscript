@@ -1,0 +1,4 @@
+family_id	n_genomes_total	n_present	n_absent_empty_site	n_occupied_by_other	n_occupied_unknown	n_mixed	n_ambiguous	n_not_assessed
+fam_00001	3	2	0	0	0	0	1	0
+fam_00002	3	1	2	0	0	0	0	0
+fam_00003	3	1	2	0	0	0	0	0

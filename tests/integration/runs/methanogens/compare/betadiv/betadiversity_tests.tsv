@@ -1,0 +1,5 @@
+factor	component	statistic	estimate	jackknife_ci_low	jackknife_ci_high	mean_within	mean_between	p	alternative	permutations	strata	n_genomes	n_excluded_no_family	unit	q_BH
+species	sorensen	mean(between) - mean(within)	0.08542788512300703	-0.00212726339421343	0.1729830336402275	0.8526132404181185	0.9380411255411255	0.001	greater	999	location	58	14	genome labels permuted (pairs are not independent)	0.002
+species	turnover_sim	mean(between) - mean(within)	0.10736136041014088	-0.006379671513176158	0.2211023923334579	0.8072009291521487	0.9145622895622896	0.001	greater	999	location	58	14	genome labels permuted (pairs are not independent)	0.002
+location	sorensen	mean(between) - mean(within)	0.10042272562726895	0.012063638482144604	0.1887818127723933	0.8361945060111491	0.936617231638418	0.013	greater	999	species	58	14	genome labels permuted (pairs are not independent)	0.013
+location	turnover_sim	mean(between) - mean(within)	0.13569606472074147	0.015779587592063465	0.2556125418494195	0.7811471556182416	0.916843220338983	0.011	greater	999	species	58	14	genome labels permuted (pairs are not independent)	0.013

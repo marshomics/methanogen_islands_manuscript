@@ -1,0 +1,85 @@
+accession	island_id	island_uid	family_id	n_categories	categories	evidence
+G0023_i2	G0023_i2.8.CMD	G0023_i2__G0023_i2.8.CMD	fam_00006	0		
+G0032_i2	G0032_i2.10.Methylase_S	G0032_i2__G0032_i2.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+G0038_i2	G0038_i2.56.HYP_DUF11	G0038_i2__G0038_i2.56.HYP_DUF11	fam_00005	0		
+G0038_i2	G0038_i2.8.Methylase_S	G0038_i2__G0038_i2.8.Methylase_S	fam_00008	2	crispr_cas;restriction_modification	crispr_cas=pfam:Cas_Cas6;restriction_modification=pfam:Methylase_S
+G0046_i2	G0046_i2.9.DUF11_HYP	G0046_i2__G0046_i2.9.DUF11_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+G0055_i1	G0055_i1.39.gltX	G0055_i1__G0055_i1.39.gltX	fam_00003	0		
+G0055_i1	G0055_i1.18.CMD	G0055_i1__G0055_i1.18.CMD	fam_00009	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+G0055_i2	G0055_i2.39.gltX	G0055_i2__G0055_i2.39.gltX	fam_00003	0		
+G0065_i2	G0065_i2.57.HYP	G0065_i2__G0065_i2.57.HYP	fam_00011	0		
+G0065_i2	G0065_i2.53.HYP_DUF11	G0065_i2__G0065_i2.53.HYP_DUF11	fam_00005	1	anti_crispr	anti_crispr=defense_islands:acriii1
+G0065_i2	G0065_i2.10.Arch_ATPase_CMD	G0065_i2__G0065_i2.10.Arch_ATPase_CMD	fam_00010	0		
+G0065_i2	G0065_i2.10.uxaC_HYP	G0065_i2__G0065_i2.10.uxaC_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
+G0078_i1	G0078_i1.10.Methylase_S	G0078_i1__G0078_i1.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
+G0115_i2	G0115_i2.9.gltX	G0115_i2__G0115_i2.9.gltX	fam_00017	0		
+G0115_i2	G0115_i2.10.Methylase_S	G0115_i2__G0115_i2.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+G0120_i1	G0120_i1.19.CMD	G0120_i1__G0120_i1.19.CMD	fam_00018	1	restriction_modification	restriction_modification=pfam:Methylase_S
+G0120_i2	G0120_i2.56.HYP_DUF11	G0120_i2__G0120_i2.56.HYP_DUF11	fam_00005	1	anti_crispr	anti_crispr=defense_islands:acriii1
+G0120_i2	G0120_i2.8.Methylase_S	G0120_i2__G0120_i2.8.Methylase_S	fam_00008	2	crispr_cas;restriction_modification	crispr_cas=pfam:Cas_Cas6;restriction_modification=pfam:Methylase_S
+G0174_i2	G0174_i2.37.gltX	G0174_i2__G0174_i2.37.gltX	fam_00003	0		
+G0220_i2	G0220_i2.50.gltX	G0220_i2__G0220_i2.50.gltX	fam_00002	0		
+G0228_i3	G0228_i3.53.HYP_DUF11	G0228_i3__G0228_i3.53.HYP_DUF11	fam_00002	2	anti_crispr;restriction_modification	anti_crispr=defense_islands:acriii1;restriction_modification=pfam:HSDR_N
+G0228_i3	G0228_i3.10.Methylase_S	G0228_i3__G0228_i3.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+G0262_i1b	G0262_i1b.18.CMD	G0262_i1b__G0262_i1b.18.CMD	fam_00009	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+G0315_i1	G0315_i1.34.DUF11	G0315_i1__G0315_i1.34.DUF11	fam_00007	0		
+G0315_i1	G0315_i1.19.CMD	G0315_i1__G0315_i1.19.CMD	fam_00004	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+G0315_i1	G0315_i1.9.DUF11_HYP	G0315_i1__G0315_i1.9.DUF11_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
+G0315_i2	G0315_i2.15.HYP	G0315_i2__G0315_i2.15.HYP	fam_00019	0		
+G0315_i2	G0315_i2.13.CMD	G0315_i2__G0315_i2.13.CMD	fam_00004	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+G0317_i1	G0317_i1.26.zitB	G0317_i1__G0317_i1.26.zitB	fam_00020	0		
+G0317_i1	G0317_i1.10.DUF11_HYP	G0317_i1__G0317_i1.10.DUF11_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
+G0321_i2	G0321_i2.47.DUF1724	G0321_i2__G0321_i2.47.DUF1724	fam_00021	2	anti_crispr;transporter	anti_crispr=defense_islands:acriii1;transporter=term:transporter
+G0321_i2	G0321_i2.10.DUF11_HYP	G0321_i2__G0321_i2.10.DUF11_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
+G0333_i1	G0333_i1.53.HYP_DUF11	G0333_i1__G0333_i1.53.HYP_DUF11	fam_00002	2	anti_crispr;restriction_modification	anti_crispr=defense_islands:acriii1;restriction_modification=pfam:HSDR_N
+G0349_i1	G0349_i1.10.Methylase_S	G0349_i1__G0349_i1.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
+G0354_i4	G0354_i4.10.uxaC_HYP	G0354_i4__G0354_i4.10.uxaC_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
+G0361_i1	G0361_i1.52.HYP_DUF11	G0361_i1__G0361_i1.52.HYP_DUF11	fam_00012	1	anti_crispr	anti_crispr=defense_islands:acriii1
+G0363_i4	G0363_i4.53.HYP_DUF11	G0363_i4__G0363_i4.53.HYP_DUF11	fam_00005	1	anti_crispr	anti_crispr=defense_islands:acriii1
+G0363_i4	G0363_i4.57.HYP	G0363_i4__G0363_i4.57.HYP	fam_00011	0		
+G0363_i4	G0363_i4.10.Arch_ATPase_CMD	G0363_i4__G0363_i4.10.Arch_ATPase_CMD	fam_00010	0		
+G0363_i4	G0363_i4.10.uxaC_HYP	G0363_i4__G0363_i4.10.uxaC_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+G0366_i3	G0366_i3.19.CMD	G0366_i3__G0366_i3.19.CMD	fam_00004	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+G0370_i3	G0370_i3.9.DUF11_HYP	G0370_i3__G0370_i3.9.DUF11_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+G0380_i2	G0380_i2.9.DUF11_HYP	G0380_i2__G0380_i2.9.DUF11_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
+G0384_i2	G0384_i2.53.HYP_DUF11	G0384_i2__G0384_i2.53.HYP_DUF11	fam_00002	1	anti_crispr	anti_crispr=defense_islands:acriii1
+G0385_i1	G0385_i1.20.CMD	G0385_i1__G0385_i1.20.CMD	fam_00004	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+G0385_i1	G0385_i1.6.Methylase_S	G0385_i1__G0385_i1.6.Methylase_S	fam_00022	1	restriction_modification	restriction_modification=pfam:Methylase_S
+G0391_i2	G0391_i2.10.Methylase_S	G0391_i2__G0391_i2.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
+G0391_i2	G0391_i2.27.gltX	G0391_i2__G0391_i2.27.gltX	fam_00013	0		
+G0393_i1	G0393_i1.42.HYP_DUF11	G0393_i1__G0393_i1.42.HYP_DUF11	fam_00012	1	anti_crispr	anti_crispr=defense_islands:acriii1
+G0400_i4	G0400_i4.52.gltX	G0400_i4__G0400_i4.52.gltX	fam_00002	0		
+G0411_i1	G0411_i1.10.Methylase_S	G0411_i1__G0411_i1.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+G0415_i1b	G0415_i1b.53.HYP_DUF11	G0415_i1b__G0415_i1b.53.HYP_DUF11	fam_00002	1	anti_crispr	anti_crispr=defense_islands:acriii1
+G0416_i3	G0416_i3.28.gltX	G0416_i3__G0416_i3.28.gltX	fam_00013	0		
+G0416_i3	G0416_i3.10.Methylase_S	G0416_i3__G0416_i3.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+LL_i39	LL_i39.10.Arch_ATPase_CMD	LL_i39__LL_i39.10.Arch_ATPase_CMD	fam_00023	0		
+T002_i2	T002_i2.19.CMD	T002_i2__T002_i2.19.CMD	fam_00024	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+T061_i1	T061_i1.28.trm5b_dphB	T061_i1__T061_i1.28.trm5b_dphB	fam_00014	1	restriction_modification	restriction_modification=pfam:N6_N4_Mtase
+T112_i1a	T112_i1a.28.trm5b_dphB	T112_i1a__T112_i1a.28.trm5b_dphB	fam_00014	1	restriction_modification	restriction_modification=pfam:N6_N4_Mtase
+T198_i1	T198_i1.11.CMD	T198_i1__T198_i1.11.CMD	fam_00015	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+T253_i1	T253_i1.19.CMD	T253_i1__T253_i1.19.CMD	fam_00004	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+T253_i1	T253_i1.12.DUF11_HYP	T253_i1__T253_i1.12.DUF11_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+T262_i2	T262_i2.171.Chlam_PMP_DUF772	T262_i2__T262_i2.171.Chlam_PMP_DUF772	fam_00025	4	cobalamin_corrinoid;heavy_metal_resistance;toxin_antitoxin;transporter	cobalamin_corrinoid=term:Vitamin B12;heavy_metal_resistance=term:Copper-exporting;toxin_antitoxin=pfam:PIN;transporter=pfam:ABC_tran
+T270_i1	T270_i1.39.zitB	T270_i1__T270_i1.39.zitB	fam_00003	0		
+V033_i4	V033_i4.53.HYP_DUF11	V033_i4__V033_i4.53.HYP_DUF11	fam_00002	1	anti_crispr	anti_crispr=defense_islands:acriii1
+V043_i2	V043_i2.48.DZR_SAP	V043_i2__V043_i2.48.DZR_SAP	fam_00026	3	cobalamin_corrinoid;restriction_modification;transporter	cobalamin_corrinoid=term:Vitamin B12;restriction_modification=pfam:N6_Mtase;transporter=pfam:ABC_tran
+V057_i1	V057_i1.51.zitB	V057_i1__V057_i1.51.zitB	fam_00002	0		
+V057_i1	V057_i1.10.CMD	V057_i1__V057_i1.10.CMD	fam_00006	0		
+V073_i4	V073_i4.19.CMD	V073_i4__V073_i4.19.CMD	fam_00004	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+V107_i2	V107_i2.39.zitB	V107_i2__V107_i2.39.zitB	fam_00003	0		
+V107_i2	V107_i2.11.CMD	V107_i2__V107_i2.11.CMD	fam_00015	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
+V115_i2	V115_i2.55.zitB	V115_i2__V115_i2.55.zitB	fam_00002	0		
+V115_i2	V115_i2.9.CMD	V115_i2__V115_i2.9.CMD	fam_00016	1	restriction_modification	restriction_modification=pfam:N6_Mtase
+V115_i2	V115_i2.79.UPF0020	V115_i2__V115_i2.79.UPF0020	fam_00027	4	cobalamin_corrinoid;hydrogenase;restriction_modification;transporter	cobalamin_corrinoid=pfam:B12-binding;hydrogenase=pfam:HycI;restriction_modification=pfam:N6_N4_Mtase;transporter=pfam:MatE
+V157_i2	V157_i2.8.CMD	V157_i2__V157_i2.8.CMD	fam_00006	0		
+V187_i2	V187_i2.38.gltX	V187_i2__V187_i2.38.gltX	fam_00003	0		
+V193_i1	V193_i1.10.Methylase_S	V193_i1__V193_i1.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
+V209_i2	V209_i2.40.DUF11	V209_i2__V209_i2.40.DUF11	fam_00007	0		
+V221_i4	V221_i4.21.CMD	V221_i4__V221_i4.21.CMD	fam_00028	1	restriction_modification	restriction_modification=pfam:Methylase_S
+V229_i1	V229_i1.9.CMD	V229_i1__V229_i1.9.CMD	fam_00029	0		
+V269_i2	V269_i2.40.DUF11	V269_i2__V269_i2.40.DUF11	fam_00007	0		
+V287_i2	V287_i2.54.zitB	V287_i2__V287_i2.54.zitB	fam_00002	0		
+V287_i2	V287_i2.9.CMD	V287_i2__V287_i2.9.CMD	fam_00016	1	restriction_modification	restriction_modification=pfam:N6_Mtase
+V365_i3	V365_i3.39.zitB	V365_i3__V365_i3.39.zitB	fam_00003	0		
+V416_i1	V416_i1.52.HYP_DUF11	V416_i1__V416_i1.52.HYP_DUF11	fam_00030	1	anti_crispr	anti_crispr=defense_islands:acriii1

@@ -1,0 +1,2 @@
+factor	subtype	n_genomes	n_carriers	levels	carriers_by_level	strata	carriers_by_stratum	contrast	odds_ratio	ci_low	ci_high	statistic	p	test	note	q_BH
+species	any_defense_system	3	0	Halobacterium salinarum	Halobacterium salinarum 0/3	location	control: Halobacterium salinarum 0/3							not_tested	fewer than 2 levels with >= 3 genomes	

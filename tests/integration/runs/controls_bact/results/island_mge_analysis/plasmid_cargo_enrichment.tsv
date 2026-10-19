@@ -1,0 +1,8 @@
+mge_class	category	unit	n_units_class	n_units_rest	with_class	with_rest	n_islands_class	n_islands_rest	n_families_class	n_families_rest	odds_ratio	or_ci_low	or_ci_high	p	p_method	notes	q_BH
+plasmid	CONJ	island family	3	28	1	1	4	31	3	28						too few units (with < 3 or a side < 2)	
+plasmid	PAR	island family	3	28	1	2	4	31	3	28	5.850763112476571	0.07367168317978859	174.15646228629438	0.27119021134593996	Fisher exact on island families		0.5239154616240268
+plasmid	REP	island family	3	28	1	3	4	31	3	28	3.891655742263114	0.053093121693031424	99.68807714166637	0.34927697441601785	Fisher exact on island families		0.5239154616240268
+plasmid	RM	island family	3	28	1	3	4	31	3	28	3.891655742263114	0.053093121693031424	99.68807714166637	0.34927697441601785	Fisher exact on island families		0.5239154616240268
+plasmid	TA	island family	3	28	2	7	4	31	3	28	5.594955130870136	0.2555116677237344	370.32598666479583	0.19488320355951058	Fisher exact on island families		0.5239154616240268
+plasmid	recombinase	island family	3	28	0	1	4	31	3	28						too few units (with < 3 or a side < 2)	
+plasmid	transposase	island family	3	28	2	20	4	31	3	28	0.8059990093579321	0.036864387198152326	53.028986278061936	1.0	Fisher exact on island families		1.0

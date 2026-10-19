@@ -1,0 +1,6 @@
+fraction	adj_R2	tested_in	n_genomes	distance	negative_eigenvalue_fraction	note
+total (species (species=smithii) + location (location=germany;location=vietnam))	0.07568828069736544	rda_tests.tsv full	58	sqrt-jaccard	2.487017259535726e-16	adjusted R^2 fractions can be negative (no explanatory power beyond chance); they are reported and drawn as they are
+unique species (species=smithii)	0.04812769371933423	rda_tests.tsv conditional species	58	sqrt-jaccard	2.487017259535726e-16	adjusted R^2 fractions can be negative (no explanatory power beyond chance); they are reported and drawn as they are
+unique location (location=germany;location=vietnam)	0.009763537826652069	rda_tests.tsv conditional location	58	sqrt-jaccard	2.487017259535726e-16	adjusted R^2 fractions can be negative (no explanatory power beyond chance); they are reported and drawn as they are
+shared (joint) among species, location	0.01779704915137914	not testable (joint fractions have no test)	58	sqrt-jaccard	2.487017259535726e-16	adjusted R^2 fractions can be negative (no explanatory power beyond chance); they are reported and drawn as they are
+residual (unexplained)	0.9243117193026346		58	sqrt-jaccard	2.487017259535726e-16	adjusted R^2 fractions can be negative (no explanatory power beyond chance); they are reported and drawn as they are

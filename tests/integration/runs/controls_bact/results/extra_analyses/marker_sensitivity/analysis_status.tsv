@@ -1,0 +1,19 @@
+key	value
+script	island_marker_sensitivity.py
+status	not_applicable
+reason	no default marker-source clades for domain B (bacterial); pass --source-clades; source-vs-other contrast not testable: no marker-source clades defined; divergence model not testable: no --tree (patristic distance to the source clades needs a tree containing them)
+domain	B
+score_threshold	0.7
+source_clades	
+source_clades_from	
+islands_analysed	35
+islands_without_score	0
+reference_islands	16
+hosts	4
+hosts_mapped	4
+islands_unmapped_host	0
+cluster_level	GTDB species
+source_genomes	0
+other_genomes	4
+contrast_source_vs_other	not tested: no marker-source clades defined
+contrast_divergence	not tested: no --tree (patristic distance to the source clades needs a tree containing them)

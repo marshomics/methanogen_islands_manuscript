@@ -1,0 +1,3 @@
+genomes: 1 | batches: 1 (batch size 1, 1 genomes in parallel per job, 1 CPU each)
+reference DB: /ebio/abt3_scratch/jmarsh/software/meth_islands/output/refdb/all_genomes | leave-one-out: True | TIGER mode: auto
+submit: bash /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/CC-26/after/jobs/submit_all.sh

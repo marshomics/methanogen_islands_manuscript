@@ -1,0 +1,32 @@
+key	value
+input_fasta	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_7234c7c/controls_bact/results/island_sequences.fna
+input_sha256	585702d800b328d0f248eb7befbf9f06f18720b10b1db2b2c9012cec5c2344e6
+n_sequences	35
+renamed_fasta	island_seqs.renamed.fna
+renamed_sha256	2db16a666e782c041e96f39a16e2b69b636a613036f727eb99dea8431277e3b7
+map	island_seq_map.tsv
+map_sha256	b6e83f812f644123caba3fcde26af88fe8ec7fa45946466f740aac2d6f4f4a52
+genomad_status	OK
+genomad_rc	0
+genomad_reason	
+genomad_version	geNomad, version 1.13.0
+checkv_status	OK
+checkv_rc	0
+checkv_reason	
+checkv_version	CheckV, version 1.1.1
+vs2_status	OK
+vs2_rc	0
+vs2_reason	
+vs2_version	[2026-10-19 19:11 INFO] VirSorter 2.2.4
+conjscan_status	OK
+conjscan_rc	0
+conjscan_reason	
+conjscan_version	HMMER 3.4
+genomad_db	/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/genomad/db/genomad_db
+genomad_calibration	not requested (raw aggregated scores)
+legacy_island_ids	0
+conjscan_profiles	/ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles
+conjscan_n_profiles	125
+conjscan_hits	conjscan/conjscan.domtblout
+finished_at	2026-10-19T19:35:24Z
+pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341

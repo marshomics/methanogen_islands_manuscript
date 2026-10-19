@@ -1,0 +1,14 @@
+category	true_positive	false_positive	false_negative	precision	recall	n_labelled_examples
+restriction_modification	10	0	0	1.0	1.0	70
+crispr_cas	2	0	0	1.0	1.0	70
+toxin_antitoxin	5	0	0	1.0	1.0	70
+heavy_metal_resistance	3	0	0	1.0	1.0	70
+arsenic_resistance	2	0	0	1.0	1.0	70
+nitrogen_fixation	1	0	0	1.0	1.0	70
+methyltransferase_methanogenesis	1	0	0	1.0	1.0	70
+methanogenesis_core	2	0	0	1.0	1.0	70
+hydrogenase	3	0	0	1.0	1.0	70
+cobalamin_corrinoid	3	0	0	1.0	1.0	70
+transporter	7	0	3	1.0	0.7	70
+sulfur_metabolism	2	0	0	1.0	1.0	70
+anti_crispr	1	0	0	1.0	1.0	70

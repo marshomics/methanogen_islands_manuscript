@@ -1,0 +1,7 @@
+{
+    "module": "aggregated_classification",
+    "input": "island_seqs.renamed.fna",
+    "input_md5": "bdf658dbbb2c3254339035bf1baab6d8",
+    "start_time": "2026-10-19T18:57:53.208716+00:00",
+    "parameters": {}
+}

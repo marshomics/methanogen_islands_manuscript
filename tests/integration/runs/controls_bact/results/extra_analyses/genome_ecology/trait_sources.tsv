@@ -1,0 +1,7 @@
+trait	source	column	genomes_with_value	genomes_analysed	transform	label
+genome_size	genome_table	genome_length_bp	4	4	log10	genome size (log10 bp)
+gc_percentage	meta	gc_percentage	4	4	none	GC (%)
+coding_density	meta	coding_density	4	4	none	coding density
+contig_count	genome_table	n_contigs	4	4	log10	contig count (log10)
+completeness			0	4	none	completeness (%)
+n50	genome_table	n50_bp	4	4	log10	N50 (log10 bp)

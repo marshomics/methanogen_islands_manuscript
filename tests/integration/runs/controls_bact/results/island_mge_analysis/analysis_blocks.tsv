@@ -1,0 +1,23 @@
+block	status	reason
+group comparisons (genome level)	SKIPPED	no usable grouping factor
+cargo enrichment by class	OK	
+per-class FASTA export	OK	
+fig composition	OK	
+fig geNomad scores	OK	
+fig decision space	OK	
+fig class vs TIGER	OK	
+fig size	OK	
+fig size ECDF	OK	
+fig cargo by class	OK	
+fig cargo enrichment	OK	
+fig length spectrum	OK	
+fig coding density	OK	
+fig integration sites	OK	
+fig tRNA sites	OK	
+fig cargo co-occurrence	OK	
+fig load per genome	OK	
+fig replicon context	OK	
+fig amelioration	OK	
+fig class per genome	OK	
+plasmid block	OK	
+ICE block	OK	

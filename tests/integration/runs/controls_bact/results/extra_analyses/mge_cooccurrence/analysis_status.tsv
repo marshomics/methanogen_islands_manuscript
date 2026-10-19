@@ -1,0 +1,23 @@
+key	value
+script	island_mge_cooccurrence.py
+status	ok
+reason	
+domain	B (bacterial)
+genomes_in_table	4
+genomes_analysed	4
+genomes_excluded_by_status	0
+genomes_in_counts_not_analysed	0
+genomes_without_class_counts	0
+genomes_without_stratum	0
+strata	species x location
+genomes_tested	4
+classes_tested	virus,plasmid_score_only
+classes_omitted	omitted: phage_plasmid (n=0), ICE (n=1), IME (n=0), plasmid (n=2), other (n=0), unclassified (n=0)
+min_islands	2
+min_class_genomes	3
+permutations	9999
+seed	0
+informative_strata	1
+pairs_tested	1
+pairs_significant_q	0
+alpha	0.05

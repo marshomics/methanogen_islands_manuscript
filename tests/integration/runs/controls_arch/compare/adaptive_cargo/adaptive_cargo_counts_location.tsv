@@ -1,0 +1,14 @@
+factor	category	group	n_islands_with_category	n_islands_in_group	fraction_islands	n_genomes_with_category	n_genomes_in_group	fraction_genomes	n_families_with_category
+location	restriction_modification	control	0	4	0.0	0	3	0.0	0
+location	crispr_cas	control	0	4	0.0	0	3	0.0	0
+location	toxin_antitoxin	control	0	4	0.0	0	3	0.0	0
+location	heavy_metal_resistance	control	0	4	0.0	0	3	0.0	0
+location	arsenic_resistance	control	0	4	0.0	0	3	0.0	0
+location	nitrogen_fixation	control	0	4	0.0	0	3	0.0	0
+location	methyltransferase_methanogenesis	control	0	4	0.0	0	3	0.0	0
+location	methanogenesis_core	control	0	4	0.0	0	3	0.0	0
+location	hydrogenase	control	0	4	0.0	0	3	0.0	0
+location	cobalamin_corrinoid	control	0	4	0.0	0	3	0.0	0
+location	transporter	control	0	4	0.0	0	3	0.0	0
+location	sulfur_metabolism	control	0	4	0.0	0	3	0.0	0
+location	anti_crispr	control	0	4	0.0	0	3	0.0	0

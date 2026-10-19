@@ -1,0 +1,2 @@
+class_a	class_b	n_genomes_tested	n_islands_tested	genomes_with_a	genomes_with_b	observed	expected	null_q025	null_q975	log2_obs_exp_pc	p_greater	p_less	p_two_sided	q_BH	direction	permutations	strata	n_informative_strata	note	provisional_classes
+virus	plasmid_score_only	4	35	3	4	3	3.7621	3.0	4.0	-0.2842	0.9889	0.2269	0.4538	0.4538	none	9999	species x location	1		plasmid_score_only

@@ -1,0 +1,14 @@
+key	value
+gid	T026_i4
+input	/ebio/abt3_projects2/methanogen_defense/data/fna_combined/T026_i4.fna
+tax	A
+nickname	T026_i4
+tiger_mode	intact
+rc_islander	0
+rc_tiger	0
+rc_resolve	0
+rc_typing	0
+n_islands	0
+outcome	no_islands
+finished_at	2026-10-19T17:40:25Z
+pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341

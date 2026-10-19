@@ -1,0 +1,3 @@
+group	n_islands	n_genomes	median_genomad_plasmid_score	n_score_ge_threshold	scope
+Rep/Par/hallmark detected	1	1	0.069	0	all analysed islands (every class)
+no Rep/Par/hallmark	83	58	0.2448	22	all analysed islands (every class)

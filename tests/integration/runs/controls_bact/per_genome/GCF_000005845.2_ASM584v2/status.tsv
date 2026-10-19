@@ -1,0 +1,14 @@
+key	value
+gid	GCF_000005845.2_ASM584v2
+input	/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/74229608-29b5-42d6-ae04-e4ff08d5ae9b/genomes_bact/GCF_000005845.2_ASM584v2.fna
+tax	B
+nickname	GCF_000005845_2_ASM584v2
+tiger_mode	intact
+rc_islander	0
+rc_tiger	0
+rc_resolve	0
+rc_typing	0
+n_islands	5
+outcome	ok
+finished_at	2026-10-19T18:27:26Z
+pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341

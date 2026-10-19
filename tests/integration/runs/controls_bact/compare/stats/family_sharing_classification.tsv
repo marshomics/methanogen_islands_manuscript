@@ -1,0 +1,32 @@
+family_id	n_genomes	n_islands	scope_species	species_levels	scope_location	location_levels
+fam_00001	2	2	single-species	Escherichia coli	single-location	control
+fam_00002	2	2	single-species	Escherichia coli	single-location	control
+fam_00003	2	2	single-species	Escherichia coli	single-location	control
+fam_00004	1	2	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00005	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00006	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00007	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00008	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00009	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00010	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00011	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00012	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00013	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00014	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00015	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00016	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00017	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00018	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00019	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00020	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00021	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00022	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00023	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00024	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00025	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00026	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00027	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00028	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00029	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00030	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control
+fam_00031	1	1	singleton (1 genome)	Escherichia coli	singleton (1 genome)	control

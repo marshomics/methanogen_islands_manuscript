@@ -1,0 +1,6 @@
+response	trait	n	spearman_rho	p	note	q_BH
+n_islands	genome_size	4			fewer than 10 genomes or no variation	
+n_islands	gc_percentage	4			fewer than 10 genomes or no variation	
+n_islands	coding_density	4			fewer than 10 genomes or no variation	
+n_islands	contig_count	4			fewer than 10 genomes or no variation	
+n_islands	n50	4			fewer than 10 genomes or no variation	

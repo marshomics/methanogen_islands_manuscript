@@ -1,0 +1,14 @@
+key	value
+gid	G0321_i2
+input	/ebio/abt3_projects2/methanogen_defense/data/fna_combined/G0321_i2.fna
+tax	A
+nickname	G0321_i2
+tiger_mode	intact
+rc_islander	0
+rc_tiger	0
+rc_resolve	0
+rc_typing	0
+n_islands	3
+outcome	ok
+finished_at	2026-10-19T16:49:55Z
+pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341

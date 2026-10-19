@@ -1,0 +1,14 @@
+key	value
+script	island_genome_ecology.py
+status	not_applicable
+reason	n_islands model not fitted: 4 genomes < --min-genomes 10
+domain	B
+genomes_in_table	4
+genomes_analysed	4
+genomes_excluded_by_status	0
+zero_island_genomes	0
+traits_fitted	genome_size,gc_percentage,coding_density,contig_count
+traits_dropped	completeness: no source column (genome table, --meta, --design)
+covariates	species,location
+offset	genome_size_bp
+models_fitted	0

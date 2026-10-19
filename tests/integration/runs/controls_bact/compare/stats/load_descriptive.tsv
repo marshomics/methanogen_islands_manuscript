@@ -1,0 +1,3 @@
+factor	level	n_genomes	n_zero_island_genomes	n_islands_total	mean_islands_per_genome	sd_islands_per_genome	median_islands_per_genome	mean_islands_per_Mb	median_islands_per_Mb	mean_pct_genome_in_islands	median_genome_Mb	in_count_model	note
+species	Escherichia coli	4	0	35	8.75	4.112987559751022	8.0	1.6764944870097744	1.5631822288743291	7.0823663915224415	5.085174	yes	descriptive; ratios are not tested (L03)
+location	control	4	0	35	8.75	4.112987559751022	8.0	1.6764944870097744	1.5631822288743291	7.0823663915224415	5.085174	yes	descriptive; ratios are not tested (L03)

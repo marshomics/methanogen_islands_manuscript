@@ -1,0 +1,9 @@
+response	n	excluded_missing	offset	terms	status	provisional
+n_islands	3	0.0	log(genome_size_bp)	genome_size_z,gc_percentage_z,coding_density_z,contig_count_z,completeness_z,species,location	not fitted: 3 genomes < --min-genomes 10	no
+virus	3				not fitted: 0 carriers / 3 non-carriers (need >= 5 each)	no
+phage_plasmid	3				not fitted: 0 carriers / 3 non-carriers (need >= 5 each)	no
+ICE	3				not fitted: 0 carriers / 3 non-carriers (need >= 5 each)	no
+IME	3				not fitted: 0 carriers / 3 non-carriers (need >= 5 each)	no
+plasmid	3				not fitted: 0 carriers / 3 non-carriers (need >= 5 each)	no
+plasmid_score_only	3				not fitted: 2 carriers / 1 non-carriers (need >= 5 each)	yes
+other	3				not fitted: 2 carriers / 1 non-carriers (need >= 5 each)	no

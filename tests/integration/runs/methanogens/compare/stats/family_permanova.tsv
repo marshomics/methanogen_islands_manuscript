@@ -1,0 +1,5 @@
+term	Df	SumOfSqs	R2	F	p	permutations	strata	n_strata_informative	q_BH	n_genomes	n_excluded_no_family	distance	model	note
+species	1	1.6998218864720565	0.06731397150148023	4.214000638096205	0.001	999	location	3	0.002	58	14	Jaccard (binary presence of island families)	~ species + location (marginal SS, adonis2 by='margin')	permuted within location; strata with >1 species level: gabon: intestini 19, smithii 15; germany: intestini 2, smithii 6; vietnam: intestini 1, smithii 15
+location	2	1.0702242866998244	0.042381526975525434	1.3265877627977154	0.149	999	species	2	0.149	58	14	Jaccard (binary presence of island families)	~ species + location (marginal SS, adonis2 by='margin')	permuted within species; strata with >1 location level: intestini: gabon 19, germany 2, vietnam 1; smithii: gabon 15, germany 6, vietnam 15
+Residual	54	21.78224204326651	0.8625899171012293			999		0		58	14	Jaccard (binary presence of island families)	~ species + location (marginal SS, adonis2 by='margin')	
+Total	57	25.252140804597712	1.0			999		0		58	14	Jaccard (binary presence of island families)	~ species + location (marginal SS, adonis2 by='margin')	

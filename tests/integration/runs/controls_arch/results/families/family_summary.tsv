@@ -1,0 +1,4 @@
+family_id	n_islands	n_genomes	mean_len_bp	min_len_bp	max_len_bp	min_ani	max_ani	diameter_100_minus_min_ani	n_member_pairs	n_pairs_edge	edge_density	n_pairs_without_ani	linkage	example_island
+fam_00001	2	2	8136	6742	9530	99.94	99.94	0.06	1	1	1.0	0	complete	GCF_000006805.1__GCF_000006805_1_ASM680v1.7.K
+fam_00002	1	1	10017	10017	10017				0	0		0	complete	GCF_000006805.1__GCF_000006805_1_ASM680v1.10.GSPII_E
+fam_00003	1	1	7561	7561	7561				0	0		0	complete	GCF_004799605.1__GCF_004799605_1_ASM479960v1.8.G

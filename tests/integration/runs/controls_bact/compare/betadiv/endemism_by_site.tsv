@@ -1,0 +1,2 @@
+site	n_genomes	n_private_nonsingleton	n_singleton_families	null_mean_private	null_2.5pct	null_97.5pct	p_more_private_than_null	permutations	strata	rarefied_to_genomes	rarefied_private_mean	rarefied_2.5pct	rarefied_97.5pct	rarefaction_draws	q_BH
+control	4	3	28	3.0	3.0	3.0	1.0	999	species	4	3.0	3.0	3.0	1000	1.0

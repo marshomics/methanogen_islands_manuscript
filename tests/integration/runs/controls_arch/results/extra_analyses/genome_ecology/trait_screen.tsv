@@ -1,0 +1,6 @@
+trait	label	n	sd	r_with_taxon	r_with_design	decision	reason
+genome_size	genome size (log10 bp)	3	0.016757317865968284	0.0	0.0	fitted	
+gc_percentage	GC (%)	3	0.23226794263704018	0.0	0.0	fitted	
+coding_density	coding density	3	0.22962167548808807	0.0	0.0	fitted	
+contig_count	contig count (log10)	3	0.10458050350098808	0.0	0.0	fitted	
+completeness	completeness (%)	3	0.34708308323320325	0.0	0.0	fitted	

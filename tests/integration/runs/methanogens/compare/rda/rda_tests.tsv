@@ -1,0 +1,6 @@
+test_type	predictor_set	variables	conditioned_on	df	df_resid	pseudo_F	p_perm	R2	adj_R2	permutation	note	q_BH	n_genomes	n_excluded	distance	permutations
+marginal	species	species=smithii		1	56	5.022920332114687	0.001	0.08231202808350788	0.06592474287071337	objects	not conditional: confounded with the other sets	0.0025	58	14	sqrt-jaccard	999
+marginal	location	location=germany;location=vietnam		2	55	1.8077384753801067	0.008	0.06168126813669683	0.02756058697803121	objects	not conditional: confounded with the other sets	0.01	58	14	sqrt-jaccard	999
+conditional	species	species=smithii	location (location=germany;location=vietnam)	1	54	3.8637775539192223	0.002	0.06265499778712288	0.04812769371933423	residuals of the conditioning model (reduced)	tests the unique fraction of species	0.0033333333333333335	58	14	sqrt-jaccard	999
+conditional	location	location=germany;location=vietnam	species (species=smithii)	2	54	1.2957650037722244	0.089	0.042024237840311916	0.009763537826652069	residuals of the conditioning model (reduced)	tests the unique fraction of location	0.089	58	14	sqrt-jaccard	999
+full	species+location	species=smithii;location=germany;location=vietnam		3	54	2.5558358757313253	0.001	0.12433626592381983	0.07568828069736544	objects		0.0025	58	14	sqrt-jaccard	999

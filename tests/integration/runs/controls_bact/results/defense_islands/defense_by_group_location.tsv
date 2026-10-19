@@ -1,0 +1,10 @@
+factor	subtype	n_genomes	n_carriers	levels	carriers_by_level	strata	carriers_by_stratum	contrast	odds_ratio	ci_low	ci_high	statistic	p	test	note	n_island_families_among_carriers	q_BH
+location	any_defense_system	4	3	control	control 3/4	species	Escherichia coli: control 3/4							not_tested	fewer than 2 levels with >= 3 genomes		
+location	Aristaios	4	1	control	control 1/4	species	Escherichia coli: control 1/4							not_tested	fewer than 2 levels with >= 3 genomes	1.0	
+location	DNA_met_RM_Type_II_HATPase	4	1	control	control 1/4	species	Escherichia coli: control 1/4							not_tested	fewer than 2 levels with >= 3 genomes	1.0	
+location	DS-34	4	1	control	control 1/4	species	Escherichia coli: control 1/4							not_tested	fewer than 2 levels with >= 3 genomes	1.0	
+location	Mokosh_TypeII	4	2	control	control 2/4	species	Escherichia coli: control 2/4							not_tested	fewer than 2 levels with >= 3 genomes	2.0	
+location	PD-T4-3	4	1	control	control 1/4	species	Escherichia coli: control 1/4							not_tested	fewer than 2 levels with >= 3 genomes	1.0	
+location	PhiR5.1_DUF1327_DUF1823	4	1	control	control 1/4	species	Escherichia coli: control 1/4							not_tested	fewer than 2 levels with >= 3 genomes	1.0	
+location	SanaTA	4	1	control	control 1/4	species	Escherichia coli: control 1/4							not_tested	fewer than 2 levels with >= 3 genomes	1.0	
+location	Thoeris_II	4	2	control	control 2/4	species	Escherichia coli: control 2/4							not_tested	fewer than 2 levels with >= 3 genomes	1.0	

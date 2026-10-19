@@ -1,0 +1,22 @@
+step	status	rc	reason	seconds
+preflight	OK	0	3 genomes; versions in logs/versions.tsv	48
+refdb	OK	0	built /ebio/abt3_scratch/jmarsh/software/science/integration/runs_7234c7c/controls_arch/refdb/all_genomes: 3 genomes, 11 sequences	1
+calling	OK	0	3 with islands, 0 without islands, 0 failed (logs/failed.list)	2353
+collect	OK	0		2
+reblast	OK	0		1
+cluster	OK	0		1
+family_occupancy	OK	0		3
+mge_screen	OK	0		1112
+classify_mge	OK	0		9
+defense	OK	0		8
+replication_arcogs	OK	0		5
+annotate_cargo	OK	0		0
+compare	OK	0		10
+adaptive_cargo	OK	0		2
+rda	NOT_APPLICABLE	3	only 3 genome(s) usable for db-RDA (need >= 6)	2
+betadiv	OK	0		4
+crispr	OK	0		4
+marker_sensitivity	NOT_APPLICABLE	3	marker sensitivity: source-vs-other contrast not testable: 2 source-clade and 0 other host genome(s) with reference islands (need >= 3 each); divergence model not testable: no --tree (patristic distance to the source clades needs a tree containing them)	6
+genome_ecology	NOT_APPLICABLE	3	genome ecology: n_islands model not fitted: 3 genomes < --min-genomes 10	4
+mge_cooccurrence	NOT_APPLICABLE	3	MGE co-occurrence: only 1 genome(s) carry >= 2 classified islands (need >= 3); only 0 class(es) are carried by >= 3 tested genomes (need >= 2; omitted: virus (n=0), phage_plasmid (n=0), ICE (n=0), IME (n=0), plasmid (n=0), plasmid_score_only (n=1), other (n=1), unclassified (n=0))	2
+plots	OK	0		10

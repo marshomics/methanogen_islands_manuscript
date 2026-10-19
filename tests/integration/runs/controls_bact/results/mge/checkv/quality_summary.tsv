@@ -1,0 +1,36 @@
+contig_id	contig_length	provirus	proviral_length	gene_count	viral_genes	host_genes	checkv_quality	miuvig_quality	completeness	completeness_method	contamination	kmer_freq	warnings
+isl000001	6795	No	NA	10	0	0	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000002	20471	No	NA	34	10	3	Low-quality	Genome-fragment	32.32	HMM-based (lower-bound)	0.0	1.0	
+isl000003	21302	No	NA	32	13	5	Low-quality	Genome-fragment	35.26	HMM-based (lower-bound)	0.0	1.0	
+isl000004	34308	No	NA	43	0	12	Not-determined	Genome-fragment	NA	NA	0.0	1.03	no viral genes detected
+isl000005	10215	No	NA	16	12	0	Low-quality	Genome-fragment	17.25	HMM-based (lower-bound)	0.0	1.0	
+isl000006	33482	No	NA	46	32	1	Medium-quality	Genome-fragment	74.05	HMM-based (lower-bound)	0.0	1.0	
+isl000007	11454	No	NA	18	5	0	Low-quality	Genome-fragment	17.56	HMM-based (lower-bound)	0.0	1.0	
+isl000008	45216	No	NA	61	36	1	Medium-quality	Genome-fragment	72.34	HMM-based (lower-bound)	0.0	1.0	
+isl000009	6000	No	NA	6	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000010	48433	No	NA	62	35	1	Medium-quality	Genome-fragment	79.08	HMM-based (lower-bound)	0.0	1.0	
+isl000011	113534	No	NA	123	3	38	High-quality	High-quality	92.42	HMM-based (lower-bound)	0.0	1.01	
+isl000012	52137	No	NA	61	4	9	Medium-quality	Genome-fragment	87.83	HMM-based (lower-bound)	0.0	1.04	
+isl000013	22507	No	NA	25	0	2	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000014	104600	No	NA	105	4	31	Medium-quality	Genome-fragment	65.94	HMM-based (lower-bound)	0.0	1.02	
+isl000015	99226	No	NA	54	0	42	Not-determined	Genome-fragment	NA	NA	0.0	1.02	no viral genes detected
+isl000016	58176	No	NA	65	34	3	Medium-quality	Genome-fragment	87.97	HMM-based (lower-bound)	0.0	1.0	
+isl000017	38587	No	NA	47	29	1	Medium-quality	Genome-fragment	61.56	HMM-based (lower-bound)	0.0	1.0	
+isl000018	62709	No	NA	91	84	0	High-quality	High-quality	94.33	HMM-based (lower-bound)	0.0	1.0	
+isl000019	21120	No	NA	32	10	0	Low-quality	Genome-fragment	46.07	HMM-based (lower-bound)	0.0	1.0	
+isl000020	49795	No	NA	61	30	5	Medium-quality	Genome-fragment	79.39	HMM-based (lower-bound)	0.0	1.01	
+isl000021	47880	No	NA	75	63	0	Medium-quality	Genome-fragment	74.24	HMM-based (lower-bound)	0.0	1.0	
+isl000022	48424	No	NA	66	39	0	High-quality	High-quality	95.08	AAI-based (high-confidence)	0.0	1.01	
+isl000023	15463	No	NA	21	10	0	Low-quality	Genome-fragment	21.75	HMM-based (lower-bound)	0.0	1.0	
+isl000024	44028	No	NA	58	38	2	Medium-quality	Genome-fragment	69.85	HMM-based (lower-bound)	0.0	1.01	
+isl000025	10236	No	NA	10	1	1	Low-quality	Genome-fragment	15.94	HMM-based (lower-bound)	0.0	1.0	
+isl000026	8552	No	NA	8	3	0	Low-quality	Genome-fragment	19.96	HMM-based (lower-bound)	0.0	1.0	
+isl000027	10586	No	NA	16	5	1	Low-quality	Genome-fragment	16.01	HMM-based (lower-bound)	0.0	1.0	
+isl000028	86248	No	NA	95	4	29	High-quality	High-quality	100.0	HMM-based (lower-bound)	0.0	1.0	
+isl000029	5089	No	NA	8	0	0	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000030	5999	No	NA	6	0	1	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000031	68078	Yes	10358	66	3	20	Low-quality	Genome-fragment	18.81	HMM-based (lower-bound)	84.79	1.02	
+isl000032	22511	No	NA	25	0	2	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected
+isl000033	98544	No	NA	46	0	37	Not-determined	Genome-fragment	NA	NA	0.0	1.02	no viral genes detected
+isl000034	102183	No	NA	100	4	36	High-quality	High-quality	96.35	HMM-based (lower-bound)	0.0	1.0	
+isl000035	48730	No	NA	49	0	13	Not-determined	Genome-fragment	NA	NA	0.0	1.0	no viral genes detected

@@ -1,0 +1,66 @@
+component	version	path	needed_by
+perl	perl 5.32.1	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/perl	calling
+python3	Python 3.12.3	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python3	all
+prokka	prokka 1.14.6	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/prokka	calling
+tRNAscan-SE	tRNAscan-SE 2.0.12 (Nov 2022)	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/tRNAscan-SE	calling
+cmscan	# INFERNAL 1.1.5 (Sep 2023)	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/cmscan	calling
+cmsearch	# INFERNAL 1.1.5 (Sep 2023)	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/cmsearch	calling
+barrnap	barrnap 1.10.5	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/barrnap	calling(prokka rRNA)
+hmmsearch	# HMMER 3.4 (Aug 2023); http://hmmer.org/	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/hmmsearch	replication-arcogs,typing
+pfscan	pfscan 2.3 revision 5.d	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/pfscan	calling(Xer filter)
+aragorn	--version not recognised, type aragorn -h for help	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/aragorn	calling(prokka)
+blastp	USAGE	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/blastp	calling(prokka)
+hmmpress	Failed to parse command line: No such option "--version".	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/hmmpress	calling(prokka)
+hmmscan	Failed to parse command line: No such option "--version".	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/hmmscan	calling(prokka)
+java	Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/java	calling(prokka)
+parallel	GNU parallel 20260922	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/parallel	calling(prokka)
+prodigal	Unknown option.	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/prodigal	calling(prokka)
+prokka-genbank_to_fasta_db	Unknown option: version	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/prokka-genbank_to_fasta_db	calling(prokka)
+tbl2asn	[tbl2asn-forever] WARNING: .gbf|.sqn files have incorrect date (01-JAN-2019) and will need to be corrected.	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/tbl2asn	calling(prokka)
+bedtools	bedtools v2.31.1	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/bedtools	calling
+intersectBed	Version: v2.31.1	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/intersectBed	calling
+blastn	blastn: 2.16.0+	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/blastn	calling,reblast
+makeblastdb	makeblastdb: 2.16.0+	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/makeblastdb	refdb
+blastdbcmd	blastdbcmd: 2.16.0+	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/blastdbcmd	calling
+blastdb_aliastool	blastdb_aliastool: 2.16.0+	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/blastdb_aliastool	calling(leave-one-out)
+TIGER/bin/hmmsearch	# HMMER 3.1b2 (February 2015); http://hmmer.org/	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/hmmsearch	calling
+TIGER/bin/aragorn1.1	ARAGORN v1.1 Dean Laslett	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/aragorn1.1	calling
+TIGER/bin/aragorn1.2.40	ARAGORN v1.2.40 Dean Laslett	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/aragorn1.2.40	calling
+perl:IPC::Run3	0.049	perl -MIPC::Run3	calling
+perl:List::MoreUtils	0.430	perl -MList::MoreUtils	calling
+perl:List::Util	1.70	perl -MList::Util	calling
+perl:Getopt::Long	2.58	perl -MGetopt::Long	calling
+perl:File::Spec	3.75	perl -MFile::Spec	calling
+perl:POSIX	1.94	perl -MPOSIX	calling
+perl:Cwd	3.75	perl -MCwd	calling
+perl:Bio::Root::Version	1.7.8	perl -MBio::Root::Version	calling
+perl:Bio::SearchIO	1.7.8	perl -MBio::SearchIO	calling
+perl:Bio::Seq	1.7.8	perl -MBio::Seq	calling
+perl:Bio::SeqFeature::Generic	1.7.8	perl -MBio::SeqFeature::Generic	calling
+perl:Bio::SeqIO	1.7.8	perl -MBio::SeqIO	calling
+perl:Bio::Tools::GFF	1.7.8	perl -MBio::Tools::GFF	calling
+perl:Bio::Tools::GuessSeqFormat	1.7.8	perl -MBio::Tools::GuessSeqFormat	calling
+python:pandas	2.3.3	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/lib/python3.12/site-packages/pandas/__init__.py	analyses
+python:numpy	2.5.4	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/lib/python3.12/site-packages/numpy/__init__.py	analyses
+python:scipy	1.18.1	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/lib/python3.12/site-packages/scipy/__init__.py	analyses
+python:statsmodels	0.15.0	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/lib/python3.12/site-packages/statsmodels/__init__.py	analyses
+python:matplotlib	3.9.1	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/lib/python3.12/site-packages/matplotlib/__init__.py	analyses
+python:sklearn	1.9.1	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/lib/python3.12/site-packages/sklearn/__init__.py	analyses
+python:networkx	3.7	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/lib/python3.12/site-packages/networkx/__init__.py	analyses
+python:dendropy	5.1.1	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/lib/python3.12/site-packages/dendropy/__init__.py	analyses
+python:Bio	not installed	-	optional
+python:pyhmmer	0.12.3	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/lib/python3.12/site-packages/pyhmmer/__init__.py	analyses
+skani	skani 0.4.0	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/skani	--cluster-islands
+minced	Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/minced	--crispr
+java	Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/java	--crispr(minced)
+genomad	geNomad, version 1.13.0	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander_mge/bin/genomad	--classify-mge
+checkv	Usage: checkv [OPTIONS] COMMAND [ARGS]...	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander_mge/bin/checkv	--checkv-db
+virsorter	[2026-10-19 15:45 INFO] VirSorter 2.2.4	/tmp/jmarsh/mi_integ_6254758/wrap/virsorter	--virsorter-db
+TIGER	patched	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER	calling
+TIGER_upstream	566651ba6154468da4eff53514c570faca463b2d	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/patches/tiger/UPSTREAM.tsv	calling
+TIGER/bin/resolve3.pl	sha256:8fbfe273b47b917926da7a9a5223027dcad022e1927ddcb0879484b52a6cbb84	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/resolve3.pl	calling
+TIGER/bin/typing.pl	sha256:0ba0aa86c729e90344d621c70b168ef4a6d768a5b30d9fd3d67cfe5ddde43b71	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/typing.pl	calling
+TIGER/bin/tiger.pl	sha256:f43c408b03517c3ea24718b1cbb9aa75c392ad4b1d283d2edc54053bd1dc40f7	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/tiger.pl	calling
+TIGER/bin/islander.pl	sha256:545b9f9398328e160149d3a749f4aa860ec303af82d3cb23a6c320a306fd4c02	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/islander.pl	calling
+TIGER_db	ok	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/db	calling
+pipeline	7234c7c5dee7951f096cd4aa5c70262c473e0341	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed	all

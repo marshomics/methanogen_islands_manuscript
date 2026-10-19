@@ -1,0 +1,5 @@
+accession	meta_key	match_method
+GCF_000005845.2	RS_GCF_000005845.2	gtdb_prefix
+GCF_000007445.1	RS_GCF_000007445.1	gtdb_prefix
+GCF_000008865.2	RS_GCF_000008865.2	gtdb_prefix
+GCF_000013305.1	RS_GCF_000013305.1	gtdb_prefix

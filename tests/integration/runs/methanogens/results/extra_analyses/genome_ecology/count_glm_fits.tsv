@@ -1,0 +1,9 @@
+response	n	excluded_missing	offset	terms	status	family	alpha	theta	nb_vs_poisson_lr	nb_vs_poisson_p	pearson_dispersion_poisson	aic	converged	formula	notes	provisional
+n_islands	72	1.0	log(genome_size_bp)	coding_density_z,contig_count_z,species,location	fitted	poisson	0.0	inf	4.63715326759484e-06	0.4991409163465448	0.5806444732597201	185.65469935144898	True	"Q(""n_islands"") ~ Q(""coding_density_z"") + Q(""contig_count_z"") + C(Q(""species"")) + C(Q(""location""))"		no
+virus	72	1.0	log(genome_size_bp)	coding_density_z,contig_count_z,species,location	fitted	poisson	0.0	inf	0.0	1.0	0.6224252842346557	125.45185541557842	True	"Q(""virus"") ~ Q(""coding_density_z"") + Q(""contig_count_z"") + C(Q(""species"")) + C(Q(""location""))"		no
+phage_plasmid	73				not fitted: 0 carriers / 73 non-carriers (need >= 5 each)											no
+ICE	73				not fitted: 0 carriers / 73 non-carriers (need >= 5 each)											no
+IME	73				not fitted: 0 carriers / 73 non-carriers (need >= 5 each)											no
+plasmid	73				not fitted: 0 carriers / 73 non-carriers (need >= 5 each)											no
+plasmid_score_only	72	1.0	log(genome_size_bp)	coding_density_z,contig_count_z,species,location	fitted	poisson	0.0	inf	0.0	1.0	0.6616963507761195	87.1733818874392	True	"Q(""plasmid_score_only"") ~ Q(""coding_density_z"") + Q(""contig_count_z"") + C(Q(""species"")) + C(Q(""location""))"		yes
+other	72	1.0	log(genome_size_bp)	coding_density_z,contig_count_z,species,location	fitted	poisson	0.0	inf	0.0	1.0	0.6963157506048495	105.66958224349159	True	"Q(""other"") ~ Q(""coding_density_z"") + Q(""contig_count_z"") + C(Q(""species"")) + C(Q(""location""))"		no

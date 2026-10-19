@@ -1,0 +1,4 @@
+genome	accession	status	n_islands	n_phage	n_phage_ICE	n_ICE	n_other	n_islander_only	n_tiger_only	n_both	n_tRNA_site	n_protein_site	total_island_bp	genome_length_bp	n_replicons	islands_per_Mb	pct_genome_in_islands	n_rejected
+GCF_000006805.1_ASM680v1	GCF_000006805.1	MISSING_islesFinal																
+GCF_000069025.1_ASM6902v1	GCF_000069025.1	MISSING_islesFinal																
+GCF_004799605.1_ASM479960v1	GCF_004799605.1	MISSING_islesFinal																

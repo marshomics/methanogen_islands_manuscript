@@ -1,0 +1,3 @@
+covariate	levels	genomes_with_value	max_levels	reference_level	levels_with_lt3_genomes	used	reason
+species	1	4	2	Escherichia coli	0	yes	
+location	1	4	2	control	0	yes	

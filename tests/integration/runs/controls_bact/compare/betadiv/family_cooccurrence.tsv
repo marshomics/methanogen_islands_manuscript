@@ -1,0 +1,4 @@
+family_a	family_b	prevalence_a	prevalence_b	n_co_present	n_genomes	expected_co_present	or_mh	or_mh_ci_low	or_mh_ci_high	or_marginal	n_strata_informative	p	permutations	strata	q_BH	association	significant	note
+fam_00001	fam_00002	2	2	2	4	1.0	inf			inf	1	0.345	999	species+location	0.345	co-occur	no	
+fam_00001	fam_00003	2	2	2	4	1.0	inf			inf	1	0.345	999	species+location	0.345	co-occur	no	
+fam_00002	fam_00003	2	2	2	4	1.0	inf			inf	1	0.345	999	species+location	0.345	co-occur	no	

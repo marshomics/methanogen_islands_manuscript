@@ -1,0 +1,1 @@
+cd L10/before && bash /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/base_tree/run_pipeline.sh -i arch -o rel -j 2 -c 1 -t A --no-plots

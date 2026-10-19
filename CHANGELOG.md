@@ -273,6 +273,17 @@ tests in `tests/common/`.
   (recorded runs), `tools/check_revert_sensitivity.py` (tests fail when a fix is reverted),
   `tools/make_resolution_table.py` (a resolution table generated from the records and the commit history).
 - `tools/run_recorded.sh` invokes the driver as documented (`bash run_pipeline.sh`).
+- The stubbed calling tests give the same result on a workstation and on an SGE node: the system directories enter
+  PATH as a mirror without the stubbed tool names (morty's compute nodes install pfscan, Infernal, HMMER and BLAST+
+  under `/usr/bin`) and thread pools are capped (`tests/calling/calling_helpers.py`);
+  `tests/calling/morty/run_tests.sh` caps the same pools and keeps pytest's full log in the evidence.
+- `tools/check_signatures.py` compares re-rendered tables cell by cell (text exact, numbers within rtol 1e-9, the
+  NB-vs-Poisson statistic at its boundary), re-renders the extra analyses with the run's recorded `--gtdb-meta`, and
+  accepts the documented reject-only genome for L01 (done marker `ok`, genome table `no_islands`).
+- `tests/integration/before_after.py` writes [docs/reports/before_after.md](docs/reports/before_after.md): the
+  headline results of the June run, of the fixed scripts on the June calls and of the October re-run, each change
+  attributed to findings or to measured upstream sources, with a reviewer's section
+  ([docs/reports/before_after_review.md](docs/reports/before_after_review.md)).
 
 ### Behaviour and output changes
 
@@ -352,7 +363,18 @@ What a user of the June 2026 version will see differently:
 - **VirSorter2 needs `conda` and its own `python`.** Its Snakemake rules run in the environments `virsorter setup`
   built, so a `conda` command must be on PATH, and they call a bare `python` that must be VirSorter2's own (activate
   its environment last, or wrap `virsorter`); the preflight checks only that `virsorter` runs.
-- **Cosmetic.** `setup.sh -h` prints its header comment block including the line `set -euo pipefail`.
+- **TIGER is not reproducible to the base pair.** TIGER breaks ties between equally supported reference hits in
+  Perl's hash order, which changes from run to run: with identical calling code the `.9.CMD` element of V115_i2 and
+  V287_i2 ended 1-3 bp differently between runs (`tests/integration/tiger_replicates.tsv`). In the October run this
+  moved V115_i2's element below the 0.7 geNomad plasmid score (`plasmid_score_only` -> `other`). A fixed hash seed
+  (`PERL_HASH_SEED=0`) or a sorted tie-break would make calls reproducible; neither is part of this release (each
+  needs its own validation).
+- **System tools on morty's compute nodes.** `/usr/bin` on the nodes provides pfscan, Infernal, HMMER and BLAST+ in
+  other versions than the validated environment. Run the pipeline with that environment first on PATH (as the job
+  scripts do); the preflight records the version and path of every tool in `logs/versions.tsv`.
+- **Cosmetic.** `setup.sh -h` prints its header comment block including the line `set -euo pipefail`. In
+  `cmp_family_sharing` the figure title overlaps the two-line panel titles, and in `fig_co_03_prevalence` it touches
+  the left panel's title (no space is reserved for the title).
 - **Re-BLAST.** An insertion of the island's size (`interrupted_same_size`) is not compared with the island's
   sequence; the default thresholds are not tuned values (use the sensitivity table).
 - **MGE classification.** Module detection depends on geNomad's annotation of island genes, which is sparse

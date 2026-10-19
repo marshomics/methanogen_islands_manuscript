@@ -1,0 +1,51 @@
+==> preflight: tools, Perl modules, TIGER tree and script interfaces
+==> 3 genome assemblies found (logs/genomes.list)
+==> combined reference DB (contigs named <genome>__<contig>; logs/steps/refdb.log)
+
+
+Building a new DB, current time: 10/19/2026 20:01:38
+New DB name:   /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/refdb/.build/all_genomes
+New DB title:  all_genomes
+Sequence type: Nucleotide
+Keep MBits: T
+Maximum file size: 3000000000B
+Adding sequences from FASTA; added 11 sequences in 0.0875411 seconds.
+
+
+ 
+built /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/refdb/all_genomes: 3 genomes, 11 sequences
+==> Islander + TIGER2 + resolve3 + typing on 3 genomes (2 in parallel, leave-one-out)
+[done] GCF_000069025.1_ASM6902v1: ok (n_islands=1, tiger_mode=cross)
+[done] GCF_000006805.1_ASM680v1: ok (n_islands=2, tiger_mode=cross)
+[done] GCF_004799605.1_ASM479960v1: ok (n_islands=3, tiger_mode=cross)
+==> [collect] python3 collect_islands.py
+
+=== island collection summary ===
+genome universe:          3 genomes (/ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/logs/genomes.list)
+status:                   ok=3, no_islands=0, failed=0, not_run=0
+analysed (ok+no_islands): 3
+QC-passing islands:       4
+rejected islands:         2 (not written; --include-rejects)
+by type:    other=4
+by source:  TIGER=1, both=3
+by site:    protein/other=1, tRNA/tmRNA=3
+island-gene (cargo) rows: 28  (-> /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/results/island_genes.tsv)
+per-replicon rows:        11  (-> /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/results/replicon_summary.tsv)
+island sequences written: 4  (-> /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/results/island_sequences.fna)
+resubmit list (failed/not_run): 0  (-> /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/results/genomes_without_islesFinal.txt)
+
+table:    /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/results/island_calls.tsv
+summary:  /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/results/island_summary_per_genome.tsv
+genes:    /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/results/island_genes.tsv
+replicons:/ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/results/replicon_summary.tsv
+
+==================== step summary (logs/steps.tsv) ====================
+  preflight              OK              rc=0         9s  3 genomes; versions in logs/versions.tsv
+  refdb                  OK              rc=0         0s  built /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/refdb/all_genomes: 3 genomes, 11 sequences
+  calling                OK              rc=0      2160s  3 with islands, 0 without islands, 0 failed (logs/failed.list)
+  collect                OK              rc=0         1s  
+=======================================================================
+genomes: 3 input; 3 with islands, 0 without islands, 0 failed (logs/failed.list)
+islands: 4 in results/island_calls.tsv
+outputs: /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/results/   per-genome: /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/per_genome/<genome>/   logs: /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/rel/logs/
+RESULT: OK

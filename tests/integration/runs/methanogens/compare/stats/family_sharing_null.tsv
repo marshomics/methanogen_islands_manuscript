@@ -1,0 +1,3 @@
+factor	n_multi_genome_families	observed_cross	null_mean_cross	null_2.5pct	null_97.5pct	p_fewer_cross_than_null	p_more_cross_than_null	p_two_sided	permutations	strata	n_genomes	unit	q_BH
+species	16	5	9.915915915915916	6.0	14.0	0.006	1.0	0.012	999	location	58	family-carrying genomes; labels permuted among genomes within strata	0.024
+location	16	7	10.856856856856856	8.0	14.0	0.019	0.997	0.038	999	species	58	family-carrying genomes; labels permuted among genomes within strata	0.038

@@ -1,0 +1,2 @@
+Ref_file	Query_file	ANI	Align_fraction_ref	Align_fraction_query	Ref_name	Query_name
+/tmp/jmarsh/mi_integ_6255941/island_seqs_awdg_xsj/000001.fa	/tmp/jmarsh/mi_integ_6255941/island_seqs_awdg_xsj/000002.fa	99.94	99.07	70.08	GCF_000006805.1__GCF_000006805_1_ASM680v1.7.K	GCF_000069025.1__GCF_000069025_1_ASM6902v1.10.K

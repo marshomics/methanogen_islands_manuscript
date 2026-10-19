@@ -1,0 +1,7 @@
+set	on_island	off_island	total	frac_on_island	excluded_unresolved_contig	sample_odds_ratio_vs_other	note	genomes	n_genomes
+defense_genes	16	84	100	0.16	0	2.0844	descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	with_islands	4
+antidefense_genes	12	16	28	0.4286	0		descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	with_islands	4
+other_genes	1589	17389	18978	0.0837	0		descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	with_islands	4
+defense_genes	16	84	100	0.16	0	2.0844	descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	all_analysed	4
+antidefense_genes	12	16	28	0.4286	0		descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	all_analysed	4
+other_genes	1589	17389	18978	0.0837	0		descriptive: genes of one system or island are not independent draws; inference is in defense_system_enrichment.tsv	all_analysed	4

@@ -1,0 +1,14 @@
+factor	category	group	n_islands_with_category	n_islands_in_group	fraction_islands	n_genomes_with_category	n_genomes_in_group	fraction_genomes	n_families_with_category
+species	restriction_modification	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	crispr_cas	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	toxin_antitoxin	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	heavy_metal_resistance	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	arsenic_resistance	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	nitrogen_fixation	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	methyltransferase_methanogenesis	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	methanogenesis_core	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	hydrogenase	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	cobalamin_corrinoid	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	transporter	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	sulfur_metabolism	Halobacterium salinarum	0	4	0.0	0	3	0.0	0
+species	anti_crispr	Halobacterium salinarum	0	4	0.0	0	3	0.0	0

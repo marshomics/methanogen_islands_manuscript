@@ -1,0 +1,9 @@
+subtype	n_systems	n_on_island	odds_ratio	ci_low	ci_high	p	q_BH	direction	test	type	n_genomes	n_on_island_any_gene	frac_on_island	frac_ci_low	frac_ci_high	n_genomes_on_island	n_islands_on_island	n_families_on_island	rest_frac_on_island	pooled_frac_on_island	expected_on_island_random_placement	obs_exp_random_placement	p_within_genome	p_family_collapsed	note
+AbiE	5	0		0.0	inf	1.0	1.0	ns	fisher_island_family_acquisitions	AbiE	2	0	0.0	0.0	0.43448246478317476	0	0	0	0.0	0.0	0.024213681412525157	0.0	1.0	1.0	on-island systems collapsed to 0 (family, subtype) acquisition(s) vs 0 of other subtypes; off-island systems are system units
+N6_RM_Type_IIG	5	0		0.0	inf	1.0	1.0	ns	fisher_island_family_acquisitions	RM_Type_IIG	2	0	0.0	0.0	0.43448246478317476	0	0	0	0.0	0.0	0.023866767022638822	0.0	1.0	1.0	on-island systems collapsed to 0 (family, subtype) acquisition(s) vs 0 of other subtypes; off-island systems are system units
+BREX	1	0						not_tested	not_tested	BREX	1	0	0.0	0.0	0.7934506856227626	0	0	0	0.0	0.0	0.00364350118671854	0.0	1.0		fewer than 3 systems
+BREX_I	2	0						not_tested	not_tested	BREX	2	0	0.0	0.0	0.6576197724933469	0	0	0	0.0	0.0	0.005067098736424174	0.0	1.0		fewer than 3 systems
+HEC-05	2	0						not_tested	not_tested	HEC-05	2	0	0.0	0.0	0.6576197724933469	0	0	0	0.0	0.0	0.006701830271512332	0.0	1.0		fewer than 3 systems
+N6_RM_Type_I	2	0						not_tested	not_tested	RM_Type_I	2	0	0.0	0.0	0.6576197724933469	0	0	0	0.0	0.0	0.009766111648986345	0.0	1.0		fewer than 3 systems
+SoFic	2	0						not_tested	not_tested	SoFIC	2	0	0.0	0.0	0.6576197724933469	0	0	0	0.0	0.0	0.010105995468748925	0.0	1.0		fewer than 3 systems
+Tiamat	1	0						not_tested	not_tested	Tiamat	1	0	0.0	0.0	0.7934506856227626	0	0	0	0.0	0.0	0.0031350496980633263	0.0	1.0		fewer than 3 systems

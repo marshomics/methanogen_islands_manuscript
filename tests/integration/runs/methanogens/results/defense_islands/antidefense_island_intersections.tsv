@@ -1,0 +1,13 @@
+sys_id	type	subtype	activity	genome	accession	island_id	island_uid	island_mge_class	contig	replicon	n_genes_in_island	n_genes_on_contig	n_genes_total	island_borne
+G0363_i4_acriii1_14	Anti_CRISPR	acriii1	Antidefense	G0363_i4	G0363_i4	G0363_i4.53.HYP_DUF11	G0363_i4__G0363_i4.53.HYP_DUF11	virus	1	G0363_i4_c1	1	1	1	yes
+G0384_i2_acriii1_9	Anti_CRISPR	acriii1	Antidefense	G0384_i2	G0384_i2	G0384_i2.53.HYP_DUF11	G0384_i2__G0384_i2.53.HYP_DUF11	virus	1	G0384_i2_c1	1	1	1	yes
+G0415_i1b_acriii1_10	Anti_CRISPR	acriii1	Antidefense	G0415_i1b	G0415_i1b	G0415_i1b.53.HYP_DUF11	G0415_i1b__G0415_i1b.53.HYP_DUF11	virus	1	G0415_i1b_c1	1	1	1	yes
+V033_i4_acriii1_10	Anti_CRISPR	acriii1	Antidefense	V033_i4	V033_i4	V033_i4.53.HYP_DUF11	V033_i4__V033_i4.53.HYP_DUF11	virus	1	V033_i4_c1	1	1	1	yes
+V416_i1_acriii1_8	Anti_CRISPR	acriii1	Antidefense	V416_i1	V416_i1	V416_i1.52.HYP_DUF11	V416_i1__V416_i1.52.HYP_DUF11	virus	1	V416_i1_c1	1	1	1	yes
+G0361_i1_acriii1_11	Anti_CRISPR	acriii1	Antidefense	G0361_i1	G0361_i1	G0361_i1.52.HYP_DUF11	G0361_i1__G0361_i1.52.HYP_DUF11	virus	contig_1	G0361_i1_c1	1	1	1	yes
+G0393_i1_acriii1_14	Anti_CRISPR	acriii1	Antidefense	G0393_i1	G0393_i1	G0393_i1.42.HYP_DUF11	G0393_i1__G0393_i1.42.HYP_DUF11	virus	contig_3	G0393_i1_c3	1	1	1	yes
+G0065_i2_acriii1_14	Anti_CRISPR	acriii1	Antidefense	G0065_i2	G0065_i2	G0065_i2.53.HYP_DUF11	G0065_i2__G0065_i2.53.HYP_DUF11	virus	1	G0065_i2_c1	1	1	1	yes
+G0120_i2_acriii1_13	Anti_CRISPR	acriii1	Antidefense	G0120_i2	G0120_i2	G0120_i2.56.HYP_DUF11	G0120_i2__G0120_i2.56.HYP_DUF11	virus	1	G0120_i2_c1	1	1	1	yes
+G0228_i3_acriii1_12	Anti_CRISPR	acriii1	Antidefense	G0228_i3	G0228_i3	G0228_i3.53.HYP_DUF11	G0228_i3__G0228_i3.53.HYP_DUF11	virus	1	G0228_i3_c1	1	1	1	yes
+G0321_i2_acriii1_13	Anti_CRISPR	acriii1	Antidefense	G0321_i2	G0321_i2	G0321_i2.47.DUF1724	G0321_i2__G0321_i2.47.DUF1724	virus	1	G0321_i2_c1	1	1	1	yes
+G0333_i1_acriii1_17	Anti_CRISPR	acriii1	Antidefense	G0333_i1	G0333_i1	G0333_i1.53.HYP_DUF11	G0333_i1__G0333_i1.53.HYP_DUF11	virus	1	G0333_i1_c1	1	1	1	yes

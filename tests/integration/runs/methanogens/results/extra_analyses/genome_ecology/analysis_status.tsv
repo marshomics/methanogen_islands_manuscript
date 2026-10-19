@@ -1,0 +1,16 @@
+key	value
+script	island_genome_ecology.py
+status	ok
+reason	
+domain	A
+genomes_in_table	73
+genomes_analysed	73
+genomes_excluded_by_status	0
+zero_island_genomes	14
+traits_fitted	coding_density,contig_count
+traits_dropped	genome_size: collinear with species (R = 0.90 > 0.8): a species marker in this design; gc_percentage: collinear with species (R = 0.96 > 0.8): a species marker in this design; completeness: no source column (genome table, --meta, --design)
+covariates	species,location
+offset	genome_size_bp
+models_fitted	4
+family	poisson
+n_model	72

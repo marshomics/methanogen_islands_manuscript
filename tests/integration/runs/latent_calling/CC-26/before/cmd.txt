@@ -1,0 +1,1 @@
+PATH=TIGER/bin:env OUTBASE=per_genome TIGER_DB=June GENOME_TO_DB= LEAVE_ONE_OUT=1 TAX=A CPU=1 bash jobs/run_tiger_islander.sh V107_i2.fna
