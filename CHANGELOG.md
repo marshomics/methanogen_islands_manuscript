@@ -168,6 +168,10 @@ panels in `hmms/`. Detail: [docs/fixes/defense.md](docs/fixes/defense.md); recor
   in `defense_mapping_qc.tsv`) and still stops on a `sys_id` repeated with different content; `annotate_cargo.sh`
   writes one curated row per distinct systems line (integration addendum in
   [docs/fixes/defense.md](docs/fixes/defense.md)).
+- Found while running the controls (no audit finding): with NCBI file names the genome table keys a genome by its
+  assembly accession (`GCF_000006805.1`) while Prokka GFFs and DefenseFinder name it by the genome id
+  (`GCF_000006805.1_ASM680v1`); `defense_islands.py` matched none and reported `NOT_APPLICABLE`. It now maps genome
+  ids to accessions through the genome table.
 
 #### Comparative statistics
 
@@ -340,8 +344,9 @@ What a user of the June 2026 version will see differently:
   S05, S07, S11, S12) used the June versions of those scripts with `MI_ALLOW_SCRIPT_SKEW=1`, as their files
   note. Repeating the full set with the current scripts (`tests/calling/morty/scenarios.py all --no-skew`) is
   outstanding.
-- **VirSorter2 needs `conda`.** Its Snakemake rules run in the environments `virsorter setup` built, so a
-  `conda` command must be on PATH; the preflight checks only that `virsorter` runs.
+- **VirSorter2 needs `conda` and its own `python`.** Its Snakemake rules run in the environments `virsorter setup`
+  built, so a `conda` command must be on PATH, and they call a bare `python` that must be VirSorter2's own (activate
+  its environment last, or wrap `virsorter`); the preflight checks only that `virsorter` runs.
 - **Cosmetic.** `setup.sh -h` prints its header comment block including the line `set -euo pipefail`.
 - **Re-BLAST.** An insertion of the island's size (`interrupted_same_size`) is not compared with the island's
   sequence; the default thresholds are not tuned values (use the sensitivity table).

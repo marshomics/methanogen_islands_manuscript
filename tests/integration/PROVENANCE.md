@@ -86,15 +86,25 @@ configuration has no database; the regenerated runs pass the June database expli
 
 ## Run environment (`tests/integration/run_integration.sh`)
 
-PATH: `env/tiger_islander/bin` (validated core environment), then `env/tiger_islander_mge/bin` (geNomad, CheckV,
-VirSorter2), then `/usr/bin:/bin`. The control runs (`--annotate-cargo`) add a `defense-finder` wrapper after the MGE
-environment; it runs `/tmp/global2/jmarsh/code/conda_envs/macsyfinder/bin/defense-finder` (DefenseFinder 3.0.0, the
+PATH: `env/tiger_islander/bin` (validated core environment), a wrapper directory, `env/tiger_islander_mge/bin`
+(geNomad, CheckV, VirSorter2), then `/usr/bin:/bin`. The wrapper `virsorter` runs the MGE environment's VirSorter2
+with that environment's `bin` first: VirSorter2's Snakemake rules call a bare `python`, which otherwise resolves to
+the core environment's (no `click`; probe of the archaeal control: `ModuleNotFoundError: No module named 'click'`).
+The control runs (`--annotate-cargo`) add a `defense-finder` wrapper; it runs `/tmp/global2/jmarsh/code/conda_envs/macsyfinder/bin/defense-finder` (DefenseFinder 3.0.0, the
 version that produced `control_inputs/defense_systems_combined.tsv`) with that environment's own `bin` first, so its
 `hmmsearch`, `prodigal` and `macsyfinder` are the ones used for the control inputs. The methanogen run has no
 `--annotate-cargo` (June module set) and no wrapper. `/ebio/abt3_projects/software/miniconda3/condabin` (only
 `conda` and `mamba`) follows on PATH in every run: VirSorter2 2.2.4 runs its Snakemake rules in the conda
 environments `virsorter setup` created in its database (`conda_envs/`), and Snakemake stops when no `conda` command
-is on PATH (first control attempt: `CreateCondaEnvironmentException`). `MI_ALLOW_SCRIPT_SKEW` is unset in every run.
+is on PATH (first control attempt: `CreateCondaEnvironmentException`). Snakemake names that environment by the md5 of
+the database path and the rule file `virsorter/envs/vs2.yaml`: the database holds the June-built environment
+`9a8d6524` (from `9a8d6524.yaml`), while the MGE environment's `vs2.yaml` (md5 `a3494c47...`) differs by one line
+(`- defaults` among the channels) and hashes to `50aded94`, an environment Snakemake then tried to build in the
+shared database and could not (`libmamba Non-conda folder exists at prefix`; that attempt left
+`conda_envs/50aded94.yaml`, 285 bytes, in the database directory). The MGE environment's
+`lib/python3.10/site-packages/virsorter/envs/vs2.yaml` was therefore made identical to `9a8d6524.yaml` (md5
+`13517f1c...`; original kept as `vs2.yaml.orig`; the package-cache copy in `env/pkgs/` is unchanged), so every run
+uses the June-built rule environment. `MI_ALLOW_SCRIPT_SKEW` is unset in every run.
 
 ## Latent calling signatures (gate I3 section C; `tests/integration/latent_calling.sh`)
 

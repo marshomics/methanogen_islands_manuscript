@@ -20,15 +20,16 @@ MD=/ebio/abt3_projects2/methanogen_defense/data
 unset MI_ALLOW_SCRIPT_SKEW
 CONDABIN=/ebio/abt3_projects/software/miniconda3/condabin   # conda only: VirSorter2's Snakemake rules activate the
                                                            # environments 'virsorter setup' built in its database
-export PATH="$ENV/bin:$ENVM/bin:$CONDABIN:/usr/bin:/bin" PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1
-export TMPDIR=/tmp/${USER}/mi_integ_${JOB_ID:-$$}; mkdir -p "$TMPDIR"
+export TMPDIR=/tmp/${USER}/mi_integ_${JOB_ID:-$$}; mkdir -p "$TMPDIR/wrap"
+wrap() {  # wrap NAME ENVDIR: NAME on PATH runs ENVDIR/bin/NAME with ENVDIR/bin first (the tool's own python etc.)
+  printf '#!/bin/bash\nPATH="%s/bin:$PATH" exec "%s/bin/%s" "$@"\n' "$2" "$2" "$1" > "$TMPDIR/wrap/$1"
+  chmod +x "$TMPDIR/wrap/$1"
+}
+wrap virsorter "$ENVM"   # VirSorter2's Snakemake rules call a bare 'python', which must be its own environment's
+export PATH="$ENV/bin:$TMPDIR/wrap:$ENVM/bin:$CONDABIN:/usr/bin:/bin" PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1
 J=${NSLOTS:-4}
 DFENV=/tmp/global2/jmarsh/code/conda_envs/macsyfinder   # DefenseFinder 3.0.0 (control inputs and --annotate-cargo)
-dfwrap() {  # defense-finder on PATH, run inside its own environment (its hmmsearch/prodigal/macsyfinder first)
-  mkdir -p "$TMPDIR/dfbin"
-  printf '#!/bin/bash\nPATH="%s/bin:$PATH" exec "%s/bin/defense-finder" "$@"\n' "$DFENV" "$DFENV" > "$TMPDIR/dfbin/defense-finder"
-  chmod +x "$TMPDIR/dfbin/defense-finder"; export PATH="$ENV/bin:$ENVM/bin:$TMPDIR/dfbin:$CONDABIN:/usr/bin:/bin"
-}
+dfwrap() { wrap defense-finder "$DFENV"; }  # its hmmsearch/prodigal/macsyfinder first
 MGE=(--classify-mge --genomad-db "$DB/genomad/db/genomad_db" --checkv-db "$DB/checkv/db/checkv-db-v1.5"
      --virsorter-db "$DB/virsorter/db/db" --conjscan-profiles /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles)
 MODULES=(--reblast --cluster-islands --rda --betadiv --crispr --replication-arcogs --extra-analyses)

@@ -29,7 +29,9 @@ is listed in [CHANGELOG.md](CHANGELOG.md).
 - Internet access at install time (`setup.sh` clones TIGER at the pinned commit and downloads Pfam-A release 25.0)
 - For VirSorter2 (`--virsorter-db`): a `conda` command on PATH while the pipeline runs. VirSorter2 runs its
   Snakemake rules in the conda environments that `virsorter setup` created in its database, and stops when it
-  finds no `conda` (the preflight checks only `virsorter --version`)
+  finds no `conda` (the preflight checks only `virsorter --version`). Its rules also call a bare `python`, which
+  must be the python of VirSorter2's own environment: activate that environment last (`conda activate --stack`)
+  or put a small wrapper named `virsorter` first on PATH that runs it with its environment's `bin` first
 
 Everything else (Prokka, tRNAscan-SE, Infernal, BLAST+, bedtools, HMMER, pftools, skani, Mash, minced, …) is
 installed by `setup.sh` into a self-contained conda environment whose versions are pinned in `environment.yml`.
@@ -721,6 +723,9 @@ bash run_pipeline.sh -i genomes/ -o output/ --classify-mge --genomad-db DB \
   column are dropped with a warning and counted (`defensefinder_exact_duplicate_rows_dropped` in
   `defense_mapping_qc.tsv`); a `sys_id` repeated with different content stops the run. `annotate_cargo.sh`
   likewise writes one curated row per distinct systems line.
+- **Genome names.** GFF files and the DefenseFinder `genome` column may name a genome by its genome id
+  (`GCF_000005845.2_ASM584v2`) or by its accession (`GCF_000005845.2`); ids are mapped to accessions through the
+  genome table.
 - **Placement.** Proteins are looked up in the GFF of their own genome; GFF contigs are mapped one-to-one to the
   assembly contigs by name, then by identical sequence (the input assemblies or the GFF's `##FASTA`), then by a
   unique length (`defense_contig_map.tsv`, `defense_mapping_qc.tsv`). A system is island-borne when more than
