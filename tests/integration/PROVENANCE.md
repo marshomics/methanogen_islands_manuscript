@@ -91,7 +91,10 @@ VirSorter2), then `/usr/bin:/bin`. The control runs (`--annotate-cargo`) add a `
 environment; it runs `/tmp/global2/jmarsh/code/conda_envs/macsyfinder/bin/defense-finder` (DefenseFinder 3.0.0, the
 version that produced `control_inputs/defense_systems_combined.tsv`) with that environment's own `bin` first, so its
 `hmmsearch`, `prodigal` and `macsyfinder` are the ones used for the control inputs. The methanogen run has no
-`--annotate-cargo` (June module set) and no wrapper. `MI_ALLOW_SCRIPT_SKEW` is unset in every run.
+`--annotate-cargo` (June module set) and no wrapper. `/ebio/abt3_projects/software/miniconda3/condabin` (only
+`conda` and `mamba`) follows on PATH in every run: VirSorter2 2.2.4 runs its Snakemake rules in the conda
+environments `virsorter setup` created in its database (`conda_envs/`), and Snakemake stops when no `conda` command
+is on PATH (first control attempt: `CreateCondaEnvironmentException`). `MI_ALLOW_SCRIPT_SKEW` is unset in every run.
 
 ## Latent calling signatures (gate I3 section C; `tests/integration/latent_calling.sh`)
 
@@ -116,7 +119,7 @@ both sides of each pair with the same rule from the harvested files.
 
 | file | run | content |
 |---|---|---|
-| `controls_metadata.tsv` | controls (`--compare`) | species of each control genome (from its GTDB/RefSeq taxonomy); a single `location` level `control`: no group contrast is intended, so comparative steps may be NOT_APPLICABLE |
+| `controls_metadata.tsv` | controls (`--compare`) | keyed by the pipeline's genome accession (`GCF_xxxxxxxxx.v`, which the pipeline derives from the RefSeq file name; the first attempt keyed by the file stem and every metadata step stopped, as it should); species of each control genome (from its GTDB/RefSeq taxonomy); a single `location` level `control`: no group contrast is intended, so comparative steps may be NOT_APPLICABLE |
 | `controls_bact_gtdb_r207.tsv` | controls_bact (`--gtdb-meta`) | the four E. coli rows of GTDB release 207 `bac120_metadata_r207.tsv` (the newest bac120 metadata on morty) |
 | `controls_arch_gtdb_r232.tsv` | controls_arch (`--gtdb-meta`) | the three H. salinarum rows of GTDB r232 `ar53_metadata.tsv` |
 | `methanogens_gtdb_format.tsv` | methanogens (`--gtdb-meta`) | derived, not GTDB records: the study genomes are not in GTDB. Keyed by pipeline genome ids; `gtdb_taxonomy` is the GTDB r232 lineage of each genome's species in `nanopore_metadata_cds.txt` (s__Methanocatella smithii / intestini; empty for G0315_i2, which has no metadata row); size, GC, coding density, contigs and N50 from the assemblies (`tests/fixtures/june/derived/`); `checkm2_completeness` empty (not available) |
