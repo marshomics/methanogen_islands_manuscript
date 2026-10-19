@@ -187,8 +187,10 @@ def m_caller(t):
     s = t.t("results/island_summary_per_genome.tsv")
     if s is None:
         return NA
-    return ", ".join(f"{k} {int(s[c].map(f).sum())}" for k, c in
-                     (("TIGER only", "n_tiger_only"), ("Islander only", "n_islander_only"), ("both", "n_both")))
+    cols = [("TIGER only", "n_tiger_only"), ("Islander only", "n_islander_only"), ("both", "n_both")]
+    if "n_inferred" in s.columns:  # islands TIGER infers across a contig break (-cross mode); fixed genome table
+        cols.append(("inferred across a contig break", "n_inferred"))
+    return ", ".join(f"{k} {int(s[c].map(f).sum())}" for k, c in cols)
 
 
 def m_type(t):
@@ -297,7 +299,7 @@ def m_score_type(t):
     if df is None:
         return NA
     if "genomad_score_type" in df.columns:
-        return counts(df["genomad_score_type"])
+        return ", ".join(sorted(set(df["genomad_score_type"])))
     p = os.path.join(t.root, "results/island_mge_analysis/classification_criteria.md")
     txt = open(p).read() if os.path.isfile(p) else ""
     return "described as 'calibrated'" if "calibrated" in txt else "not stated"
@@ -382,8 +384,11 @@ def m_def_subtypes(t):
     d = t.t("results/defense_islands/defense_subtype_enrichment.tsv")
     if d is None:
         return NA
-    q, o = d["q_BH"].map(f), d["odds_ratio"].map(f)
+    q, o = d["q_BH"].map(f), pd.to_numeric(d["odds_ratio"], errors="coerce")   # keeps inf (all systems on islands)
     enr, dep = d[(q < 0.05) & (o > 1)], d[(q < 0.05) & (o < 1)]
+    if "direction" in d.columns:  # fixed table: the test's own call (odds ratios can be infinite)
+        enr = d[(q < 0.05) & (d["direction"] == "enriched")]
+        dep = d[(q < 0.05) & (d["direction"] == "depleted")]
     if "test" in d.columns:
         tested = d[d["test"] != "not_tested"]
         tests = ", ".join(sorted(set(tested["test"])))
@@ -659,7 +664,8 @@ UP_SOURCES = {
     "FAMILIES": "family clustering of all islands (CS-00; the offline tree uses provisional island-id families)",
     "REBLAST": "re-BLAST statuses from the fixed island_reblast.py (CC-17, CC-18, CC-19, CC-20, CC-22; the offline "
                "tree uses the June table through --legacy-status)",
-    "REPLICONS": "replicon typing (L05, CC-34)",
+    "REPLICONS": "replicon table: a row for every replicon of every analysed genome (CC-13) and replicon typing "
+                 "(L05, CC-34)",
     "SEQUENCES": "analysis needs sequences or run directories and is absent from the offline tree",
     "TIGERMODE": "TIGER mode per genome (L06 --tiger-mode auto; CC-06 the same circularity for both callers)",
 }
@@ -675,7 +681,7 @@ ROWS = [
     ("A7", "Island calls", "island length", m_length, [], ["ISLANDS"]),
     ("A8", "Island calls", "rejected candidates", m_rejected, [], ["ISLANDS"]),
     ("A9", "Island calls", "TIGER mode", m_tiger_mode, [], ["TIGERMODE"]),
-    ("A10", "Island calls", "replicon types", m_replicons, ["L05", "CC-13"], ["REPLICONS"]),
+    ("A10", "Island calls", "replicons tabulated, by type", m_replicons, ["L05", "CC-13"], ["REPLICONS"]),
     ("A11", "Island calls", "mean islands per genome", m_load_by_species, ["L01", "L02", "CC-14"], ["ISLANDS"]),
     ("A12", "Island calls", "re-BLAST status (island x reference genome)", m_reblast, [], ["REBLAST", "ISLANDS"]),
     # B. island load
