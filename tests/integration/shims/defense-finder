@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # defense-finder shim for the BEFORE side of tests/integration/latent_cargo.sh only.
 # The baseline annotate_cargo.sh calls 'defense-finder run -o DIR PROT' with DefenseFinder's default -w 0 (one worker
-# per core of the node) and discards the call's output and exit status. Inside the SGE job that call wrote no tables
-# (latent cargo evidence of 5c09ae3: before side NOT_MEASURABLE), so the baseline's parser (DC-27) was never reached.
-# This shim adds '-w $DF_SHIM_WORKERS' to a 'run' call that sets no worker count - a resource setting: -w 0 and -w 4
-# give byte-identical genes/systems/hmmer tables - and records every call. Nothing else is changed.
+# per core of the node) and discards the call's output and exit status, so a failing call leaves no trace. This shim
+# records every call and DefenseFinder's own output, and adds '-w $DF_SHIM_WORKERS' to a 'run' call that sets no worker
+# count, keeping it within the job's slots (a resource setting: -w 0 and -w 4 give byte-identical genes/systems/hmmer
+# tables). Nothing else is changed.
 #   DF_REAL          the real defense-finder executable
 #   DF_SHIM_WORKERS  workers to add when the call sets none
 #   DF_SHIM_LOG      call log (TSV: arguments, added options, exit status)

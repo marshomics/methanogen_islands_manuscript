@@ -9,12 +9,17 @@
 # with HOME=<dest>/home whose .macsyfinder/models links DF_MODELS; only DF_ENV/bin, /usr/bin and /bin are on PATH, so
 # neither script finds AMRFinderPlus or ISEScan. Both use prodigal proteins (the fixed script without --island-genes),
 # so the two sides differ only in how DefenseFinder is run and parsed.
-# Before side only: tests/integration/shims/defense-finder is first on PATH. The baseline calls DefenseFinder with its
-# default -w 0 (a worker per core of the node) and discards the call's output; in the SGE job (5c09ae3 evidence) that
-# call wrote no tables, so the baseline parser was never exercised (NOT_MEASURABLE). The shim adds -w NSLOTS to a 'run'
-# call without a worker count (a resource setting: -w 0 and -w 4 wrote byte-identical genes, systems and hmmer tables on
-# 181 proteins of six control islands) and records each call (before_defense_finder_calls.tsv) and DefenseFinder's
-# own output (before_defense_finder.log).
+# DefenseFinder 3.0.0 'run' checks the latest model version unless told not to: it reads
+# $HOME/.defensefinder_model_lastversion and queries the remote model index when that file is missing or older than
+# 30 days; compute nodes have no internet. The fixed side runs with the user's HOME (a recent file, no query); the
+# private HOME of the before side had none, so the baseline's call died on the query and, as the baseline discards
+# DefenseFinder's output, wrote no tables (evidence of 5c09ae3 and 3ab80a0: before side NOT_MEASURABLE). The user's
+# file is therefore copied into the private HOME, so both sides see the same version-check state (environment.tsv).
+# Before side only: tests/integration/shims/defense-finder is first on PATH. It records each call
+# (before_defense_finder_calls.tsv) and DefenseFinder's own output (before_defense_finder.log), and adds -w NSLOTS to a
+# 'run' call without a worker count, so the baseline's default -w 0 (a worker per core of the node) stays within the
+# job's slots (a resource setting: -w 0 and -w 4 wrote byte-identical genes, systems and hmmer tables on 181 proteins
+# of six control islands).
 set -u
 src=$1; dest=$2
 REPO=$(cd "$(dirname "$0")/../.." && pwd -P)
@@ -27,6 +32,8 @@ rm -rf "$dest" && mkdir -p "$dest/bin" "$dest/home/.macsyfinder" "$dest/shim" ||
 dest=$(cd "$dest" && pwd -P)
 cp "$REPO/tests/integration/shims/defense-finder" "$dest/shim/defense-finder" && chmod +x "$dest/shim/defense-finder" || exit 2
 ln -s "$DF_MODELS" "$dest/home/.macsyfinder/models"
+LASTVER="$HOME/.defensefinder_model_lastversion"     # the version-check state the fixed side (user's HOME) sees
+[ -f "$LASTVER" ] && cp "$LASTVER" "$dest/home/.defensefinder_model_lastversion"
 git -C "$REPO" show "$BASE:bin/annotate_cargo.sh" > "$dest/bin/annotate_cargo.baseline.sh" || exit 2
 grep '^>' "$fa" | sed 's/^>//; s/[[:space:]].*//' > "$dest/island_ids.txt"
 P="$DF_ENV/bin:/usr/bin:/bin"
@@ -40,6 +47,8 @@ P="$DF_ENV/bin:/usr/bin:/bin"
   printf 'models\t%s\n' "$(ls -l "$DF_MODELS" | awk 'NR>1{print $9"->"$11}' | tr '\n' ' ')"
   printf 'host\t%s\n' "$(hostname -s)"
   printf 'before_shim\t%s\n' "defense-finder shim first on the before side's PATH: adds -w ${NSLOTS:-4} to a run call without a worker count; calls in before_defense_finder_calls.tsv"
+  printf 'model_version_check_after\t%s\n' "$(cat "$LASTVER" 2>/dev/null || echo 'no file: remote query')"
+  printf 'model_version_check_before\t%s\n' "$(cat "$dest/home/.defensefinder_model_lastversion" 2>/dev/null || echo 'no file: remote query')"
 } > "$dest/environment.tsv"
 ( export PATH="$dest/shim:$P" HOME="$dest/home" DF_REAL="$DF_ENV/bin/defense-finder" DF_SHIM_WORKERS="${NSLOTS:-4}" \
          DF_SHIM_LOG="$dest/before_defense_finder_calls.tsv" DF_SHIM_OUT="$dest/before_defense_finder.log"
