@@ -13,10 +13,26 @@ $file = File::Spec->rel2abs($file);
 die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
 
 mkdir 'protein';
-# meth_islands patch 10 (CC-37): both steps are checked
-system("$dir/hmmsearch --domtbl protein/${name}_ICE.domtbl $dir/../db/ICE.hmm $file > /dev/null 2>&1") == 0 or die "ERROR: ice.pl: hmmsearch failed on $file (status $?)\n";
-unless (-f "$nick.gff") {system("perl $dir/tater.pl -extraDoms protein/${name}_ICE.domtbl $file") == 0 or die "ERROR: ice.pl: tater.pl failed on $file (status $?)\n"}
+# meth_islands patch 14: db/ICE.hmm holds protein profiles (RepSAv2, the replication protein of actinobacterial ICEs),
+# but upstream searched it against the island's nucleotide sequence, so no ICE.hmm domain was ever found. The island
+# is now annotated first (tater.pl: prokka genes and proteins, Pfam-A, integrases), ICE.hmm is searched against the
+# translated genes (protein/protein.faa), and the hits are merged into the annotation through tater.pl -extraDoms as
+# upstream intended: the products of the domain merge are removed and tater.pl runs again, reusing prokka, the Pfam
+# search and the IS searches. $ICE_EVALUE is the per-sequence and per-domain E-value cutoff (ICE.hmm has no GA/TC
+# cutoffs; dom_to_gff.pl keeps every reported domain, so the cutoff is what decides an ICE.hmm annotation).
+my $ICE_EVALUE = '1e-5';
+unless (-f "$nick.gff") {system("perl $dir/tater.pl $file") == 0 or die "ERROR: ice.pl: tater.pl failed on $file (status $?)\n"}
 die "ERROR: ice.pl: $nick.gff missing after annotating $file\n" unless -f "$nick.gff";
+die "ERROR: ice.pl: protein/protein.faa missing after annotating $file\n" unless -f "protein/protein.faa";
+my $icedom = "protein/${name}_ICE.domtbl";
+if (-s "protein/protein.faa") {
+  system("$dir/hmmsearch --noali -E $ICE_EVALUE --domE $ICE_EVALUE --domtblout $icedom $dir/../db/ICE.hmm protein/protein.faa > /dev/null 2>&1") == 0
+    or die "ERROR: ice.pl: hmmsearch of ICE.hmm failed on protein/protein.faa of $file (status $?)\n";
+  my $check = `tail -n 1 $icedom`; die "ERROR: ice.pl: $icedom incomplete\n" unless $check =~ /^# \[ok\]/;
+} else {open my $fh, '>', $icedom or die "ERROR: ice.pl: cannot write $icedom: $!\n"; close $fh}  # no genes, no domains
+unlink "$nick.gff", map {"protein/protein.$_"} qw/pfam.gff domains.gff phage xer integrons/;
+system("perl $dir/tater.pl -extraDoms $icedom $file") == 0 or die "ERROR: ice.pl: tater.pl -extraDoms failed on $file (status $?)\n";
+die "ERROR: ice.pl: $nick.gff missing after merging the ICE.hmm domains of $file\n" unless -f "$nick.gff";
 
 for (`cat $dir/../db/ICEhmm.txt`){chomp; my @g = split "\t"; push @ICE_list, $g[0];}
 
