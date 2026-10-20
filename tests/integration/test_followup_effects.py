@@ -243,3 +243,77 @@ def test_aggregate_change_without_a_changed_call_is_unattributed(tmp_path):
     harvest2(os.path.join(tmp, "new"), 700901, stat="0.6")
     got = run2(tmp)
     assert got["compare/stats.tsv"] == "UNATTRIBUTED"
+
+
+# --- transforms: an order change is explained, a value change is not ------------------------------------------
+RULES3 = ("run\tfile\tcondition\tattribution\tevidence\n"
+          "methanogens\tresults/island_calls.tsv\tno_changed_calls & equal_after:intorder+sort_lines\tORDER\tE\n"
+          "methanogens\tresults/families/_skani_edges.tsv\tequal_after:tmpfa+skani_pairs+sort_lines\tORDER\tE\n"
+          "methanogens\tresults/mge/checkv/completeness.tsv\tclose_after:1e-12:renamed+sort_lines\tFLOAT\tE\n"
+          "methanogens\t*\tno_changed_calls & equal_after:tmpfa+renamed+fasta_digests+sort_lines\tRENAMED\tE\n")
+
+
+def harvest3(base, swap, ints, ani2="95.00", vir_b="0.9", compl_b="17.25449384010498", reason_path=None):
+    r = os.path.join(base, "methanogens")
+    order = ["A", "B"] if not swap else ["B", "A"]           # the island order of the run
+    uid = {"A": "G1__G1.1.X", "B": "G1__G1.2.Y"}
+    write(r, "logs/run_info.tsv", f"key\tvalue\npipeline_commit\t{NEW_C if swap else OLD_C}\n")
+    write(r, "results/island_calls.tsv", "genome\tisland_uid\tisland_id\treplicon\tstart\tend\tintegrase\n" +
+          "".join(f"G1\t{uid[k]}\t{uid[k][4:]}\tc1\t{100 if k == 'A' else 300}\t{200 if k == 'A' else 400}\t"
+                  f"{ints if k == 'A' else 'Y-Int.1:310-320'}\n" for k in order))
+    write(r, "results/mge/island_seq_map.tsv", "new_id\taccession\tisland_id\tisland_uid\tlength_bp\n" +
+          "".join(f"isl{i + 1:06d}\tG1\t{uid[k][4:]}\t{uid[k]}\t101\n" for i, k in enumerate(order)))
+    vals = {"A": "0.5", "B": vir_b}
+    write(r, "results/mge/vs2.tsv", "seqname\tmax_score\n" +
+          "".join(f"isl{i + 1:06d}||full\t{vals[k]}\n" for i, k in enumerate(order)))
+    write(r, "results/mge/genomad_genes.tsv", "gene\tannotation\n" +
+          "".join(f"isl{i + 1:06d}_1 # 1 # 90 # ID={i + 1}_1;partial=00\tx{k}\n" for i, k in enumerate(order)))
+    cv = {"A": "55.84503924919145", "B": compl_b}
+    write(r, "results/mge/checkv/completeness.tsv", "contig_id\thmm_completeness_upper\n" +
+          "".join(f"isl{i + 1:06d}\t{cv[k]}\n" for i, k in enumerate(order)))
+    tmp = f"/tmp/u/mi_integ_{'2' if swap else '1'}/island_seqs__{'q' if swap else 'p'}"
+    pa, pb = ((f"{tmp}/000001.fa", f"{tmp}/000002.fa") if not swap else (f"{tmp}/000001.fa", f"{tmp}/000002.fa"))
+    ref, qry, afr, afq = (uid["A"], uid["B"], "40.0", "60.0") if not swap else (uid["B"], uid["A"], "60.0", "40.0")
+    write(r, "results/families/_skani_edges.tsv",
+          "Ref_file\tQuery_file\tANI\tAlign_fraction_ref\tAlign_fraction_query\tRef_name\tQuery_name\n"
+          f"{pa}\t{pb}\t{ani2 if swap else '95.00'}\t{afr}\t{afq}\t{ref}\t{qry}\n")
+    path = reason_path or "/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed"
+    reason = (f"the panel {path}/hmms/panel.tsv has no profiles for domain B; " + "x" * 400)[:300]
+    write(r, "logs/steps.tsv", f"step\tstatus\trc\treason\tseconds\nrepl\tNOT_APPLICABLE\t3\t{reason}\t{7 if swap else 3}\n")
+    manifest(r)
+
+
+def run3(tmp):
+    rules = os.path.join(tmp, "rules3.tsv")
+    open(rules, "w").write(RULES3)
+    out = subprocess.run([sys.executable, TOOL, "--old-root", os.path.join(tmp, "old"), "--new-root",
+                          os.path.join(tmp, "new"), "--rules", rules, "--out", os.path.join(tmp, "fe.md"),
+                          "--tsv", os.path.join(tmp, "fe.tsv")], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    return {r[1]: (r[2], r[3]) for r in read_tsv(tmp)}
+
+
+def test_reordered_islands_are_explained(tmp_path):
+    tmp = str(tmp_path)
+    harvest3(os.path.join(tmp, "old"), False, "Y-Int.5:150-160,S-Core.3:120-130")
+    harvest3(os.path.join(tmp, "new"), True, "S-Core.3:120-130,Y-Int.5:150-160", compl_b="17.254493840104978",
+             reason_path="/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_abcdef0")
+    got = run3(tmp)
+    assert got["results/island_calls.tsv"] == ("changed", "ORDER")
+    assert got["results/families/_skani_edges.tsv"] == ("changed", "ORDER")
+    assert got["results/mge/checkv/completeness.tsv"] == ("changed", "FLOAT")
+    for f in ("results/mge/island_seq_map.tsv", "results/mge/vs2.tsv", "results/mge/genomad_genes.tsv"):
+        assert got[f] == ("changed", "RENAMED"), (f, got[f])
+    assert got["logs/steps.tsv"][0] == "metadata"          # capped reason, longer checkout path, other seconds
+
+
+def test_value_changes_under_reordering_are_not_explained(tmp_path):
+    tmp = str(tmp_path)
+    harvest3(os.path.join(tmp, "old"), False, "Y-Int.5:150-160,S-Core.3:120-130")
+    harvest3(os.path.join(tmp, "new"), True, "S-Core.3:120-130,Y-Int.6:150-160", ani2="95.10", vir_b="0.8",
+             compl_b="17.3")
+    got = run3(tmp)
+    assert got["results/island_calls.tsv"] == ("changed", "UNATTRIBUTED")      # another integrase
+    assert got["results/families/_skani_edges.tsv"] == ("changed", "UNATTRIBUTED")   # another ANI
+    assert got["results/mge/checkv/completeness.tsv"] == ("changed", "UNATTRIBUTED")  # beyond 1e-12
+    assert got["results/mge/vs2.tsv"] == ("changed", "UNATTRIBUTED")              # B's score changed

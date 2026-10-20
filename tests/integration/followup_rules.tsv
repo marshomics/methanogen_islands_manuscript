@@ -1,0 +1,16 @@
+# Attribution rules for tests/integration/followup_effects.py: the first rule whose file pattern matches and whose
+# condition holds attributes a changed file; conditions joined by ' & ' must all hold; transforms in TRANSFORMS.
+# Patch 13 = patches/tiger/13-sorted-tie-breaks.patch (docs/fixes/calling.md lists its order-deciding sites);
+# panel = tests/calling/evidence/hash_seed_panel.tsv.
+run	file	condition	attribution	evidence
+*	logs/versions.tsv	keys_subset:TIGER/bin/resolve3.pl,TIGER/bin/tiger.pl,TIGER/bin/islander.pl	patches 13-14 changed these TIGER entry points (sha256)	git diff 7e7c0d2 ce75e4d -- TIGER/bin
+*	results/island_calls.tsv	calls_in_draws:tests/calling/evidence/hash_seed_panel.tsv & equal_after:drop_changed+intorder+sort_lines	patch 13: a tie between equally supported calls is broken in sorted order, the new call is one of the old code's hash-seed draws; integrase lists and island rows in sorted order	panel
+*	results/island_calls.tsv	no_changed_calls & equal_after:intorder+sort_lines	patch 13: TIGER lists an island's integrases, and the islands, in sorted order; calls unchanged	tiger.pl, resolve3.pl sites of patch 13
+*	results/island_genes.tsv	no_changed_calls & equal_after:tnp+sort_lines	patch 13: transposase serials in sorted protein-ID order (tater.pl), rows in sorted island order	tater.pl site of patch 13; panel (genome.gff varies across old seeds)
+*	results/island_genes.tsv	calls_changed & equal_after:drop_changed+tnp+sort_lines	as above; the rows of an island with a changed call follow that call	island_calls.tsv
+*	results/families/_skani_edges.tsv	no_changed_calls & equal_after:tmpfa+skani_pairs+sort_lines	patch 13 (island order): skani's work files are numbered in the island FASTA's order, which also sets the orientation of a pair; per pair identical (ANI, alignment fractions)	per pair by island name
+*	results/families/_skani_edges.tsv	calls_changed & equal_after:tmpfa+skani_pairs+drop_changed+sort_lines	as above; the pairs of an island with a changed call follow that call	per pair by island name
+*	results/mge/checkv/completeness.tsv	no_changed_calls & close_after:1e-12:renamed+sort_lines	patch 13 (island order): CheckV's completeness estimates differ in the last digits (relative 1e-12), floating-point sums in input order	per island via island_seq_map.tsv
+*	results/mge/checkv/completeness.tsv	calls_changed & close_after:1e-12:renamed+drop_changed+sort_lines	as above; the rows of an island with a changed call follow that call	per island via island_seq_map.tsv
+*	*	no_changed_calls & equal_after:tmpfa+renamed+fasta_digests+sort_lines	patch 13 (island order): islands are listed in sorted order, so the MGE screen numbers them differently and the digests of the island FASTA change; per island identical	per island via island_seq_map.tsv; tests/integration/followup_fasta_check.tsv
+*	*	calls_changed & equal_after:tmpfa+renamed+fasta_digests+drop_changed+sort_lines	as above; the rows of an island with a changed call follow that call	per island via island_seq_map.tsv; tests/integration/followup_fasta_check.tsv

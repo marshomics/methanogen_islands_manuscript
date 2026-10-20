@@ -33,9 +33,12 @@ RULES = os.path.join(REPO, "tests", "integration", "followup_rules.tsv")
 CODE_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/(?:meth_islands_fixed|science/integration/repo_[A-Za-z0-9_]+)")
 ROOT_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/science/integration/(?:runs|latent|latent_calling|latent_cargo)_[0-9a-f]{7,40}(?:_dest)?")
 JOB_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/science/\.claude-science/jobs/[0-9a-f-]{36}")
-TIME_RES = [re.compile(rb"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?"),  # ISO 8601
+TIME_RES = [re.compile(rb"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?"),  # ISO 8601
             re.compile(rb"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z]{2} +\d{1,2} \d{2}:\d{2}:\d{2}(?: [A-Z]{3,4})?(?: \d{4})?")]
+JOBTMP_RE = re.compile(rb"/tmp/[A-Za-z0-9_.-]+/mi_integ_\d+/")       # the SGE job's own temporary directory
 VOLATILE_KEYS = {b"host", b"sge_job", b"started", b"finished", b"started_at", b"finished_at"}
+FIELD_CAP = 300          # run_pipeline.sh clean_field() keeps the first 300 characters of a logged field
+CAP_KEEP = 200           # of a capped field, the part both runs contain whatever the checkout path's length
 RUN_COMMITS = set()      # the runs' own pipeline commits (old and new), filled by compare()
 
 
@@ -81,7 +84,10 @@ def normalise(rel, data):
     """Remove what differs between two runs of the same code: the run's own commit, the code checkout's location, the
     run roots, driver job directories, wall-clock times, the host, the SGE job and step durations. Other digests and
     commits (a baseline commit, TIGER's upstream commit, an input's sha256) are content and are kept."""
+    if os.path.basename(rel) == "steps.tsv":
+        data = cap_fields(data)
     d = CODE_RE.sub(b"<CODE>", data)
+    d = JOBTMP_RE.sub(b"<JOBTMP>/", d)
     d = ROOT_RE.sub(b"<RUNROOT>", d)
     d = JOB_RE.sub(b"<JOBDIR>", d)
     for t in TIME_RES:
@@ -93,9 +99,24 @@ def normalise(rel, data):
     lines = d.split(b"\n")
     if name in ("run_info.tsv", "info.tsv", "environment.tsv", "status.tsv"):
         lines = [l for l in lines if l.split(b"\t")[0] not in VOLATILE_KEYS]
-    if name == "steps.tsv" and lines and lines[0].split(b"\t")[-1] == b"seconds":
-        lines = [b"\t".join(l.split(b"\t")[:-1]) for l in lines]
+    if rel.endswith(".tsv") and lines and b"seconds" in lines[0].split(b"\t"):
+        k = lines[0].split(b"\t").index(b"seconds")      # wall-clock seconds of a step or tool: run metadata
+        lines = [b"\t".join(f[:k] + f[k + 1:]) if len(f) > k else l for l, f in ((l, l.split(b"\t")) for l in lines)]
     return b"\n".join(lines)
+
+
+def cap_fields(data):
+    """A logged field cut at FIELD_CAP characters ends earlier when the checkout path in it is longer: keep the first
+    CAP_KEEP characters after path normalisation, marked, so that the two runs compare what both contain."""
+    out = []
+    for line in data.split(b"\n"):
+        f = line.split(b"\t")
+        for i, x in enumerate(f):
+            if len(x) == FIELD_CAP:
+                y = CODE_RE.sub(b"<CODE>", ROOT_RE.sub(b"<RUNROOT>", x))
+                f[i] = y[:CAP_KEEP] + b"<CAPPED>"
+        out.append(b"\t".join(f))
+    return b"\n".join(out)
 
 
 def run_commits(ref):
@@ -172,9 +193,116 @@ def panel_draws(paths):
     return PANEL_CACHE[key]
 
 
+TMP_FA = re.compile(rb"(?:/tmp/[A-Za-z0-9_.-]+/mi_integ_\d+/|<JOBTMP>/)island_seqs__[A-Za-z0-9_]+/\d+\.fa")
+ISL_ANY = re.compile(rb"isl(\d{6})")
+PRODIGAL_ID = re.compile(rb"\bID=(\d+)_(\d+)")
+INT_LIST = re.compile(rb"(?:[A-Za-z0-9_-]+\.\d+:\d+-\d+)(?:,[A-Za-z0-9_-]+\.\d+:\d+-\d+)+")
+TNP_SERIAL = re.compile(rb"Tnp_(\w+)\.\d+")
+FASTA_DIGESTS = [re.compile(rb'("input_md5": ")[0-9a-f]{32}(")'),
+                 re.compile(rb"(^|\n)((?:input|map|renamed)_sha256\t)[0-9a-f]{64}"),
+                 re.compile(rb"(- (?:input|map|renamed)_sha256: )[0-9a-f]{64}")]
+
+
+def t_renamed(data, side, ctx):
+    m = ctx["isl_old" if side == "old" else "isl_new"]
+    data = ISL_ANY.sub(lambda x: ("<" + m.get("isl" + x.group(1).decode(), "isl" + x.group(1).decode()) + ">").encode(),
+                       data)
+    return PRODIGAL_ID.sub(lambda x: ("ID=<" + m.get("isl%06d" % int(x.group(1)), x.group(1).decode()) + ">_"
+                                      ).encode() + x.group(2), data)
+
+
+def t_drop_changed(data, side, ctx):
+    bad = [u.encode() for u in ctx["islands"]]
+    return b"\n".join(l for l in data.split(b"\n") if not any(u in l for u in bad))
+
+
+TRANSFORMS = {
+    # the skani work files: a temporary directory per job, files numbered in the island FASTA's order
+    "tmpfa": lambda d, side, ctx: TMP_FA.sub(b"<ISLAND_FASTA>", d),
+    # the MGE screen's sequence IDs (isl000038, isl000038||full, isl000038_12, prodigal's ID=38_12), mapped back to
+    # the islands through each run's own results/mge/island_seq_map.tsv
+    "renamed": t_renamed,
+    # a TIGER integrase list (type.serial:start-end,...) in sorted order
+    "intorder": lambda d, side, ctx: INT_LIST.sub(lambda x: b",".join(sorted(x.group(0).split(b","))), d),
+    # transposase serials (tater.pl)
+    "tnp": lambda d, side, ctx: TNP_SERIAL.sub(rb"Tnp_\1.N", d),
+    # digests of the island FASTA and its renamed copy, whose record order follows the island order
+    "fasta_digests": lambda d, side, ctx: FASTA_DIGESTS[2].sub(rb"\1<DIGEST>", FASTA_DIGESTS[1].sub(
+        rb"\1\2<DIGEST>", FASTA_DIGESTS[0].sub(rb"\1<DIGEST>\2", d))),
+    # rows that mention an island whose call changed (they are attributed to that change by its own rule)
+    "drop_changed": t_drop_changed,
+    "sort_lines": lambda d, side, ctx: b"\n".join(sorted(d.split(b"\n"))),
+    # skani reports a pair in the order of its input files: one orientation per pair (names sorted), the two
+    # alignment fractions swapped with it
+    "skani_pairs": lambda d, side, ctx: t_skani_pairs(d),
+}
+
+
+def t_skani_pairs(data):
+    lines = data.split(b"\n")
+    if not lines or not lines[0].startswith(b"Ref_file\t"):
+        return data
+    h = lines[0].split(b"\t")
+    ix = {c: h.index(c) for c in (b"Ref_file", b"Query_file", b"Align_fraction_ref", b"Align_fraction_query",
+                                  b"Ref_name", b"Query_name")}
+    out = [lines[0]]
+    for l in lines[1:]:
+        f = l.split(b"\t")
+        if len(f) == len(h) and f[ix[b"Ref_name"]] > f[ix[b"Query_name"]]:
+            for a, b in ((b"Ref_file", b"Query_file"), (b"Align_fraction_ref", b"Align_fraction_query"),
+                         (b"Ref_name", b"Query_name")):
+                f[ix[a]], f[ix[b]] = f[ix[b]], f[ix[a]]
+        out.append(b"\t".join(f))
+    return b"\n".join(out)
+
+
+def transformed(spec, old, new, ctx):
+    names = [t for t in spec.split("+") if t]
+    for t in names:
+        if t not in TRANSFORMS:
+            raise SystemExit(f"followup_rules: unknown transform {t!r}")
+        old, new = TRANSFORMS[t](old, "old", ctx), TRANSFORMS[t](new, "new", ctx)
+    return old, new
+
+
+def close_tables(a, b, rtol):
+    """Cell by cell: equal strings, or numbers within rtol (relative) of each other."""
+    ra, rb = a.split(b"\n"), b.split(b"\n")
+    if len(ra) != len(rb):
+        return False
+    for la, lb in zip(ra, rb):
+        fa, fb = la.split(b"\t"), lb.split(b"\t")
+        if len(fa) != len(fb):
+            return False
+        for x, y in zip(fa, fb):
+            if x == y:
+                continue
+            try:
+                u, v = float(x), float(y)
+            except ValueError:
+                return False
+            if abs(u - v) > rtol * max(abs(u), abs(v)):
+                return False
+    return True
+
+
 def one_condition(cond, diff, old, new, ctx, rel):
     if cond == "any":
         return True
+    if cond.startswith("equal_after:"):
+        if old is None or new is None:
+            return False
+        a, b = transformed(cond.split(":", 1)[1], old, new, ctx)
+        return a == b
+    if cond.startswith("close_after:"):
+        # close_after:RTOL:T1+T2  (the transforms, then numbers within RTOL)
+        _, rtol, spec = cond.split(":", 2)
+        if old is None or new is None:
+            return False
+        a, b = transformed(spec, old, new, ctx)
+        return close_tables(a, b, float(rtol))
+    if cond == "no_changed_calls":
+        return not ctx["islands"]
     if cond.startswith("columns_subset:"):
         allowed = set(cond.split(":", 1)[1].split(","))
         return not diff.get("header_changed") and set(diff.get("changed_columns", [])) <= allowed \
@@ -246,6 +374,9 @@ def rule_holds(rule, diff, old=None, new=None, ctx=None, rel=""):
        keys_in:families            only rows of families (key family_id) that have an island whose call changed
        keys_in:genomes[:RE=REPL]   (after the optional mask) rows differ, and only rows of genomes with a changed call
        calls_changed               the run has at least one changed call (for tables aggregated over all islands)
+       no_changed_calls            the run has no changed call
+       equal_after:T1+T2           identical once the named transforms (TRANSFORMS) are applied to both sides
+       close_after:RTOL:T1+T2      as equal_after, numbers compared within relative tolerance RTOL
        calls_in_draws:TSV[,TSV]    every changed call's old and new island are among the old-code draws of its
                                    genome in the seed-experiment evidence (tools/seed_experiment.py collect)"""
     ctx = ctx or {"islands": set(), "genomes": set(), "changes": {}}
@@ -283,14 +414,18 @@ def derived_check(rel, o, n, status_of):
 
 
 def call_changes(o, n):
-    """Islands of results/island_calls.tsv that differ between the runs (row changed, added or removed; run metadata
-    normalised), as {island_uid: (old row dict | None, new row dict | None)}."""
+    """Islands of results/island_calls.tsv whose call differs between the runs (CALL_COLUMNS changed, or the island is
+    only in one run), as {island_uid: (old row dict | None, new row dict | None)}."""
     rel = "results/island_calls.tsv"
     if rel not in o or rel not in n:
         return {}
     a = {r["island_uid"]: r for r in tsv_dicts(normalise(rel, o[rel]))}
     b = {r["island_uid"]: r for r in tsv_dicts(normalise(rel, n[rel]))}
-    return {k: (a.get(k), b.get(k)) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)}
+    call = lambda r: None if r is None else tuple(r.get(c) for c in CALL_COLUMNS)
+    return {k: (a.get(k), b.get(k)) for k in sorted(set(a) | set(b)) if call(a.get(k)) != call(b.get(k))}
+
+
+CALL_COLUMNS = ("island_id", "replicon", "start", "end")
 
 
 ISL_RE = re.compile(r"^(isl\d{6})(?![0-9])")
@@ -339,6 +474,8 @@ def compare(ref, rules):
         ctx = {"islands": set(changes), "changes": changes,
                "genomes": {(r or q)["genome"] for q, r in changes.values()},
                "isl_map": id_map(o, n, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
+               "isl_old": id_map(o, {}, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
+               "isl_new": id_map({}, n, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
                "fam_members": members(o, n)}
         status = {}
         diffs = {}
