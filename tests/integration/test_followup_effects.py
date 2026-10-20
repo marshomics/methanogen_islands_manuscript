@@ -317,3 +317,35 @@ def test_value_changes_under_reordering_are_not_explained(tmp_path):
     assert got["results/families/_skani_edges.tsv"] == ("changed", "UNATTRIBUTED")   # another ANI
     assert got["results/mge/checkv/completeness.tsv"] == ("changed", "UNATTRIBUTED")  # beyond 1e-12
     assert got["results/mge/vs2.tsv"] == ("changed", "UNATTRIBUTED")              # B's score changed
+
+
+def run_fasta(tmp, evidence_rows):
+    ev = os.path.join(tmp, "fasta.tsv")
+    if evidence_rows is None:
+        if os.path.exists(ev):
+            os.remove(ev)
+    else:
+        open(ev, "w").write("run\tfile\told_sha256\tnew_sha256\trecords_old\trecords_new\tsame_order\tsame_set\t"
+                            "only_old\tonly_new\n" + "".join("\t".join(r) + "\n" for r in evidence_rows))
+    rules = os.path.join(tmp, "rules4.tsv")
+    open(rules, "w").write("run\tfile\tcondition\tattribution\tevidence\n"
+                           f"methanogens\tresults/mge/vs2.tsv\tno_changed_calls & equal_after:renamed+sort_lines & "
+                           f"fasta_records:{ev}\tRENAMED\tE\n")
+    out = subprocess.run([sys.executable, TOOL, "--old-root", os.path.join(tmp, "old"), "--new-root",
+                          os.path.join(tmp, "new"), "--rules", rules, "--out", os.path.join(tmp, "fe.md"),
+                          "--tsv", os.path.join(tmp, "fe.tsv")], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    return {r[1]: r[3] for r in read_tsv(tmp)}["results/mge/vs2.tsv"]
+
+
+def test_fasta_digest_rule_needs_record_evidence(tmp_path):
+    tmp = str(tmp_path)
+    harvest3(os.path.join(tmp, "old"), False, "Y-Int.5:150-160")
+    harvest3(os.path.join(tmp, "new"), True, "Y-Int.5:150-160")
+    same = [["methanogens", f, "a", "b", "2", "2", "no", "yes", "", ""]
+            for f in ("results/island_sequences.fna", "results/mge/island_seqs.renamed.fna")]
+    assert run_fasta(tmp, same) == "RENAMED"
+    assert run_fasta(tmp, None) == "UNATTRIBUTED"                                      # no evidence file
+    other = [same[0], ["methanogens", "results/mge/island_seqs.renamed.fna", "a", "b", "2", "2", "no", "no",
+                       "G1__G1.2.Y", "G1__G1.2.Y"]]                                    # a record of an unchanged island
+    assert run_fasta(tmp, other) == "UNATTRIBUTED"

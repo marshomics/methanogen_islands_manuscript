@@ -303,6 +303,25 @@ def one_condition(cond, diff, old, new, ctx, rel):
         return close_tables(a, b, float(rtol))
     if cond == "no_changed_calls":
         return not ctx["islands"]
+    if cond.startswith("fasta_records:"):
+        # tools/fasta_record_check.py evidence: the run's island FASTAs hold the same records as before, apart from
+        # the records of islands whose call changed (their order may differ)
+        path = cond.split(":", 1)[1]
+        fp = path if os.path.isabs(path) else os.path.join(REPO, path)
+        if not os.path.isfile(fp):
+            return False
+        with open(fp) as fh:
+            ev = [r for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")
+                  if r["run"] == ctx["run"]]
+        if len(ev) < 2:
+            return False
+        for r in ev:
+            if r["same_set"] == "yes":
+                continue
+            diff = {x for x in (r["only_old"] + "," + r["only_new"]).split(",") if x}
+            if not diff or not diff <= ctx["islands"]:
+                return False
+        return True
     if cond.startswith("columns_subset:"):
         allowed = set(cond.split(":", 1)[1].split(","))
         return not diff.get("header_changed") and set(diff.get("changed_columns", [])) <= allowed \
@@ -377,6 +396,8 @@ def rule_holds(rule, diff, old=None, new=None, ctx=None, rel=""):
        no_changed_calls            the run has no changed call
        equal_after:T1+T2           identical once the named transforms (TRANSFORMS) are applied to both sides
        close_after:RTOL:T1+T2      as equal_after, numbers compared within relative tolerance RTOL
+       fasta_records:TSV           tools/fasta_record_check.py evidence: the run's island FASTAs hold the same records
+                                   as before, apart from those of islands with a changed call
        calls_in_draws:TSV[,TSV]    every changed call's old and new island are among the old-code draws of its
                                    genome in the seed-experiment evidence (tools/seed_experiment.py collect)"""
     ctx = ctx or {"islands": set(), "genomes": set(), "changes": {}}
@@ -471,7 +492,7 @@ def compare(ref, rules):
     for run in RUNS:
         o, n = old_files(ref, run), new_files(run)
         changes = call_changes(o, n)
-        ctx = {"islands": set(changes), "changes": changes,
+        ctx = {"run": run, "islands": set(changes), "changes": changes,
                "genomes": {(r or q)["genome"] for q, r in changes.values()},
                "isl_map": id_map(o, n, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
                "isl_old": id_map(o, {}, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
