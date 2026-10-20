@@ -1,5 +1,7 @@
 """followup_effects.py classifies every harvested file and attributes each change or reports it UNATTRIBUTED."""
+import csv
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -37,6 +39,8 @@ def harvest(base, commit, short, t, host, order, ice, extra):
     order_rows = ["a\t1", "b\t2", "c\t3"]
     write(r, "results/order.tsv", "k\tv\n" + "\n".join(order_rows if order else order_rows[::-1]) + "\n")
     write(r, "results/summary.tsv", f"k\tv\nG1\t{2 + extra}\n")
+    write(r, "logs/versions.tsv", "component\tversion\tpath\n" f"TIGER/bin/tiger.pl\tsha256:{'a' * 64 if order else 'b' * 64}"
+          f"\t{ROOT}/repo_final_{short}/TIGER/bin/tiger.pl\nTIGER/bin/typing.pl\tsha256:{'c' * 64 if ice != '9' else 'd' * 64}\tx\n")
     write(r, "results/genomad.json", '{"start_time": "' + t.replace("Z", ".123456+00:00") + '", "input_md5": "x"}\n')
     stamp = t if host.startswith("node5") else "Wed Oct 21 08:01:02 UTC 2026"   # the new log uses date(1)'s format
     log = f"{stamp} start\nwork dir {ROOT}/latent_calling_{short}/L10\n{stamp} done\n"
@@ -45,17 +49,22 @@ def harvest(base, commit, short, t, host, order, ice, extra):
     manifest(r)
 
 
+def read_tsv(tmp):
+    p = os.path.join(tmp, "fe.tsv")
+    return list(csv.reader(open(p), delimiter="\t"))[1:] if os.path.isfile(p) else []
+
+
 def run(tmp, *extra):
     old, new = os.path.join(tmp, "old"), os.path.join(tmp, "new")
     rules = os.path.join(tmp, "rules.tsv")
     open(rules, "w").write("run\tfile\tcondition\tattribution\tevidence\n"
                            "*\tresults/order.tsv\tpermuted\tpatch 13 (sorted order)\tE1\n"
-                           "methanogens\tresults/island_calls.tsv\tcolumns_subset:ice_score\tpatch 14 (ICE)\tE2\n")
+                           "methanogens\tresults/island_calls.tsv\tcolumns_subset:ice_score\tpatch 14 (ICE)\tE2\n"
+                           "methanogens\tlogs/versions.tsv\tkeys_subset:TIGER/bin/tiger.pl\tpatch 13 (digest)\tE3\n")
     out = subprocess.run([sys.executable, TOOL, "--old-root", old, "--new-root", new, "--rules", rules,
                           "--out", os.path.join(tmp, "fe.md"), "--tsv", os.path.join(tmp, "fe.tsv"), *extra],
                          capture_output=True, text=True)
-    rows = [l.split("\t") for l in open(os.path.join(tmp, "fe.tsv")).read().splitlines()[1:]] \
-        if os.path.isfile(os.path.join(tmp, "fe.tsv")) else []
+    rows = read_tsv(tmp)
     return out, {r[1]: (r[2], r[3]) for r in rows}
 
 
@@ -70,6 +79,7 @@ def test_statuses_and_attributions(tmp_path):
         assert got[f][0] == "metadata", (f, got[f])
     assert got["results/summary.tsv"] == ("identical", "none")
     assert got["results/order.tsv"] == ("changed", "patch 13 (sorted order)")
+    assert got["logs/versions.tsv"] == ("changed", "patch 13 (digest)")
     assert got["results/island_calls.tsv"] == ("changed", "patch 14 (ICE)")
     assert got["MANIFEST.sha256"][0] == "derived"
     assert got["L10/after/files.tsv"][0] == "derived"      # size change of a log whose content differs only in times
@@ -95,3 +105,21 @@ def test_column_rule_does_not_cover_other_columns(tmp_path):
     open(p, "w").write(open(p).read().replace("G1.2\t300", "G1.2\t301"))
     out, got = run(tmp)
     assert got["results/island_calls.tsv"] == ("changed", "UNATTRIBUTED")
+
+
+def test_key_rule_does_not_cover_other_keys(tmp_path):
+    tmp = str(tmp_path)
+    harvest(os.path.join(tmp, "old"), OLD_C, OLD_C[:7], "2026-10-19T15:45:18Z", "node526", True, "0", 0)
+    harvest(os.path.join(tmp, "new"), NEW_C, NEW_C[:7], "2026-10-21T08:01:02Z", "node9", False, "9", 0)
+    out, got = run(tmp)
+    assert got["logs/versions.tsv"] == ("changed", "UNATTRIBUTED")     # typing.pl's digest changed too
+
+
+def test_island_rows_keyed_by_island_uid(tmp_path):
+    tmp = str(tmp_path)
+    harvest(os.path.join(tmp, "old"), OLD_C, OLD_C[:7], "2026-10-19T15:45:18Z", "node526", True, "0", 0)
+    harvest(os.path.join(tmp, "new"), NEW_C, NEW_C[:7], "2026-10-21T08:01:02Z", "node9", True, "1", 0)
+    out, got = run(tmp)
+    rows = read_tsv(tmp)
+    d = json.loads(next(r[5] for r in rows if r[1] == "results/island_calls.tsv"))
+    assert d["key_column"] == "island_uid" and d["changed_keys"] == ["G1.2"] and d["changed_columns"] == ["ice_score"]

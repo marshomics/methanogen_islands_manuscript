@@ -121,23 +121,30 @@ def tsv_rows(data):
     return [r for r in csv.reader(io.StringIO(text), delimiter="\t")]
 
 
+KEY_COLUMNS = ("island_uid", "island", "family_id", "genome", "gid", "component", "key", "step")
+
+
 def table_diff(old, new):
-    """Rows added/removed (as whole rows) and, for rows sharing the first column, the columns that changed."""
+    """Rows added/removed (as whole rows); rows are keyed by the first of KEY_COLUMNS the header has (else column 1),
+    and for a key present on both sides the columns that changed are listed."""
     a, b = tsv_rows(old), tsv_rows(new)
     if not a or not b or a[0] != b[0]:
         return {"header_changed": bool(a and b and a[0] != b[0]), "rows_old": len(a) - 1, "rows_new": len(b) - 1}
     head = a[0]
+    ki = next((head.index(k) for k in KEY_COLUMNS if k in head), 0)
     sa, sb = {tuple(r) for r in a[1:]}, {tuple(r) for r in b[1:]}
     gone, added = sa - sb, sb - sa
+    key = lambda r: r[ki] if ki < len(r) else ""
     cols = set()
-    ka = {r[0]: r for r in gone}
+    ka = {}
+    for r in gone:
+        ka.setdefault(key(r), []).append(r)
     for r in added:
-        if r[0] in ka:
-            o = ka[r[0]]
+        for o in ka.get(key(r), [])[:1]:
             cols |= {head[i] for i in range(min(len(o), len(r))) if o[i] != r[i]}
+    keys = sorted({key(r) for r in gone} | {key(r) for r in added})
     return {"rows_old": len(a) - 1, "rows_new": len(b) - 1, "removed": len(gone), "added": len(added),
-            "changed_columns": sorted(cols), "header": head,
-            "removed_keys": sorted({r[0] for r in gone})[:20], "added_keys": sorted({r[0] for r in added})[:20]}
+            "key_column": head[ki], "changed_columns": sorted(cols), "changed_keys": keys, "header": head}
 
 
 def load_rules(path):
@@ -151,6 +158,7 @@ def rule_holds(rule, diff, old=None, new=None):
     """A rule's condition, tested on the measured difference:
        any                       the file pattern alone
        columns_subset:a,b        same rows and header; only columns a, b changed
+       keys_subset:k1,k2         only the rows keyed k1, k2 changed (key: the table's first KEY_COLUMNS column)
        permuted                  the same lines in a different order (an ordering change only)"""
     cond = rule.get("condition", "any")
     if cond == "any":
@@ -159,6 +167,9 @@ def rule_holds(rule, diff, old=None, new=None):
         allowed = set(cond.split(":", 1)[1].split(","))
         return not diff.get("header_changed") and set(diff.get("changed_columns", [])) <= allowed \
             and diff.get("rows_old") == diff.get("rows_new") and diff.get("removed") == diff.get("added")
+    if cond.startswith("keys_subset:"):
+        allowed = set(cond.split(":", 1)[1].split(","))
+        return not diff.get("header_changed") and bool(diff.get("changed_keys")) and set(diff["changed_keys"]) <= allowed
     if cond == "permuted":
         return old is not None and new is not None and sorted(old.split(b"\n")) == sorted(new.split(b"\n"))
     return False
