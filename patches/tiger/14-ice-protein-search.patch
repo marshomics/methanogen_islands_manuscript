@@ -1,5 +1,6 @@
 meth_islands TIGER patch 14-ice-protein-search.patch
-Findings: follow-up to the 2026 audit (CHANGELOG 'TIGER never types an island as ICE', 2026-10-19)
+Findings: follow-up to the 2026 audit (the CHANGELOG known limitation on TIGER's ICE typing, 2026-10-19;
+corrected 2026-10-20: only db/ICE.hmm was affected, the Pfam-A ICE families were always counted)
 
 typing.pl runs 'perl ice.pl genome.fa' in each island directory. ice.pl searched the protein profiles of
 db/ICE.hmm (one profile, RepSAv2, the replication protein of actinobacterial integrative and conjugative elements;

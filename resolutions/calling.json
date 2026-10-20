@@ -575,7 +575,7 @@
    "rationale": "",
    "behaviour_change": true,
    "depends_on": [],
-   "residual_risk": "ice.pl's ICE markers are never found (protein HMMs against nucleotides; upstream defect, reported to the lead)."
+   "residual_risk": "Upstream ice.pl searched db/ICE.hmm (one protein profile, RepSAv2) against the island's nucleotides, so RepSAv2 was never annotated; fixed by follow-up TIGER patch 14 (protein search, E <= 1e-5). The other ICE families come from the Pfam-A annotation; 16 of the 47 in db/ICEhmm.txt are not in Pfam-A 25.0 and cannot be found."
   },
   {
    "id": "CC-38",
@@ -664,7 +664,7 @@
     "TIGER/bin/ice.pl"
    ],
    "findings": [],
-   "request": "New issue outside the audit: ice.pl runs hmmsearch with the protein profiles db/ICE.hmm against the nucleotide genome.fa (exit 0, no hits), so ICE markers are never found (0 ICE calls in the June and October runs). Needs a decision and a further patch (13: search the predicted proteins) with its own validation."
+   "request": "New issue outside the audit: ice.pl runs hmmsearch with the protein profiles db/ICE.hmm against the nucleotide genome.fa (exit 0, no hits), so ICE markers are never found (0 ICE calls in the June and October runs). Needs a decision and a further patch (13: search the predicted proteins) with its own validation. [Corrected 2026-10-20: inaccurate -- only db/ICE.hmm (RepSAv2) was affected; the other ICE families are counted from the Pfam-A annotation (two E. coli control islands have one ICE gene each). Done as follow-up TIGER patch 14, validated on four actinobacterial ICEs.]"
   },
   {
    "to": "lead",
