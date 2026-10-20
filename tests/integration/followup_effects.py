@@ -198,9 +198,24 @@ def one_condition(cond, diff, old, new, ctx, rel):
         if o2 == n2:
             return False     # nothing left once masked: the mask's own rule explains it, not the changed calls
         d = table_diff(o2, n2) if rel.endswith(".tsv") else {}
-        want = {"islands": "island_uid", "genomes": "genome"}[what]
-        return d.get("key_column") in (want, "accession" if want == "genome" else want) and \
-            bool(ctx[what]) and set(d.get("changed_keys", [])) <= ctx[what]
+        keys = set(d.get("changed_keys", []))
+        if not keys or d.get("header_changed"):
+            return False
+        if what == "genomes":
+            return d.get("key_column") in ("genome", "accession") and bool(ctx["genomes"]) and keys <= ctx["genomes"]
+        if what == "families":
+            fam = ctx["fam_members"]
+            return d.get("key_column") == "family_id" and all(fam.get(k, set()) & ctx["islands"] for k in keys)
+        if d.get("key_column") == "island_uid":
+            return bool(ctx["islands"]) and keys <= ctx["islands"]
+        # renamed sequence IDs of the MGE screen (isl000038, isl000038||full, isl000038_12), mapped back to islands
+        mapped = set()
+        for k in keys:
+            m = ISL_RE.match(k)
+            if not m or m.group(1) not in ctx["isl_map"]:
+                return False
+            mapped.add(ctx["isl_map"][m.group(1)])
+        return bool(ctx["islands"]) and mapped <= ctx["islands"]
     if cond == "calls_changed":
         return bool(ctx["islands"])
     if cond.startswith("calls_in_draws:"):
@@ -227,6 +242,8 @@ def rule_holds(rule, diff, old=None, new=None, ctx=None, rel=""):
        permuted                    the same lines in a different order (an ordering change only)
        mask:REGEX=REPL             identical once REGEX is replaced by REPL on both sides
        keys_in:islands[:RE=REPL]   (after the optional mask) rows differ, and only rows of islands whose call changed
+                                   (key island_uid, or the MGE screen's renamed IDs via results/mge/island_seq_map.tsv)
+       keys_in:families            only rows of families (key family_id) that have an island whose call changed
        keys_in:genomes[:RE=REPL]   (after the optional mask) rows differ, and only rows of genomes with a changed call
        calls_changed               the run has at least one changed call (for tables aggregated over all islands)
        calls_in_draws:TSV[,TSV]    every changed call's old and new island are among the old-code draws of its
@@ -276,6 +293,31 @@ def call_changes(o, n):
     return {k: (a.get(k), b.get(k)) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)}
 
 
+ISL_RE = re.compile(r"^(isl\d{6})(?![0-9])")
+
+
+def id_map(o, n, rel, k, v):
+    """{k: v} from a mapping table of both runs (old first, new wins)."""
+    out = {}
+    for side in (o, n):
+        if rel in side:
+            for r in tsv_dicts(side[rel]):
+                if r.get(k) and r.get(v):
+                    out[r[k]] = r[v]
+    return out
+
+
+def members(o, n):
+    """{family_id: set of island_uid} from results/families/island_families.tsv of both runs."""
+    out = {}
+    for side in (o, n):
+        rel = "results/families/island_families.tsv"
+        if rel in side:
+            for r in tsv_dicts(side[rel]):
+                out.setdefault(r.get("family_id", ""), set()).add(r.get("island_uid", ""))
+    return out
+
+
 def tsv_dicts(data):
     rows = tsv_rows(data)
     if not rows:
@@ -295,7 +337,9 @@ def compare(ref, rules):
         o, n = old_files(ref, run), new_files(run)
         changes = call_changes(o, n)
         ctx = {"islands": set(changes), "changes": changes,
-               "genomes": {(r or q)["genome"] for q, r in changes.values()}}
+               "genomes": {(r or q)["genome"] for q, r in changes.values()},
+               "isl_map": id_map(o, n, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
+               "fam_members": members(o, n)}
         status = {}
         diffs = {}
         no, nn = {}, {}

@@ -133,10 +133,13 @@ RULES2 = ("run\tfile\tcondition\tattribution\tevidence\n"
           "methanogens\tresults/island_genes.tsv\tmask:Tnp_(\\w+)\\.\\d+=Tnp_\\1.N\tpatch 13 (serials)\tE\n"
           "methanogens\tresults/per_island.tsv\tkeys_in:islands\tfollows the changed calls\tE\n"
           "methanogens\tresults/per_genome.tsv\tkeys_in:genomes\tfollows the changed calls\tE\n"
-          "methanogens\tcompare/stats.tsv\tcalls_changed\taggregate over all islands\tE\n")
+          "methanogens\tcompare/stats.tsv\tcalls_changed\taggregate over all islands\tE\n"
+          "methanogens\tresults/mge/vs2.tsv\tkeys_in:islands\tfollows the changed calls (MGE ids)\tE\n"
+          "methanogens\tresults/families/within_family_ani.tsv\tkeys_in:families\tfollows the changed calls (families)\tE\n")
 
 
-def harvest2(base, v115_end, other_start=500, tnp="Tnp_4.2", stat="0.5", per_island_other="x"):
+def harvest2(base, v115_end, other_start=500, tnp="Tnp_4.2", stat="0.5", per_island_other="x", vs2_other=0.5,
+             ani_other=97.0):
     r = os.path.join(base, "methanogens")
     write(r, "logs/run_info.tsv", f"key\tvalue\npipeline_commit\t{OLD_C if v115_end == 700901 else NEW_C}\n")
     write(r, "results/island_calls.tsv", CALLS_HEAD +
@@ -148,6 +151,15 @@ def harvest2(base, v115_end, other_start=500, tnp="Tnp_4.2", stat="0.5", per_isl
           f"V115_i2__V115_i2.9.CMD\t{v115_end - 691892 + 1}\nG1__G1.2.X\t{per_island_other}\n")
     write(r, "results/per_genome.tsv", f"genome\tbp\nV115_i2\t{v115_end - 691892 + 1}\nG1\t401\n")
     write(r, "compare/stats.tsv", f"test\tp\nkw\t{stat}\n")
+    write(r, "results/mge/island_seq_map.tsv", "new_id\taccession\tisland_id\tisland_uid\tlength_bp\n"
+          "isl000001\tV115_i2\tV115_i2.9.CMD\tV115_i2__V115_i2.9.CMD\t9010\nisl000002\tG1\tG1.2.X\tG1__G1.2.X\t401\n")
+    write(r, "results/mge/vs2.tsv", f"seqname\tmax_score\nisl000001||full\t{0.9 if v115_end == 700901 else 0.8}\n"
+          f"isl000002||full\t{vs2_other}\n")
+    write(r, "results/families/island_families.tsv", "island_uid\tfamily_id\n"
+          "V115_i2__V115_i2.9.CMD\tfam_1\nG1__G1.2.X\tfam_2\n")
+    write(r, "results/families/within_family_ani.tsv", "island_uid_a\tisland_uid_b\tANI\tfamily_id\n"
+          f"V115_i2__V115_i2.9.CMD\tV287_i2__V287_i2.9.CMD\t{99.1 if v115_end == 700901 else 99.2}\tfam_1\n"
+          f"G1__G1.2.X\tG2__G2.1.Y\t{ani_other}\tfam_2\n")
     manifest(r)
 
 
@@ -182,6 +194,18 @@ def test_tie_call_and_what_follows_are_attributed(tmp_path):
     assert got["results/per_island.tsv"] == "follows the changed calls"
     assert got["results/per_genome.tsv"] == "follows the changed calls"
     assert got["compare/stats.tsv"] == "aggregate over all islands"
+    assert got["results/mge/vs2.tsv"] == "follows the changed calls (MGE ids)"
+    assert got["results/families/within_family_ani.tsv"] == "follows the changed calls (families)"
+
+
+def test_mge_and_family_rows_of_unchanged_islands_are_unattributed(tmp_path):
+    tmp = str(tmp_path)
+    panel(tmp, [700901, 700903])
+    harvest2(os.path.join(tmp, "old"), 700901, vs2_other=0.5, ani_other=97.0)
+    harvest2(os.path.join(tmp, "new"), 700903, vs2_other=0.6, ani_other=97.5)   # G1's rows change, its call did not
+    got = run2(tmp)
+    assert got["results/mge/vs2.tsv"] == "UNATTRIBUTED"
+    assert got["results/families/within_family_ani.tsv"] == "UNATTRIBUTED"
 
 
 def test_call_outside_the_old_draws_is_unattributed(tmp_path):
