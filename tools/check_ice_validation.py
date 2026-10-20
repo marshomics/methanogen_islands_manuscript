@@ -6,8 +6,9 @@
     python tools/check_ice_validation.py --negatives tests/calling/evidence/ice_negative_controls.tsv ICE_NEGATIVES_OK
 
 --tests      tests/calling/morty/run_ice_tests.sh output: every test of tests/calling/test_calling_ice.py PASSED in
-             mode 'normal' and FAILED in mode 'baseline' (base RELEASE1); the commit is fresh (an ancestor of HEAD
-             with TIGER/, patches/tiger/, the test file and its fixtures unchanged since)
+             mode 'normal' and FAILED with an AssertionError in mode 'baseline' (base RELEASE1; a setup error or any
+             other exception does not count); the commit is fresh (an ancestor of HEAD with TIGER/, patches/tiger/,
+             the test file and its fixtures unchanged since)
 --aice       tools/ice_validation.py collect output, codes 'old' (commit RELEASE1) and 'new' (fresh as above): every
              element of tests/calling/ice_positives.tsv with required=1 is present under both codes with the same
              accession, range and sequence digest, ice.pl ended normally, the old ice.pl reports no RepSAv2 gene and
@@ -69,14 +70,21 @@ def check_tests(path):
         return [f"{len(commits)} commits in {path}"], ""
     commit = commits.pop()
     errs += fresh(commit, ICE_FILES)
+    reasons = []
     for mode, want in (("normal", "PASSED"), ("baseline", "FAILED")):
-        got = {r["test"]: r["outcome"] for r in rows if r["mode"] == mode}
+        got = {r["test"]: r for r in rows if r["mode"] == mode}
         for t in TESTS:
-            if got.get(t) != want:
-                errs.append(f"{mode}: {t} {got.get(t, 'absent')}, expected {want}")
+            r = got.get(t)
+            if not r or r["outcome"] != want:
+                errs.append(f"{mode}: {t} {r['outcome'] if r else 'absent'}, expected {want}")
+            elif mode == "baseline":
+                why = r.get("reason", "")
+                if not why.startswith("AssertionError"):
+                    errs.append(f"baseline: {t} failed with {why[:120]!r}, not an AssertionError")
+                reasons.append(f"  baseline {t}: {why[:160]}")
         if mode == "baseline" and {r["base"] for r in rows if r["mode"] == mode} != {RELEASE1}:
             errs.append(f"baseline rows do not name base {RELEASE1[:12]}")
-    return errs, f"ice tests at {commit[:7]}: {len(TESTS)} pass, and fail with {RELEASE1[:7]}'s ice.pl"
+    return errs, f"ice tests at {commit[:7]}: {len(TESTS)} pass, and fail with {RELEASE1[:7]}'s ice.pl\n" + "\n".join(reasons)
 
 
 def check_aice(path):
