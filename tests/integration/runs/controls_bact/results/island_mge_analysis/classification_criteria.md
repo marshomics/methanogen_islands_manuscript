@@ -50,8 +50,8 @@ Plasmid evidence layers (`plasmid_evidence`): geNomad plasmid-confident, Rep gen
 - checkv_status: OK
 - checkv_version: CheckV, version 1.1.1
 - vs2_status: OK
-- vs2_version: [2026-10-19 19:11 INFO] VirSorter 2.2.4
+- vs2_version: [2026-10-20 18:48 INFO] VirSorter 2.2.4
 - conjscan_status: OK
 - conjscan_profiles: /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles
 - n_sequences: 35
-- input_sha256: 585702d800b328d0f248eb7befbf9f06f18720b10b1db2b2c9012cec5c2344e6
+- input_sha256: 5f096a3f7ca2ce6922c8ed7b9345352ee5214e789643eed3046c5b0b0d88a6f5

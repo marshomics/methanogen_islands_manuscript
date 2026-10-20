@@ -1,1 +1,1 @@
-cd L10/after && bash /ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/run_pipeline.sh -i arch -o rel -j 2 -c 1 -t A --no-plots
+cd L10/after && bash /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/run_pipeline.sh -i arch -o rel -j 2 -c 1 -t A --no-plots

@@ -1,5 +1,5 @@
 key	value
-fasta	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_7234c7c/controls_arch/results/island_sequences.fna
+fasta	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/controls_arch/results/island_sequences.fna
 n_islands	4
 n_genomes	3
 min_ani	95.0
@@ -16,4 +16,4 @@ n_families	3
 n_singleton_families	2
 n_multi_genome_families	1
 status	ok
-pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341
+pipeline_commit	4bf6ac48e73087206c463830ecf90b60d9c370cc

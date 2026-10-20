@@ -16,7 +16,7 @@ island_universe_source	island_calls
 islands_without_genes	0
 islands_with_any_category	0
 islands_with_curated_evidence	0
-panel	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/hmms/adaptive_cargo_panel.tsv
+panel	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/hmms/adaptive_cargo_panel.tsv
 domain	A
 islands_with_restriction_modification	0
 islands_with_crispr_cas	0

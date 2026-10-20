@@ -1,8 +1,8 @@
 {
     "module": "find-proviruses",
     "input": "island_seqs.renamed.fna",
-    "input_md5": "b1302c24e0997f78f03dbe6a6b515115",
-    "start_time": "2026-10-19T19:08:42.096759+00:00",
+    "input_md5": "5f9df0b965725f60f555d14dd33826d3",
+    "start_time": "2026-10-20T18:46:16.762330+00:00",
     "parameters": {
         "skip_integrase_identification": false,
         "skip_trna_identification": false,

@@ -1,22 +1,22 @@
 step	status	rc	reason	seconds
-preflight	OK	0	4 genomes; versions in logs/versions.tsv	60
-refdb	OK	0	built /ebio/abt3_scratch/jmarsh/software/science/integration/runs_7234c7c/controls_bact/refdb/all_genomes: 4 genomes, 6 sequences	1
-calling	OK	0	4 with islands, 0 without islands, 0 failed (logs/failed.list)	8075
-collect	OK	0		3
-reblast	OK	0		2
+preflight	OK	0	4 genomes; versions in logs/versions.tsv	47
+refdb	OK	0	built /ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/controls_bact/refdb/all_genomes: 4 genomes, 6 sequences	1
+calling	OK	0	4 with islands, 0 without islands, 0 failed (logs/failed.list)	6300
+collect	OK	0		2
+reblast	OK	0		1
 cluster	OK	0		2
-family_occupancy	OK	0		4
-mge_screen	OK	0		1999
-classify_mge	OK	0		23
-defense	OK	0		16
-replication_arcogs	NOT_APPLICABLE	3	the replication panel /ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/hmms/arcog_replication.tsv has no profiles for domain B (bacteria); the default panel is the archaeal replication arCOG set (bacterial replisome and plasmid Rep families are not represented); pass a table with a 'domain' col	2
-annotate_cargo	OK	0		1
-compare	OK	0		13
-adaptive_cargo	NOT_APPLICABLE	3	the adaptive-cargo panel /ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/hmms/adaptive_cargo_panel.tsv defines no categories for domain B (bacteria); it is curated for archaeal (methanogen) island cargo. Use annotate_cargo.sh (DefenseFinder, AMRFinderPlus --plus) for bacterial cargo or pass a 	3
-rda	NOT_APPLICABLE	3	only 4 genome(s) usable for db-RDA (need >= 6)	3
-betadiv	OK	0		5
-crispr	OK	0		8
-marker_sensitivity	NOT_APPLICABLE	3	marker sensitivity: no default marker-source clades for domain B (bacterial); pass --source-clades; source-vs-other contrast not testable: no marker-source clades defined; divergence model not testable: no --tree (patristic distance to the source clades needs a tree containing them)	12
-genome_ecology	NOT_APPLICABLE	3	genome ecology: n_islands model not fitted: 4 genomes < --min-genomes 10	5
+family_occupancy	OK	0		3
+mge_screen	OK	0		1562
+classify_mge	OK	0		17
+defense	OK	0		12
+replication_arcogs	NOT_APPLICABLE	3	the replication panel /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/hmms/arcog_replication.tsv has no profiles for domain B (bacteria); the default panel is the archaeal replication arCOG set (bacterial replisome and plasmid Rep families are not represented); pass a table	2
+annotate_cargo	OK	0		0
+compare	OK	0		12
+adaptive_cargo	NOT_APPLICABLE	3	the adaptive-cargo panel /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/hmms/adaptive_cargo_panel.tsv defines no categories for domain B (bacteria); it is curated for archaeal (methanogen) island cargo. Use annotate_cargo.sh (DefenseFinder, AMRFinderPlus --plus) for bacter	2
+rda	NOT_APPLICABLE	3	only 4 genome(s) usable for db-RDA (need >= 6)	2
+betadiv	OK	0		4
+crispr	OK	0		5
+marker_sensitivity	NOT_APPLICABLE	3	marker sensitivity: no default marker-source clades for domain B (bacterial); pass --source-clades; source-vs-other contrast not testable: no marker-source clades defined; divergence model not testable: no --tree (patristic distance to the source clades needs a tree containing them)	9
+genome_ecology	NOT_APPLICABLE	3	genome ecology: n_islands model not fitted: 4 genomes < --min-genomes 10	4
 mge_cooccurrence	OK	0		5
-plots	OK	0		15
+plots	OK	0		10

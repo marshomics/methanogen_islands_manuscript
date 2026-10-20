@@ -1,11 +1,13 @@
 key	value
-input	/ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/L10/after/arch/GCF_000006805.1_ASM680v1.fna
+input	/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/arch/GCF_000006805.1_ASM680v1.fna
 input_sha256	519a10703685a46af0dd5f583e27c8756434acd4b6cefd3b57a9841c4e1db6e4
 tax	A
 nickname	GCF_000006805_1_ASM680v1
 tiger_mode	cross
 resolve_logic	lenient
 leave_one_out	1
-refdb_digest	d5a220a4beb8183374430f021237c9070dd803d986d2ae818c773397c215a479
+refdb_digest	93f1bfeefeff633604dda955d27154543a3efc35d62738f223c8b8b81661f28f
 assembly_info_digest	none
-tiger_code	manifest:9998c54e3c174261ef5f4074ba42934634c249626f5864076739a7826ebf884e
+tiger_code	manifest:ed08dbd2dd3ad4dfad3603e3524e4100b2557685a65a7b3648c10633bbffc100
+perl_hash_seed	0
+perl_perturb_keys	0

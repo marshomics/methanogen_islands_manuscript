@@ -1,9 +1,9 @@
-=== GCF_000006805.1_ASM680v1  start Mon Oct 19 19:32:22 MET 2026  input=/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/74229608-29b5-42d6-ae04-e4ff08d5ae9b/genomes_arch/GCF_000006805.1_ASM680v1.fna  tax=A  tiger_mode=cross (3 contigs (draft assembly))  resolve=lenient ===
-reference DB: /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/refdb_arch/arch (combined; manifest none; query member: unknown)
-Created nucleotide BLAST (alias) database /ebio/abt3_scratch/jmarsh/software/science/integration/latent_7234c7c/work/CC-08/after/per_genome/GCF_000006805.1_ASM680v1/loo_db with 8 sequences
+=== GCF_000006805.1_ASM680v1  start Tue Oct 20 19:09:34 MET 2026  input=/ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/74229608-29b5-42d6-ae04-e4ff08d5ae9b/genomes_arch/GCF_000006805.1_ASM680v1.fna  tax=A  tiger_mode=cross (3 contigs (draft assembly))  resolve=lenient ===
+reference DB: /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/refdb_arch/arch (combined; manifest none; query member: unknown)
+Created nucleotide BLAST (alias) database /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/CC-08/after/per_genome/GCF_000006805.1_ASM680v1/loo_db with 8 sequences
 leave-one-out: removed 3 of 11 reference sequences; 8 remain
 --- islander --- (in islander/) islander.pl -verbose -tax A -cpu 1 -nickname GCF_000006805_1_ASM680v1 -circle L genome.fa
-Called "/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/islander.pl -verbose -tax A -cpu 1 -nickname GCF_000006805_1_ASM680v1 -circle L genome.fa" on Mon Oct 19 19:32:22 2026
-Running command: perl /ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/tater.pl -tax A -gencode 11 -nickname GCF_000006805_1_ASM680v1 -verbose  genome.fa > tater.log 2>&1
-Command 'perl /ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/bin/tater.pl -tax A -gencode 11 -nickname GCF_000006805_1_ASM680v1 -verbose  genome.fa > tater.log 2>&1' failed with error message 512
-=== GCF_000006805.1_ASM680v1  done Mon Oct 19 19:33:50 MET 2026  (rc islander=1 tiger=NA resolve=NA typing=NA) outcome=failed (islander.pl exited 1) ===
+Called "/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/islander.pl -verbose -tax A -cpu 1 -nickname GCF_000006805_1_ASM680v1 -circle L genome.fa" on Tue Oct 20 19:09:35 2026
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tater.pl -tax A -gencode 11 -nickname GCF_000006805_1_ASM680v1 -verbose  genome.fa > tater.log 2>&1
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tater.pl -tax A -gencode 11 -nickname GCF_000006805_1_ASM680v1 -verbose  genome.fa > tater.log 2>&1' failed with error message 512
+=== GCF_000006805.1_ASM680v1  done Tue Oct 20 19:11:04 MET 2026  (rc islander=1 tiger=NA resolve=NA typing=NA) outcome=failed (islander.pl exited 1) ===

@@ -8,4 +8,6 @@ resolve_logic	lenient
 leave_one_out	1
 refdb_digest	external:/ebio/abt3_scratch/jmarsh/software/meth_islands/output/refdb/all_genomes
 assembly_info_digest	none
-tiger_code	manifest:9998c54e3c174261ef5f4074ba42934634c249626f5864076739a7826ebf884e
+tiger_code	manifest:ed08dbd2dd3ad4dfad3603e3524e4100b2557685a65a7b3648c10633bbffc100
+perl_hash_seed	0
+perl_perturb_keys	0
