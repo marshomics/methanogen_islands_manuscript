@@ -16,6 +16,7 @@ measured difference; the rules name the patch and the evidence. A changed file n
 it equals the committed one and nothing is UNATTRIBUTED.
 """
 import argparse
+import collections
 import csv
 import fnmatch
 import io
@@ -31,10 +32,15 @@ OUT_MD = os.path.join(REPO, "docs", "reports", "followup_effects.md")
 OUT_TSV = os.path.join(REPO, "docs", "reports", "followup_effects.tsv")
 RULES = os.path.join(REPO, "tests", "integration", "followup_rules.tsv")
 CODE_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/(?:meth_islands_fixed|science/integration/repo_[A-Za-z0-9_]+)")
-ROOT_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/science/integration/(?:runs|latent|latent_calling|latent_cargo)_[0-9a-f]{7,40}(?:_dest)?")
+ROOT_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/science/integration/(?:runs|latent|latent_calling|latent_cargo)_[0-9a-f]{7,40}(?:_dest|/work(?=/))?")
+# (the 2026-10-19 latent calling run worked in latent_<sha>/work; the follow-up's in latent_calling_<sha> itself)
 JOB_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/science/\.claude-science/jobs/[0-9a-f-]{36}")
 TIME_RES = [re.compile(rb"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?"),  # ISO 8601
-            re.compile(rb"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z]{2} +\d{1,2} \d{2}:\d{2}:\d{2}(?: [A-Z]{3,4})?(?: \d{4})?")]
+            re.compile(rb"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z]{2} +\d{1,2} \d{2}:\d{2}:\d{2}(?: [A-Z]{3,4})?(?: \d{4})?"),
+            re.compile(rb"\d{4}-\d{2}-\d{2}/\d{2}:\d{2}:\d{2}"),                                 # TIGER 'Called on'
+            re.compile(rb"\b\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}"),                                # makeblastdb
+            re.compile(rb"(?<=in )\d+(?:\.\d+)? seconds"),                                         # makeblastdb
+            re.compile(rb"(?<=Dates changed from 01-JAN-2019 to )\d{2}-[A-Z]{3}-\d{4}")]          # tbl2asn-forever
 JOBTMP_RE = re.compile(rb"/tmp/[A-Za-z0-9_.-]+/mi_integ_\d+/")       # the SGE job's own temporary directory
 SKANI_TMP_RE = re.compile(rb"island_seqs_[A-Za-z0-9_]+/(\d+\.fa)")
 VOLATILE_KEYS = {b"host", b"sge_job", b"started", b"finished", b"started_at", b"finished_at"}
@@ -99,6 +105,13 @@ def normalise(rel, data):
         d = re.sub(rb"\b" + c[:7].encode() + rb"[0-9a-f]{0,5}\b", b"<COMMIT>", d)
     name = os.path.basename(rel)
     lines = d.split(b"\n")
+    if name == "shim_calls.tsv":      # first column: the call's time (epoch seconds)
+        lines = [re.sub(rb"^\d{9,11}\t", b"<EPOCH>\t", l) for l in lines]
+    if name == "driver.log":          # step table: rc, then the step's wall-clock seconds
+        lines = [re.sub(rb"(rc=\d+\s+)\d+s(\s)", rb"\1<SECONDS>\2", l) for l in lines]
+    if name.endswith(".log") and any(re.match(rb"^tool\s+version\s+status\s+rc\s+seconds\s", l) for l in lines):
+        # tools table printed by annotate_cargo.sh: tool, version, status, rc, seconds, n_records, command
+        lines = [re.sub(rb"^(\S+\s+\S+\s+\S+\s+-?\d+\s+)\d+(\s+\d+\s)", rb"\1<SECONDS>\2", l) for l in lines]
     if name in ("run_info.tsv", "info.tsv", "environment.tsv", "status.tsv"):
         lines = [l for l in lines if l.split(b"\t")[0] not in VOLATILE_KEYS]
     if rel.endswith(".tsv") and lines and b"seconds" in lines[0].split(b"\t"):
@@ -202,7 +215,7 @@ INT_LIST = re.compile(rb"(?:[A-Za-z0-9_-]+\.\d+:\d+-\d+)(?:,[A-Za-z0-9_-]+\.\d+:
 TNP_SERIAL = re.compile(rb"Tnp_(\w+)\.\d+")
 FASTA_DIGESTS = [re.compile(rb'("input_md5": ")[0-9a-f]{32}(")'),
                  re.compile(rb"(^|\n)((?:input|map|renamed)_sha256\t)[0-9a-f]{64}"),
-                 re.compile(rb"(- (?:input|map|renamed)_sha256: )[0-9a-f]{64}")]
+                 re.compile(rb"(- (?:input|map|renamed)_sha256: |island_fasta_sha256\t)[0-9a-f]{64}")]
 
 
 def t_renamed(data, side, ctx):
@@ -234,10 +247,41 @@ TRANSFORMS = {
     # rows that mention an island whose call changed (they are attributed to that change by its own rule)
     "drop_changed": t_drop_changed,
     "sort_lines": lambda d, side, ctx: b"\n".join(sorted(d.split(b"\n"))),
+    # Perl warnings cite the script's line and the input line (both moved: patch 13 edited the scripts, the input
+    # rows are in another order)
+    "perl_lines": lambda d, side, ctx: re.sub(rb"(\.pl line |<\w+> line )\d+", rb"\1<N>", d),
+    # TIGER's reference genome of a call (gnm=): only with the gnm_in_draws condition
+    "mask_gnm": lambda d, side, ctx: re.sub(rb"gnm=[^;\t\n]+", b"gnm=<REF>", d),
+    # DefenseFinder numbers systems across all replicons in input order (sys_id = replicon_model_<n>)
+    "df_serials": lambda d, side, ctx: re.sub(rb"((?:^|\t)[^\t\n]+?_[A-Za-z0-9.]+)_\d+(?=\t|\n|$)", rb"\1_<N>", d,
+                                            flags=re.M),
+    # DefenseFinder: hit_pos is a protein's position in the input, sys_id ends in a serial over all replicons in input
+    # order (both follow the island order)
+    "df_cols": lambda d, side, ctx: t_df_cols(d),
     # skani reports a pair in the order of its input files: one orientation per pair (names sorted), the two
     # alignment fractions swapped with it
     "skani_pairs": lambda d, side, ctx: t_skani_pairs(d),
 }
+
+
+def t_df_cols(data):
+    lines = data.split(b"\n")
+    if not lines:
+        return data
+    h = lines[0].split(b"\t")
+    ip = h.index(b"hit_pos") if b"hit_pos" in h else None
+    isys = h.index(b"sys_id") if b"sys_id" in h else None
+    if ip is None and isys is None:
+        return data
+    out = [lines[0]]
+    for l in lines[1:]:
+        f = l.split(b"\t")
+        if ip is not None and len(f) > ip:
+            f[ip] = b"<POS>"
+        if isys is not None and len(f) > isys:
+            f[isys] = re.sub(rb"_\d+$", b"_<N>", f[isys])
+        out.append(b"\t".join(f))
+    return b"\n".join(out)
 
 
 def t_skani_pairs(data):
@@ -305,6 +349,57 @@ def one_condition(cond, diff, old, new, ctx, rel):
         return close_tables(a, b, float(rtol))
     if cond == "no_changed_calls":
         return not ctx["islands"]
+    if cond.startswith("morty_check:"):
+        # a check run on morty and recorded in an evidence table (check, run, key, result, detail): result ok
+        _, name, path = cond.split(":", 2)
+        rows = evidence_rows(path)
+        hit = [r for r in rows if r["check"] == name and r["run"] == ctx["run"]]
+        return bool(hit) and all(r["result"] == "ok" for r in hit)
+    if cond.startswith("lines_added:"):
+        # lines_added:NAME:T1+T2 - after the transforms every old line is still there (as a multiset) and every extra
+        # line is one of the messages ADDED_LINES[NAME]
+        _, name, spec = cond.split(":", 2)
+        if old is None or new is None:
+            return False
+        a, b = transformed(spec, old, new, ctx)
+        ca, cb = collections.Counter(a.split(b"\n")), collections.Counter(b.split(b"\n"))
+        if ca - cb:
+            return False
+        extra = cb - ca
+        return bool(extra) and all(ADDED_LINES[name].match(l) for l in extra)
+    if cond.startswith("attr_draws:"):
+        # a TIGER GFF (islesFinal.gff, genome.island.merge.gff): the same islands, and every attribute that differs
+        # for an island has both values among the old code's draws of that island (tools/attr_draws.py evidence)
+        ev = {r["key"]: set(r["detail"].split(";")) for r in evidence_rows(cond.split(":", 1)[1])
+              if r["check"] == "attr_draws"}
+        fname = os.path.basename(rel)
+        gid = next((x for x in rel.split("/")[::-1] if x in GENOME_DIRS(ctx) or
+                    x.startswith(("GCF_", "GCA_")) or re.match(r"^[GTV]\d+_i\d+$", x)), "")
+        A, B = gff_islands(old or b""), gff_islands(new or b"")
+        if set(A) != set(B) or not A:
+            return False
+        differs = False
+        for sfx in A:
+            for k in set(A[sfx]) | set(B[sfx]):
+                x, y = A[sfx].get(k), B[sfx].get(k)
+                if x != y:
+                    differs = True
+                    if {x, y} - ev.get(f"{fname}|{gid}|{sfx}|{k}", set()):
+                        return False
+        # the rest of the file (headers, non-island rows) in any order
+        rest = lambda d: sorted(l for l in d.split(b"\n") if b"\tisland\t" not in l)
+        return differs and rest(old) == rest(new)
+    if cond.startswith("gnm_in_draws:"):
+        # every island of this GFF whose reference genome (gnm=) differs: both references are among the old code's
+        # hash-seed draws of that island (evidence rows check=gnm_draws, key=<gid>|<island ID>, detail=refs;...)
+        rows = {r["key"]: set(r["detail"].split(";")) for r in evidence_rows(cond.split(":", 1)[1])
+                if r["check"] == "gnm_draws"}
+        gid = next((x for x in rel.split("/") if x.startswith(("GCF_", "GCA_")) or re.match(r"^[GTV]\d+_i\d+", x)), "")
+        a, b = gff_refs(old or b""), gff_refs(new or b"")
+        changed = [k for k in set(a) | set(b) if a.get(k) != b.get(k)]
+        if not changed:
+            return False
+        return all(f"{gid}|{k}" in rows and {a.get(k), b.get(k)} <= rows[f"{gid}|{k}"] for k in changed)
     if cond.startswith("fasta_records:"):
         # tools/fasta_record_check.py evidence: the run's island FASTAs hold the same records as before, apart from
         # the records of islands whose call changed (their order may differ)
@@ -383,6 +478,42 @@ def one_condition(cond, diff, old, new, ctx, rel):
     return False
 
 
+def evidence_rows(path):
+    fp = path if os.path.isabs(path) else os.path.join(REPO, path)
+    if not os.path.isfile(fp):
+        return []
+    with open(fp) as fh:
+        return list(csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"))
+
+
+def GENOME_DIRS(ctx):
+    return ctx.get("genome_dirs", set())
+
+
+def gff_islands(data):
+    """{island suffix: attributes incl. start/end} of a TIGER GFF (see tools/attr_draws.py)."""
+    out = {}
+    for l in data.decode("utf-8", "replace").splitlines():
+        f = l.split("\t")
+        if len(f) > 8 and f[2] == "island":
+            kv = dict(x.split("=", 1) for x in f[8].split(";") if "=" in x)
+            kv["start"], kv["end"] = f[3], f[4]
+            iid = kv.get("ID", "")
+            out[iid.split(".", 1)[1] if "." in iid else iid] = kv
+    return out
+
+
+def gff_refs(data):
+    """{island ID: gnm} of a TIGER GFF."""
+    out = {}
+    for l in data.decode("utf-8", "replace").splitlines():
+        f = l.split("\t")
+        if len(f) > 8 and f[2] == "island":
+            kv = dict(x.split("=", 1) for x in f[8].split(";") if "=" in x)
+            out[kv.get("ID", "")] = kv.get("gnm", "")
+    return out
+
+
 def rule_holds(rule, diff, old=None, new=None, ctx=None, rel=""):
     """A rule's condition, tested on the measured difference; conditions joined by ' & ' must all hold.
        any                         the file pattern alone
@@ -398,12 +529,33 @@ def rule_holds(rule, diff, old=None, new=None, ctx=None, rel=""):
        no_changed_calls            the run has no changed call
        equal_after:T1+T2           identical once the named transforms (TRANSFORMS) are applied to both sides
        close_after:RTOL:T1+T2      as equal_after, numbers compared within relative tolerance RTOL
+       morty_check:NAME:TSV        an evidence row (check NAME, this run) with result ok
+       lines_added:NAME:T1+T2      after the transforms the old lines are all there and every extra line is one of
+                                   the messages ADDED_LINES[NAME] (a patched step's own output)
+       attr_draws:TSV              a TIGER GFF with the same islands, every changed attribute (coordinates included)
+                                   among the old code's draws of that island (tools/attr_draws.py)
+       gnm_in_draws:TSV            every changed reference genome (gnm=) of a TIGER GFF: old and new reference are
+                                   among the old code's draws of that island (evidence rows check=gnm_draws)
        fasta_records:TSV           tools/fasta_record_check.py evidence: the run's island FASTAs hold the same records
                                    as before, apart from those of islands with a changed call
        calls_in_draws:TSV[,TSV]    every changed call's old and new island are among the old-code draws of its
                                    genome in the seed-experiment evidence (tools/seed_experiment.py collect)"""
     ctx = ctx or {"islands": set(), "genomes": set(), "changes": {}}
     return all(one_condition(c.strip(), diff, old, new, ctx, rel) for c in rule.get("condition", "any").split(" & "))
+
+
+LOG_LIKE = (".log", ".err", ".out", ".domtbl", ".tbl", ".sh", ".list", "cmd.txt")
+
+# messages a patched step adds to a log
+ADDED_LINES = {
+    # patch 14: ice.pl annotates the island (integrase_finder.pl, tater.pl) before searching ICE.hmm
+    "ice_annotation": re.compile(
+        rb"^(?:Command 'perl <CODE>/TIGER/bin/integrase_finder\.pl .*' succeeded|"
+        rb"Running command: perl <CODE>/TIGER/bin/integrase_finder\.pl .*|\d+ gff lines|\d+ gffs|"
+        rb"\d+ integrases after removal of \d+ xers|"
+        rb"\d+ phage integrases after removal of \d+ integrons and \d+ with better non-int Pfam calls|"
+        rb"\d+ reference Int-associated domains|\d+ tyrosine recombinase family members|112: \S+)$"),
+}
 
 
 def manifest_lines(data):
@@ -429,10 +581,15 @@ def derived_check(rel, o, n, status_of):
         a = dict(r[:2] for r in tsv_rows(o) if len(r) >= 2)
         b = dict(r[:2] for r in tsv_rows(n) if len(r) >= 2)
         changed = [p for p in set(a) | set(b) if a.get(p) != b.get(p)]
-        unexplained = [p for p in changed if status_of(os.path.join(d, p)) in ("identical", None)]
-        if not unexplained:
-            return ("derived", "sizes of the files listed (each compared on its own row)")
-        return None
+        if any(status_of(os.path.join(d, p)) == "identical" for p in changed):
+            return None      # a listed size changed although the harvested file did not
+        unharvested = sorted(p for p in changed if status_of(os.path.join(d, p)) is None)
+        note = "sizes of the files listed; a harvested file is compared on its own row"
+        if unharvested:
+            note += (f"; {len(unharvested)} listed file(s) are not harvested and were not compared (logs, BLAST "
+                     f"aliases, job files and TIGER intermediates, which embed paths and follow the calling's order): "
+                     + ", ".join(unharvested[:4]) + (" ..." if len(unharvested) > 4 else ""))
+        return ("derived", note)
     return None
 
 
