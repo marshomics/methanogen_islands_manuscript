@@ -36,6 +36,7 @@ JOB_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/science/\.claude-scien
 TIME_RES = [re.compile(rb"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?"),  # ISO 8601
             re.compile(rb"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z]{2} +\d{1,2} \d{2}:\d{2}:\d{2}(?: [A-Z]{3,4})?(?: \d{4})?")]
 JOBTMP_RE = re.compile(rb"/tmp/[A-Za-z0-9_.-]+/mi_integ_\d+/")       # the SGE job's own temporary directory
+SKANI_TMP_RE = re.compile(rb"island_seqs_[A-Za-z0-9_]+/(\d+\.fa)")
 VOLATILE_KEYS = {b"host", b"sge_job", b"started", b"finished", b"started_at", b"finished_at"}
 FIELD_CAP = 300          # run_pipeline.sh clean_field() keeps the first 300 characters of a logged field
 CAP_KEEP = 200           # of a capped field, the part both runs contain whatever the checkout path's length
@@ -88,6 +89,7 @@ def normalise(rel, data):
         data = cap_fields(data)
     d = CODE_RE.sub(b"<CODE>", data)
     d = JOBTMP_RE.sub(b"<JOBTMP>/", d)
+    d = SKANI_TMP_RE.sub(rb"island_seqs_<TMP>/\1", d)      # mkdtemp's random name; the file ordinal is kept
     d = ROOT_RE.sub(b"<RUNROOT>", d)
     d = JOB_RE.sub(b"<JOBDIR>", d)
     for t in TIME_RES:
@@ -193,7 +195,7 @@ def panel_draws(paths):
     return PANEL_CACHE[key]
 
 
-TMP_FA = re.compile(rb"(?:/tmp/[A-Za-z0-9_.-]+/mi_integ_\d+/|<JOBTMP>/)island_seqs_[A-Za-z0-9_]+/\d+\.fa")    # tempfile.mkdtemp(prefix='island_seqs_')
+TMP_FA = re.compile(rb"(?:/tmp/[A-Za-z0-9_.-]+/mi_integ_\d+/|<JOBTMP>/)island_seqs_(?:<TMP>|[A-Za-z0-9_]+)/\d+\.fa")    # mkdtemp(prefix='island_seqs_')
 ISL_ANY = re.compile(rb"isl(\d{6})")
 PRODIGAL_ID = re.compile(rb"\bID=(\d+)_(\d+)")
 INT_LIST = re.compile(rb"(?:[A-Za-z0-9_-]+\.\d+:\d+-\d+)(?:,[A-Za-z0-9_-]+\.\d+:\d+-\d+)+")
