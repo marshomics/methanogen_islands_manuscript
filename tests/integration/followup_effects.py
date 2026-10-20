@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""N8: the effects of the follow-up patches on the integration runs, every difference attributed.
+
+    python tests/integration/followup_effects.py [--old-ref 7e7c0d2] [--rules tests/integration/followup_rules.tsv]
+        [--out docs/reports/followup_effects.md] [--tsv docs/reports/followup_effects.tsv]
+    python tests/integration/followup_effects.py --check        FOLLOWUP_EFFECTS_OK
+
+old  the harvests of the 2026-10-19 release (tests/integration/runs/<run> at --old-ref: the 7234c7c runs)
+new  the harvests in the working tree (the runs of the follow-up release)
+Every file of every run is compared. A file is 'identical', 'metadata' (identical once the run's own commit, times,
+host, run root and run times are removed: logs/run_info.tsv, logs/steps.tsv seconds, status.tsv finished_at and
+pipeline_commit, paths under the run root), or 'changed'. MANIFEST.sha256 and the latent runs' files.tsv
+restate other files (digests, sizes) and are 'derived' when every changed entry is explained by that file's own row. A
+changed file is attributed by the first rule of --rules whose file pattern matches and whose condition holds on the
+measured difference; the rules name the patch and the evidence. A changed file no rule explains is UNATTRIBUTED. --check regenerates the report in memory and passes when
+it equals the committed one and nothing is UNATTRIBUTED.
+"""
+import argparse
+import csv
+import fnmatch
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RUNS = ["methanogens", "controls_bact", "controls_arch", "latent_calling", "latent_cargo"]
+OUT_MD = os.path.join(REPO, "docs", "reports", "followup_effects.md")
+OUT_TSV = os.path.join(REPO, "docs", "reports", "followup_effects.tsv")
+RULES = os.path.join(REPO, "tests", "integration", "followup_rules.tsv")
+CODE_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/(?:meth_islands_fixed|science/integration/repo_[A-Za-z0-9_]+)")
+ROOT_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/science/integration/(?:runs|latent|latent_calling|latent_cargo)_[0-9a-f]{7,40}(?:_dest)?")
+JOB_RE = re.compile(rb"/ebio/abt3_scratch/jmarsh/software/science/\.claude-science/jobs/[0-9a-f-]{36}")
+TIME_RES = [re.compile(rb"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?"),  # ISO 8601
+            re.compile(rb"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z]{2} +\d{1,2} \d{2}:\d{2}:\d{2}(?: [A-Z]{3,4})?(?: \d{4})?")]
+VOLATILE_KEYS = {b"host", b"sge_job", b"started", b"finished", b"started_at", b"finished_at"}
+RUN_COMMITS = set()      # the runs' own pipeline commits (old and new), filled by compare()
+
+
+def git(*args, text=False):
+    r = subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=text)
+    return r
+
+
+OLD_ROOT = [None]      # a directory holding the old harvests; when None they are read from git at --old-ref
+
+
+def read_tree(base):
+    out = {}
+    if os.path.isdir(base):
+        for dp, dn, fn in os.walk(base):
+            for f in fn:
+                p = os.path.join(dp, f)
+                out[os.path.relpath(p, base)] = open(p, "rb").read()
+    return out
+
+
+def old_files(ref, run):
+    if OLD_ROOT[0]:
+        return read_tree(os.path.join(OLD_ROOT[0], run))
+    base = f"tests/integration/runs/{run}/"
+    r = git("ls-tree", "-r", "--name-only", ref, "--", base, text=True)
+    out = {}
+    for f in r.stdout.split():
+        b = git("show", f"{ref}:{f}")
+        if b.returncode == 0:
+            out[f[len(base):]] = b.stdout
+    return out
+
+
+NEW_ROOT = [os.path.join(REPO, "tests", "integration", "runs")]
+
+
+def new_files(run):
+    return read_tree(os.path.join(NEW_ROOT[0], run))
+
+
+def normalise(rel, data):
+    """Remove what differs between two runs of the same code: the run's own commit, the code checkout's location, the
+    run roots, driver job directories, wall-clock times, the host, the SGE job and step durations. Other digests and
+    commits (a baseline commit, TIGER's upstream commit, an input's sha256) are content and are kept."""
+    d = CODE_RE.sub(b"<CODE>", data)
+    d = ROOT_RE.sub(b"<RUNROOT>", d)
+    d = JOB_RE.sub(b"<JOBDIR>", d)
+    for t in TIME_RES:
+        d = t.sub(b"<TIME>", d)
+    for c in RUN_COMMITS:
+        d = re.sub(rb"\b" + c.encode() + rb"\b", b"<COMMIT>", d)
+        d = re.sub(rb"\b" + c[:7].encode() + rb"[0-9a-f]{0,5}\b", b"<COMMIT>", d)
+    name = os.path.basename(rel)
+    lines = d.split(b"\n")
+    if name in ("run_info.tsv", "info.tsv", "environment.tsv", "status.tsv"):
+        lines = [l for l in lines if l.split(b"\t")[0] not in VOLATILE_KEYS]
+    if name == "steps.tsv" and lines and lines[0].split(b"\t")[-1] == b"seconds":
+        lines = [b"\t".join(l.split(b"\t")[:-1]) for l in lines]
+    return b"\n".join(lines)
+
+
+def run_commits(ref):
+    """The pipeline_commit values recorded by the old (git ref) and new (working tree) harvests."""
+    out = set()
+    for run in RUNS:
+        for name in ("logs/run_info.tsv", "info.tsv", "environment.tsv"):
+            newp = os.path.join(NEW_ROOT[0], run, name)
+            oldp = os.path.join(OLD_ROOT[0], run, name) if OLD_ROOT[0] else None
+            olddata = (open(oldp, "rb").read() if os.path.isfile(oldp) else b"") if oldp else \
+                git("show", f"{ref}:tests/integration/runs/{run}/{name}").stdout
+            for data in (olddata,
+                         open(newp, "rb").read() if os.path.isfile(newp) else b""):
+                for l in data.split(b"\n"):
+                    f = l.split(b"\t")
+                    if len(f) >= 2 and f[0] == b"pipeline_commit" and re.fullmatch(rb"[0-9a-f]{40}", f[1].strip()):
+                        out.add(f[1].strip().decode())
+    return out
+
+
+def tsv_rows(data):
+    text = data.decode("utf-8", "replace")
+    return [r for r in csv.reader(io.StringIO(text), delimiter="\t")]
+
+
+def table_diff(old, new):
+    """Rows added/removed (as whole rows) and, for rows sharing the first column, the columns that changed."""
+    a, b = tsv_rows(old), tsv_rows(new)
+    if not a or not b or a[0] != b[0]:
+        return {"header_changed": bool(a and b and a[0] != b[0]), "rows_old": len(a) - 1, "rows_new": len(b) - 1}
+    head = a[0]
+    sa, sb = {tuple(r) for r in a[1:]}, {tuple(r) for r in b[1:]}
+    gone, added = sa - sb, sb - sa
+    cols = set()
+    ka = {r[0]: r for r in gone}
+    for r in added:
+        if r[0] in ka:
+            o = ka[r[0]]
+            cols |= {head[i] for i in range(min(len(o), len(r))) if o[i] != r[i]}
+    return {"rows_old": len(a) - 1, "rows_new": len(b) - 1, "removed": len(gone), "added": len(added),
+            "changed_columns": sorted(cols), "header": head,
+            "removed_keys": sorted({r[0] for r in gone})[:20], "added_keys": sorted({r[0] for r in added})[:20]}
+
+
+def load_rules(path):
+    if not os.path.isfile(path):
+        return []
+    with open(path) as fh:
+        return [r for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")]
+
+
+def rule_holds(rule, diff, old=None, new=None):
+    """A rule's condition, tested on the measured difference:
+       any                       the file pattern alone
+       columns_subset:a,b        same rows and header; only columns a, b changed
+       permuted                  the same lines in a different order (an ordering change only)"""
+    cond = rule.get("condition", "any")
+    if cond == "any":
+        return True
+    if cond.startswith("columns_subset:"):
+        allowed = set(cond.split(":", 1)[1].split(","))
+        return not diff.get("header_changed") and set(diff.get("changed_columns", [])) <= allowed \
+            and diff.get("rows_old") == diff.get("rows_new") and diff.get("removed") == diff.get("added")
+    if cond == "permuted":
+        return old is not None and new is not None and sorted(old.split(b"\n")) == sorted(new.split(b"\n"))
+    return False
+
+
+def manifest_lines(data):
+    out = {}
+    for l in data.decode("utf-8", "replace").splitlines():
+        f = l.split(None, 1)
+        if len(f) == 2:
+            q = f[1].strip().lstrip("*")
+            out[q[2:] if q.startswith("./") else q] = f[0]
+    return out
+
+
+def derived_check(rel, o, n, status_of):
+    """MANIFEST.sha256 and files.tsv (name, size) restate other harvested files: each of their changed entries must be
+    explained by that file's own comparison (it differs, or - for a size - it is identical once times are removed)."""
+    name, d = os.path.basename(rel), os.path.dirname(rel)
+    if name == "MANIFEST.sha256":
+        a, b = manifest_lines(o), manifest_lines(n)
+        bad = [p for p in set(a) | set(b) if a.get(p) != b.get(p) and status_of(p) == "identical"]
+        return ("derived", "digests of the files listed (each compared on its own row)") if not bad else \
+            ("changed", f"UNATTRIBUTED: manifest digest changed but the file is identical: {sorted(bad)[:3]}")
+    if name == "files.tsv":
+        a = dict(r[:2] for r in tsv_rows(o) if len(r) >= 2)
+        b = dict(r[:2] for r in tsv_rows(n) if len(r) >= 2)
+        changed = [p for p in set(a) | set(b) if a.get(p) != b.get(p)]
+        unexplained = [p for p in changed if status_of(os.path.join(d, p)) in ("identical", None)]
+        if not unexplained:
+            return ("derived", "sizes of the files listed (each compared on its own row)")
+        return None
+    return None
+
+
+def compare(ref, rules):
+    RUN_COMMITS.clear(); RUN_COMMITS.update(run_commits(ref))
+    rows = []
+    for run in RUNS:
+        o, n = old_files(ref, run), new_files(run)
+        status = {}
+        diffs = {}
+        no, nn = {}, {}
+        for rel in sorted(set(o) | set(n)):
+            if rel in o and rel in n and o[rel] != n[rel]:
+                no[rel], nn[rel] = normalise(rel, o[rel]), normalise(rel, n[rel])
+            if rel not in o or rel not in n:
+                status[rel] = "added" if rel not in o else "removed"
+            elif o[rel] == n[rel]:
+                status[rel] = "identical"
+            elif no[rel] == nn[rel]:
+                status[rel] = "metadata"
+            else:
+                status[rel] = "changed"
+                diffs[rel] = table_diff(no[rel], nn[rel]) if rel.endswith(".tsv") else {}
+        def status_of(p, _s=status):
+            return _s.get(p)
+        for rel in sorted(status):
+            st, diff = status[rel], diffs.get(rel, {})
+            attribution, evidence = "", ""
+            if st == "changed" and os.path.basename(rel) in ("MANIFEST.sha256", "files.tsv"):
+                got = derived_check(rel, o[rel], n[rel], status_of)
+                if got:
+                    st, attribution = got[0], got[1]
+            if attribution:
+                pass
+            elif st in ("changed", "added", "removed"):
+                for rule in rules:
+                    if rule["run"] in (run, "*") and fnmatch.fnmatch(rel, rule["file"]) and rule_holds(rule, diff, no.get(rel), nn.get(rel)):
+                        attribution, evidence = rule["attribution"], rule.get("evidence", "")
+                        break
+                else:
+                    attribution = "UNATTRIBUTED"
+            elif st == "metadata":
+                attribution = "none (run metadata only: commit, code location, run root, times, host)"
+            else:
+                attribution = "none"
+            rows.append({"run": run, "file": rel, "status": st, "attribution": attribution, "evidence": evidence,
+                         "detail": json.dumps({k: v for k, v in diff.items() if k != "header"}, sort_keys=True) if diff else ""})
+    return rows
+
+
+def render(rows, ref):
+    tsv = io.StringIO()
+    w = csv.DictWriter(tsv, fieldnames=["run", "file", "status", "attribution", "evidence", "detail"], delimiter="\t",
+                       lineterminator="\n")
+    w.writeheader(); w.writerows(rows)
+    L = ["# Follow-up effects: the 2026-10-19 runs (7234c7c) vs the follow-up runs\n",
+         f"Generated by `tests/integration/followup_effects.py` from the harvests at `{ref}` (old) and in the working "
+         "tree (new). Every harvested file is compared; changed files are attributed by "
+         "`tests/integration/followup_rules.tsv`.\n"]
+    counts = {}
+    for r in rows:
+        counts.setdefault(r["run"], {}).setdefault(r["status"], 0)
+        counts[r["run"]][r["status"]] += 1
+    L.append("| run | identical | metadata only | derived | changed | added | removed |\n|---|---|---|---|---|---|---|")
+    for run in RUNS:
+        c = counts.get(run, {})
+        L.append(f"| {run} | {c.get('identical', 0)} | {c.get('metadata', 0)} | {c.get('derived', 0)} | {c.get('changed', 0)} | "
+                 f"{c.get('added', 0)} | {c.get('removed', 0)} |")
+    L.append("\n## Changed, added and removed files\n")
+    L.append("| run | file | status | attribution | evidence |\n|---|---|---|---|---|")
+    for r in rows:
+        if r["status"] in ("changed", "added", "removed"):
+            L.append(f"| {r['run']} | `{r['file']}` | {r['status']} | {r['attribution']} | {r['evidence']} |")
+    bad = [r for r in rows if r["attribution"].startswith("UNATTRIBUTED")]
+    L.append(f"\n{len(bad)} unattributed file(s).\n")
+    return "\n".join(L) + "\n", tsv.getvalue(), bad
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--old-ref", default="7e7c0d2")
+    ap.add_argument("--rules", default=RULES)
+    ap.add_argument("--out", default=OUT_MD)
+    ap.add_argument("--tsv", default=OUT_TSV)
+    ap.add_argument("--new-root", default=NEW_ROOT[0], help="directory holding the new harvests (default: the working tree's)")
+    ap.add_argument("--old-root", help="directory holding the old harvests instead of git at --old-ref (tests)")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    NEW_ROOT[0] = os.path.abspath(a.new_root)
+    OLD_ROOT[0] = os.path.abspath(a.old_root) if a.old_root else None
+    rows = compare(a.old_ref, load_rules(a.rules))
+    md, tsv, bad = render(rows, a.old_ref)
+    if a.check:
+        errs = []
+        for path, text in ((a.out, md), (a.tsv, tsv)):
+            if not os.path.isfile(path) or open(path).read() != text:
+                errs.append(f"{os.path.relpath(path, REPO)} is not current (regenerate)")
+        errs += [f"UNATTRIBUTED: {r['run']} {r['file']}" for r in bad]
+        print("\n".join(errs[:40]) if errs else "FOLLOWUP_EFFECTS_OK")
+        return 1 if errs else 0
+    open(a.out, "w").write(md); open(a.tsv, "w").write(tsv)
+    print(f"wrote {os.path.relpath(a.out, REPO)}, {os.path.relpath(a.tsv, REPO)}; {len(bad)} unattributed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

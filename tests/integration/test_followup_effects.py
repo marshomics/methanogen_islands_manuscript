@@ -1,0 +1,97 @@
+"""followup_effects.py classifies every harvested file and attributes each change or reports it UNATTRIBUTED."""
+import hashlib
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOL = os.path.join(HERE, "followup_effects.py")
+OLD_C, NEW_C = "7234c7c5dee7951f096cd4aa5c70262c473e0341", "abcdef0123456789abcdef0123456789abcdef01"
+ROOT = "/ebio/abt3_scratch/jmarsh/software/science/integration"
+
+
+def write(base, rel, text):
+    p = os.path.join(base, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w").write(text)
+
+
+def manifest(base):
+    rows = []
+    for dp, dn, fn in os.walk(base):
+        for f in fn:
+            if f != "MANIFEST.sha256":
+                p = os.path.join(dp, f)
+                rows.append(f"{hashlib.sha256(open(p, 'rb').read()).hexdigest()}  {os.path.relpath(p, base)}")
+    open(os.path.join(base, "MANIFEST.sha256"), "w").write("\n".join(sorted(rows, key=lambda r: r.split()[1])) + "\n")
+
+
+def harvest(base, commit, short, t, host, order, ice, extra):
+    r = os.path.join(base, "methanogens")
+    write(r, "logs/run_info.tsv", f"key\tvalue\nrun\tmethanogens\npipeline_commit\t{commit}\n"
+          f"outdir\t{ROOT}/runs_{short}/output_v2\nstarted_at\t{t}\nhost\t{host}\n")
+    write(r, "logs/steps.tsv", f"step\tstatus\trc\treason\tseconds\ncalling\tOK\t0\t2 genomes\t{len(host) * 11}\n")
+    write(r, "per_genome/G1/status.tsv", f"key\tvalue\ngid\tG1\nn_islands\t2\nfinished_at\t{t}\npipeline_commit\t{commit}\n")
+    rows = ["G1\tG1.1\t100\t200\t0", "G1\tG1.2\t300\t400\t" + ice]
+    write(r, "results/island_calls.tsv", "genome\tisland_uid\tstart\tend\tice_score\n" + "\n".join(rows) + "\n")
+    order_rows = ["a\t1", "b\t2", "c\t3"]
+    write(r, "results/order.tsv", "k\tv\n" + "\n".join(order_rows if order else order_rows[::-1]) + "\n")
+    write(r, "results/summary.tsv", f"k\tv\nG1\t{2 + extra}\n")
+    write(r, "results/genomad.json", '{"start_time": "' + t.replace("Z", ".123456+00:00") + '", "input_md5": "x"}\n')
+    stamp = t if host.startswith("node5") else "Wed Oct 21 08:01:02 UTC 2026"   # the new log uses date(1)'s format
+    log = f"{stamp} start\nwork dir {ROOT}/latent_calling_{short}/L10\n{stamp} done\n"
+    write(r, "L10/after/driver.log", log)
+    write(r, "L10/after/files.tsv", f"driver.log\t{len(log)}\n")
+    manifest(r)
+
+
+def run(tmp, *extra):
+    old, new = os.path.join(tmp, "old"), os.path.join(tmp, "new")
+    rules = os.path.join(tmp, "rules.tsv")
+    open(rules, "w").write("run\tfile\tcondition\tattribution\tevidence\n"
+                           "*\tresults/order.tsv\tpermuted\tpatch 13 (sorted order)\tE1\n"
+                           "methanogens\tresults/island_calls.tsv\tcolumns_subset:ice_score\tpatch 14 (ICE)\tE2\n")
+    out = subprocess.run([sys.executable, TOOL, "--old-root", old, "--new-root", new, "--rules", rules,
+                          "--out", os.path.join(tmp, "fe.md"), "--tsv", os.path.join(tmp, "fe.tsv"), *extra],
+                         capture_output=True, text=True)
+    rows = [l.split("\t") for l in open(os.path.join(tmp, "fe.tsv")).read().splitlines()[1:]] \
+        if os.path.isfile(os.path.join(tmp, "fe.tsv")) else []
+    return out, {r[1]: (r[2], r[3]) for r in rows}
+
+
+def test_statuses_and_attributions(tmp_path):
+    tmp = str(tmp_path)
+    harvest(os.path.join(tmp, "old"), OLD_C, OLD_C[:7], "2026-10-19T15:45:18Z", "node526", True, "0", 0)
+    harvest(os.path.join(tmp, "new"), NEW_C, NEW_C[:7], "2026-10-21T08:01:02Z", "node9", False, "1", 0)
+    out, got = run(tmp)
+    assert out.returncode == 0, out.stderr
+    for f in ("logs/run_info.tsv", "logs/steps.tsv", "per_genome/G1/status.tsv", "results/genomad.json",
+              "L10/after/driver.log"):
+        assert got[f][0] == "metadata", (f, got[f])
+    assert got["results/summary.tsv"] == ("identical", "none")
+    assert got["results/order.tsv"] == ("changed", "patch 13 (sorted order)")
+    assert got["results/island_calls.tsv"] == ("changed", "patch 14 (ICE)")
+    assert got["MANIFEST.sha256"][0] == "derived"
+    assert got["L10/after/files.tsv"][0] == "derived"      # size change of a log whose content differs only in times
+    chk, _ = run(tmp, "--check")
+    assert chk.returncode == 0 and "FOLLOWUP_EFFECTS_OK" in chk.stdout, chk.stdout
+
+
+def test_unexplained_change_is_unattributed(tmp_path):
+    tmp = str(tmp_path)
+    harvest(os.path.join(tmp, "old"), OLD_C, OLD_C[:7], "2026-10-19T15:45:18Z", "node526", True, "0", 0)
+    harvest(os.path.join(tmp, "new"), NEW_C, NEW_C[:7], "2026-10-21T08:01:02Z", "node9", True, "0", 1)
+    out, got = run(tmp)
+    assert got["results/summary.tsv"] == ("changed", "UNATTRIBUTED")
+    chk, _ = run(tmp, "--check")
+    assert chk.returncode == 1 and "UNATTRIBUTED: methanogens results/summary.tsv" in chk.stdout
+
+
+def test_column_rule_does_not_cover_other_columns(tmp_path):
+    tmp = str(tmp_path)
+    harvest(os.path.join(tmp, "old"), OLD_C, OLD_C[:7], "2026-10-19T15:45:18Z", "node526", True, "0", 0)
+    harvest(os.path.join(tmp, "new"), NEW_C, NEW_C[:7], "2026-10-21T08:01:02Z", "node9", True, "0", 0)
+    p = os.path.join(tmp, "new", "methanogens", "results", "island_calls.tsv")
+    open(p, "w").write(open(p).read().replace("G1.2\t300", "G1.2\t301"))
+    out, got = run(tmp)
+    assert got["results/island_calls.tsv"] == ("changed", "UNATTRIBUTED")
