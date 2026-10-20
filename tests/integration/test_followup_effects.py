@@ -7,6 +7,8 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import followup_effects as fe  # noqa: E402
 TOOL = os.path.join(HERE, "followup_effects.py")
 OLD_C, NEW_C = "7234c7c5dee7951f096cd4aa5c70262c473e0341", "abcdef0123456789abcdef0123456789abcdef01"
 ROOT = "/ebio/abt3_scratch/jmarsh/software/science/integration"
@@ -349,3 +351,47 @@ def test_fasta_digest_rule_needs_record_evidence(tmp_path):
     other = [same[0], ["methanogens", "results/mge/island_seqs.renamed.fna", "a", "b", "2", "2", "no", "no",
                        "G1__G1.2.Y", "G1__G1.2.Y"]]                                    # a record of an unchanged island
     assert run_fasta(tmp, other) == "UNATTRIBUTED"
+
+
+def _island_gff(**kv):
+    attrs = dict({"ID": "G0001_i1.3.namA", "gnm": "REF_A", "OU": "712077-712065", "bitsum": "30242"}, **kv)
+    return ("##gff-version 3\nchr\tTIGER\tisland\t1043015\t1046259\t2\t+\t.\t"
+            + ";".join(f"{k}={v}" for k, v in attrs.items()) + "\n").encode()
+
+
+def _attr_draws(tmp_path, *extra):
+    p = tmp_path / "morty_checks.tsv"
+    p.write_text("\n".join(["# evidence", "check\trun\tkey\tresult\tdetail",
+                            "attr_draws\t*\tislesFinal.gff|G0001_i1|3.namA|gnm\tok\tREF_A;REF_B",
+                            "attr_draws\t*\tislesFinal.gff|G0001_i1|3.namA|OU\tok\t702340-702330;712077-712065",
+                            "attr_draws\t*\tislesFinal.gff|G0001_i1|3.namA|bitsum\tok\t30242", *extra]) + "\n")
+    return lambda new, old=_island_gff(), run="latent_calling": fe.one_condition(
+        f"attr_draws:{p}", None, old, new, {"run": run, "islands": set(), "genomes": set(), "changes": {}},
+        "S/after/per_genome/G0001_i1/islesFinal.gff")
+
+
+SAME_CAND = "candidate_support\tlatent_calling\tS/after/per_genome/G0001_i1|3.namA\t%s\t2 candidates with equal support"
+
+
+def test_attr_draws_values_among_the_draws(tmp_path):
+    holds = _attr_draws(tmp_path)
+    assert holds(_island_gff(gnm="REF_B", OU="702340-702330"))
+    assert not holds(_island_gff())                                   # nothing differs: not this rule's change
+    assert not holds(_island_gff(gnm="REF_C", OU="702340-702330"))    # a reference never drawn
+
+
+def test_attr_draws_reference_hit_needs_the_same_candidate(tmp_path):
+    new = _island_gff(gnm="REF_B", OU="702340-702328")                # the hit was never drawn with REF_B
+    assert not _attr_draws(tmp_path)(new)
+    assert _attr_draws(tmp_path, SAME_CAND % "ok")(new)
+    assert not _attr_draws(tmp_path, SAME_CAND % "ok")(new, run="controls_arch")   # evidence of another run
+    assert not _attr_draws(tmp_path, SAME_CAND % "fail")(new)
+
+
+def test_attr_draws_reference_hit_without_a_reference_change(tmp_path):
+    # the same reference genome: a new hit is not a restatement in another reference's coordinates
+    assert not _attr_draws(tmp_path, SAME_CAND % "ok")(_island_gff(OU="712077-712099"))
+
+
+def test_attr_draws_support_change_is_never_a_reference_restatement(tmp_path):
+    assert not _attr_draws(tmp_path, SAME_CAND % "ok")(_island_gff(gnm="REF_B", OU="702340-702330", bitsum="30000"))

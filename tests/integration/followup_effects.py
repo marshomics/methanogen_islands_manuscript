@@ -369,9 +369,14 @@ def one_condition(cond, diff, old, new, ctx, rel):
         return bool(extra) and all(ADDED_LINES[name].match(l) for l in extra)
     if cond.startswith("attr_draws:"):
         # a TIGER GFF (islesFinal.gff, genome.island.merge.gff): the same islands, and every attribute that differs
-        # for an island has both values among the old code's draws of that island (tools/attr_draws.py evidence)
-        ev = {r["key"]: set(r["detail"].split(";")) for r in evidence_rows(cond.split(":", 1)[1])
-              if r["check"] == "attr_draws"}
+        # for an island has both values among the old code's draws of that island (tools/attr_draws.py evidence).
+        # A reference hit (REF_DERIVED) outside the draws only where the island's reference genome changed between
+        # two of the drawn references and tools/candidate_support.py found the same candidate selected from the same
+        # candidates (this run, key <directory>|<suffix>): the same hit, in the other reference's coordinates.
+        rows = evidence_rows(cond.split(":", 1)[1])
+        ev = {r["key"]: set(r["detail"].split(";")) for r in rows if r["check"] == "attr_draws"}
+        same_cand = {r["key"] for r in rows if r["check"] == "candidate_support" and r["run"] == ctx.get("run")
+                     and r["result"] == "ok"}
         fname = os.path.basename(rel)
         gid = next((x for x in rel.split("/")[::-1] if x in GENOME_DIRS(ctx) or
                     x.startswith(("GCF_", "GCA_")) or re.match(r"^[GTV]\d+_i\d+$", x)), "")
@@ -380,11 +385,14 @@ def one_condition(cond, diff, old, new, ctx, rel):
             return False
         differs = False
         for sfx in A:
+            ga, gb = A[sfx].get("gnm"), B[sfx].get("gnm")
+            ref_tie = (ga != gb and not {ga, gb} - ev.get(f"{fname}|{gid}|{sfx}|gnm", set())
+                       and f"{os.path.dirname(rel)}|{sfx}" in same_cand)
             for k in set(A[sfx]) | set(B[sfx]):
                 x, y = A[sfx].get(k), B[sfx].get(k)
                 if x != y:
                     differs = True
-                    if {x, y} - ev.get(f"{fname}|{gid}|{sfx}|{k}", set()):
+                    if {x, y} - ev.get(f"{fname}|{gid}|{sfx}|{k}", set()) and not (k in REF_DERIVED and ref_tie):
                         return False
         # the rest of the file (headers, non-island rows) in any order
         rest = lambda d: sorted(l for l in d.split(b"\n") if b"\tisland\t" not in l)
@@ -490,6 +498,11 @@ def GENOME_DIRS(ctx):
     return ctx.get("genome_dirs", set())
 
 
+# attributes of a TIGER island that restate its reference hit in the reference genome's coordinates
+# (tools/candidate_support.py sets these and gnm aside)
+REF_DERIVED = ("OU", "q1", "q2")
+
+
 def gff_islands(data):
     """{island suffix: attributes incl. start/end} of a TIGER GFF (see tools/attr_draws.py)."""
     out = {}
@@ -534,6 +547,8 @@ def rule_holds(rule, diff, old=None, new=None, ctx=None, rel=""):
                                    the messages ADDED_LINES[NAME] (a patched step's own output)
        attr_draws:TSV              a TIGER GFF with the same islands, every changed attribute (coordinates included)
                                    among the old code's draws of that island (tools/attr_draws.py)
+                                   or a reference hit (REF_DERIVED) whose island changed between two drawn
+                                   references, the same candidate selected (tools/candidate_support.py)
        gnm_in_draws:TSV            every changed reference genome (gnm=) of a TIGER GFF: old and new reference are
                                    among the old code's draws of that island (evidence rows check=gnm_draws)
        fasta_records:TSV           tools/fasta_record_check.py evidence: the run's island FASTAs hold the same records

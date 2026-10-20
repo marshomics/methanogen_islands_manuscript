@@ -1,0 +1,9 @@
+# tools/fasta_record_check.py on morty (job 90c72a29, 2026-10-20): the island FASTAs of the 2026-10-19 runs (runs_7234c7c)
+#   and the follow-up runs (runs_4bf6ac4); latent_cargo reads controls_bact's. Methanogen rows: see below.
+run	file	old_sha256	new_sha256	records_old	records_new	same_order	same_set	only_old	only_new
+controls_bact	results/island_sequences.fna	585702d800b328d0f248eb7befbf9f06f18720b10b1db2b2c9012cec5c2344e6	5f096a3f7ca2ce6922c8ed7b9345352ee5214e789643eed3046c5b0b0d88a6f5	35	35	no	yes		
+controls_bact	results/mge/island_seqs.renamed.fna	2db16a666e782c041e96f39a16e2b69b636a613036f727eb99dea8431277e3b7	ed0f24bcd823d8d846526c0c2dfd63479482f84bb0ef7248885843ed2d694f98	35	35	no	yes		
+controls_arch	results/island_sequences.fna	0a919c295d6cce3975464d03ae78f23f8b7844604718224d175d8496b155a87e	0a919c295d6cce3975464d03ae78f23f8b7844604718224d175d8496b155a87e	4	4	yes	yes		
+controls_arch	results/mge/island_seqs.renamed.fna	efb7b753a58c3dc4c28ea959c1b0ac2e790432b8e14d7ec3bc76525825c21ad4	efb7b753a58c3dc4c28ea959c1b0ac2e790432b8e14d7ec3bc76525825c21ad4	4	4	yes	yes		
+latent_cargo	results/island_sequences.fna	585702d800b328d0f248eb7befbf9f06f18720b10b1db2b2c9012cec5c2344e6	5f096a3f7ca2ce6922c8ed7b9345352ee5214e789643eed3046c5b0b0d88a6f5	35	35	no	yes		
+latent_cargo	results/mge/island_seqs.renamed.fna	2db16a666e782c041e96f39a16e2b69b636a613036f727eb99dea8431277e3b7	ed0f24bcd823d8d846526c0c2dfd63479482f84bb0ef7248885843ed2d694f98	35	35	no	yes		
