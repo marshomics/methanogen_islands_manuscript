@@ -103,7 +103,9 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
 (`patches/tiger/MANIFEST.tsv`: pristine / baseline (= the pre-October tree) / patched); anything else is refused.
 `setup.sh --check | --tiger-state DIR | --patch-tiger DIR | --db-state DIR`. `db/` is checked against
 `DB_MANIFEST.tsv` (upstream blobs and sizes) and Pfam-A (release 25.0). The prokka BioPerl check is patched with
-`perl -i` (no GNU `sed -i -E`; CC-04). All 23 TIGER scripts the pipeline runs are compile-checked.
+`perl -i` (no GNU `sed -i -E`; CC-04). All 24 TIGER scripts the pipeline runs (the call graph of `islander.pl`,
+`tiger.pl`, `resolve3.pl` and `typing.pl`) are compile-checked; `splitFa.pl` was missing from the list until the
+follow-up (`test_setup_compile_checks_every_script_the_pipeline_runs`).
 
 | patch | findings | change |
 |---|---|---|
@@ -119,6 +121,8 @@ test against the base commit, where each fails). Real-tool scenarios on morty: `
 | 10 | CC-37 | typing.pl, phage.pl, ice.pl check every step; each island needs phage and ICE results; empty input gives an empty islesFinal.gff |
 | 11 | CC-38 | typing.pl's 5-kb rule sums all coordinate segments |
 | 12 | L06, CC-06 | islander.pl takes `-circle C|L|FILE` (default C) and passes it to dnaStats.pl |
+| 13 | follow-up | hash keys visited in sorted order and sorts of hash keys ending with the key, in every script the pipeline runs (see *Follow-up patches*) |
+| 14 | follow-up | ice.pl searches `db/ICE.hmm` against the island's translated genes, E <= 1e-5 (see *Follow-up patches*) |
 
 ## SGE batches and per-taxon DBs
 
@@ -184,6 +188,92 @@ The tests marked `morty` skip before they read their inputs. `run_tests.sh` caps
 pytest's full verbose log in the evidence and records whether pytest printed its result line. The suite gives the
 same result on a workstation (morty-marked tests skipped) and on an SGE node (all run).
 
+## Follow-up patches (October 2026): hash order and the ICE.hmm search
+
+### Patch 13: TIGER's output no longer depends on Perl's hash order
+
+Perl randomises the order of hash keys per process. TIGER's scripts looped over hashes, numbered items and chose
+among equals in that order, so identical runs on identical inputs could differ. A seed experiment on 7e7c0d2
+(`tools/seed_experiment.py`, `PERL_HASH_SEED` 0-6, evidence `tests/calling/evidence/hash_seed_panel.tsv`, label `old`)
+showed four kinds of difference: the 9-kb `.9.CMD` element of V115_i2 and V287_i2 called 1-3 bp apart (equal
+support of the integrase's left- and right-side queries, decided in `merge.pl`), the reference genome reported for a
+call (`gnm=`) when several references give the same bit-score sum (`tiger.pl`), transposase serial numbers in
+`genome.gff` (`annot=Tnp_<family>.<n>`, numbered in hash order by `tater.pl`), and the row order of `genome.stats`,
+`resolve3.gff`, `islesFinal.gff`, `isles.fa` and `uninterrupteds.txt`.
+
+Rule: in every script the pipeline runs (24, the call graph from `islander.pl`, `tiger.pl`, `resolve3.pl` and
+`typing.pl`) hash keys are visited in sorted (string) order -- `keys %h` in a loop, `join`, slice or `return` became
+`sort keys %h` -- and every sort of hash keys ends with a comparison of the keys themselves, so ties no longer fall back
+to hash order. Each change only adds lower-priority keys or fixes an order that was arbitrary, so no decision without
+a tie changes. `tools/perl_hash_order.py` checks both rules (102 sites in 7e7c0d2, 0 now;
+`test_calling_scripts_visit_hash_keys_in_sorted_order`, `tools/check_followups.py --part hash-scan`). The rules where
+an order decides something:
+
+| script | rule |
+|---|---|
+| merge.pl | candidates: support, then contig, start, end, line; representative of a group of virtually identical calls: support, then the bit-score sum of the category's representative, then the category name (integrase + query side); value lists (briefs, contexts, ISs, islanders): count, then value |
+| tiger.pl | of equally scored records for one candidate the lexicographically smaller record wins (was the first one read); GFF rows: contig, L, R, then key; `ints=` sorted |
+| tigercore.pl | filtering fates by count, then name; candidate islands by number of supporting references, then name; a candidate's records by bit-score sum, then text |
+| tater.pl | transposase serials numbered in sorted protein-ID order (genome order for prokka locus tags); `genome.gff` rows: contig, L, R, then gene ID |
+| dnaStats.pl | `.stats` rows: length, then name |
+| introns.pl | splice site: splice score, iso score, then site name |
+| island_finder.pl | tandem groups tiled in sorted order (the order numbers the tiled islands; equal-score overlaps go to the lower number); integrase lists and questionable tRNAs sorted |
+| resolve3.pl | tandems by start of the first span, then name; `TandemDeoverlap('multi')`: bestSupp, bestScore, questionable, power, then name; the tandem a vertex joins when it touches several (upstream comment: 'Choose one at random') is the first in sorted order; an island's target list (the context in its ID) and the `ints=`/`rejectees=` lists sorted; `resolve3.gff` rows: support, then coordinates |
+
+Every site, by line of the 7e7c0d2 file (`unsorted` = iterations that became `sort keys`, `comparator` = sorts of
+hash keys that gained the key as last criterion; `merge.pl`, `tiger.pl` and `tigercore.pl` got the specific rules
+above). The hunks of `patches/tiger/13-sorted-tie-breaks.patch` are the complete change.
+
+| script | unsorted | lines | comparator lines |
+|---|---|---|---|
+| dnaStats.pl | 7 | 20, 24, 106, 132, 133, 138, 142 | 113 |
+| introns.pl | 2 | 170, 237 | 107 |
+| island_finder.pl | 9 | 120, 248, 267, 300, 301, 343, 429, 493, 494 | - |
+| islander.pl | 1 | 37 | - |
+| merge.pl | 5 | 71, 88, 104, 112, 121 | 119, 123 |
+| relAbun.pl | 1 | 105 | - |
+| resolve3.pl | 54 | 48, 148, 149, 195, 236, 237, 277, 278, 317, 332, 338, 352, 369, 375, 376, 398, 418, 464, 466, 471, 484, 488, 494, 498, 511, 522, 534, 535, 538, 550, 551, 563, 564, 567, 570, 595, 597, 598, 601, 674, 688, 713, 822, 827, 856, 868, 922, 949, 994, 995, 1010, 1120, 1136 | 309, 448, 647 |
+| rfind.pl | 2 | 24, 134 | - |
+| tater.pl | 1 | 112 | 135 |
+| tfind.pl | 1 | 37 | - |
+| tiger.pl | 7 | 124, 136, 155, 190, 225, 325, 498 | 311 |
+| tigercore.pl | 0 |  | 180, 181, 182 |
+
+Hash-seed guard: `bin/run_one_genome.sh` runs the calling steps with `PERL_HASH_SEED=0` and `PERL_PERTURB_KEYS=0`
+unless the caller sets them, and records both in `params.tsv` (`perl_hash_seed`, `perl_perturb_keys`; the
+`status.tsv` contract is unchanged). With the sorted orders the outputs no longer depend on the seed; the guard keeps
+anything the rules do not reach (a hash function that differs between Perl builds, future code) reproducible.
+
+Validation: the seed experiment repeated on the patched code (label `new`, the same 12 genomes and seeds) must give one
+output per file and genome across all seeds, the whole output tree included, keep every island the old code called
+under every seed and call no island the old code never called (`tools/check_determinism.py --panel`); a calling-only
+replicate of all 80 control and methanogen genomes under a second seed must reproduce the final runs file for file
+(`--replicate`, `tests/integration/hash_seed_replicate.tsv`).
+
+### Patch 14: ice.pl searches ICE.hmm against the island's proteins
+
+`db/ICE.hmm` holds one protein profile, RepSAv2 (RepSA, the replication protein of actinobacterial integrative and
+conjugative elements; no GA/TC/NC cutoffs). Upstream `ice.pl` ran `hmmsearch` of it against the island's nucleotide
+sequence, which cannot match, so RepSAv2 was never annotated. ICE typing otherwise counts genes whose top Pfam
+annotation (`pfam1`) is one of the 47 families of `db/ICEhmm.txt`; 30 of them are in Pfam-A 25.0, and 17 are not
+(Mob_L, ten Pfam-B families, Replic_Relax, RepSAv2, traK/L/P/Q_typeI), so RepSAv2 could only come from `ICE.hmm`.
+Patch 14: `ice.pl` annotates the island first (`tater.pl`: prokka genes and proteins, Pfam-A, integrases), searches
+`ICE.hmm` against `protein/protein.faa` with `-E 1e-5 --domE 1e-5`, and merges the hits through `tater.pl
+-extraDoms`, as upstream intended; the counting and the ICE call rules are unchanged.
+
+Cutoff (E <= 1e-5 per sequence and per domain). Scores with HMMER's filters off, one search per island as `ice.pl`
+runs it (`tests/calling/evidence/ice_scores_7234c7c.tsv`): the RepSA proteins of four actinobacterial ICEs
+(`tests/calling/ice_positives.tsv`: pSAM2 AJ005260.1 and RepSA loci of three Streptomyces genomes) score E = 1.1e-151
+to 2.3e-188 (495.7-616.2 bits); the 4,706 proteins of all 139 islands of the 7234c7c control and methanogen runs score
+at best E = 7.2e-3 (4.3 bits; highest bit score 6.8), none at E <= 1e-3. 1e-5 lies about three orders of magnitude
+below the best unrelated protein and more than 140 above the weakest positive; at 1e-5 the expected number of chance
+hits over the 139 islands is about 1.4e-3. `tests/calling/evidence/ice_negative_controls.tsv` tabulates the same for
+the islands of the final runs, and `ice_aice_validation.tsv` compares 7e7c0d2's and the patched `ice.pl` on the
+positives (`tools/check_ice_validation.py`). One RepSA gene among the 13-23 genes of these elements does not reach
+`ice.pl`'s ICE call thresholds (more than 2 ICE genes, or at least 12 % (up to 10 kb) / more than 7 % of the genes),
+so their ICE call stays 0: the patch corrects the ICE gene counts and families (`ICEtot`, `ICEpfams`), not the call
+rules.
+
 ## Deviations and limits
 
 * L12 asked for `perl -MBio::Perl -e1`; `Bio/Perl.pm` is absent from the validated environment although prokka
@@ -195,6 +285,8 @@ same result on a workstation (morty-marked tests skipped) and on an SGE node (al
   original fix made that combination a usage error); only the marker-sensitivity survey needs it.
 * With `--tiger-mode auto` complete and draft genomes are no longer run in intact mode only, so a re-run of the 73
   June genomes will change island sets (by design: islands across contig breaks and the origin become visible).
-* TIGER's `ice.pl` searches the protein HMMs in `db/ICE.hmm` against the nucleotide genome, so ICE markers are
-  never found (0 ICE calls in June and October). This is an upstream defect outside these findings; it is
-  reported to the lead and not changed here.
+* Corrected 2026-10-20: this list said that TIGER's `ice.pl` never finds ICE markers because it searches
+  `db/ICE.hmm` against the nucleotide genome. Only `db/ICE.hmm` (one profile, RepSAv2) was affected: the other ICE
+  families of `db/ICEhmm.txt` are counted from the Pfam-A annotation, which works (two E. coli islands of the
+  7234c7c control run have one ICE gene each, MobA_MobL). Patch 14 fixes the ICE.hmm search; 16 of the 47
+  families (Pfam-B and other names absent from Pfam-A 25.0) still cannot be found (*Follow-up patches*).
