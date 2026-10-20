@@ -16,6 +16,11 @@ tie-unit    the merge.pl tie test of tests/calling/test_calling_determinism.py p
 seed-guard  the same for the runner's hash-seed test
 hash-scan   the same for the static hash-order test, and tools/perl_hash_order.py reports no site in the working
             tree's TIGER/bin and at least one in RELEASE1's
+docs        no paragraph, list item or JSON string of the tracked documentation (*.md, PROVENANCE*, patch files,
+            resolutions/*.json, bin/ scripts; not tests/fixtures/ or audit/, the audit's dated record) states that TIGER
+            cannot type an island as ICE unless it carries the marker 'Corrected 2026-10-20', while the same scan of
+            RELEASE1 finds such statements; the newest CHANGELOG release lists patches 13 and 14 and both figure fixes;
+            README.md and docs/output_guide.md describe the hash-seed guard and the protein-level ICE.hmm search
 A token is printed and the exit status is 0 only when every condition of the part holds.
 Git: honours GIT_DIR/GIT_WORK_TREE (the sandbox forbids paths named .git).
 """
@@ -114,6 +119,97 @@ def part_hash_scan():
     return errs, "FOLLOWUP_HASH_SCAN_OK", f"0 sites here, {n_base} in {RELEASE1[:7]}; {total} test(s) pass here and fail there"
 
 
+CLAIMS = [r"never types an island as ICE", r"never-types-an-island-as-ice", r"ICE markers are never found",
+          r"never finds ICE markers", r"no ICE domain is found", r"TIGER (as installed )?never (reports|types)",
+          r"never reports `?ICE1"]
+MARK = "corrected 2026-10-20"
+
+
+def doc_files(ref):
+    """{path: text} of the documentation files tracked at ref ('' = the working tree)."""
+    ls = git("ls-files") if not ref else git("ls-tree", "-r", "--name-only", ref)
+    out = {}
+    for f in ls.stdout.split("\n"):
+        if not f or f.startswith(("tests/fixtures/", "audit/")):
+            continue
+        if not (f.endswith((".md", ".patch", ".py", ".sh")) and (f.endswith((".md", ".patch")) or f.startswith("bin/"))
+                or os.path.basename(f).startswith("PROVENANCE") or re.match(r"resolutions/[^/]+\.json$", f)):
+            continue
+        if ref:
+            r = git("show", f"{ref}:{f}")
+            if r.returncode == 0:
+                out[f] = r.stdout
+        elif os.path.isfile(os.path.join(REPO, f)):
+            out[f] = open(os.path.join(REPO, f), errors="replace").read()
+    return out
+
+
+def units(path, text):
+    if path.endswith(".json"):
+        import json
+        found = []
+        def walk(v):
+            if isinstance(v, str):
+                found.append(v)
+            elif isinstance(v, dict):
+                for x in v.values():
+                    walk(x)
+            elif isinstance(v, list):
+                for x in v:
+                    walk(x)
+        try:
+            walk(json.loads(text))
+        except ValueError:
+            return [text]
+        return found
+    out, cur = [], []
+    for line in text.split("\n"):
+        if not line.strip() or re.match(r"\s*([-*]|\d+\.|#+)\s", line):
+            if cur:
+                out.append("\n".join(cur))
+            cur = [line] if line.strip() else []
+        else:
+            cur.append(line)
+    if cur:
+        out.append("\n".join(cur))
+    return out
+
+
+def claims(ref):
+    hits = []
+    for f, text in sorted(doc_files(ref).items()):
+        for u in units(f, text):
+            flat = " ".join(u.split())   # a phrase may be wrapped across lines
+            if any(re.search(c, flat, re.I) for c in CLAIMS) and MARK not in flat.lower():
+                hits.append((f, flat[:140]))
+    return hits
+
+
+def part_docs():
+    errs = []
+    now, base = claims(""), claims(RELEASE1)
+    for f, u in now:
+        errs.append(f"{f}: uncorrected claim: {u}")
+    if not base:
+        errs.append(f"the scan finds no claim in {RELEASE1[:7]} (positive control failed)")
+    ch = open(os.path.join(REPO, "CHANGELOG.md")).read()
+    rel = re.split(r"\n## ", ch)
+    top = rel[1] if len(rel) > 1 else ""
+    if "2026-10-20" not in top.split("\n")[0]:
+        errs.append("CHANGELOG.md: the newest release is not the 2026-10-20 follow-up: " + top.split("\n")[0][:80])
+    for need in (r"patch 13|13-sorted-tie-breaks", r"patch 14|14-ice-protein-search", r"cmp_family_sharing",
+                 r"fig_co_03_prevalence"):
+        if not re.search(need, top):
+            errs.append(f"CHANGELOG.md: the 2026-10-20 release does not mention {need}")
+    for f in ("README.md", os.path.join("docs", "output_guide.md")):
+        t = open(os.path.join(REPO, f)).read()
+        if not re.search(r"PERL_HASH_SEED|perl_hash_seed", t):
+            errs.append(f"{f}: no description of the hash-seed guard")
+        if not re.search(r"ICE\.hmm[^\n]{0,240}translated genes", t):
+            errs.append(f"{f}: no description of the protein-level ICE.hmm search")
+    return errs, "FOLLOWUP_DOCS_OK", f"{len(base)} uncorrected claim(s) in {RELEASE1[:7]}, {len(now)} now"
+
+
 def not_written(name):
     def f():
         return [f"part {name} is not implemented yet"], None, ""
@@ -121,7 +217,7 @@ def not_written(name):
 
 
 PARTS = {"series": part_series, "tie-unit": part_tie_unit, "seed-guard": part_seed_guard, "hash-scan": part_hash_scan,
-         "docs": not_written("docs"), "before-after": not_written("before-after")}
+         "docs": part_docs, "before-after": not_written("before-after")}
 
 
 def main():

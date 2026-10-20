@@ -86,9 +86,9 @@ Two caveats colour everything and are handled explicitly below:
   `cmp_mge_class_by_<factor>`) are descriptive and show islands and genomes per group.
 - tRNA integration-site usage: which tRNAs are hotspots, and whether the species use the same att sites →
   site × group count heatmap (`cmp_site_usage_by_<factor>`, descriptive).
-- Caveat: archaeal islands are mostly `type=other` (bacterially-trained HMMs), and TIGER as installed never
-  types an island as ICE ([output_guide.md](output_guide.md#known-limitation-tiger-never-types-an-island-as-ice));
-  use the MGE classes for element types.
+- Caveat: archaeal islands are mostly `type=other` (bacterially-trained HMMs), and TIGER calls few islands ICE
+  (16 of its 47 ICE families cannot be found; [output_guide.md](output_guide.md#tigers-ice-typing)); use the MGE
+  classes for element types.
 
 ## Cargo / functional content
 

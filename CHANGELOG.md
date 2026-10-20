@@ -349,7 +349,11 @@ What a user of the June 2026 version will see differently:
   ICE domain is found and TIGER's `type` (and the classifier's `tiger_type`) is not `ICE` (no ICE type in the
   June run or in the October 2026 calling scenarios). The fixed MGE classifier calls `ICE` from its own mating-pair-formation evidence
   and keeps `tiger_type` as a note only. This upstream defect is not patched in this release (see
-  [docs/output_guide.md](docs/output_guide.md#known-limitation-tiger-never-types-an-island-as-ice)).
+  [docs/output_guide.md](docs/output_guide.md#tigers-ice-typing)). *Corrected 2026-10-20: this entry is inaccurate.
+  Only `TIGER/db/ICE.hmm` (one profile, RepSAv2) was searched against nucleotides; the other ICE families are
+  counted from the Pfam-A annotation (two E. coli control islands have one ICE gene each), so TIGER can type an
+  island as ICE, although no island here reached its thresholds. The ICE.hmm search is fixed by TIGER patch 14
+  (2026-10-20 release).*
 - **Unvalidated helpers.** Four standalone scripts (`aggregate_island_presence_absence.py`,
   `plot_presence_absence_evolution.py`, `make_main_figures.py`, `island_defense_synthesis.py`) were not ported to
   the fixed outputs; they refuse to run without `--unvalidated` (exit 2) and list their known issues
@@ -369,13 +373,15 @@ What a user of the June 2026 version will see differently:
   V287_i2 ended 1-3 bp differently between runs (`tests/integration/tiger_replicates.tsv`). In the October run this
   moved V115_i2's element below the 0.7 geNomad plasmid score (`plasmid_score_only` -> `other`). A fixed hash seed
   (`PERL_HASH_SEED=0`) or a sorted tie-break would make calls reproducible; neither is part of this release (each
-  needs its own validation).
+  needs its own validation). *Resolved in the 2026-10-20 release: TIGER patch 13 (sorted tie-breaks) and a pinned
+  hash seed, validated by a hash-seed experiment.*
 - **System tools on morty's compute nodes.** `/usr/bin` on the nodes provides pfscan, Infernal, HMMER and BLAST+ in
   other versions than the validated environment. Run the pipeline with that environment first on PATH (as the job
   scripts do); the preflight records the version and path of every tool in `logs/versions.tsv`.
 - **Cosmetic.** `setup.sh -h` prints its header comment block including the line `set -euo pipefail`. In
   `cmp_family_sharing` the figure title overlaps the two-line panel titles, and in `fig_co_03_prevalence` it touches
-  the left panel's title (no space is reserved for the title).
+  the left panel's title (no space is reserved for the title). *The two figure titles are fixed in the 2026-10-20
+  release.*
 - **Re-BLAST.** An insertion of the island's size (`interrupted_same_size`) is not compared with the island's
   sequence; the default thresholds are not tuned values (use the sensitivity table).
 - **MGE classification.** Module detection depends on geNomad's annotation of island genes, which is sparse

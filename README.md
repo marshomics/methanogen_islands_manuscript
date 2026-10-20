@@ -70,9 +70,9 @@ Sub-commands (none of them installs anything):
 
 | Command | Effect |
 |---------|--------|
-| `bash setup.sh --check` | verify an existing installation (run it inside the activated environment): the TIGER tree must be `patched`, `TIGER/db/` must match `DB_MANIFEST.tsv` and `Pfam-A.hmm` must be HMMER3; then the calling tools (and every tool prokka declares compulsory), prokka's BioPerl modules, the Perl modules TIGER loads, the Python packages pandas, numpy, scipy, statsmodels and matplotlib, the TIGER-bundled `hmmsearch` and ARAGORN binaries, and `perl -c` of the 23 TIGER scripts the pipeline runs. Prints `SETUP_CHECK_OK` |
-| `bash setup.sh --tiger-state DIR` | print the state of the TIGER tree in `DIR`: `patched`, `baseline` (upstream + patches 01-04, the tree the previous `setup.sh` produced), `pristine` (upstream as cloned), `unknown (...)` or `absent` |
-| `bash setup.sh --patch-tiger DIR` | bring a `pristine` or `baseline` tree in `DIR` to `patched`; any other state is refused |
+| `bash setup.sh --check` | verify an existing installation (run it inside the activated environment): the TIGER tree must be `patched`, `TIGER/db/` must match `DB_MANIFEST.tsv` and `Pfam-A.hmm` must be HMMER3; then the calling tools (and every tool prokka declares compulsory), prokka's BioPerl modules, the Perl modules TIGER loads, the Python packages pandas, numpy, scipy, statsmodels and matplotlib, the TIGER-bundled `hmmsearch` and ARAGORN binaries, and `perl -c` of the 24 TIGER scripts the pipeline runs. Prints `SETUP_CHECK_OK` |
+| `bash setup.sh --tiger-state DIR` | print the state of the TIGER tree in `DIR`: `patched`, `release1` (upstream + patches 01-12, the tree of the 2026-10-19 release), `baseline` (upstream + patches 01-04, the tree the previous `setup.sh` produced), `pristine` (upstream as cloned), `unknown (...)` or `absent` |
+| `bash setup.sh --patch-tiger DIR` | bring a `pristine`, `baseline` or `release1` tree in `DIR` to `patched`; any other state is refused |
 | `bash setup.sh --db-state DIR` | print `ok` when `DIR/db` holds every upstream `db/` file (sizes per `DB_MANIFEST.tsv`) and an HMMER3 `Pfam-A.hmm`, otherwise the problems |
 | `bash setup.sh -h` | usage |
 
@@ -863,9 +863,8 @@ so they score the element, not its chromosomal neighbourhood; and because geNoma
 VS2 are bacteria/phage-trained and under-call archaeal MGEs, a call that rests on scores or on weak evidence
 rather than on a complete module is flagged **provisional** (a score-only plasmid call always, a score-based
 virus call always for `-t A`), and TIGER's own typing is reported next to the class rather than overwritten by
-it. TIGER's typing (`tiger_type`) is a note only and never decides a class; TIGER as installed never
-types an island as ICE (see the known limitation in
-[docs/output_guide.md](docs/output_guide.md#known-limitation-tiger-never-types-an-island-as-ice)). Install the
+it. TIGER's typing (`tiger_type`) is a note only and never decides a class; TIGER calls few islands ICE (see
+[TIGER's ICE typing](docs/output_guide.md#tigers-ice-typing)). Install the
 tools via `environment-mge.yml` (each needs a one-time database download); method and caveats are in
 [`docs/analysis_plan.md`](docs/analysis_plan.md).
 
@@ -889,6 +888,8 @@ idempotently; the preflight of every run checks the result):
 | 10 | `typing.pl`, `phage.pl` and `ice.pl` check every step; each island needs phage and ICE results; an empty input gives an empty `islesFinal.gff` |
 | 11 | `typing.pl`'s 5-kb reject rule sums all segments of cross-contig and origin-spanning islands |
 | 12 | `islander.pl` takes `-circle C\|L\|FILE` and passes it on |
+| 13 | TIGER's output does not depend on Perl's hash order: every script the pipeline runs visits hash keys in sorted order, and every sort of hash keys ends with the key itself (before, ties between equally supported calls, the reference reported for a call and transposase serial numbers changed from run to run) |
+| 14 | `ice.pl` searches `db/ICE.hmm` (RepSAv2) against the island's translated genes instead of its nucleotide sequence (E <= 1e-5) |
 
 `setup.sh` also disables prokka's BioPerl version check (it aborts on three-part version strings), and the
 environment adds `bedtools` (required by `tfind.pl` but undocumented upstream).
@@ -896,6 +897,9 @@ environment adds `bedtools` (required by `tfind.pl` but undocumented upstream).
 The pipeline also handles TIGER's input quirks for you: it stages each genome as `genome.fa` (TIGER hardcodes that
 name) in its own clean working directory, runs Islander in its own subdirectory, gives both callers the genome id
 as nickname (TIGER's default nickname made island ids repeat across genomes), and runs TIGER with leave-one-out.
+Each genome's calling steps run with `PERL_HASH_SEED=0` and `PERL_PERTURB_KEYS=0` unless you set them; both are
+recorded in `per_genome/<gid>/params.tsv` (`perl_hash_seed`, `perl_perturb_keys`). Since patch 13 the calls do not
+depend on them, and the hash-seed experiment shows it (`tests/calling/evidence/hash_seed_panel.tsv`).
 
 ## Components
 
