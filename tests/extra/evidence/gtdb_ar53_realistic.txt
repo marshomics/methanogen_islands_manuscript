@@ -1,4 +1,4 @@
-pipeline_commit: 0a6502ca0896383d072e982ae62a51cf344bb814
+pipeline_commit: d3115f71c1184aeaf0909db8d8bc37650cded1ce
 meta_sha256: 1ea838781efe91adffe0ca0a5cd8f04741c6db5f13769b228e6a9ff8ae9623b3
 tree_sha256: e55e24b4c3b0b62b45ff351ed0257ed6d7067c7e7c4aa25fff486efdfe00ef79
 meta_source: /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/ar53_metadata.tsv (copy)
@@ -14,7 +14,7 @@ python: 3.12.15
  },
  "island_marker_sensitivity": {
   "exit": 0,
-  "seconds": 10.8,
+  "seconds": 11.7,
   "stderr_tail": [
    "metadata join: 127 matched, 0 analysed genome(s) without metadata, 22216 metadata row(s) not in the analysed set",
    "[marker sensitivity] --meta: 127 of 127 host genome(s) matched in ../gtdb/ar53_metadata.tsv (22216 metadata row(s) unused)",
@@ -47,7 +47,7 @@ python: 3.12.15
  },
  "island_phylo_signal": {
   "exit": 0,
-  "seconds": 3.7,
+  "seconds": 4.1,
   "stderr_tail": [
    "[phylo signal] genome table: 300 genome(s); 300 analysed (status ok/no_islands), 0 excluded by status",
    "[phylo signal] tree tips 10122; 300 of 300 analysed genomes matched a tip (gtdb_prefix: 200, assembly_accession: 100)"
@@ -151,7 +151,7 @@ python: 3.12.15
  },
  "island_genome_ecology": {
   "exit": 0,
-  "seconds": 3.9,
+  "seconds": 4.4,
   "stderr_tail": [
    "[genome ecology] 300 analysed genome(s) (173 without islands); traits available: genome_size, gc_percentage, coding_density, contig_count, completeness, n50",
    "WARNING: trait genome_size is not fitted: collinear with species (R = 0.80 > 0.8): a species marker in this design",
@@ -179,7 +179,7 @@ python: 3.12.15
  },
  "island_mge_cooccurrence": {
   "exit": 0,
-  "seconds": 2.2,
+  "seconds": 2.6,
   "stderr_tail": [
    "[cooccurrence] genome table: 300 genome(s); 300 analysed (status ok/no_islands), 0 excluded by status",
    "metadata join: 300 matched, 0 analysed genome(s) without metadata, 0 metadata row(s) not in the analysed set",
