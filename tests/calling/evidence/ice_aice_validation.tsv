@@ -1,0 +1,15 @@
+# ICE A/B validation of TIGER patch 14 (gate leaf-F2:C2; tools/check_ice_validation.py --aice).
+# tools/ice_validation.py run + collect on morty, job d867c2ad, 2026-10-20 (SGE node, tiger_islander environment);
+# elements of tests/calling/ice_positives.tsv fetched with NCBI efetch on 2026-10-20 (digests in sequence_sha256);
+# old = checkout of 7e7c0d2, new = checkout of ce75e4d, both with the installed TIGER/db.
+code	commit	label	accession	range	length	sequence_sha256	ice_exit	genes	ice_genes	ice_families	ice_call	repsav2_genes	repsav2_best_evalue	repsav2_best_score
+old	7e7c0d2a0ddb8a1cd87e4899f77d6c57f565f24c	Salb_RepSA	NZ_CM195964.1	5244815-5262227	17413	a8b51d90aa9f935cb596f535104778b6f2fee0e3d63829f726ca0179f25f16ef	ok	18	0	-	0	0	none	none
+old	7e7c0d2a0ddb8a1cd87e4899f77d6c57f565f24c	Sgri_RepSA	JCEMRK010000017.1	631598-648989	17392	dbbd6b119fd386eca99f1a793ba9cf95c2020e0278d7c1db42d04622dd81db9c	ok	21	0	-	0	0	none	none
+old	7e7c0d2a0ddb8a1cd87e4899f77d6c57f565f24c	Svie_RepSA	NZ_CM200238.1	5986809-6004212	17404	09831b8dd97936773ac9b4c38bf545c9d574ba5add4cffe00087a32d2ebe22bc	ok	23	0	-	0	0	none	none
+old	7e7c0d2a0ddb8a1cd87e4899f77d6c57f565f24c	pCM32_KM260754	KM260754.1	1-14611	14611	e232a41fa1f03c370ef3a6effe1bfb6538e6e7cec08e8358665d9c49ac7c0c1f	ok	16	1	Prim-Pol	0	0	none	none
+old	7e7c0d2a0ddb8a1cd87e4899f77d6c57f565f24c	pSAM2_AJ005260	AJ005260.1	1-8820	8820	c6c514f49efd61ba249edb8c381aad389e8f3e12fe7b1c52c1ba942f5ae09f17	ok	13	0	-	0	0	none	none
+new	ce75e4d263cf7faa518b917ef37dfad943f7ce0f	Salb_RepSA	NZ_CM195964.1	5244815-5262227	17413	a8b51d90aa9f935cb596f535104778b6f2fee0e3d63829f726ca0179f25f16ef	ok	18	1	RepSAv2	0	1	1.1e-151	495.7
+new	ce75e4d263cf7faa518b917ef37dfad943f7ce0f	Sgri_RepSA	JCEMRK010000017.1	631598-648989	17392	dbbd6b119fd386eca99f1a793ba9cf95c2020e0278d7c1db42d04622dd81db9c	ok	21	1	RepSAv2	0	1	2.1e-164	537.8
+new	ce75e4d263cf7faa518b917ef37dfad943f7ce0f	Svie_RepSA	NZ_CM200238.1	5986809-6004212	17404	09831b8dd97936773ac9b4c38bf545c9d574ba5add4cffe00087a32d2ebe22bc	ok	23	1	RepSAv2	0	1	1.3e-153	502.3
+new	ce75e4d263cf7faa518b917ef37dfad943f7ce0f	pCM32_KM260754	KM260754.1	1-14611	14611	e232a41fa1f03c370ef3a6effe1bfb6538e6e7cec08e8358665d9c49ac7c0c1f	ok	16	1	Prim-Pol	0	0	none	none
+new	ce75e4d263cf7faa518b917ef37dfad943f7ce0f	pSAM2_AJ005260	AJ005260.1	1-8820	8820	c6c514f49efd61ba249edb8c381aad389e8f3e12fe7b1c52c1ba942f5ae09f17	ok	13	1	RepSAv2	0	1	2.3e-188	616.2
