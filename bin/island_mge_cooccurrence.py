@@ -534,7 +534,8 @@ def _fig_obs_vs_null(oe, subtitle, outdir):
 def _fig_prevalence(ga, tested, strata_desc, dom, outdir):
     ga = ga.copy()
     ga["bin"] = pd.cut(ga["n_classified"], [-0.5, 0.5, 1.5, 2.5, 3.5, np.inf], labels=["0", "1", "2", "3", ">=4"])
-    fig, axes = plt.subplots(1, 2, figsize=(10.0, 3.8), gridspec_kw={"width_ratios": [1, 1.4]})
+    # constrained layout reserves room for the figure title above the panel titles (it touched the left one)
+    fig, axes = plt.subplots(1, 2, figsize=(10.0, 3.8), gridspec_kw={"width_ratios": [1, 1.4]}, layout="constrained")
     ax = axes[0]
     bins = [b for b in ["0", "1", "2", "3", ">=4"] if (ga["bin"] == b).any()]
     nb = ga["bin"].value_counts()

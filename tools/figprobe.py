@@ -9,6 +9,8 @@ os.replace/os.rename/shutil.move are followed; the first save of each stem is ke
 title, x/y labels, tick labels with their positions, legend texts and handle colours, bars (x, y, width, height, facecolor as
 #rrggbb) and the number of points in each scatter collection. The script's exit status is passed through; the
 JSON is written even when the script fails.
+With MI_FIGPROBE_LAYOUT=1 every record also has 'layout_issues' (tools/figure_layout.py: the figure title too close
+to or over another element, text outside the figure), measured on the drawn figure just before it is saved.
 """
 import json
 import os
@@ -22,6 +24,12 @@ from matplotlib import colors as mcolors  # noqa: E402
 from matplotlib.collections import PathCollection  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
+
+LAYOUT = os.environ.get("MI_FIGPROBE_LAYOUT") == "1"
+if LAYOUT:  # this file's directory explicitly: with PYTHONSAFEPATH set Python does not put it on sys.path
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from figure_layout import layout_issues  # noqa: E402
+    sys.path.pop(0)
 
 RECORD = {}
 BY_PATH = {}   # absolute path written by savefig (or the path it was renamed to) -> record
@@ -76,6 +84,12 @@ def _hook(orig):
                                  "axes": [_axes(ax) for ax in self.axes]}
             except Exception as e:  # recording must never change the script's behaviour
                 BY_PATH[path] = {"error": f"{type(e).__name__}: {e}"}
+            if LAYOUT:
+                try:
+                    bb = k.get("bbox_inches", matplotlib.rcParams["savefig.bbox"])
+                    BY_PATH[path]["layout_issues"] = layout_issues(self, tight=(bb == "tight"))
+                except Exception as e:
+                    BY_PATH[path]["layout_issues"] = [f"layout check failed: {type(e).__name__}: {e}"]
         return orig(self, fname, *a, **k)
     return savefig
 

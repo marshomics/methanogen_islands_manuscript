@@ -931,7 +931,8 @@ def block_family_sharing(ctx, nonempty):
         nr = pd.DataFrame(null_rows)
         nr["q_BH"] = stats.bh(nr["p_two_sided"].values)
         write_stats(ctx.outdir, "family_sharing_null", nr)
-    fig, axes = plt.subplots(1, len(gc), figsize=(3.8 * len(gc), 3.4))
+    # constrained layout reserves room for the figure title above the two-line panel titles (they overlapped)
+    fig, axes = plt.subplots(1, len(gc), figsize=(3.8 * len(gc), 3.4), layout="constrained")
     for ax, f in zip(np.atleast_1d(axes), gc):
         order = ["singleton (1 genome)", "single-%s" % f, "cross-%s" % f]
         vc = cls["scope_%s" % f].value_counts().reindex(order, fill_value=0)
