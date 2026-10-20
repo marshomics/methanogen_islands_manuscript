@@ -193,7 +193,7 @@ def panel_draws(paths):
     return PANEL_CACHE[key]
 
 
-TMP_FA = re.compile(rb"(?:/tmp/[A-Za-z0-9_.-]+/mi_integ_\d+/|<JOBTMP>/)island_seqs__[A-Za-z0-9_]+/\d+\.fa")
+TMP_FA = re.compile(rb"(?:/tmp/[A-Za-z0-9_.-]+/mi_integ_\d+/|<JOBTMP>/)island_seqs_[A-Za-z0-9_]+/\d+\.fa")    # tempfile.mkdtemp(prefix='island_seqs_')
 ISL_ANY = re.compile(rb"isl(\d{6})")
 PRODIGAL_ID = re.compile(rb"\bID=(\d+)_(\d+)")
 INT_LIST = re.compile(rb"(?:[A-Za-z0-9_-]+\.\d+:\d+-\d+)(?:,[A-Za-z0-9_-]+\.\d+:\d+-\d+)+")
