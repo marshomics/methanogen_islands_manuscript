@@ -1,4 +1,4 @@
-pipeline_commit=0b2359b68839f9ff044ff164ce1d56a663692bc2
+pipeline_commit=4816cafe76ed622968dd13653aa9729e04ffe7b2
 base_commit=7e09a8fce30f3c93fe83c0a128ad20897509ed32
 worktree_clean_for_bin_and_tests_stats=yes
 permutations=999	seed=0
