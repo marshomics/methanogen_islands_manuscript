@@ -878,8 +878,9 @@ def per_genome_islands(a, b, pairs, oa, ob, v2):
             if mode == "cross":
                 cause = "TIGER -cross on a draft assembly (L06)"
             elif acc in replicate_genomes():
-                cause = ("intact mode as in June; this element's ends vary between runs of identical calling code "
-                         "(tests/integration/tiger_replicates.tsv)")
+                cause = ("intact mode as in June; this element has two equally supported end pairs "
+                         "(tests/integration/tiger_replicates.tsv): June's TIGER chose between them in Perl hash order, "
+                         "TIGER patch 13 (2026-10-20) chooses in sorted order")
             else:
                 cause = "intact mode as in June: not explained here (review)"
             out.append({"genome": acc, "n_contigs": i.get("n_contigs", NA), "tiger_mode_v2": mode, "cause": cause,

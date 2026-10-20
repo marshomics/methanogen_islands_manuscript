@@ -127,8 +127,12 @@ def part_hash_scan():
 
 CLAIMS = [r"never types an island as ICE", r"never-types-an-island-as-ice", r"ICE markers are never found",
           r"never finds ICE markers", r"no ICE domain is found", r"TIGER (as installed )?never (reports|types)",
-          r"never reports `?ICE1"]
-MARK = "corrected 2026-10-20"
+          r"never reports `?ICE1",
+          # TIGER's tie-breaking stated as a property of the current code (patch 13 removed it)
+          r"vary between runs of identical calling code", r"differ by 1-3 bp between runs of identical",
+          r"TIGER breaks ties[^.]{0,120}hash order", r"depends on TIGER's tie-breaking",
+          r"the methanogen run is one draw"]
+MARKS = ("corrected 2026-10-20", "resolved in the 2026-10-20 release", "resolved 2026-10-20")
 
 
 def doc_files(ref):
@@ -186,7 +190,7 @@ def claims(ref):
     for f, text in sorted(doc_files(ref).items()):
         for u in units(f, text):
             flat = " ".join(u.split())   # a phrase may be wrapped across lines
-            if any(re.search(c, flat, re.I) for c in CLAIMS) and MARK not in flat.lower():
+            if any(re.search(c, flat, re.I) for c in CLAIMS) and not any(m in flat.lower() for m in MARKS):
                 hits.append((f, flat[:140]))
     return hits
 
