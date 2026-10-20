@@ -1,4 +1,6 @@
 #! /usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 use IPC::Run3 qw/run3/;
 use File::Spec;
@@ -21,7 +23,7 @@ my @mergeCmd = (qw/bedtools merge -s -c/, '4,6', qw/-o collapse -i stdin/);
 for $round (1..10) {
  unless (-f "$db.$round.merge") {
   my ($bed, $gnm, @hits, @beds, @merges, @cheathit) = ('', '');
-  for (keys %inseqs) {
+  for (sort keys %inseqs) {
    $gnm .= ">$_\n$inseqs{$_}\n";
    if ($round == 1 and $cheats{$_}) {push @beds, [split ("\t", $cheats{$_})]}  #; for (@{$beds[0]}) {warn "'$_'\n"} exit}
   }
@@ -131,7 +133,7 @@ warn "$ct regions reported for $outdir\n";
 sub Initial {
  LoadCode();
  for (`cat $infile`) {if (s/>(\S+)\s*//) {chomp; $id = $1} else {chomp; $inseqs{$id} .= $_}}
- for (keys %inseqs) {$insizes{$_} = length $inseqs{$_}; $inseqs{$_} = uc $inseqs{$_}}
+ for (sort keys %inseqs) {$insizes{$_} = length $inseqs{$_}; $inseqs{$_} = uc $inseqs{$_}}
  for (`cat $dbfiles.fa`) {
   if (s/^>(\S+)//) {$id = $1; while (s/^ ([^=]+)=([^;]+);/ /) {$meta{$id}{$1} = $2} die "$id\n" unless $meta{$id}{form}; next}
   chomp;

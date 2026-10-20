@@ -1,4 +1,6 @@
 #! /usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 
 # OPTIONS
@@ -117,7 +119,7 @@ sub Check_intervals{ # Determine whether blast hit is a tRNA fragment marking an
   unless ($dupe) {Reason('0. not from tRNA terminus'); next}
 
   my $questionable = '';
-  for my $id (keys %trnas){   # Hit cannot be within unquestionable tRNA
+  for my $id (sort keys %trnas){   # Hit cannot be within unquestionable tRNA
    if ($hitStart == $qStart_genomic) {Reason('1. hit same or already-known tRNA'); next MAIN}
    if ($hitStart >= $trnas{$id}{L} && $hitStart <= $trnas{$id}{R} or
       $hitEnd >= $trnas{$id}{L} && $hitEnd <= $trnas{$id}{R}){
@@ -245,7 +247,7 @@ sub IntsWithin {
 }
 
 sub TandemTile { # tile spans within tandem group, until too-long int-less break
- for my $gp (keys %tandem_gps) {
+ for my $gp (sort keys %tandem_gps) {  # meth_islands patch 13: sorted (the order numbers the tiled islands)
   my ($break, $last, $origin, @segments); my $segment = 0;
   for my $i (sort {$isles[$a]{size} <=> $isles[$b]{size}} @{$tandem_gps{$gp}{orig}}) { # isle ids, working from proximal toward distal
    $segment ++;
@@ -264,7 +266,7 @@ sub TandemTile { # tile spans within tandem group, until too-long int-less break
     my $ints = IntsWithin($prox, $last, $origin);
     $intTest = 'i' if scalar keys %{$ints}; # New segment has an int
     @{$isles[$i]}{qw/size segment ints proximal/} = ($size, $segment.$intTest, $ints, $prox);
-    push @segments, {}; for (keys %{$isles[$i]}) {$segments[-1]{$_} = $isles[$i]{$_}}
+    push @segments, {}; for (sort keys %{$isles[$i]}) {$segments[-1]{$_} = $isles[$i]{$_}}
     $segments[-1]{segment} .= 'o' if $origin == 1;
     push @{$tandem_gps{$gp}{frag}}, "$isles[$i]{hitStart}-$isles[$i]{hitEnd}";
     for (sort keys %{$ints}) {push @{$tandem_gps{$gp}{ints}}, ${$isles[$i]{ints}}{$_}{annot}}
@@ -297,8 +299,8 @@ sub TandemTile { # tile spans within tandem group, until too-long int-less break
      next unless @best and ${$best[2]}[$j]{size};
      my $id = scalar @isles;
      push @{$tandem_gps{$gp}{tiled}}, $id; $segments[$best[1]]{id} = $id;
-     for (keys %{$segments[$best[1]]}) {$isles[$id]{$_} = $segments[$best[1]]{$_}}
-     for (keys %{${$best[2]}[$j]}) {$isles[$id]{$_} = ${$best[2]}[$j]{$_}}
+     for (sort keys %{$segments[$best[1]]}) {$isles[$id]{$_} = $segments[$best[1]]{$_}}
+     for (sort keys %{${$best[2]}[$j]}) {$isles[$id]{$_} = ${$best[2]}[$j]{$_}}
      my @parts; for my $j (0..$best[1]) {push @parts, $segments[0]{segment}; shift @segments}
      $isles[$id]{segments} = '[' . join(',', @parts) . ']';
      $tandem_gps{$gp}{sum} .= $isles[$id]{segments};
@@ -340,7 +342,7 @@ sub log10 {return log(shift)/log(10);}
 sub DeltaInt { # Shortest distance between any internal integrase gene end and an island end
  my ($ints, $L, $R, $origin, $ret) = @_;
  $R += $stats{len} if $origin == 1; # virtual right end for origin-spanning island
- for (keys %$ints) {
+ for (sort keys %$ints) {
   my ($intL, $intR) = ($$ints{$_}{L}, $$ints{$_}{R});
   if ($origin == 1 and $intL < $R) { for ($intL, $intR) {$_ += $stats{len}} }
   $ret = $intL-$L if $intL-$L < $ret;
@@ -426,7 +428,7 @@ sub ResolveOverlaps {
   next if defined $isles[$i]{on} or $isles[$i]{reject};
   IntegrateBettersSignals($i, @{$isles[$i]{better}});
  }
- for my $gp (keys %tandem_gps) { # Prepare all tilings; most numerous, then highest summed score wins
+ for my $gp (sort keys %tandem_gps) { # Prepare all tilings; most numerous, then highest summed score wins
   my ($break, @tilings, @win);
   #print "Group $gp: ", join(',', @{$tandem_gps{$gp}}), "\n";
   for my $i (@{$tandem_gps{$gp}{orig}}) { # Seed tilings with tRNA-touching islands only
@@ -490,8 +492,8 @@ sub Print_islands{ #This outputs the final results of the program (overlaps stil
   $$_{pot_ints}  = join(',', @{$tandem_gps{$$_{group}}{ints}});
   $$_{group} .= $tandem_gps{$$_{group}}{sum};
   $serial++;
-  for my $int (keys %{$$_{ints}}) {$$_{intCoords} .= "$$_{ints}{$int}{L}..$$_{ints}{$int}{R},"}
-  for my $int (keys %{$$_{ints}}) {$$_{intList} .= "$$_{ints}{$int}{annot},"}
+  for my $int (sort keys %{$$_{ints}}) {$$_{intCoords} .= "$$_{ints}{$int}{L}..$$_{ints}{$int}{R},"}
+  for my $int (sort keys %{$$_{ints}}) {$$_{intList} .= "$$_{ints}{$int}{annot},"}
   $out = "$accession\tisland_finder\tgenomic_island\t$$_{L}\t$$_{R}\t$$_{overall}\t$$_{strand}\t.\tID=$accession.$serial;";
   for my $attribute (qw/trna int_site int_site_type trna_dupe tRNA_L tRNA_R tRNA_len tRNA_aaa tRNA_aa A_site J_site questionable qStart qEnd hitStart hitEnd percent_id bit_score/) {
    if ($$_{trna}) {$out .= "$attribute=$$_{$attribute};"}

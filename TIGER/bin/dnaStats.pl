@@ -1,4 +1,6 @@
 #!/usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 
 # OPTIONS
@@ -17,11 +19,11 @@ my ($entry, $seq, $tax, %stats, %gff, %dom, %trna, %trna2dna, %repEvidence);
 MoveDnas();
 Tax();
 RepliconEvidence();
-for (keys %stats) {$stats{$_}{replicon} = Replicon($_)};
+for (sort keys %stats) {$stats{$_}{replicon} = Replicon($_)};
 Stats();
 Gffs();
 Trna();
-for (keys %stats) {PerDna($_) unless $_ eq 'all'}
+for (sort keys %stats) {PerDna($_) unless $_ eq 'all'}
 
 # SUBROUTINES
 sub MoveDnas {
@@ -103,14 +105,14 @@ sub Stats {
   $stats{$entry}{hskp} += $hskpEnrich{$1} if $hskpEnrich{$1};
   $stats{$entry}{forn} += $fornEnrich{$1} if $fornEnrich{$1};
  }
- for my $entry (keys %stats) { # Includes 'all'
+ for my $entry (sort keys %stats) { # Includes 'all'
   for (qw/len pfam hypoth hskp forn cds/) {
    $stats{$entry}{$_} = 0 unless $stats{$entry}{$_};
    $stats{all}{$_} += $stats{$entry}{$_} unless $entry eq 'all';
   }
  }
  open OUT, ">$dna.stats";
- for my $entry (sort {$stats{$b}{len} <=> $stats{$a}{len}} keys %stats) {
+ for my $entry (sort {$stats{$b}{len} <=> $stats{$a}{len} or $a cmp $b} keys %stats) {
   $stats{$entry}{hypoth} = ($stats{$entry}{cds}-$stats{$entry}{pfam})/$stats{$entry}{cds} if $stats{$entry}{cds};
   for (qw/hskp forn/) {$stats{$entry}{$_} /= $stats{$entry}{pfam} if $stats{$entry}{pfam}}
   $stats{$entry}{replicon} = 'NA' if $entry eq 'all';;
@@ -129,17 +131,17 @@ sub RunCommand {
 }
 
 sub Circularity {
- if ($circularity =~ /^[lL]$/) {for (keys %stats) {$stats{$_}{circ} = 'Lin'} return}
- elsif (not -f $circularity) {for (keys %stats) {$stats{$_}{circ} = 'Cir'} return}
+ if ($circularity =~ /^[lL]$/) {for (sort keys %stats) {$stats{$_}{circ} = 'Lin'} return}
+ elsif (not -f $circularity) {for (sort keys %stats) {$stats{$_}{circ} = 'Cir'} return}
  for (@{ReadFile($circularity)}) {
   next unless /^(\S+)\t([CL])/i and $stats{$1};
   $stats{$1}{circ} = (uc $2 eq 'C') ? 'Cir' : 'Lin';  # meth_islands patch 09: same codes as -circle C/L (island_finder.pl tests 'Cir')
  }
- for (keys %stats) {$stats{$_}{circ} = 'Cir' unless $stats{$_}{circ}}
+ for (sort keys %stats) {$stats{$_}{circ} = 'Cir' unless $stats{$_}{circ}}
 }
 
 sub Gffs {
- my $gfftest = 0; for (keys %gff) {$gfftest ++ if $gff{$_}}
+ my $gfftest = 0; for (sort keys %gff) {$gfftest ++ if $gff{$_}}
  unless ($gfftest) { # May have already collected during sub Stats
   for (@{ReadFile("$dna.gff")}) {$gff{$1} .= $_ . "\n" if /^(\S+)/; $trna2dna{$2} = $1 if /^(\S+).*\ttm*RNA.*ID=([^;]+)/i}
  }

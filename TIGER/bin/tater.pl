@@ -1,4 +1,6 @@
 #!/usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 use File::Spec;
 use POSIX qw(strftime);
@@ -109,7 +111,7 @@ sub CollectGff { # Still in protein subdirectory
   my @f = split /\s+/;
   $is607{$f[0]} ++ if $f[13] > 64;  # Elsewhere cutoff given as 100
  }
- for my $prot (keys %tnpPass) {
+ for my $prot (sort keys %tnpPass) {  # meth_islands patch 13: sorted (prokka locus tags sort in genome order); transposase serials followed Perl's hash order
   my $win = (sort {$$a{evalue} <=> $$b{evalue}} @{$tnpPass{$prot}})[0];
   $serials{$$win{tnp}} ++; 
   $gff{$prot}{annot} = "Tnp_$tnpNicks{$$win{tnp}}.$serials{$$win{tnp}}";
@@ -132,7 +134,7 @@ sub CollectGff { # Still in protein subdirectory
  chdir '..';
  for (@{ReadFile("trna/ttm.gff")}) {my @f = split "\t"; /ID=([^;]+)/; %{$gff{$1}} = (dna => $f[0], L => $f[3], R => $f[4], line => $_, pfam => '', annot => '')} 
  open OUT, ">$dna.gff";
- for my $gene (sort {$gff{$a}{dna} cmp $gff{$b}{dna} || $gff{$a}{L} <=> $gff{$b}{L} || $gff{$a}{R} <=> $gff{$b}{R}} keys %gff) {
+ for my $gene (sort {$gff{$a}{dna} cmp $gff{$b}{dna} || $gff{$a}{L} <=> $gff{$b}{L} || $gff{$a}{R} <=> $gff{$b}{R} || $a cmp $b} keys %gff) {
   $gff{$gene}{annot} = "annot=$gff{$gene}{annot};" if $gff{$gene}{annot};
   $gff{$gene}{line} =~ s/;$//;
   print OUT "$gff{$gene}{line};$gff{$gene}{annot}$gff{$gene}{pfam}\n";

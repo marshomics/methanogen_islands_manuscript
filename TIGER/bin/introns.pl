@@ -1,4 +1,6 @@
 #! /usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 # autocorrect aragorn miscall of anticodon loop with lower-casing of spliced.struct
 
@@ -104,6 +106,7 @@ sub Trna {
   unless (keys %{$spliced{$id}}) {warn "$id: No tSE hits\n"; next}
   my $pick = (sort {$spliced{$id}{$b}{splice_score} <=> $spliced{$id}{$a}{splice_score} ||
                     $spliced{$id}{$b}{iso_score}    <=> $spliced{$id}{$a}{iso_score}    # Best iso corrected by IPD = nominal iso
+                    || $a cmp $b  # meth_islands patch 13: ties by splice-site name (was Perl's hash order)
   } keys %{$spliced{$id}})[0];
   $n{$id}{splice_site} = $pick; #$n{$id}{splice_site} =~ s/.*\.(\d[A-Z][a-z]).*/$1/;
   $n{$id}{seq} = $seqs{$id}{$pick};
@@ -167,7 +170,7 @@ sub Aragorn1 {
  return "No split trna calls" unless scalar(keys %n);
  warn scalar(keys %n), " original split trna calls\n";
   # Todo: Store original Tloop, swap in perfect one so trnascan-SE works, restore at end
- for my $id (keys %n) {  # Truncations
+ for my $id (sort keys %n) {  # Truncations
   $n{$id}{seq} = uc $n{$id}{seq};
   $n{$id}{seq} =~ s/(...)$//; $n{$id}{cca} = uc $1; $n{$id}{cca} =~ s/\./N/g; $n{$id}{cca} =~ s/N*$//;
   if ($n{$id}{seq} =~ s/^(\.+)//) {my $l = length $1; if ($n{$id}{dir} > 0) {$n{$id}{L} += $l; $n{$id}{trunc_start} = $l} else {$n{$id}{R} -= $l; $n{$id}{trunc_end} = $l}}
@@ -234,7 +237,7 @@ sub Presplice {
    @{$n{$orig}}{qw/start a_site intron_coord intron_len seq cca ghost presplice_score/} = (@{$n{$id}}{qw/start a_site intron_coord intron_len seq cca/}, $ghost, $score); 
   }
  }
- for (keys %n) {delete $n{$_} if /prime|both/}
+ for (sort keys %n) {delete $n{$_} if /prime|both/}
 }
 
 sub Tloop {

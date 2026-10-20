@@ -1,4 +1,6 @@
 #! /usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 use File::Spec;
 
@@ -34,7 +36,7 @@ for (`intersectBed -nonamecheck -wo -f 0.1 -F 0.1 -e -s -a anal/tmPure.gff -b rf
 `intersectBed -nonamecheck -wo -f 0.1 -F 0.1 -e -s -a anal/Tremain.gff -b anal/Tremain.gff | awk -F"\\t" '\$9 != \$18 \&\& \$6 <= \$15 {print}' | cut -f 1-9 | awk '{print \$0 "reject=better trna;"}' > anal/TFalseSelfoverlap`;
 #system "pwd; ls ../";
 for (`cat ../genome.fa`) {if (/^>(\S+)/) {$entry = $1} else {chomp; $seqs{$entry} .= $_}}
-for (keys %seqs) {$lens{$_} = length $seqs{$_}}
+for (sort keys %seqs) {$lens{$_} = length $seqs{$_}}
 
 open OUT, ">rejects.gff";
 for (`cat rfind.gff tmrna.gff rfam.gff | sort -k1,1 -k4,4n -k5,5rn | intersectBed -nonamecheck -v -a stdin -b anal/tmPure.gff | cat - anal/TF* | sort -k1,1 -k4,4n -k5,5rn`) {

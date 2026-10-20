@@ -1,4 +1,6 @@
 #!/usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 
 # OPTIONS
@@ -34,7 +36,7 @@ if ($complete) {$extra = "-complete "} else {$extra = ' '}
 if ($virus) {$extra .= "-virus $virus "}
 RunCommand("perl $dir/dnaStats.pl -circle $circularity $extra$force $verbose $prefix", "$prefix.stats");  # meth_islands patch 12 # take stats and prepare DNA subfolders
 for (@{ReadFile("$prefix.stats")}) {$stats{$1} = $_ if /(\S+)/}
-for (keys %stats) {PerDna($_) unless $_ eq 'all'}
+for (sort keys %stats) {PerDna($_) unless $_ eq 'all'}
 PrintFinal();
 
 # SUBROUTINES

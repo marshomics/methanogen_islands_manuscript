@@ -1,4 +1,6 @@
 #! /usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 
 die "Called \"$0 @ARGV\" on " . localtime . "\nUsage: $0 file type outfile_prefix nickname\ne.g., perl $0 57779.island.gff island 57779 Eco837\n" unless @ARGV == 4;
@@ -70,7 +72,7 @@ for my $i (@comp) {  # Make groups based on OL, OR
   #print "$index2 same as $index gp=$gp: merge?\n";
   if ($$j{group} and $$j{group} ne $gp and $groups{$$j{group}}) {  # Two groups need merging
    my ($good, $bad) = sort {$a <=> $b} ($gp, $$j{group});
-   for (keys %{$groups{$bad}{members}}) {$groups{$good}{members}{$_} ++; $comp[$_]{group} = $good}
+   for (sort keys %{$groups{$bad}{members}}) {$groups{$good}{members}{$_} ++; $comp[$_]{group} = $good}
    for (qw/OLL ORL/) {$groups{$good}{$_} = $groups{$bad}{$_} if $groups{$bad}{$_} < $groups{$good}{$_}} # Always expanding overlap
    for (qw/OLR ORR/) {$groups{$good}{$_} = $groups{$bad}{$_} if $groups{$bad}{$_} > $groups{$good}{$_}}
    delete $groups{$bad};
@@ -87,7 +89,7 @@ for my $i (@comp) {  # Make groups based on OL, OR
  }
  #print "index=$index gp=$gp i-index=$$i{index} i-gp=$$i{group}\n";
 }
-for (keys %groups) {  # specify span(s) to check for overlap
+for (sort keys %groups) {  # specify span(s) to check for overlap
  my $gp = $groups{$_};
  #die "$$gp{piecect}, $$gp{dna0}, @$gp{qw/OLL OLR ORL ORR/}\n"; #$$gp{spans}[0][0]\n";
  if ($$gp{piecect} == 1) {@{$$gp{spans}[0]} = ($$gp{dna0}, (sort {$a <=> $b} @$gp{qw/OLL OLR ORL ORR/})[1,2]); next}
@@ -103,7 +105,7 @@ for my $i (@comp) { # Transfer labels, add supports, for mergers
  for (qw/islander brief contextsum IS/) {my $val = ''; $val = $$i{$_} if $$i{$_}; if ($_ eq 'IS') {$val =~ s/q[12],//g; $val =~ s/,score:[0-9]+//g}; $groups{$$i{group}}{$_}{$val} ++}
  next if $$i{reject};
  my (%support);
- for (keys %$i) {$support{"$$i{int}$$i{side}"}{$_} = $$i{$_}} # Combining supports for virtually same island
+ for (sort keys %$i) {$support{"$$i{int}$$i{side}"}{$_} = $$i{$_}} # Combining supports for virtually same island
  for my $j (@comp[$index..$#comp]) {
   next if $$j{reject};
   next if $$j{group} ne $$i{group};
@@ -111,7 +113,7 @@ for my $i (@comp) { # Transfer labels, add supports, for mergers
   $$j{reject} ++;
   my $cat = "$$j{int}$$j{side}"; # Prevents overcounts from short island:qlen (found in both orientations) or from multiple mobility zymes (different ints)
   unless ($support{$cat}) {
-   for (keys %$j) {$support{$cat}{$_} = $$j{$_}}
+   for (sort keys %$j) {$support{$cat}{$_} = $$j{$_}}
    $support{$cat}{supp} = 0; # Will add back in next line
   }
   $support{$cat}{supp} += $$j{supp};
@@ -122,7 +124,7 @@ for my $i (@comp) { # Transfer labels, add supports, for mergers
  # order; it now goes to the higher bit-score sum of the category's representative call, then to the category name
  my $top = (sort {$support{$b}{supp} <=> $support{$a}{supp} or ($support{$b}{bitsum} // 0) <=> ($support{$a}{bitsum} // 0) or $a cmp $b} keys %support)[0];
  $support{$top}{line} =~ s/^(\S+\t\S+\t\S+\t\S+\t\S+\t)(\S+)/$1$support{$top}{supp}/;
- for (keys %{$support{$top}}) {next if /^reject$/; $merge[-1]{$_} = $support{$top}{$_}}
+ for (sort keys %{$support{$top}}) {next if /^reject$/; $merge[-1]{$_} = $support{$top}{$_}}
  for (qw/islander brief context IS/) { # Did these vary within the group?
   my @vals = sort {$groups{$$i{group}}{$_}{$b} <=> $groups{$$i{group}}{$_}{$a} or $a cmp $b} keys %{$groups{$$i{group}}{$_}};  # meth_islands patch 13: count ties by value
   for (@vals) {s/,/\//g}

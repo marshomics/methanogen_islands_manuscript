@@ -1,4 +1,6 @@
 #! /usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 use File::Spec;
 #ToDo: refannot; enable search for group I&II introns using low minsize (150 bp?); annotate via uninterrupted; annotate broken target pfam
@@ -152,7 +154,7 @@ sub Island { # run TIGER to find islands
   $coord =~ /^([^\/]+)\/(\d+)-(\d+)/;
   push @ends, [$1, sort {$a <=> $b} ($2, $3)];
   if ($coord =~ /\+([^\/]+)\/(\d+)-(\d+)/) {push @ends, [$1, sort {$a <=> $b} ($2, $3)]}
-  for (keys %finals) { # Both islands and ISartifacts are in final
+  for (sort keys %finals) { # Both islands and ISartifacts are in final
    my ($final, $e) = ($finals{$_}, $finals{$_}{ends});
    for my $j (0,1) {
     last unless $ends[$j];
@@ -187,7 +189,7 @@ sub Island { # run TIGER to find islands
  while (<IN>) { # Same treatment as above for ISFinder matches
   my @f = split /\t/;
   next if $is607{$f[1]};
-  for (keys %finals) {
+  for (sort keys %finals) {
    my ($final, $e) = ($finals{$_}, $finals{$_}{ends});
    $$final{q1} =~ /\(([^:]+):(\d+)-(\d+)\)/;
    my ($qdna, $q1L, $q1R) = ($1, sort {$a <=> $b} ($2, $3));
@@ -499,7 +501,7 @@ sub DeltaInt { # Shortest distance between any internal integrase gene end and a
  for my $i (0,1) {
   next unless $$c[$i];
   my ($dna, $L, $R) = ($$c[$i]{dna}, sort {$a <=> $b} @{$$c[$i]}{qw/S Ecorr/});
-  for (keys %{$ints}) {
+  for (sort keys %{$ints}) {
    next unless $dna eq $$ints{$_}{dna};
    my ($intL, $intR) = ($$ints{$_}{L}, $$ints{$_}{R});
    $ret = $intL-$L if $intL-$L < $ret;

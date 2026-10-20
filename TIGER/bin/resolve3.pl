@@ -1,4 +1,6 @@
 #! /usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 use List::Util qw(shuffle);
 use File::Spec;
@@ -45,7 +47,7 @@ ReInt();
 if ($mode{tiger} and $mode{islander}) {
  #if (defined $mode{superpositive}) {my $superpos = Superpositives($mode{superpositive}); exit}
  EndTrna();
- my $ttot = 0; for (keys %tandems) {$ttot += keys %{$tandems{$_}}} warn "$ttot tandems\n" if $verbose;
+ my $ttot = 0; for (sort keys %tandems) {$ttot += keys %{$tandems{$_}}} warn "$ttot tandems\n" if $verbose;
  TandemSplit();
  TandemDeoverlap('multi');
 }
@@ -145,8 +147,8 @@ sub Load_dna {
 }
 
 sub ReInt {
- for my $dna (keys %isl) {
-  for my $isle (keys %{$isl{$dna}}) {
+ for my $dna (sort keys %isl) {
+  for my $isle (sort keys %{$isl{$dna}}) {
    my @coords = split(/\+/, $isl{$dna}{$isle}{coord});
    for my $coord (@coords) {
     die unless $coord =~ /([^\/]+)\/(\d+)-(\d+)/;
@@ -192,7 +194,7 @@ sub SpanDeoverlap {
     }
     #warn "$$span{id} with supp $$span{supp} and score $$span{score}";
     my (@ints, @tnps);
-    for (keys %{$$span{ints}}) {
+    for (sort keys %{$$span{ints}}) {
     #for (split ',', $$span{ints}) {
      if (/Tnp/) {push @tnps, $_} elsif ($_) {push @ints, $_}
     }
@@ -233,8 +235,8 @@ sub SpanDeoverlap {
    }
   }
  }
- for my $dna (keys %tandems) {
-  for my $tand (keys %{$tandems{$dna}}) {
+ for my $dna (sort keys %tandems) {
+  for my $tand (sort keys %{$tandems{$dna}}) {
    my $t = $tandems{$dna}{$tand};
    next if $$t{rejected_by};
    next unless $$t{other};
@@ -274,8 +276,8 @@ sub SpanDeoverlap {
    }
   }
  }
- for my $dna (keys %tandems) {
-  for my $tand (keys %{$tandems{$dna}}) {
+ for my $dna (sort keys %tandems) {
+  for my $tand (sort keys %{$tandems{$dna}}) {
    my $t = $tandems{$dna}{$tand};
    next if $$t{rejected_by};
    next unless $$t{other};
@@ -306,7 +308,7 @@ sub Write {
  my %outIsles;
  for my $dna (sort keys %tandems) {
   $dna =~ /^([^\.]+)/;
-  for my $tand (sort {$tandems{$dna}{$a}{spans}[0]{L} <=> $tandems{$dna}{$b}{spans}[0]{L}} keys %{$tandems{$dna}}) {
+  for my $tand (sort {$tandems{$dna}{$a}{spans}[0]{L} <=> $tandems{$dna}{$b}{spans}[0]{L} || $a cmp $b} keys %{$tandems{$dna}}) {
    my $t = $tandems{$dna}{$tand};
    my $finalCt = scalar(@{$$t{spans}});
    my ($rejectStatement, $segct) = ('', scalar(@{$$t{segments}}));
@@ -314,7 +316,7 @@ sub Write {
    die "$header\nrejected_by=$$t{rejected_by}\n" if $$t{rejectees}{$$t{rejected_by}};
    if ($$t{rejected_by}) {$rejectStatement .= "Rejected by $$t{rejected_by}\n"}
    if (keys %{$$t{rejectees}}) {
-    $rejectStatement .= "Caused rejection of " . join(', ', keys %{$$t{rejectees}}) . "\n"
+    $rejectStatement .= "Caused rejection of " . join(', ', sort keys %{$$t{rejectees}}) . "\n"
    }
    warn "$$t{id}: $rejectStatement\n" if $$t{rejected_by};
    next if $$t{rejected_by};
@@ -329,13 +331,13 @@ sub Write {
     else {
      my %targetIsl;
      #warn join(",", keys %{$$t{members}});
-     for my $isle (keys %{$$t{members}}) {
+     for my $isle (sort keys %{$$t{members}}) {
       next if $isl{$dna}{$isle}{R} < $$span{L};
       next if $isl{$dna}{$isle}{rejected_by};
       next if $isl{$dna}{$isle}{L} > $$span{R};
       $targetIsl{$isl{$dna}{$isle}{target}}++;
      }
-     my @targets = keys %targetIsl;
+     my @targets = sort keys %targetIsl;
      $target = join(',', sort @targets) if @targets;
     }
     my $context = $target; $context = $contexts{$target} if $contexts{$target}; $context =~ s/^X$/Z/;
@@ -349,7 +351,7 @@ sub Write {
     if ($uniqIsles{$$span{ID}} > 1) {
      if ($uniqIsles{$$span{ID}} == 2) {
       my $olddna;
-      for my $dna2 (keys %outIsles) {
+      for my $dna2 (sort keys %outIsles) {
        next unless $outIsles{$dna2}{$$span{ID}};
        $outIsles{$dna2}{$$span{ID}}{ID} .= ".1";
        $olddna = $dna2;
@@ -366,14 +368,14 @@ sub Write {
     $$span{finalCt} = $finalCt;
     $$span{project} = $$t{project};
     $$span{t_id} = $$t{id};
-    $$span{t_rejectees} = join(',', keys %{$$t{rejectees}});
+    $$span{t_rejectees} = join(',', sort keys %{$$t{rejectees}});
     $outIsles{$dna}{$$span{ID}} = $span;
    }
   }
  }
  my %lines;
- for my $dna (keys %outIsles) {
-  for my $id (keys %{$outIsles{$dna}}) {
+ for my $dna (sort keys %outIsles) {
+  for my $id (sort keys %{$outIsles{$dna}}) {
    my $span = $outIsles{$dna}{$id};
    next if $$span{written};
    $$span{written} = 1;
@@ -395,7 +397,7 @@ sub Write {
     for (split(',', $$span{other}{target})) {
      next if ($_ eq "?"); $targets{$_} ++;
     }
-    my $target = join(',', keys %targets);
+    my $target = join(',', sort keys %targets);  # meth_islands patch 13: sorted (the island ID's context)
     my $context = $target; $context = $contexts{$target} if $contexts{$target}; $context =~ s/^X$/Z/;
     $$span{ID} = "$nick.$$span{trunc_len}.$context";
     my ($OLL, $OLR, $ORL, $ORR);
@@ -415,7 +417,7 @@ sub Write {
     $$span{compos} = ($dna eq $$span{other}{dna}) ? "circleJxn" : "cross";
     @{$span}{qw/len deltaint deltaside ints foreign housekeep hypoth delta_GC dinuc overall logscore/} = Scores($$span{coord}, -1);
     my @tnps; my @ints;
-    for (keys %{$$span{ints}}) {
+    for (sort keys %{$$span{ints}}) {
      if (/Tnp/) {push @tnps, $_} else {push @ints, $_}
     }
     $$span{center} = ($splitori) ? "$$span{center},$$span{other}{center}" : "$$span{other}{center},$$span{center}";
@@ -445,7 +447,7 @@ sub Write {
   }
  }
  open OUT, ">resolve3.gff";
- for (sort {$lines{$b}{supp} <=> $lines{$a}{supp}} keys %lines) { print OUT "$lines{$_}{line}\n"; warn "Wrote $_\n"; }
+ for (sort {$lines{$b}{supp} <=> $lines{$a}{supp} || $a cmp $b} keys %lines) { print OUT "$lines{$_}{line}\n"; warn "Wrote $_\n"; }
  close OUT;
  open OUT, ">prevScores.gff";
  for my $dna (sort keys %prevScores) {
@@ -461,14 +463,14 @@ sub TandemBuildCompOnly {
  warn "TandemBuildCompOnly\n" if $verbose;
  my ($mode) = ($_[0]); 
  my %other;
- for my $dna (keys %ends) {
+ for my $dna (sort keys %ends) {
   my %islands;
-  for (keys %{$ends{$dna}}) {  # For each vertex ...
+  for (sort keys %{$ends{$dna}}) {  # For each vertex ...
    my ($end, $j) = ($_, $ends{$dna}{$_});
    for (@{$trnas{$dna}}) {next if $$_{R} < $$j{L}; last if $$_{L} > $$j{R}; $$j{trna}{$$_{id}} =1} #; warn "$dna $end:$$j{L}-$$j{R} multiTrna\n" if keys %{$$j{trna}} > 1}
    my ($tand, %jmembers, %jtands);
    my ($bestSupp, $totSupp, %flag, $orient) = (0,0);
-   for (keys %{$$j{members}}) {
+   for (sort keys %{$$j{members}}) {
     die "ERROR parsing island name $_ for end $end: $dna $_ $$j{L} $$j{R}\n" unless/(.*)([LR])$/;  # $1=island $2=side
     my ($isle, $side) = ($1, $2);
     next if $isl{$dna}{$isle}{rejected_by} or $isl{$dna}{$isle}{tandem};  # Skip since previously evaluated as part of Islander tandem
@@ -481,21 +483,21 @@ sub TandemBuildCompOnly {
    }  # Record as new or augmented tandem or merger
    next unless keys %jmembers;
    if (keys %jtands == 0) {$$j{founder} =~ /(.*)([LR])$/; $tand = $1; }  # Start new tandem
-   else {$tand = (keys %jtands)[0]}  # Choose one at random
+   else {$tand = (sort keys %jtands)[0]}  # meth_islands patch 13: the first in sorted order (was Perl's hash order); Choose one at random
    #print "tand $tand best $bestSupp\n" if $end =~ /1996344|2027690|2039871|2044751/;
    if (keys %jtands > 1) {  # Merge from other(s) into chosen
     warn "Merging " . join(", ", keys %jtands) . "\n";
-    for my $old (keys %jtands) {
+    for my $old (sort keys %jtands) {
      #print "old $tandems{$dna}{$old}{bestSupp}, chosen $bestSupp" if $end =~ /1996344|2027690|2039871|2044751/;
      $totSupp += $tandems{$dna}{$old}{totSupp};
      $bestSupp = $tandems{$dna}{$old}{bestSupp}, $orient = $tandems{$dna}{$old}{orient} if $bestSupp < $tandems{$dna}{$old}{bestSupp};
      #print " > $bestSupp\n" if $end =~ /1996344|2027690|2039871|2044751/;
      next if $old eq $tand;
-     for (keys %{$tandems{$dna}{$old}{members}}) {
+     for (sort keys %{$tandems{$dna}{$old}{members}}) {
       $tandems{$dna}{$tand}{members}{$_} =1; $islands{$_} = $tand;
       $other{$isl{$dna}{$_}{ID}} = \%{$tandems{$dna}{$old}{other}} if $isl{$dna}{$_}{other} and $tandems{$dna}{$old}{other};
      }
-     for (keys %{$tandems{$dna}{$old}{ends}}) {$tandems{$dna}{$tand}{ends}{$_} =1}
+     for (sort keys %{$tandems{$dna}{$old}{ends}}) {$tandems{$dna}{$tand}{ends}{$_} =1}
      warn "Deleting $old\n";
      delete $tandems{$dna}{$old};
     }
@@ -508,7 +510,7 @@ sub TandemBuildCompOnly {
    $tandems{$dna}{$tand}{totSupp} += $totSupp;
    $tandems{$dna}{$tand}{dna} = $dna;
    #print "Current tand $tand best $tandems{$dna}{$tand}{bestSupp}, tot $tandems{$dna}{$tand}{totSupp}\n" if $end =~ /1996344|2027690|2039871|2044751/;
-   for my $isle (keys %jmembers) {
+   for my $isle (sort keys %jmembers) {
     $tandems{$dna}{$tand}{sources}{$isl{$dna}{$isle}{source}} = 1;
     $tandems{$dna}{$tand}{project} = $isl{$dna}{$isle}{project};
     $tandems{$dna}{$tand}{members}{$isle} = 1;
@@ -519,7 +521,7 @@ sub TandemBuildCompOnly {
     }
    }
   }  # end
-  for (keys %{$tandems{$dna}}) {
+  for (sort keys %{$tandems{$dna}}) {
    my $t = $tandems{$dna}{$_};
    my @ends = sort {$a <=> $b} keys %{$$t{ends}};
    #warn join(", ", @ends);
@@ -531,11 +533,11 @@ sub TandemBuildCompOnly {
    #warn "$dna $_ " . join(',', keys %{$t}) . "\n";
   }
  }  # dna
- for my $dna (keys %tandems) {
-  for my $tand (keys %{$tandems{$dna}}) {
+ for my $dna (sort keys %tandems) {
+  for my $tand (sort keys %{$tandems{$dna}}) {
    my $t = \%{$tandems{$dna}{$tand}};
    my $bestsupp = 0;
-   for my $isle (keys %{$$t{members}}) {
+   for my $isle (sort keys %{$$t{members}}) {
     next unless $other{$isl{$dna}{$isle}{ID}}{id};
     next unless $bestsupp < $other{$isl{$dna}{$isle}{ID}}{bestSupp};
     $$t{other} = $other{$isl{$dna}{$isle}{ID}};
@@ -547,8 +549,8 @@ sub TandemBuildCompOnly {
 
 sub TrnaStepoverTest {
  warn "TrnaStepoverTest\n" if $verbose;
- for my $dna (keys %ends) {
-  for my $tand (keys %{$tandems{$dna}}) {
+ for my $dna (sort keys %ends) {
+  for my $tand (sort keys %{$tandems{$dna}}) {
    my $t = \%{$tandems{$dna}{$tand}};
    my @tends = sort keys %{$$t{ends}};
    $$t{trnaStepoverTest} = sub {return 1 if shift() < $ends{$dna}{$tends[0]}{L}};
@@ -560,14 +562,14 @@ sub TrnaStepoverTest {
 sub TandemBuildTrna {  # Tandem count from Islander unchanged by Comp inclusion
  my ($mode, $change) = ($_[0], 0);
  my %other;
- for my $dna (keys %ends) {
-  for my $tand (keys %{$tandems{$dna}}) {
+ for my $dna (sort keys %ends) {
+  for my $tand (sort keys %{$tandems{$dna}}) {
    my $t = \%{$tandems{$dna}{$tand}};
    #warn "$tand\n";
-   for (keys %{$$t{ends}}) { #$ends{$dna}}) {  # For each vertex ...
+   for (sort keys %{$$t{ends}}) { #$ends{$dna}}) {  # For each vertex ...
     my ($end, $j) = ($_, $ends{$dna}{$_});
     #warn "$end $$j{supp}\n";
-    for (keys %{$$j{members}}) {  # Islands using that vertex
+    for (sort keys %{$$j{members}}) {  # Islands using that vertex
      #warn "$dna $end $_ $$j{L} $$j{R}\n";
      die "$dna $_ $$j{L} $$j{R}" unless/(.*)([LR])$/;  # $1=island $2=side
      my ($isle, $side, $otherside) = ($1, $2, $2); $otherside =~ tr/LR/RL/; $otherside = $isl{$dna}{$isle}{'end'.$otherside};
@@ -592,13 +594,13 @@ sub TandemBuildTrna {  # Tandem count from Islander unchanged by Comp inclusion
     }
    }  # end
   }
-  for (keys %{$tandems{$dna}}) {$tandems{$dna}{$_}{power} = scalar(keys %{$tandems{$dna}{$_}{ends}})}
+  for (sort keys %{$tandems{$dna}}) {$tandems{$dna}{$_}{power} = scalar(keys %{$tandems{$dna}{$_}{ends}})}
  }  # dna
- for my $dna (keys %tandems) {
-  for my $tand (keys %{$tandems{$dna}}) {
+ for my $dna (sort keys %tandems) {
+  for my $tand (sort keys %{$tandems{$dna}}) {
    my $t = \%{$tandems{$dna}{$tand}};
    my $bestsupp = 0;
-   for my $isle (keys %{$$t{members}}) {
+   for my $isle (sort keys %{$$t{members}}) {
     next unless $other{$isl{$dna}{$isle}{ID}};
     next unless $bestsupp < $other{$isl{$dna}{$isle}{ID}}{bestSupp};
     $$t{other} = $other{$isl{$dna}{$isle}{ID}};
@@ -643,7 +645,8 @@ sub TandemDeoverlap {
    $$d{$b}{bestSupp} <=> $$d{$a}{bestSupp} ||
    $$d{$a}{bestScore} <=> $$d{$b}{bestScore} ||
    $$d{$a}{questionable} <=> $$d{$b}{questionable} ||
-   $$d{$b}{power} <=> $$d{$a}{power}
+   $$d{$b}{power} <=> $$d{$a}{power} ||
+   $a cmp $b  # meth_islands patch 13: ties by tandem name (was Perl's hash order)
   } keys %{$d}}
   elsif ($mode eq 'FPformula') {@order = sort {$tandems{$dna}{$a}{bestScore} <=> $tandems{$dna}{$b}{bestScore}} keys %{$tandems{$dna}}}  # Lower overall => better island
   elsif ($mode eq 'random') {@order = shuffle keys %{$tandems{$dna}}}
@@ -671,7 +674,7 @@ sub TandemDeoverlap {
     $gnm{bestRejected} = $$t2{bestSupp} unless $gnm{bestRejected} and $gnm{bestRejected} > $$t2{bestSupp} and $$t2{bestSupp} > 0;
     $$t2{rejected_by} = $$t{id}; $$t2{other}{rejected_by} = $$t{id} if $$t2{other};
     warn "$$t2{dna}: $$t2{id} rejected\n";
-    for (keys %{$$t2{members}}) {$isl{$dna}{$_}{rejected_by} .= ",$$t{id}"}
+    for (sort keys %{$$t2{members}}) {$isl{$dna}{$_}{rejected_by} .= ",$$t{id}"}
     $$t{rejectees}{$$t2{id}} ++;
     #print "$dna:$$t2{id} $$_{L}-$$_{R} rejected by $$t{id} with CIs $ci\n";
     #for (@{$$t2{spans}}) {die "$dna @coords, @coords2\n" unless $$_{source}; push @{$ct{CIrejects}}, "$dna:$$t2{id} $$_{L}-$$_{R} rejected by $$t{id} with CIs $ci" if $$_{source} eq 'TIGER,Islander'}
@@ -685,7 +688,7 @@ sub TandemSplit {
  warn "TandemSplit\n" if $verbose; 
  for my $dna (sort keys %tandems) {
   my $isleCt = 0;
-  for (keys %{$tandems{$dna}}) {
+  for (sort keys %{$tandems{$dna}}) {
    my ($tand, $t) = ($_, $tandems{$dna}{$_});
    #print scalar(keys %{$$t{members}}), " members in $$t{id}\n"; for (keys %{$$t{members}}) {print "$_\n";} print scalar(keys %{$$t{ends}}), " ends in $$t{id}\n";
    my ($L, @segments, %members, %coordpos, @coords, %supps, %segCt, @noInts, $noIntFlag, %cuts, @span, %usedTrna, @priorities);
@@ -710,7 +713,7 @@ sub TandemSplit {
    }
    #warn "Coords - $$t{id}: @coords\n";
    for my $R (@coords) {  # Survey each segment for size, ints, find noInt segment blocks
-    if ($ends{$dna}{$R}{trna}) {for (keys %{$ends{$dna}{$R}{trna}}) {$usedTrna{$_} ++}}
+    if ($ends{$dna}{$R}{trna}) {for (sort keys %{$ends{$dna}{$R}{trna}}) {$usedTrna{$_} ++}}
     $L = $coords[0], next unless $L;
     my $reject = '';
     my $len = $R - $L + 1;
@@ -819,12 +822,12 @@ sub TandemSplit {
      #print "$$t{spans}[-1]{source} $$t{id} $dna $L $R\n";
      $isleCt ++;
      Span($dna, $L, $R) unless $prevScores{$dna}{$L}{$R};
-     for (keys %{$prevScores{$dna}{$L}{$R}}) {$$t{spans}[-1]{$_} = $prevScores{$dna}{$L}{$R}{$_}}
+     for (sort keys %{$prevScores{$dna}{$L}{$R}}) {$$t{spans}[-1]{$_} = $prevScores{$dna}{$L}{$R}{$_}}
      $$t{bestScore} = $$t{spans}[-1]{logscore} unless $$t{bestScore} and $$t{bestScore} < $$t{spans}[-1]{logscore};
      $lastCut = $cuts[$j];
     }
    }
-   for my $L (keys %members) {for my $R (keys %{$members{$L}}) {for my $isle (@{$members{$L}{$R}}) {  # Reject original island to prevent reuse
+   for my $L (sort keys %members) {for my $R (sort keys %{$members{$L}}) {for my $isle (@{$members{$L}{$R}}) {  # Reject original island to prevent reuse
     $isl{$dna}{$isle}{rejected_by} .= "split($tand)," unless $isl{$dna}{$isle}{tandem};
    }}}
    ($$t{segments}, $$t{cuts}, $$t{coords}, $$t{coordpos}, $$t{calls}) = (\@segments, \@cuts, \@coords, \%coordpos, \%members);
@@ -853,7 +856,7 @@ sub ProcessRound {
   %best = (sco => $sum, split => $s) unless $best{sco} and $best{sco} < $sum;
  }
  #print "$dna $lastCut $best{sco} $best{split} ", keys(%{$splits[$best{split}]}), "\n";
- return keys %{$splits[$best{split}]};
+ return sort keys %{$splits[$best{split}]};
 }
 
 sub Span {
@@ -865,7 +868,7 @@ sub Span {
  if ($L == 1 or $R == 1) { $$p{center} = 1 }
  if ($L == $stats{$dna}{len} or $R == $stats{$dna}{len}) { $$p{center} = $stats{$dna}{len} }
  $$p{dna} = $dna; die unless $$p{dna};
- my $ints = join(",", keys %{$$p{ints}});
+ my $ints = join(",", sort keys %{$$p{ints}});
  #warn "$dna/$L-$R: $ints";
  $$p{line} =~ s/ints=[^;]+;/ints=$ints;/;
  return @out;
@@ -919,7 +922,7 @@ sub Ends {
     $i{$side} = $$to{coord};
     #print "switch: from $$from{coord} to $$to{coord}\n";
    }
-   for (keys %{$$from{members}}) {
+   for (sort keys %{$$from{members}}) {
     $$to{members}{$_} ++;
     die "$dna $_ parse" unless /(.*)([LR])$/;
     $isl{$dna}{$1}{'end'.$2} = $$to{coord};
@@ -946,7 +949,7 @@ sub EndCt {
 
 sub EndTrna {
  for my $dna (sort keys %ends) {
-  for my $end (keys %{$ends{$dna}}) {
+  for my $end (sort keys %{$ends{$dna}}) {
    for (@{$trnas{$dna}}) {next if $$_{R} < $end; last if $$_{L} > $end; $ends{$dna}{$end}{trna}{$$_{id}} =1}
   }
  }
@@ -991,8 +994,8 @@ sub Islander {
 
 sub FreshTandem {  # Separated from Islander because endL,endR may change during loading
  warn "FreshTandem\n" if $verbose; 
- for my $dna (keys %isl) {
-  for my $isle (keys %{$isl{$dna}}) {
+ for my $dna (sort keys %isl) {
+  for my $isle (sort keys %{$isl{$dna}}) {
    my $i = \%{$isl{$dna}{$isle}};
    @{$i}{qw/len deltaint deltaside ints foreign housekeep hypoth delta_GC dinuc overall logscore/} = Span($dna, $$i{endL}, $$i{endR});
    my $t = \%{$tandems{$dna}{$$i{group}}};
@@ -1007,7 +1010,7 @@ sub FreshTandem {  # Separated from Islander because endL,endR may change during
    $$t{dna} = $dna;
    #warn "Making $$t{id}: $dna $$i{group}\n";
   }
-  for (keys %{$tandems{$dna}}) {$tandems{$dna}{$_}{power} = scalar(keys %{$tandems{$dna}{$_}{ends}})}
+  for (sort keys %{$tandems{$dna}}) {$tandems{$dna}{$_}{power} = scalar(keys %{$tandems{$dna}{$_}{ends}})}
  }
 }
 
@@ -1117,7 +1120,7 @@ sub IntsWithin {
   next unless $$e[$i];
   #warn "$$e[$i]{dna}";
   my ($dna, $L, $R) = @{$$e[$i]}{qw/dna L R/};
-  for my $annot (keys %{$intList{$dna}}) { # int must be over half within island
+  for my $annot (sort keys %{$intList{$dna}}) { # int must be over half within island
    my $int = $intList{$dna}{$annot};
    my ($within, $midpt) = (0, $$int{mid});
    $within = 1 if $midpt > $L and $midpt < $R;
@@ -1133,7 +1136,7 @@ sub DeltaInt { # Shortest distance between any internal integrase gene end and a
  for my $i (0,1) {
   next unless $$c[$i];
   my ($dna, $L, $R) = ($$c[$i]{dna}, sort {$a <=> $b} @{$$c[$i]}{qw/S Ecorr/});
-  for (keys %{$ints}) {
+  for (sort keys %{$ints}) {
    next unless $dna eq $$ints{$_}{dna};
    my ($intL, $intR) = ($$ints{$_}{L}, $$ints{$_}{R});
    $ret = $intL-$L, $side = 'L' if $intL-$L < $ret;

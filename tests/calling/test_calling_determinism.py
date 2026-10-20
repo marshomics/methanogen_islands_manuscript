@@ -9,6 +9,7 @@ The calling scripts of the whole genome are covered end to end on morty by the s
 """
 import csv
 import os
+import re
 import subprocess
 
 import pytest
@@ -58,3 +59,17 @@ def test_merge_ties_do_not_depend_on_perl_hash_order(tmp_path, gid):
     olds = {run_merge(old, gid, s, str(tmp_path / f"old_{s}")) for s in SEEDS}
     assert len(olds) > 1, "the fixture no longer exercises a hash-order tie in the unpatched merge.pl"
     assert outs[SEEDS[0]] in olds
+
+
+def test_calling_scripts_visit_hash_keys_in_sorted_order(tmp_path):
+    """Follow-up (patch 13): no TIGER script the pipeline runs (islander.pl, tiger.pl, resolve3.pl, typing.pl and
+    every script they call) iterates hash keys in Perl's hash order, and every sort of hash keys ends with the key
+    itself (tools/perl_hash_order.py). In the release-1 tree (7e7c0d2) the check reports 102 sites, among them resolve3.pl's
+    'Choose one at random' tandem choice and tater.pl's transposase serial numbers."""
+    import sys
+    bindir = export(os.path.join("TIGER", "bin"), str(tmp_path / "code"))
+    r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "perl_hash_order.py"), "--bin", bindir],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-1000:]
+    scripts = int(re.search(r"(\d+) scripts", r.stdout).group(1))
+    assert scripts >= 24, f"only {scripts} scripts found from the entry points: the call graph was not followed"

@@ -1,11 +1,25 @@
 meth_islands TIGER patch 13-sorted-tie-breaks.patch
 Findings: follow-up to the 2026 audit (CHANGELOG 'TIGER is not reproducible to the base pair', 2026-10-19)
 
-Perl randomises hash order per process, and TIGER decided ties between equally supported or equally scored calls
-in that order, so runs of identical code on identical inputs could call an island 1-3 bp differently (the .9.CMD
-element of V115_i2 and V287_i2, tests/integration/tiger_replicates.tsv). Every output-affecting decision that
-iterated hash keys now has a total order; each change only adds lower-priority keys, so decisions without ties are
-unchanged:
+Perl randomises hash order per process, and TIGER's scripts visited hash keys in that order wherever they looped
+over a hash, numbered items or chose among equals, so runs of identical code on identical inputs could differ: by
+1-3 bp in a call (the .9.CMD element of V115_i2 and V287_i2, tests/integration/tiger_replicates.tsv), in the
+reference genome reported for a call (gnm=), in transposase serial numbers (annot=Tnp_*.N) and in the order of
+output rows (seed experiment on the release before this patch, tests/calling/evidence/hash_seed_panel.tsv).
+Every script the pipeline runs (islander.pl, tiger.pl, resolve3.pl, typing.pl and the scripts they call, 24 in
+all) now visits hash keys in sorted (string) order -- 'keys %h' in a loop, join, slice or return became
+'sort keys %h' (86 sites) -- and every sort of hash keys ends with the key itself, so that ties no longer fall back
+to hash order (tools/perl_hash_order.py checks both rules). Rules where an order decides something:
+  tater.pl    transposase serials (annot=Tnp_<family>.<n>) are numbered in sorted protein-ID order, which is
+              genome order for prokka locus tags; genome.gff rows: contig, L, R, then gene ID
+  dnaStats.pl .stats rows: length, then name
+  introns.pl  splice site: splice score, iso score, then site name
+  island_finder.pl  tandem groups are tiled in sorted order (the order numbers the tiled islands, and equal-score
+              overlaps go to the lower number); integrase lists (intList, intCoords) and questionable tRNAs sorted
+  resolve3.pl tandems by start of the first span, then name; TandemDeoverlap('multi'): bestSupp, bestScore,
+              questionable, power, then name; the tandem a vertex joins when it touches several (upstream comment:
+              'Choose one at random') is the first in sorted order; an island's target list (the context of its
+              ID) and the ints=/rejectees= lists sorted; resolve3.gff rows: support, then coordinates
   merge.pl    candidate order: support, then contig, start, end, line (the order tiger.pl writes; was input order);
               representative of a group of virtually identical calls: support, then the higher bit-score sum of
               the category's representative, then the category name (integrase + query side); value lists
@@ -16,12 +30,213 @@ unchanged:
               order of uninterrupteds.txt (was: the first one read); GFF rows by contig, L, R, then key; ints= sorted;
               per-contig loops sorted
 
+Each change only adds lower-priority keys or fixes an order that was arbitrary, so decisions without ties are
+unchanged. The hunks below are the complete list of changes.
+
 Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
 566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
 
+--- a/bin/dnaStats.pl
++++ b/bin/dnaStats.pl
+@@ -1,4 +1,6 @@
+ #!/usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ 
+ # OPTIONS
+@@ -17,11 +19,11 @@
+ MoveDnas();
+ Tax();
+ RepliconEvidence();
+-for (keys %stats) {$stats{$_}{replicon} = Replicon($_)};
++for (sort keys %stats) {$stats{$_}{replicon} = Replicon($_)};
+ Stats();
+ Gffs();
+ Trna();
+-for (keys %stats) {PerDna($_) unless $_ eq 'all'}
++for (sort keys %stats) {PerDna($_) unless $_ eq 'all'}
+ 
+ # SUBROUTINES
+ sub MoveDnas {
+@@ -103,14 +105,14 @@
+   $stats{$entry}{hskp} += $hskpEnrich{$1} if $hskpEnrich{$1};
+   $stats{$entry}{forn} += $fornEnrich{$1} if $fornEnrich{$1};
+  }
+- for my $entry (keys %stats) { # Includes 'all'
++ for my $entry (sort keys %stats) { # Includes 'all'
+   for (qw/len pfam hypoth hskp forn cds/) {
+    $stats{$entry}{$_} = 0 unless $stats{$entry}{$_};
+    $stats{all}{$_} += $stats{$entry}{$_} unless $entry eq 'all';
+   }
+  }
+  open OUT, ">$dna.stats";
+- for my $entry (sort {$stats{$b}{len} <=> $stats{$a}{len}} keys %stats) {
++ for my $entry (sort {$stats{$b}{len} <=> $stats{$a}{len} or $a cmp $b} keys %stats) {
+   $stats{$entry}{hypoth} = ($stats{$entry}{cds}-$stats{$entry}{pfam})/$stats{$entry}{cds} if $stats{$entry}{cds};
+   for (qw/hskp forn/) {$stats{$entry}{$_} /= $stats{$entry}{pfam} if $stats{$entry}{pfam}}
+   $stats{$entry}{replicon} = 'NA' if $entry eq 'all';;
+@@ -129,17 +131,17 @@
+ }
+ 
+ sub Circularity {
+- if ($circularity =~ /^[lL]$/) {for (keys %stats) {$stats{$_}{circ} = 'Lin'} return}
+- elsif (not -f $circularity) {for (keys %stats) {$stats{$_}{circ} = 'Cir'} return}
++ if ($circularity =~ /^[lL]$/) {for (sort keys %stats) {$stats{$_}{circ} = 'Lin'} return}
++ elsif (not -f $circularity) {for (sort keys %stats) {$stats{$_}{circ} = 'Cir'} return}
+  for (@{ReadFile($circularity)}) {
+   next unless /^(\S+)\t([CL])/i and $stats{$1};
+   $stats{$1}{circ} = (uc $2 eq 'C') ? 'Cir' : 'Lin';  # meth_islands patch 09: same codes as -circle C/L (island_finder.pl tests 'Cir')
+  }
+- for (keys %stats) {$stats{$_}{circ} = 'Cir' unless $stats{$_}{circ}}
++ for (sort keys %stats) {$stats{$_}{circ} = 'Cir' unless $stats{$_}{circ}}
+ }
+ 
+ sub Gffs {
+- my $gfftest = 0; for (keys %gff) {$gfftest ++ if $gff{$_}}
++ my $gfftest = 0; for (sort keys %gff) {$gfftest ++ if $gff{$_}}
+  unless ($gfftest) { # May have already collected during sub Stats
+   for (@{ReadFile("$dna.gff")}) {$gff{$1} .= $_ . "\n" if /^(\S+)/; $trna2dna{$2} = $1 if /^(\S+).*\ttm*RNA.*ID=([^;]+)/i}
+  }
+--- a/bin/introns.pl
++++ b/bin/introns.pl
+@@ -1,4 +1,6 @@
+ #! /usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ # autocorrect aragorn miscall of anticodon loop with lower-casing of spliced.struct
+ 
+@@ -104,6 +106,7 @@
+   unless (keys %{$spliced{$id}}) {warn "$id: No tSE hits\n"; next}
+   my $pick = (sort {$spliced{$id}{$b}{splice_score} <=> $spliced{$id}{$a}{splice_score} ||
+                     $spliced{$id}{$b}{iso_score}    <=> $spliced{$id}{$a}{iso_score}    # Best iso corrected by IPD = nominal iso
++                    || $a cmp $b  # meth_islands patch 13: ties by splice-site name (was Perl's hash order)
+   } keys %{$spliced{$id}})[0];
+   $n{$id}{splice_site} = $pick; #$n{$id}{splice_site} =~ s/.*\.(\d[A-Z][a-z]).*/$1/;
+   $n{$id}{seq} = $seqs{$id}{$pick};
+@@ -167,7 +170,7 @@
+  return "No split trna calls" unless scalar(keys %n);
+  warn scalar(keys %n), " original split trna calls\n";
+   # Todo: Store original Tloop, swap in perfect one so trnascan-SE works, restore at end
+- for my $id (keys %n) {  # Truncations
++ for my $id (sort keys %n) {  # Truncations
+   $n{$id}{seq} = uc $n{$id}{seq};
+   $n{$id}{seq} =~ s/(...)$//; $n{$id}{cca} = uc $1; $n{$id}{cca} =~ s/\./N/g; $n{$id}{cca} =~ s/N*$//;
+   if ($n{$id}{seq} =~ s/^(\.+)//) {my $l = length $1; if ($n{$id}{dir} > 0) {$n{$id}{L} += $l; $n{$id}{trunc_start} = $l} else {$n{$id}{R} -= $l; $n{$id}{trunc_end} = $l}}
+@@ -234,7 +237,7 @@
+    @{$n{$orig}}{qw/start a_site intron_coord intron_len seq cca ghost presplice_score/} = (@{$n{$id}}{qw/start a_site intron_coord intron_len seq cca/}, $ghost, $score); 
+   }
+  }
+- for (keys %n) {delete $n{$_} if /prime|both/}
++ for (sort keys %n) {delete $n{$_} if /prime|both/}
+ }
+ 
+ sub Tloop {
+--- a/bin/island_finder.pl
++++ b/bin/island_finder.pl
+@@ -1,4 +1,6 @@
+ #! /usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ 
+ # OPTIONS
+@@ -117,7 +119,7 @@
+   unless ($dupe) {Reason('0. not from tRNA terminus'); next}
+ 
+   my $questionable = '';
+-  for my $id (keys %trnas){   # Hit cannot be within unquestionable tRNA
++  for my $id (sort keys %trnas){   # Hit cannot be within unquestionable tRNA
+    if ($hitStart == $qStart_genomic) {Reason('1. hit same or already-known tRNA'); next MAIN}
+    if ($hitStart >= $trnas{$id}{L} && $hitStart <= $trnas{$id}{R} or
+       $hitEnd >= $trnas{$id}{L} && $hitEnd <= $trnas{$id}{R}){
+@@ -245,7 +247,7 @@
+ }
+ 
+ sub TandemTile { # tile spans within tandem group, until too-long int-less break
+- for my $gp (keys %tandem_gps) {
++ for my $gp (sort keys %tandem_gps) {  # meth_islands patch 13: sorted (the order numbers the tiled islands)
+   my ($break, $last, $origin, @segments); my $segment = 0;
+   for my $i (sort {$isles[$a]{size} <=> $isles[$b]{size}} @{$tandem_gps{$gp}{orig}}) { # isle ids, working from proximal toward distal
+    $segment ++;
+@@ -264,7 +266,7 @@
+     my $ints = IntsWithin($prox, $last, $origin);
+     $intTest = 'i' if scalar keys %{$ints}; # New segment has an int
+     @{$isles[$i]}{qw/size segment ints proximal/} = ($size, $segment.$intTest, $ints, $prox);
+-    push @segments, {}; for (keys %{$isles[$i]}) {$segments[-1]{$_} = $isles[$i]{$_}}
++    push @segments, {}; for (sort keys %{$isles[$i]}) {$segments[-1]{$_} = $isles[$i]{$_}}
+     $segments[-1]{segment} .= 'o' if $origin == 1;
+     push @{$tandem_gps{$gp}{frag}}, "$isles[$i]{hitStart}-$isles[$i]{hitEnd}";
+     for (sort keys %{$ints}) {push @{$tandem_gps{$gp}{ints}}, ${$isles[$i]{ints}}{$_}{annot}}
+@@ -297,8 +299,8 @@
+      next unless @best and ${$best[2]}[$j]{size};
+      my $id = scalar @isles;
+      push @{$tandem_gps{$gp}{tiled}}, $id; $segments[$best[1]]{id} = $id;
+-     for (keys %{$segments[$best[1]]}) {$isles[$id]{$_} = $segments[$best[1]]{$_}}
+-     for (keys %{${$best[2]}[$j]}) {$isles[$id]{$_} = ${$best[2]}[$j]{$_}}
++     for (sort keys %{$segments[$best[1]]}) {$isles[$id]{$_} = $segments[$best[1]]{$_}}
++     for (sort keys %{${$best[2]}[$j]}) {$isles[$id]{$_} = ${$best[2]}[$j]{$_}}
+      my @parts; for my $j (0..$best[1]) {push @parts, $segments[0]{segment}; shift @segments}
+      $isles[$id]{segments} = '[' . join(',', @parts) . ']';
+      $tandem_gps{$gp}{sum} .= $isles[$id]{segments};
+@@ -340,7 +342,7 @@
+ sub DeltaInt { # Shortest distance between any internal integrase gene end and an island end
+  my ($ints, $L, $R, $origin, $ret) = @_;
+  $R += $stats{len} if $origin == 1; # virtual right end for origin-spanning island
+- for (keys %$ints) {
++ for (sort keys %$ints) {
+   my ($intL, $intR) = ($$ints{$_}{L}, $$ints{$_}{R});
+   if ($origin == 1 and $intL < $R) { for ($intL, $intR) {$_ += $stats{len}} }
+   $ret = $intL-$L if $intL-$L < $ret;
+@@ -426,7 +428,7 @@
+   next if defined $isles[$i]{on} or $isles[$i]{reject};
+   IntegrateBettersSignals($i, @{$isles[$i]{better}});
+  }
+- for my $gp (keys %tandem_gps) { # Prepare all tilings; most numerous, then highest summed score wins
++ for my $gp (sort keys %tandem_gps) { # Prepare all tilings; most numerous, then highest summed score wins
+   my ($break, @tilings, @win);
+   #print "Group $gp: ", join(',', @{$tandem_gps{$gp}}), "\n";
+   for my $i (@{$tandem_gps{$gp}{orig}}) { # Seed tilings with tRNA-touching islands only
+@@ -490,8 +492,8 @@
+   $$_{pot_ints}  = join(',', @{$tandem_gps{$$_{group}}{ints}});
+   $$_{group} .= $tandem_gps{$$_{group}}{sum};
+   $serial++;
+-  for my $int (keys %{$$_{ints}}) {$$_{intCoords} .= "$$_{ints}{$int}{L}..$$_{ints}{$int}{R},"}
+-  for my $int (keys %{$$_{ints}}) {$$_{intList} .= "$$_{ints}{$int}{annot},"}
++  for my $int (sort keys %{$$_{ints}}) {$$_{intCoords} .= "$$_{ints}{$int}{L}..$$_{ints}{$int}{R},"}
++  for my $int (sort keys %{$$_{ints}}) {$$_{intList} .= "$$_{ints}{$int}{annot},"}
+   $out = "$accession\tisland_finder\tgenomic_island\t$$_{L}\t$$_{R}\t$$_{overall}\t$$_{strand}\t.\tID=$accession.$serial;";
+   for my $attribute (qw/trna int_site int_site_type trna_dupe tRNA_L tRNA_R tRNA_len tRNA_aaa tRNA_aa A_site J_site questionable qStart qEnd hitStart hitEnd percent_id bit_score/) {
+    if ($$_{trna}) {$out .= "$attribute=$$_{$attribute};"}
+--- a/bin/islander.pl
++++ b/bin/islander.pl
+@@ -1,4 +1,6 @@
+ #!/usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ 
+ # OPTIONS
+@@ -34,7 +36,7 @@
+ if ($virus) {$extra .= "-virus $virus "}
+ RunCommand("perl $dir/dnaStats.pl -circle $circularity $extra$force $verbose $prefix", "$prefix.stats");  # meth_islands patch 12 # take stats and prepare DNA subfolders
+ for (@{ReadFile("$prefix.stats")}) {$stats{$1} = $_ if /(\S+)/}
+-for (keys %stats) {PerDna($_) unless $_ eq 'all'}
++for (sort keys %stats) {PerDna($_) unless $_ eq 'all'}
+ PrintFinal();
+ 
+ # SUBROUTINES
 --- a/bin/merge.pl
 +++ b/bin/merge.pl
-@@ -37,7 +37,9 @@ while (<IN>) {
+@@ -1,4 +1,6 @@
+ #! /usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ 
+ die "Called \"$0 @ARGV\" on " . localtime . "\nUsage: $0 file type outfile_prefix nickname\ne.g., perl $0 57779.island.gff island 57779 Eco837\n" unless @ARGV == 4;
+@@ -37,7 +39,9 @@
  close IN;
  
  my ($index, %groups) = (0); 
@@ -32,7 +247,42 @@ Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commi
  open MRG, ">$prefix.$type.merge.gff";
  open NOV, ">$prefix.$type.nonoverlap.gff";
  for my $i (@comp) {  # Make groups based on OL, OR
-@@ -116,11 +118,13 @@ for my $i (@comp) { # Transfer labels, add supports, for mergers
+@@ -68,7 +72,7 @@
+   #print "$index2 same as $index gp=$gp: merge?\n";
+   if ($$j{group} and $$j{group} ne $gp and $groups{$$j{group}}) {  # Two groups need merging
+    my ($good, $bad) = sort {$a <=> $b} ($gp, $$j{group});
+-   for (keys %{$groups{$bad}{members}}) {$groups{$good}{members}{$_} ++; $comp[$_]{group} = $good}
++   for (sort keys %{$groups{$bad}{members}}) {$groups{$good}{members}{$_} ++; $comp[$_]{group} = $good}
+    for (qw/OLL ORL/) {$groups{$good}{$_} = $groups{$bad}{$_} if $groups{$bad}{$_} < $groups{$good}{$_}} # Always expanding overlap
+    for (qw/OLR ORR/) {$groups{$good}{$_} = $groups{$bad}{$_} if $groups{$bad}{$_} > $groups{$good}{$_}}
+    delete $groups{$bad};
+@@ -85,7 +89,7 @@
+  }
+  #print "index=$index gp=$gp i-index=$$i{index} i-gp=$$i{group}\n";
+ }
+-for (keys %groups) {  # specify span(s) to check for overlap
++for (sort keys %groups) {  # specify span(s) to check for overlap
+  my $gp = $groups{$_};
+  #die "$$gp{piecect}, $$gp{dna0}, @$gp{qw/OLL OLR ORL ORR/}\n"; #$$gp{spans}[0][0]\n";
+  if ($$gp{piecect} == 1) {@{$$gp{spans}[0]} = ($$gp{dna0}, (sort {$a <=> $b} @$gp{qw/OLL OLR ORL ORR/})[1,2]); next}
+@@ -101,7 +105,7 @@
+  for (qw/islander brief contextsum IS/) {my $val = ''; $val = $$i{$_} if $$i{$_}; if ($_ eq 'IS') {$val =~ s/q[12],//g; $val =~ s/,score:[0-9]+//g}; $groups{$$i{group}}{$_}{$val} ++}
+  next if $$i{reject};
+  my (%support);
+- for (keys %$i) {$support{"$$i{int}$$i{side}"}{$_} = $$i{$_}} # Combining supports for virtually same island
++ for (sort keys %$i) {$support{"$$i{int}$$i{side}"}{$_} = $$i{$_}} # Combining supports for virtually same island
+  for my $j (@comp[$index..$#comp]) {
+   next if $$j{reject};
+   next if $$j{group} ne $$i{group};
+@@ -109,18 +113,20 @@
+   $$j{reject} ++;
+   my $cat = "$$j{int}$$j{side}"; # Prevents overcounts from short island:qlen (found in both orientations) or from multiple mobility zymes (different ints)
+   unless ($support{$cat}) {
+-   for (keys %$j) {$support{$cat}{$_} = $$j{$_}}
++   for (sort keys %$j) {$support{$cat}{$_} = $$j{$_}}
+    $support{$cat}{supp} = 0; # Will add back in next line
+   }
+   $support{$cat}{supp} += $$j{supp};
    #warn "$$j{group} $cat $$j{supp} $support{$cat}{supp}\n";
   }
   push @merge, {};
@@ -41,16 +291,513 @@ Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commi
 + # order; it now goes to the higher bit-score sum of the category's representative call, then to the category name
 + my $top = (sort {$support{$b}{supp} <=> $support{$a}{supp} or ($support{$b}{bitsum} // 0) <=> ($support{$a}{bitsum} // 0) or $a cmp $b} keys %support)[0];
   $support{$top}{line} =~ s/^(\S+\t\S+\t\S+\t\S+\t\S+\t)(\S+)/$1$support{$top}{supp}/;
-  for (keys %{$support{$top}}) {next if /^reject$/; $merge[-1]{$_} = $support{$top}{$_}}
+- for (keys %{$support{$top}}) {next if /^reject$/; $merge[-1]{$_} = $support{$top}{$_}}
++ for (sort keys %{$support{$top}}) {next if /^reject$/; $merge[-1]{$_} = $support{$top}{$_}}
   for (qw/islander brief context IS/) { # Did these vary within the group?
 -  my @vals = sort {$groups{$$i{group}}{$_}{$b} <=> $groups{$$i{group}}{$_}{$a}} keys %{$groups{$$i{group}}{$_}};
 +  my @vals = sort {$groups{$$i{group}}{$_}{$b} <=> $groups{$$i{group}}{$_}{$a} or $a cmp $b} keys %{$groups{$$i{group}}{$_}};  # meth_islands patch 13: count ties by value
    for (@vals) {s/,/\//g}
    $merge[-1]{$_ . 's'} = join ',', @vals;
    $merge[-1]{$_ . 's'} =~ s/^,//; $merge[-1]{$_ . 's'} =~ s/,$//;
+--- a/bin/relAbun.pl
++++ b/bin/relAbun.pl
+@@ -1,4 +1,6 @@
+ #!/usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ use Getopt::Long;
+ 
+@@ -102,7 +104,7 @@
+   $abuns{$_} /= $abuns{$1} * $abuns{$2} if $abuns{$1} and $abuns{$2};
+  }
+  for (@monos) {$abuns{$_} /= 0.25}
+- for (keys %abuns) {$abuns{$_} = sprintf ( "%.4f", $abuns{$_} )}
++ for (sort keys %abuns) {$abuns{$_} = sprintf ( "%.4f", $abuns{$_} )}
+  return \%abuns;
+ }
+ 
+--- a/bin/resolve3.pl
++++ b/bin/resolve3.pl
+@@ -1,4 +1,6 @@
+ #! /usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ use List::Util qw(shuffle);
+ use File::Spec;
+@@ -45,7 +47,7 @@
+ if ($mode{tiger} and $mode{islander}) {
+  #if (defined $mode{superpositive}) {my $superpos = Superpositives($mode{superpositive}); exit}
+  EndTrna();
+- my $ttot = 0; for (keys %tandems) {$ttot += keys %{$tandems{$_}}} warn "$ttot tandems\n" if $verbose;
++ my $ttot = 0; for (sort keys %tandems) {$ttot += keys %{$tandems{$_}}} warn "$ttot tandems\n" if $verbose;
+  TandemSplit();
+  TandemDeoverlap('multi');
+ }
+@@ -145,8 +147,8 @@
+ }
+ 
+ sub ReInt {
+- for my $dna (keys %isl) {
+-  for my $isle (keys %{$isl{$dna}}) {
++ for my $dna (sort keys %isl) {
++  for my $isle (sort keys %{$isl{$dna}}) {
+    my @coords = split(/\+/, $isl{$dna}{$isle}{coord});
+    for my $coord (@coords) {
+     die unless $coord =~ /([^\/]+)\/(\d+)-(\d+)/;
+@@ -192,7 +194,7 @@
+     }
+     #warn "$$span{id} with supp $$span{supp} and score $$span{score}";
+     my (@ints, @tnps);
+-    for (keys %{$$span{ints}}) {
++    for (sort keys %{$$span{ints}}) {
+     #for (split ',', $$span{ints}) {
+      if (/Tnp/) {push @tnps, $_} elsif ($_) {push @ints, $_}
+     }
+@@ -233,8 +235,8 @@
+    }
+   }
+  }
+- for my $dna (keys %tandems) {
+-  for my $tand (keys %{$tandems{$dna}}) {
++ for my $dna (sort keys %tandems) {
++  for my $tand (sort keys %{$tandems{$dna}}) {
+    my $t = $tandems{$dna}{$tand};
+    next if $$t{rejected_by};
+    next unless $$t{other};
+@@ -274,8 +276,8 @@
+    }
+   }
+  }
+- for my $dna (keys %tandems) {
+-  for my $tand (keys %{$tandems{$dna}}) {
++ for my $dna (sort keys %tandems) {
++  for my $tand (sort keys %{$tandems{$dna}}) {
+    my $t = $tandems{$dna}{$tand};
+    next if $$t{rejected_by};
+    next unless $$t{other};
+@@ -306,7 +308,7 @@
+  my %outIsles;
+  for my $dna (sort keys %tandems) {
+   $dna =~ /^([^\.]+)/;
+-  for my $tand (sort {$tandems{$dna}{$a}{spans}[0]{L} <=> $tandems{$dna}{$b}{spans}[0]{L}} keys %{$tandems{$dna}}) {
++  for my $tand (sort {$tandems{$dna}{$a}{spans}[0]{L} <=> $tandems{$dna}{$b}{spans}[0]{L} || $a cmp $b} keys %{$tandems{$dna}}) {
+    my $t = $tandems{$dna}{$tand};
+    my $finalCt = scalar(@{$$t{spans}});
+    my ($rejectStatement, $segct) = ('', scalar(@{$$t{segments}}));
+@@ -314,7 +316,7 @@
+    die "$header\nrejected_by=$$t{rejected_by}\n" if $$t{rejectees}{$$t{rejected_by}};
+    if ($$t{rejected_by}) {$rejectStatement .= "Rejected by $$t{rejected_by}\n"}
+    if (keys %{$$t{rejectees}}) {
+-    $rejectStatement .= "Caused rejection of " . join(', ', keys %{$$t{rejectees}}) . "\n"
++    $rejectStatement .= "Caused rejection of " . join(', ', sort keys %{$$t{rejectees}}) . "\n"
+    }
+    warn "$$t{id}: $rejectStatement\n" if $$t{rejected_by};
+    next if $$t{rejected_by};
+@@ -329,13 +331,13 @@
+     else {
+      my %targetIsl;
+      #warn join(",", keys %{$$t{members}});
+-     for my $isle (keys %{$$t{members}}) {
++     for my $isle (sort keys %{$$t{members}}) {
+       next if $isl{$dna}{$isle}{R} < $$span{L};
+       next if $isl{$dna}{$isle}{rejected_by};
+       next if $isl{$dna}{$isle}{L} > $$span{R};
+       $targetIsl{$isl{$dna}{$isle}{target}}++;
+      }
+-     my @targets = keys %targetIsl;
++     my @targets = sort keys %targetIsl;
+      $target = join(',', sort @targets) if @targets;
+     }
+     my $context = $target; $context = $contexts{$target} if $contexts{$target}; $context =~ s/^X$/Z/;
+@@ -349,7 +351,7 @@
+     if ($uniqIsles{$$span{ID}} > 1) {
+      if ($uniqIsles{$$span{ID}} == 2) {
+       my $olddna;
+-      for my $dna2 (keys %outIsles) {
++      for my $dna2 (sort keys %outIsles) {
+        next unless $outIsles{$dna2}{$$span{ID}};
+        $outIsles{$dna2}{$$span{ID}}{ID} .= ".1";
+        $olddna = $dna2;
+@@ -366,14 +368,14 @@
+     $$span{finalCt} = $finalCt;
+     $$span{project} = $$t{project};
+     $$span{t_id} = $$t{id};
+-    $$span{t_rejectees} = join(',', keys %{$$t{rejectees}});
++    $$span{t_rejectees} = join(',', sort keys %{$$t{rejectees}});
+     $outIsles{$dna}{$$span{ID}} = $span;
+    }
+   }
+  }
+  my %lines;
+- for my $dna (keys %outIsles) {
+-  for my $id (keys %{$outIsles{$dna}}) {
++ for my $dna (sort keys %outIsles) {
++  for my $id (sort keys %{$outIsles{$dna}}) {
+    my $span = $outIsles{$dna}{$id};
+    next if $$span{written};
+    $$span{written} = 1;
+@@ -395,7 +397,7 @@
+     for (split(',', $$span{other}{target})) {
+      next if ($_ eq "?"); $targets{$_} ++;
+     }
+-    my $target = join(',', keys %targets);
++    my $target = join(',', sort keys %targets);  # meth_islands patch 13: sorted (the island ID's context)
+     my $context = $target; $context = $contexts{$target} if $contexts{$target}; $context =~ s/^X$/Z/;
+     $$span{ID} = "$nick.$$span{trunc_len}.$context";
+     my ($OLL, $OLR, $ORL, $ORR);
+@@ -415,7 +417,7 @@
+     $$span{compos} = ($dna eq $$span{other}{dna}) ? "circleJxn" : "cross";
+     @{$span}{qw/len deltaint deltaside ints foreign housekeep hypoth delta_GC dinuc overall logscore/} = Scores($$span{coord}, -1);
+     my @tnps; my @ints;
+-    for (keys %{$$span{ints}}) {
++    for (sort keys %{$$span{ints}}) {
+      if (/Tnp/) {push @tnps, $_} else {push @ints, $_}
+     }
+     $$span{center} = ($splitori) ? "$$span{center},$$span{other}{center}" : "$$span{other}{center},$$span{center}";
+@@ -445,7 +447,7 @@
+   }
+  }
+  open OUT, ">resolve3.gff";
+- for (sort {$lines{$b}{supp} <=> $lines{$a}{supp}} keys %lines) { print OUT "$lines{$_}{line}\n"; warn "Wrote $_\n"; }
++ for (sort {$lines{$b}{supp} <=> $lines{$a}{supp} || $a cmp $b} keys %lines) { print OUT "$lines{$_}{line}\n"; warn "Wrote $_\n"; }
+  close OUT;
+  open OUT, ">prevScores.gff";
+  for my $dna (sort keys %prevScores) {
+@@ -461,14 +463,14 @@
+  warn "TandemBuildCompOnly\n" if $verbose;
+  my ($mode) = ($_[0]); 
+  my %other;
+- for my $dna (keys %ends) {
++ for my $dna (sort keys %ends) {
+   my %islands;
+-  for (keys %{$ends{$dna}}) {  # For each vertex ...
++  for (sort keys %{$ends{$dna}}) {  # For each vertex ...
+    my ($end, $j) = ($_, $ends{$dna}{$_});
+    for (@{$trnas{$dna}}) {next if $$_{R} < $$j{L}; last if $$_{L} > $$j{R}; $$j{trna}{$$_{id}} =1} #; warn "$dna $end:$$j{L}-$$j{R} multiTrna\n" if keys %{$$j{trna}} > 1}
+    my ($tand, %jmembers, %jtands);
+    my ($bestSupp, $totSupp, %flag, $orient) = (0,0);
+-   for (keys %{$$j{members}}) {
++   for (sort keys %{$$j{members}}) {
+     die "ERROR parsing island name $_ for end $end: $dna $_ $$j{L} $$j{R}\n" unless/(.*)([LR])$/;  # $1=island $2=side
+     my ($isle, $side) = ($1, $2);
+     next if $isl{$dna}{$isle}{rejected_by} or $isl{$dna}{$isle}{tandem};  # Skip since previously evaluated as part of Islander tandem
+@@ -481,21 +483,21 @@
+    }  # Record as new or augmented tandem or merger
+    next unless keys %jmembers;
+    if (keys %jtands == 0) {$$j{founder} =~ /(.*)([LR])$/; $tand = $1; }  # Start new tandem
+-   else {$tand = (keys %jtands)[0]}  # Choose one at random
++   else {$tand = (sort keys %jtands)[0]}  # meth_islands patch 13: the first in sorted order (was Perl's hash order); Choose one at random
+    #print "tand $tand best $bestSupp\n" if $end =~ /1996344|2027690|2039871|2044751/;
+    if (keys %jtands > 1) {  # Merge from other(s) into chosen
+     warn "Merging " . join(", ", keys %jtands) . "\n";
+-    for my $old (keys %jtands) {
++    for my $old (sort keys %jtands) {
+      #print "old $tandems{$dna}{$old}{bestSupp}, chosen $bestSupp" if $end =~ /1996344|2027690|2039871|2044751/;
+      $totSupp += $tandems{$dna}{$old}{totSupp};
+      $bestSupp = $tandems{$dna}{$old}{bestSupp}, $orient = $tandems{$dna}{$old}{orient} if $bestSupp < $tandems{$dna}{$old}{bestSupp};
+      #print " > $bestSupp\n" if $end =~ /1996344|2027690|2039871|2044751/;
+      next if $old eq $tand;
+-     for (keys %{$tandems{$dna}{$old}{members}}) {
++     for (sort keys %{$tandems{$dna}{$old}{members}}) {
+       $tandems{$dna}{$tand}{members}{$_} =1; $islands{$_} = $tand;
+       $other{$isl{$dna}{$_}{ID}} = \%{$tandems{$dna}{$old}{other}} if $isl{$dna}{$_}{other} and $tandems{$dna}{$old}{other};
+      }
+-     for (keys %{$tandems{$dna}{$old}{ends}}) {$tandems{$dna}{$tand}{ends}{$_} =1}
++     for (sort keys %{$tandems{$dna}{$old}{ends}}) {$tandems{$dna}{$tand}{ends}{$_} =1}
+      warn "Deleting $old\n";
+      delete $tandems{$dna}{$old};
+     }
+@@ -508,7 +510,7 @@
+    $tandems{$dna}{$tand}{totSupp} += $totSupp;
+    $tandems{$dna}{$tand}{dna} = $dna;
+    #print "Current tand $tand best $tandems{$dna}{$tand}{bestSupp}, tot $tandems{$dna}{$tand}{totSupp}\n" if $end =~ /1996344|2027690|2039871|2044751/;
+-   for my $isle (keys %jmembers) {
++   for my $isle (sort keys %jmembers) {
+     $tandems{$dna}{$tand}{sources}{$isl{$dna}{$isle}{source}} = 1;
+     $tandems{$dna}{$tand}{project} = $isl{$dna}{$isle}{project};
+     $tandems{$dna}{$tand}{members}{$isle} = 1;
+@@ -519,7 +521,7 @@
+     }
+    }
+   }  # end
+-  for (keys %{$tandems{$dna}}) {
++  for (sort keys %{$tandems{$dna}}) {
+    my $t = $tandems{$dna}{$_};
+    my @ends = sort {$a <=> $b} keys %{$$t{ends}};
+    #warn join(", ", @ends);
+@@ -531,11 +533,11 @@
+    #warn "$dna $_ " . join(',', keys %{$t}) . "\n";
+   }
+  }  # dna
+- for my $dna (keys %tandems) {
+-  for my $tand (keys %{$tandems{$dna}}) {
++ for my $dna (sort keys %tandems) {
++  for my $tand (sort keys %{$tandems{$dna}}) {
+    my $t = \%{$tandems{$dna}{$tand}};
+    my $bestsupp = 0;
+-   for my $isle (keys %{$$t{members}}) {
++   for my $isle (sort keys %{$$t{members}}) {
+     next unless $other{$isl{$dna}{$isle}{ID}}{id};
+     next unless $bestsupp < $other{$isl{$dna}{$isle}{ID}}{bestSupp};
+     $$t{other} = $other{$isl{$dna}{$isle}{ID}};
+@@ -547,8 +549,8 @@
+ 
+ sub TrnaStepoverTest {
+  warn "TrnaStepoverTest\n" if $verbose;
+- for my $dna (keys %ends) {
+-  for my $tand (keys %{$tandems{$dna}}) {
++ for my $dna (sort keys %ends) {
++  for my $tand (sort keys %{$tandems{$dna}}) {
+    my $t = \%{$tandems{$dna}{$tand}};
+    my @tends = sort keys %{$$t{ends}};
+    $$t{trnaStepoverTest} = sub {return 1 if shift() < $ends{$dna}{$tends[0]}{L}};
+@@ -560,14 +562,14 @@
+ sub TandemBuildTrna {  # Tandem count from Islander unchanged by Comp inclusion
+  my ($mode, $change) = ($_[0], 0);
+  my %other;
+- for my $dna (keys %ends) {
+-  for my $tand (keys %{$tandems{$dna}}) {
++ for my $dna (sort keys %ends) {
++  for my $tand (sort keys %{$tandems{$dna}}) {
+    my $t = \%{$tandems{$dna}{$tand}};
+    #warn "$tand\n";
+-   for (keys %{$$t{ends}}) { #$ends{$dna}}) {  # For each vertex ...
++   for (sort keys %{$$t{ends}}) { #$ends{$dna}}) {  # For each vertex ...
+     my ($end, $j) = ($_, $ends{$dna}{$_});
+     #warn "$end $$j{supp}\n";
+-    for (keys %{$$j{members}}) {  # Islands using that vertex
++    for (sort keys %{$$j{members}}) {  # Islands using that vertex
+      #warn "$dna $end $_ $$j{L} $$j{R}\n";
+      die "$dna $_ $$j{L} $$j{R}" unless/(.*)([LR])$/;  # $1=island $2=side
+      my ($isle, $side, $otherside) = ($1, $2, $2); $otherside =~ tr/LR/RL/; $otherside = $isl{$dna}{$isle}{'end'.$otherside};
+@@ -592,13 +594,13 @@
+     }
+    }  # end
+   }
+-  for (keys %{$tandems{$dna}}) {$tandems{$dna}{$_}{power} = scalar(keys %{$tandems{$dna}{$_}{ends}})}
++  for (sort keys %{$tandems{$dna}}) {$tandems{$dna}{$_}{power} = scalar(keys %{$tandems{$dna}{$_}{ends}})}
+  }  # dna
+- for my $dna (keys %tandems) {
+-  for my $tand (keys %{$tandems{$dna}}) {
++ for my $dna (sort keys %tandems) {
++  for my $tand (sort keys %{$tandems{$dna}}) {
+    my $t = \%{$tandems{$dna}{$tand}};
+    my $bestsupp = 0;
+-   for my $isle (keys %{$$t{members}}) {
++   for my $isle (sort keys %{$$t{members}}) {
+     next unless $other{$isl{$dna}{$isle}{ID}};
+     next unless $bestsupp < $other{$isl{$dna}{$isle}{ID}}{bestSupp};
+     $$t{other} = $other{$isl{$dna}{$isle}{ID}};
+@@ -643,7 +645,8 @@
+    $$d{$b}{bestSupp} <=> $$d{$a}{bestSupp} ||
+    $$d{$a}{bestScore} <=> $$d{$b}{bestScore} ||
+    $$d{$a}{questionable} <=> $$d{$b}{questionable} ||
+-   $$d{$b}{power} <=> $$d{$a}{power}
++   $$d{$b}{power} <=> $$d{$a}{power} ||
++   $a cmp $b  # meth_islands patch 13: ties by tandem name (was Perl's hash order)
+   } keys %{$d}}
+   elsif ($mode eq 'FPformula') {@order = sort {$tandems{$dna}{$a}{bestScore} <=> $tandems{$dna}{$b}{bestScore}} keys %{$tandems{$dna}}}  # Lower overall => better island
+   elsif ($mode eq 'random') {@order = shuffle keys %{$tandems{$dna}}}
+@@ -671,7 +674,7 @@
+     $gnm{bestRejected} = $$t2{bestSupp} unless $gnm{bestRejected} and $gnm{bestRejected} > $$t2{bestSupp} and $$t2{bestSupp} > 0;
+     $$t2{rejected_by} = $$t{id}; $$t2{other}{rejected_by} = $$t{id} if $$t2{other};
+     warn "$$t2{dna}: $$t2{id} rejected\n";
+-    for (keys %{$$t2{members}}) {$isl{$dna}{$_}{rejected_by} .= ",$$t{id}"}
++    for (sort keys %{$$t2{members}}) {$isl{$dna}{$_}{rejected_by} .= ",$$t{id}"}
+     $$t{rejectees}{$$t2{id}} ++;
+     #print "$dna:$$t2{id} $$_{L}-$$_{R} rejected by $$t{id} with CIs $ci\n";
+     #for (@{$$t2{spans}}) {die "$dna @coords, @coords2\n" unless $$_{source}; push @{$ct{CIrejects}}, "$dna:$$t2{id} $$_{L}-$$_{R} rejected by $$t{id} with CIs $ci" if $$_{source} eq 'TIGER,Islander'}
+@@ -685,7 +688,7 @@
+  warn "TandemSplit\n" if $verbose; 
+  for my $dna (sort keys %tandems) {
+   my $isleCt = 0;
+-  for (keys %{$tandems{$dna}}) {
++  for (sort keys %{$tandems{$dna}}) {
+    my ($tand, $t) = ($_, $tandems{$dna}{$_});
+    #print scalar(keys %{$$t{members}}), " members in $$t{id}\n"; for (keys %{$$t{members}}) {print "$_\n";} print scalar(keys %{$$t{ends}}), " ends in $$t{id}\n";
+    my ($L, @segments, %members, %coordpos, @coords, %supps, %segCt, @noInts, $noIntFlag, %cuts, @span, %usedTrna, @priorities);
+@@ -710,7 +713,7 @@
+    }
+    #warn "Coords - $$t{id}: @coords\n";
+    for my $R (@coords) {  # Survey each segment for size, ints, find noInt segment blocks
+-    if ($ends{$dna}{$R}{trna}) {for (keys %{$ends{$dna}{$R}{trna}}) {$usedTrna{$_} ++}}
++    if ($ends{$dna}{$R}{trna}) {for (sort keys %{$ends{$dna}{$R}{trna}}) {$usedTrna{$_} ++}}
+     $L = $coords[0], next unless $L;
+     my $reject = '';
+     my $len = $R - $L + 1;
+@@ -819,12 +822,12 @@
+      #print "$$t{spans}[-1]{source} $$t{id} $dna $L $R\n";
+      $isleCt ++;
+      Span($dna, $L, $R) unless $prevScores{$dna}{$L}{$R};
+-     for (keys %{$prevScores{$dna}{$L}{$R}}) {$$t{spans}[-1]{$_} = $prevScores{$dna}{$L}{$R}{$_}}
++     for (sort keys %{$prevScores{$dna}{$L}{$R}}) {$$t{spans}[-1]{$_} = $prevScores{$dna}{$L}{$R}{$_}}
+      $$t{bestScore} = $$t{spans}[-1]{logscore} unless $$t{bestScore} and $$t{bestScore} < $$t{spans}[-1]{logscore};
+      $lastCut = $cuts[$j];
+     }
+    }
+-   for my $L (keys %members) {for my $R (keys %{$members{$L}}) {for my $isle (@{$members{$L}{$R}}) {  # Reject original island to prevent reuse
++   for my $L (sort keys %members) {for my $R (sort keys %{$members{$L}}) {for my $isle (@{$members{$L}{$R}}) {  # Reject original island to prevent reuse
+     $isl{$dna}{$isle}{rejected_by} .= "split($tand)," unless $isl{$dna}{$isle}{tandem};
+    }}}
+    ($$t{segments}, $$t{cuts}, $$t{coords}, $$t{coordpos}, $$t{calls}) = (\@segments, \@cuts, \@coords, \%coordpos, \%members);
+@@ -853,7 +856,7 @@
+   %best = (sco => $sum, split => $s) unless $best{sco} and $best{sco} < $sum;
+  }
+  #print "$dna $lastCut $best{sco} $best{split} ", keys(%{$splits[$best{split}]}), "\n";
+- return keys %{$splits[$best{split}]};
++ return sort keys %{$splits[$best{split}]};
+ }
+ 
+ sub Span {
+@@ -865,7 +868,7 @@
+  if ($L == 1 or $R == 1) { $$p{center} = 1 }
+  if ($L == $stats{$dna}{len} or $R == $stats{$dna}{len}) { $$p{center} = $stats{$dna}{len} }
+  $$p{dna} = $dna; die unless $$p{dna};
+- my $ints = join(",", keys %{$$p{ints}});
++ my $ints = join(",", sort keys %{$$p{ints}});
+  #warn "$dna/$L-$R: $ints";
+  $$p{line} =~ s/ints=[^;]+;/ints=$ints;/;
+  return @out;
+@@ -919,7 +922,7 @@
+     $i{$side} = $$to{coord};
+     #print "switch: from $$from{coord} to $$to{coord}\n";
+    }
+-   for (keys %{$$from{members}}) {
++   for (sort keys %{$$from{members}}) {
+     $$to{members}{$_} ++;
+     die "$dna $_ parse" unless /(.*)([LR])$/;
+     $isl{$dna}{$1}{'end'.$2} = $$to{coord};
+@@ -946,7 +949,7 @@
+ 
+ sub EndTrna {
+  for my $dna (sort keys %ends) {
+-  for my $end (keys %{$ends{$dna}}) {
++  for my $end (sort keys %{$ends{$dna}}) {
+    for (@{$trnas{$dna}}) {next if $$_{R} < $end; last if $$_{L} > $end; $ends{$dna}{$end}{trna}{$$_{id}} =1}
+   }
+  }
+@@ -991,8 +994,8 @@
+ 
+ sub FreshTandem {  # Separated from Islander because endL,endR may change during loading
+  warn "FreshTandem\n" if $verbose; 
+- for my $dna (keys %isl) {
+-  for my $isle (keys %{$isl{$dna}}) {
++ for my $dna (sort keys %isl) {
++  for my $isle (sort keys %{$isl{$dna}}) {
+    my $i = \%{$isl{$dna}{$isle}};
+    @{$i}{qw/len deltaint deltaside ints foreign housekeep hypoth delta_GC dinuc overall logscore/} = Span($dna, $$i{endL}, $$i{endR});
+    my $t = \%{$tandems{$dna}{$$i{group}}};
+@@ -1007,7 +1010,7 @@
+    $$t{dna} = $dna;
+    #warn "Making $$t{id}: $dna $$i{group}\n";
+   }
+-  for (keys %{$tandems{$dna}}) {$tandems{$dna}{$_}{power} = scalar(keys %{$tandems{$dna}{$_}{ends}})}
++  for (sort keys %{$tandems{$dna}}) {$tandems{$dna}{$_}{power} = scalar(keys %{$tandems{$dna}{$_}{ends}})}
+  }
+ }
+ 
+@@ -1117,7 +1120,7 @@
+   next unless $$e[$i];
+   #warn "$$e[$i]{dna}";
+   my ($dna, $L, $R) = @{$$e[$i]}{qw/dna L R/};
+-  for my $annot (keys %{$intList{$dna}}) { # int must be over half within island
++  for my $annot (sort keys %{$intList{$dna}}) { # int must be over half within island
+    my $int = $intList{$dna}{$annot};
+    my ($within, $midpt) = (0, $$int{mid});
+    $within = 1 if $midpt > $L and $midpt < $R;
+@@ -1133,7 +1136,7 @@
+  for my $i (0,1) {
+   next unless $$c[$i];
+   my ($dna, $L, $R) = ($$c[$i]{dna}, sort {$a <=> $b} @{$$c[$i]}{qw/S Ecorr/});
+-  for (keys %{$ints}) {
++  for (sort keys %{$ints}) {
+    next unless $dna eq $$ints{$_}{dna};
+    my ($intL, $intR) = ($$ints{$_}{L}, $$ints{$_}{R});
+    $ret = $intL-$L, $side = 'L' if $intL-$L < $ret;
+--- a/bin/rfind.pl
++++ b/bin/rfind.pl
+@@ -1,4 +1,6 @@
+ #! /usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ use IPC::Run3 qw/run3/;
+ use File::Spec;
+@@ -21,7 +23,7 @@
+ for $round (1..10) {
+  unless (-f "$db.$round.merge") {
+   my ($bed, $gnm, @hits, @beds, @merges, @cheathit) = ('', '');
+-  for (keys %inseqs) {
++  for (sort keys %inseqs) {
+    $gnm .= ">$_\n$inseqs{$_}\n";
+    if ($round == 1 and $cheats{$_}) {push @beds, [split ("\t", $cheats{$_})]}  #; for (@{$beds[0]}) {warn "'$_'\n"} exit}
+   }
+@@ -131,7 +133,7 @@
+ sub Initial {
+  LoadCode();
+  for (`cat $infile`) {if (s/>(\S+)\s*//) {chomp; $id = $1} else {chomp; $inseqs{$id} .= $_}}
+- for (keys %inseqs) {$insizes{$_} = length $inseqs{$_}; $inseqs{$_} = uc $inseqs{$_}}
++ for (sort keys %inseqs) {$insizes{$_} = length $inseqs{$_}; $inseqs{$_} = uc $inseqs{$_}}
+  for (`cat $dbfiles.fa`) {
+   if (s/^>(\S+)//) {$id = $1; while (s/^ ([^=]+)=([^;]+);/ /) {$meta{$id}{$1} = $2} die "$id\n" unless $meta{$id}{form}; next}
+   chomp;
+--- a/bin/tater.pl
++++ b/bin/tater.pl
+@@ -1,4 +1,6 @@
+ #!/usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ use File::Spec;
+ use POSIX qw(strftime);
+@@ -109,7 +111,7 @@
+   my @f = split /\s+/;
+   $is607{$f[0]} ++ if $f[13] > 64;  # Elsewhere cutoff given as 100
+  }
+- for my $prot (keys %tnpPass) {
++ for my $prot (sort keys %tnpPass) {  # meth_islands patch 13: sorted (prokka locus tags sort in genome order); transposase serials followed Perl's hash order
+   my $win = (sort {$$a{evalue} <=> $$b{evalue}} @{$tnpPass{$prot}})[0];
+   $serials{$$win{tnp}} ++; 
+   $gff{$prot}{annot} = "Tnp_$tnpNicks{$$win{tnp}}.$serials{$$win{tnp}}";
+@@ -132,7 +134,7 @@
+  chdir '..';
+  for (@{ReadFile("trna/ttm.gff")}) {my @f = split "\t"; /ID=([^;]+)/; %{$gff{$1}} = (dna => $f[0], L => $f[3], R => $f[4], line => $_, pfam => '', annot => '')} 
+  open OUT, ">$dna.gff";
+- for my $gene (sort {$gff{$a}{dna} cmp $gff{$b}{dna} || $gff{$a}{L} <=> $gff{$b}{L} || $gff{$a}{R} <=> $gff{$b}{R}} keys %gff) {
++ for my $gene (sort {$gff{$a}{dna} cmp $gff{$b}{dna} || $gff{$a}{L} <=> $gff{$b}{L} || $gff{$a}{R} <=> $gff{$b}{R} || $a cmp $b} keys %gff) {
+   $gff{$gene}{annot} = "annot=$gff{$gene}{annot};" if $gff{$gene}{annot};
+   $gff{$gene}{line} =~ s/;$//;
+   print OUT "$gff{$gene}{line};$gff{$gene}{annot}$gff{$gene}{pfam}\n";
+--- a/bin/tfind.pl
++++ b/bin/tfind.pl
+@@ -1,4 +1,6 @@
+ #! /usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ use File::Spec;
+ 
+@@ -34,7 +36,7 @@
+ `intersectBed -nonamecheck -wo -f 0.1 -F 0.1 -e -s -a anal/Tremain.gff -b anal/Tremain.gff | awk -F"\\t" '\$9 != \$18 \&\& \$6 <= \$15 {print}' | cut -f 1-9 | awk '{print \$0 "reject=better trna;"}' > anal/TFalseSelfoverlap`;
+ #system "pwd; ls ../";
+ for (`cat ../genome.fa`) {if (/^>(\S+)/) {$entry = $1} else {chomp; $seqs{$entry} .= $_}}
+-for (keys %seqs) {$lens{$_} = length $seqs{$_}}
++for (sort keys %seqs) {$lens{$_} = length $seqs{$_}}
+ 
+ open OUT, ">rejects.gff";
+ for (`cat rfind.gff tmrna.gff rfam.gff | sort -k1,1 -k4,4n -k5,5rn | intersectBed -nonamecheck -v -a stdin -b anal/tmPure.gff | cat - anal/TF* | sort -k1,1 -k4,4n -k5,5rn`) {
 --- a/bin/tiger.pl
 +++ b/bin/tiger.pl
-@@ -121,7 +121,7 @@ sub Load_housekeep_enrich {
+@@ -1,4 +1,6 @@
+ #! /usr/bin/perl
++# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
++# so that the output does not depend on Perl's hash order, which changes from run to run.
+ use strict; use warnings;
+ use File::Spec;
+ #ToDo: refannot; enable search for group I&II introns using low minsize (150 bp?); annotate via uninterrupted; annotate broken target pfam
+@@ -121,7 +123,7 @@
  sub Island { # run TIGER to find islands
   print "Island mode initiated\n" if $verbose;
   my ($islemin, $islemax, $islemaxover, $islemobtype, $intsTried) = (2000, 200000, 250, "island");
@@ -59,7 +806,7 @@ Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commi
    for my $mobile (@{$mobs{$dna}}) {
     next unless $$mobile{id} =~ /Y-Int|S-Int|S-Core/;
     $intsTried ++;
-@@ -133,7 +133,7 @@ sub Island { # run TIGER to find islands
+@@ -133,7 +135,7 @@
   my $ct = scalar(keys %finals);
   print "$ct calls after island mode\n" if $verbose;
   my ($ISmin, $ISmax, $ISmaxover, $ISmobtype) = (500, 15000, 30, "IS");
@@ -68,7 +815,25 @@ Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commi
    for my $IS (@{$mobs{$dna}}) {
     next unless $$IS{IS};
     print "IS test for $$IS{IS}\n" if $verbose;
-@@ -222,7 +222,7 @@ sub Island { # run TIGER to find islands
+@@ -152,7 +154,7 @@
+   $coord =~ /^([^\/]+)\/(\d+)-(\d+)/;
+   push @ends, [$1, sort {$a <=> $b} ($2, $3)];
+   if ($coord =~ /\+([^\/]+)\/(\d+)-(\d+)/) {push @ends, [$1, sort {$a <=> $b} ($2, $3)]}
+-  for (keys %finals) { # Both islands and ISartifacts are in final
++  for (sort keys %finals) { # Both islands and ISartifacts are in final
+    my ($final, $e) = ($finals{$_}, $finals{$_}{ends});
+    for my $j (0,1) {
+     last unless $ends[$j];
+@@ -187,7 +189,7 @@
+  while (<IN>) { # Same treatment as above for ISFinder matches
+   my @f = split /\t/;
+   next if $is607{$f[1]};
+-  for (keys %finals) {
++  for (sort keys %finals) {
+    my ($final, $e) = ($finals{$_}, $finals{$_}{ends});
+    $$final{q1} =~ /\(([^:]+):(\d+)-(\d+)\)/;
+    my ($qdna, $q1L, $q1R) = ($1, sort {$a <=> $b} ($2, $3));
+@@ -222,7 +224,7 @@
  
  sub IS { # run TIGER to find IS
   my ($ISmin, $ISmax, $maxover, $mobtype) = (500, 15000, 30, "IS");
@@ -77,7 +842,7 @@ Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commi
    for my $mobile (@{$mobs{$dna}}) {
     RunComp($mobtype, $mobile, $ISmin, $ISmax, $maxover, $dna) if $$mobile{id} =~ /Tnp/;
    }
-@@ -246,10 +246,13 @@ sub RunComp { # run tigercore.pl script and parse uninterrupted.fa
+@@ -246,10 +248,13 @@
    # Three sequence lines
    $q2 = <IN>;
    for (0..2) {$align[$_] = <IN>; chomp $align[$_]}
@@ -92,7 +857,7 @@ Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commi
     $finals{$mob}{ct}++;
     $finals{$mob}{bitlist} .= ",$bitsum";
     next;
-@@ -297,7 +300,8 @@ sub RunComp { # run tigercore.pl script and parse uninterrupted.fa
+@@ -297,7 +302,8 @@
     mid => $mobile{mid}, dna => $dnanow, side => $side[0].$side[1], OL => "$OLL-$OLR", OR => "$ORL-$ORR", OU => "$OUL-$OUR",
     isleLseq => $seqL, unintSeq => $seqU, isleRseq => $seqR, mobQ1 => $mobQ1, mobQ2 => $mobQ2, type => $mobtype,
     IS => '', , ISoverlap => '', ISidentical => '', transposon => '', ints => $ints, q1 => $q1out, q2 => $q2out, ends => \@ends,
@@ -102,7 +867,7 @@ Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commi
   }
   close IN;
  }
-@@ -308,7 +312,7 @@ sub PrintGff {
+@@ -308,7 +314,7 @@
   open OUT, ">$prefix.$mobtype.gff" or die "Can't write $prefix.$mobtype.gff\n";
   open REJ, ">$prefix.$mobtype.rejects.gff" or die "Can't write $prefix.$mobtype.rejects.gff\n";
   if ($mobtype eq "ISartifact") {$mobtype = "IS"}
@@ -111,7 +876,7 @@ Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commi
    my $final = $finals{$_};
    if ($$final{type} eq $mobtype) {
     my @n = split(/,/, $$final{bitlist});
-@@ -322,7 +326,7 @@ sub PrintGff {
+@@ -322,7 +328,7 @@
     for (qw/brief coord compose len context flanks flip bitsum gnm crossover int mid side OL OR OU mobQ1 mobQ2 IS ISoverlap transposon ISidentical q1 q2 q1identity q2identity isleLseq unintSeq isleRseq/)
     {die "$_ $$final{L}, $$final{R}\n" unless defined $$final{$_}; $out .= "$_=$$final{$_};"}
     $out .= "mean=$mean;SD=$sd;deltaint=$delta_int;foreign=$forn;housekeep=$hskp;hypoth=$hypoth;delta_GC=$delta_GC;dinuc=$dinuc;FPscore=$overall;project=$prefix;$taxonomy"
@@ -120,9 +885,18 @@ Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commi
     if ($$final{ISidentical} =~ /.+name:IS/) {print(REJ "$out;reject=identical;\n"); next} # if $$final{ISidentical} =~ /.+name:IS/; # Removes any islands with nearly identical (20bp leniency) endpoints as an IS (only from ISFinder)
     elsif ($$final{IS} =~ /.+/) {print(REJ "$out;reject=IS;\n"); next} #, next if $$final{IS} =~ /.+/; # Removes any IS artifacts, in which a q1/q2 blast hit was to a known IS (either from TIGER or ISFinder)
     elsif ($$final{crossover} > 2000) {print(REJ "$out;reject=crossover;\n"); next} # if $$final{crossover} > 2000; # Removes islands with crossovers near 2251, our new too-long "max" in TIGERCore
+@@ -495,7 +501,7 @@
+  for my $i (0,1) {
+   next unless $$c[$i];
+   my ($dna, $L, $R) = ($$c[$i]{dna}, sort {$a <=> $b} @{$$c[$i]}{qw/S Ecorr/});
+-  for (keys %{$ints}) {
++  for (sort keys %{$ints}) {
+    next unless $dna eq $$ints{$_}{dna};
+    my ($intL, $intR) = ($$ints{$_}{L}, $$ints{$_}{R});
+    $ret = $intL-$L if $intL-$L < $ret;
 --- a/bin/tigercore.pl
 +++ b/bin/tigercore.pl
-@@ -177,9 +177,12 @@ for my $side (qw/L R/) { # Process q1 blast hits; run and process q2 blast
+@@ -177,9 +177,12 @@
    #die "$out\nL: $entry, $proxL, $proxR, $gnmstrand, $crossover\nRef: $db, $refname, $refL, $refR, $refstrand, $crossover\nR: $hitentry, $distL, $distR, $hitstrand\n" if $refname eq 'KB946175.1';
   }
   print OUT "# $side side of coordinate: $sides{$side} accessions hit; hit filtering fates:";

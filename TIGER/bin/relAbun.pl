@@ -1,4 +1,6 @@
 #!/usr/bin/perl
+# meth_islands patch 13: hash keys are visited in sorted order and sorts of hash keys end with the key itself,
+# so that the output does not depend on Perl's hash order, which changes from run to run.
 use strict; use warnings;
 use Getopt::Long;
 
@@ -102,7 +104,7 @@ sub RAs { # FREQUENCIES, RELATIVE ABUNDANCES: factor out lower-order biases
   $abuns{$_} /= $abuns{$1} * $abuns{$2} if $abuns{$1} and $abuns{$2};
  }
  for (@monos) {$abuns{$_} /= 0.25}
- for (keys %abuns) {$abuns{$_} = sprintf ( "%.4f", $abuns{$_} )}
+ for (sort keys %abuns) {$abuns{$_} = sprintf ( "%.4f", $abuns{$_} )}
  return \%abuns;
 }
 
