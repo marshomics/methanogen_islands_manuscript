@@ -304,3 +304,7 @@ island). The baseline's rate was the R3 share of plasmid calls (EA-00), and it p
   by `tests/extra/test_shared_helpers.py`, pending a move into `mi_common` (request to Foundation).
 - **Where the GTDB evidence ran.** The realistic evidence was generated locally on byte copies of the morty GTDB files
   (checksums in the evidence file). The `morty`-marked test repeats the same check on morty.
+
+## 9. Follow-up (2026-10-20): figure-title spacing
+
+`fig_co_03_prevalence` (`island_mge_cooccurrence.py`) put its figure title within a point of the left panel's title (no room was reserved; CHANGELOG known limitation 'Cosmetic', 2026-10-19). The figure is now created with `layout="constrained"`; no other figure, table or value changes. The check is renderer-based: `tools/figprobe.py` (with `MI_FIGPROBE_LAYOUT=1`) and `tools/figure_layout.py` measure the rendered text of every saved figure (figure title against panel titles, axis labels and drawn tick labels; text outside the figure), and `tools/check_figure_layout.py --base 7e7c0d2` runs both scripts on real inputs with the working tree and with 7e7c0d2: the working-tree figures must have no issue, and the 7e7c0d2 versions of `cmp_family_sharing` and `fig_co_03_prevalence` must show theirs (gate leaf-F3:P1). Test: `tests/extra/test_extra_figure_layout.py::test_cooccurrence_figures_keep_their_titles_clear`.

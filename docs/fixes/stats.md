@@ -268,3 +268,7 @@ metadata"), and a spacer matching an island of its own genome could not have bee
   stop the run. Genome ids without a GCA_/GCF_ accession (the methanogen ids) are unchanged.
 - Test: `test_ncbi_named_genomes_use_their_accession_for_spacers_metadata_and_self_targeting`
   (tests/stats/test_stats_crispr.py); it fails on the previous `run_crispr.sh` with the control run's error.
+
+## Follow-up (2026-10-20): figure-title spacing
+
+`cmp_family_sharing` (`compare_groups.py`) put its figure title (`suptitle`) above two panels with two-line titles without reserving room for it, so the title overlapped both panel titles (CHANGELOG known limitation 'Cosmetic', 2026-10-19). The figure is now created with `layout="constrained"`, which reserves space for the figure title; no other figure, table or value changes. The check is renderer-based: `tools/figprobe.py` (with `MI_FIGPROBE_LAYOUT=1`) and `tools/figure_layout.py` measure the rendered text of every saved figure (figure title against panel titles, axis labels and drawn tick labels; text outside the figure), and `tools/check_figure_layout.py --base 7e7c0d2` runs both scripts on real inputs with the working tree and with 7e7c0d2: the working-tree figures must have no issue, and the 7e7c0d2 versions of `cmp_family_sharing` and `fig_co_03_prevalence` must show theirs (gate leaf-F3:P1). Test: `tests/stats/test_stats_figure_layout.py::test_compare_groups_figures_keep_their_titles_clear`.
