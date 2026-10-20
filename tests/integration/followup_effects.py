@@ -154,13 +154,25 @@ def load_rules(path):
         return [r for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")]
 
 
-def rule_holds(rule, diff, old=None, new=None):
-    """A rule's condition, tested on the measured difference:
-       any                       the file pattern alone
-       columns_subset:a,b        same rows and header; only columns a, b changed
-       keys_subset:k1,k2         only the rows keyed k1, k2 changed (key: the table's first KEY_COLUMNS column)
-       permuted                  the same lines in a different order (an ordering change only)"""
-    cond = rule.get("condition", "any")
+PANEL_CACHE = {}
+
+
+def panel_draws(paths):
+    """{gid: set of island keys called in any old draw (label old or recorded)} from seed_experiment collect output."""
+    key = tuple(paths)
+    if key not in PANEL_CACHE:
+        out = {}
+        for p in paths:
+            fp = p if os.path.isabs(p) else os.path.join(REPO, p)
+            with open(fp) as fh:
+                for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t"):
+                    if r["label"] in ("old", "recorded") and r["file"] == "__islands__" and r["digest"] not in ("none", "MISSING"):
+                        out.setdefault(r["gid"], set()).update(r["digest"].split(","))
+        PANEL_CACHE[key] = out
+    return PANEL_CACHE[key]
+
+
+def one_condition(cond, diff, old, new, ctx, rel):
     if cond == "any":
         return True
     if cond.startswith("columns_subset:"):
@@ -172,7 +184,55 @@ def rule_holds(rule, diff, old=None, new=None):
         return not diff.get("header_changed") and bool(diff.get("changed_keys")) and set(diff["changed_keys"]) <= allowed
     if cond == "permuted":
         return old is not None and new is not None and sorted(old.split(b"\n")) == sorted(new.split(b"\n"))
+    if cond.startswith("mask:"):
+        pat, _, repl = cond[5:].partition("=")
+        return old is not None and new is not None and \
+            re.sub(pat.encode(), repl.encode(), old) == re.sub(pat.encode(), repl.encode(), new)
+    if cond.startswith("keys_in:"):
+        # every changed row belongs to an island whose call changed (key island_uid) or to its genome (key genome)
+        what, _, mask = cond[8:].partition(":")
+        o2, n2 = old, new
+        if mask:
+            pat, _, repl = mask.partition("=")
+            o2, n2 = re.sub(pat.encode(), repl.encode(), old), re.sub(pat.encode(), repl.encode(), new)
+        if o2 == n2:
+            return False     # nothing left once masked: the mask's own rule explains it, not the changed calls
+        d = table_diff(o2, n2) if rel.endswith(".tsv") else {}
+        want = {"islands": "island_uid", "genomes": "genome"}[what]
+        return d.get("key_column") in (want, "accession" if want == "genome" else want) and \
+            bool(ctx[what]) and set(d.get("changed_keys", [])) <= ctx[what]
+    if cond == "calls_changed":
+        return bool(ctx["islands"])
+    if cond.startswith("calls_in_draws:"):
+        # every changed call: the genome was run under several hash seeds with the old code, and both its old and its
+        # new call are among those draws (the new code's call is one of the old code's hash-order outcomes)
+        draws = panel_draws(cond.split(":", 1)[1].split(","))
+        if not ctx["changes"]:
+            return False
+        for uid, (q, r) in ctx["changes"].items():
+            g = (r or q)["genome"]
+            if g not in draws:
+                return False
+            if any(x is not None and island_key(x) not in draws[g] for x in (q, r)):
+                return False
+        return True
     return False
+
+
+def rule_holds(rule, diff, old=None, new=None, ctx=None, rel=""):
+    """A rule's condition, tested on the measured difference; conditions joined by ' & ' must all hold.
+       any                         the file pattern alone
+       columns_subset:a,b          same rows and header; only columns a, b changed
+       keys_subset:k1,k2           only the rows keyed k1, k2 changed (key: the table's first KEY_COLUMNS column)
+       permuted                    the same lines in a different order (an ordering change only)
+       mask:REGEX=REPL             identical once REGEX is replaced by REPL on both sides
+       keys_in:islands[:RE=REPL]   (after the optional mask) rows differ, and only rows of islands whose call changed
+       keys_in:genomes[:RE=REPL]   (after the optional mask) rows differ, and only rows of genomes with a changed call
+       calls_changed               the run has at least one changed call (for tables aggregated over all islands)
+       calls_in_draws:TSV[,TSV]    every changed call's old and new island are among the old-code draws of its
+                                   genome in the seed-experiment evidence (tools/seed_experiment.py collect)"""
+    ctx = ctx or {"islands": set(), "genomes": set(), "changes": {}}
+    return all(one_condition(c.strip(), diff, old, new, ctx, rel) for c in rule.get("condition", "any").split(" & "))
 
 
 def manifest_lines(data):
@@ -205,11 +265,37 @@ def derived_check(rel, o, n, status_of):
     return None
 
 
+def call_changes(o, n):
+    """Islands of results/island_calls.tsv that differ between the runs (row changed, added or removed; run metadata
+    normalised), as {island_uid: (old row dict | None, new row dict | None)}."""
+    rel = "results/island_calls.tsv"
+    if rel not in o or rel not in n:
+        return {}
+    a = {r["island_uid"]: r for r in tsv_dicts(normalise(rel, o[rel]))}
+    b = {r["island_uid"]: r for r in tsv_dicts(normalise(rel, n[rel]))}
+    return {k: (a.get(k), b.get(k)) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)}
+
+
+def tsv_dicts(data):
+    rows = tsv_rows(data)
+    if not rows:
+        return []
+    return [dict(zip(rows[0], r)) for r in rows[1:] if r]
+
+
+def island_key(r):
+    """ID:contig:start-end, the form of seed_experiment.py's __islands__ rows."""
+    return f"{r['island_id']}:{r['replicon']}:{r['start']}-{r['end']}"
+
+
 def compare(ref, rules):
     RUN_COMMITS.clear(); RUN_COMMITS.update(run_commits(ref))
     rows = []
     for run in RUNS:
         o, n = old_files(ref, run), new_files(run)
+        changes = call_changes(o, n)
+        ctx = {"islands": set(changes), "changes": changes,
+               "genomes": {(r or q)["genome"] for q, r in changes.values()}}
         status = {}
         diffs = {}
         no, nn = {}, {}
@@ -238,7 +324,7 @@ def compare(ref, rules):
                 pass
             elif st in ("changed", "added", "removed"):
                 for rule in rules:
-                    if rule["run"] in (run, "*") and fnmatch.fnmatch(rel, rule["file"]) and rule_holds(rule, diff, no.get(rel), nn.get(rel)):
+                    if rule["run"] in (run, "*") and fnmatch.fnmatch(rel, rule["file"]) and rule_holds(rule, diff, no.get(rel), nn.get(rel), ctx, rel):
                         attribution, evidence = rule["attribution"], rule.get("evidence", "")
                         break
                 else:

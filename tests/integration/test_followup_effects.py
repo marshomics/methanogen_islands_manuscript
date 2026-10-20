@@ -123,3 +123,99 @@ def test_island_rows_keyed_by_island_uid(tmp_path):
     rows = read_tsv(tmp)
     d = json.loads(next(r[5] for r in rows if r[1] == "results/island_calls.tsv"))
     assert d["key_column"] == "island_uid" and d["changed_keys"] == ["G1.2"] and d["changed_columns"] == ["ice_score"]
+
+
+# --- calls that change between the runs, and what follows from them --------------------------------------------
+CALLS_HEAD = "genome\tisland_uid\tisland_id\treplicon\tstart\tend\tmge_class\n"
+RULES2 = ("run\tfile\tcondition\tattribution\tevidence\n"
+          "methanogens\tresults/island_calls.tsv\tcalls_in_draws:{panel}\tpatch 13 (tie)\tpanel\n"
+          "methanogens\tresults/island_genes.tsv\tkeys_in:islands:Tnp_(\\w+)\\.\\d+=Tnp_\\1.N\tpatch 13 (follows the calls; serials)\tE\n"
+          "methanogens\tresults/island_genes.tsv\tmask:Tnp_(\\w+)\\.\\d+=Tnp_\\1.N\tpatch 13 (serials)\tE\n"
+          "methanogens\tresults/per_island.tsv\tkeys_in:islands\tfollows the changed calls\tE\n"
+          "methanogens\tresults/per_genome.tsv\tkeys_in:genomes\tfollows the changed calls\tE\n"
+          "methanogens\tcompare/stats.tsv\tcalls_changed\taggregate over all islands\tE\n")
+
+
+def harvest2(base, v115_end, other_start=500, tnp="Tnp_4.2", stat="0.5", per_island_other="x"):
+    r = os.path.join(base, "methanogens")
+    write(r, "logs/run_info.tsv", f"key\tvalue\npipeline_commit\t{OLD_C if v115_end == 700901 else NEW_C}\n")
+    write(r, "results/island_calls.tsv", CALLS_HEAD +
+          f"V115_i2\tV115_i2__V115_i2.9.CMD\tV115_i2.9.CMD\tV115_i2_c1\t691892\t{v115_end}\tother\n"
+          f"G1\tG1__G1.2.X\tG1.2.X\tG1_c1\t{other_start}\t900\tvirus\n")
+    write(r, "results/island_genes.tsv", "island_uid\tgene_id\tgene_end\tannot\n"      # the last gene ends at the island end
+          f"V115_i2__V115_i2.9.CMD\tg1\t{v115_end}\t{tnp}\nG1__G1.2.X\tg2\t880\tTnp_3.1\n")
+    write(r, "results/per_island.tsv", "island_uid\tlength\n"
+          f"V115_i2__V115_i2.9.CMD\t{v115_end - 691892 + 1}\nG1__G1.2.X\t{per_island_other}\n")
+    write(r, "results/per_genome.tsv", f"genome\tbp\nV115_i2\t{v115_end - 691892 + 1}\nG1\t401\n")
+    write(r, "compare/stats.tsv", f"test\tp\nkw\t{stat}\n")
+    manifest(r)
+
+
+def panel(tmp, ends):
+    p = os.path.join(tmp, "panel.tsv")
+    rows = ["# provenance", "label\tcommit\tgid\tseed\tfile\tdigest"]
+    for i, e in enumerate(ends):
+        rows.append(f"old\t7e7c0d2\tV115_i2\t{i}\t__islands__\tV115_i2.9.CMD:V115_i2_c1:691892-{e}")
+    rows.append("new\tce75e4d\tV115_i2\t0\t__islands__\tV115_i2.9.CMD:V115_i2_c1:691892-700903")
+    open(p, "w").write("\n".join(rows) + "\n")
+    return p
+
+
+def run2(tmp):
+    rules = os.path.join(tmp, "rules2.tsv")
+    open(rules, "w").write(RULES2.replace("{panel}", os.path.join(tmp, "panel.tsv")))
+    out = subprocess.run([sys.executable, TOOL, "--old-root", os.path.join(tmp, "old"), "--new-root",
+                          os.path.join(tmp, "new"), "--rules", rules, "--out", os.path.join(tmp, "fe.md"),
+                          "--tsv", os.path.join(tmp, "fe.tsv")], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    return {r[1]: r[3] for r in read_tsv(tmp)}
+
+
+def test_tie_call_and_what_follows_are_attributed(tmp_path):
+    tmp = str(tmp_path)
+    panel(tmp, [700901, 700903, 700901])
+    harvest2(os.path.join(tmp, "old"), 700901, tnp="Tnp_4.2", stat="0.5")
+    harvest2(os.path.join(tmp, "new"), 700903, tnp="Tnp_4.7", stat="0.6")
+    got = run2(tmp)
+    assert got["results/island_calls.tsv"] == "patch 13 (tie)"
+    assert got["results/island_genes.tsv"] == "patch 13 (follows the calls; serials)"
+    assert got["results/per_island.tsv"] == "follows the changed calls"
+    assert got["results/per_genome.tsv"] == "follows the changed calls"
+    assert got["compare/stats.tsv"] == "aggregate over all islands"
+
+
+def test_call_outside_the_old_draws_is_unattributed(tmp_path):
+    tmp = str(tmp_path)
+    panel(tmp, [700901, 700901, 700901])          # the old code never called 700903
+    harvest2(os.path.join(tmp, "old"), 700901)
+    harvest2(os.path.join(tmp, "new"), 700903)
+    got = run2(tmp)
+    assert got["results/island_calls.tsv"] == "UNATTRIBUTED"
+
+
+def test_change_at_an_unchanged_island_is_unattributed(tmp_path):
+    tmp = str(tmp_path)
+    panel(tmp, [700901, 700903])
+    harvest2(os.path.join(tmp, "old"), 700901, per_island_other="x")
+    harvest2(os.path.join(tmp, "new"), 700903, per_island_other="y")   # G1's row changes, its call did not
+    got = run2(tmp)
+    assert got["results/per_island.tsv"] == "UNATTRIBUTED"
+
+
+def test_serials_alone_need_no_changed_call(tmp_path):
+    tmp = str(tmp_path)
+    panel(tmp, [700901])
+    harvest2(os.path.join(tmp, "old"), 700901, tnp="Tnp_4.2")
+    harvest2(os.path.join(tmp, "new"), 700901, tnp="Tnp_4.3")
+    got = run2(tmp)
+    assert got["results/island_genes.tsv"] == "patch 13 (serials)"
+    assert got["results/island_calls.tsv"] == "none" and got["compare/stats.tsv"] == "none"
+
+
+def test_aggregate_change_without_a_changed_call_is_unattributed(tmp_path):
+    tmp = str(tmp_path)
+    panel(tmp, [700901])
+    harvest2(os.path.join(tmp, "old"), 700901, stat="0.5")
+    harvest2(os.path.join(tmp, "new"), 700901, stat="0.6")
+    got = run2(tmp)
+    assert got["compare/stats.tsv"] == "UNATTRIBUTED"
