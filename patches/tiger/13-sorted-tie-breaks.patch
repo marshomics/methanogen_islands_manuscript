@@ -1,0 +1,140 @@
+meth_islands TIGER patch 13-sorted-tie-breaks.patch
+Findings: follow-up to the 2026 audit (CHANGELOG 'TIGER is not reproducible to the base pair', 2026-10-19)
+
+Perl randomises hash order per process, and TIGER decided ties between equally supported or equally scored calls
+in that order, so runs of identical code on identical inputs could call an island 1-3 bp differently (the .9.CMD
+element of V115_i2 and V287_i2, tests/integration/tiger_replicates.tsv). Every output-affecting decision that
+iterated hash keys now has a total order; each change only adds lower-priority keys, so decisions without ties are
+unchanged:
+  merge.pl    candidate order: support, then contig, start, end, line (the order tiger.pl writes; was input order);
+              representative of a group of virtually identical calls: support, then the higher bit-score sum of
+              the category's representative, then the category name (integrase + query side); value lists
+              (briefs, contexts, ISs, islanders): count, then value (the ISs order decides whether IS= is blanked)
+  tigercore.pl  filtering fates by count then name; candidate islands by number of supporting references then name;
+              a candidate's records by bit-score sum then record text
+  tiger.pl    of equally scored records for one candidate the lexicographically smaller record wins, whatever the
+              order of uninterrupteds.txt (was: the first one read); GFF rows by contig, L, R, then key; ints= sorted;
+              per-contig loops sorted
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/merge.pl
++++ b/bin/merge.pl
+@@ -37,7 +37,9 @@ while (<IN>) {
+ close IN;
+ 
+ my ($index, %groups) = (0); 
+-@comp = sort {$$b{supp} <=> $$a{supp}} @comp;
++# meth_islands patch 13: a total order. Equal support kept the input order, whose ties came from Perl's hash order;
++# (dna, L, R) is the order tiger.pl writes, so untied inputs keep their old order.
++@comp = sort {$$b{supp} <=> $$a{supp} or $$a{dna} cmp $$b{dna} or $$a{L} <=> $$b{L} or $$a{R} <=> $$b{R} or $$a{line} cmp $$b{line}} @comp;
+ open MRG, ">$prefix.$type.merge.gff";
+ open NOV, ">$prefix.$type.nonoverlap.gff";
+ for my $i (@comp) {  # Make groups based on OL, OR
+@@ -116,11 +118,13 @@ for my $i (@comp) { # Transfer labels, add supports, for mergers
+   #warn "$$j{group} $cat $$j{supp} $support{$cat}{supp}\n";
+  }
+  push @merge, {};
+- my $top = (sort {$support{$b}{supp} <=> $support{$a}{supp}} keys %support)[0];
++ # meth_islands patch 13: equal support (e.g. the L- and R-side queries of one integrase) was decided by Perl's hash
++ # order; it now goes to the higher bit-score sum of the category's representative call, then to the category name
++ my $top = (sort {$support{$b}{supp} <=> $support{$a}{supp} or ($support{$b}{bitsum} // 0) <=> ($support{$a}{bitsum} // 0) or $a cmp $b} keys %support)[0];
+  $support{$top}{line} =~ s/^(\S+\t\S+\t\S+\t\S+\t\S+\t)(\S+)/$1$support{$top}{supp}/;
+  for (keys %{$support{$top}}) {next if /^reject$/; $merge[-1]{$_} = $support{$top}{$_}}
+  for (qw/islander brief context IS/) { # Did these vary within the group?
+-  my @vals = sort {$groups{$$i{group}}{$_}{$b} <=> $groups{$$i{group}}{$_}{$a}} keys %{$groups{$$i{group}}{$_}};
++  my @vals = sort {$groups{$$i{group}}{$_}{$b} <=> $groups{$$i{group}}{$_}{$a} or $a cmp $b} keys %{$groups{$$i{group}}{$_}};  # meth_islands patch 13: count ties by value
+   for (@vals) {s/,/\//g}
+   $merge[-1]{$_ . 's'} = join ',', @vals;
+   $merge[-1]{$_ . 's'} =~ s/^,//; $merge[-1]{$_ . 's'} =~ s/,$//;
+--- a/bin/tiger.pl
++++ b/bin/tiger.pl
+@@ -121,7 +121,7 @@ sub Load_housekeep_enrich {
+ sub Island { # run TIGER to find islands
+  print "Island mode initiated\n" if $verbose;
+  my ($islemin, $islemax, $islemaxover, $islemobtype, $intsTried) = (2000, 200000, 250, "island");
+- for my $dna (keys %mobs) {
++ for my $dna (sort keys %mobs) {  # meth_islands patch 13: sorted (was Perl hash order)
+   for my $mobile (@{$mobs{$dna}}) {
+    next unless $$mobile{id} =~ /Y-Int|S-Int|S-Core/;
+    $intsTried ++;
+@@ -133,7 +133,7 @@ sub Island { # run TIGER to find islands
+  my $ct = scalar(keys %finals);
+  print "$ct calls after island mode\n" if $verbose;
+  my ($ISmin, $ISmax, $ISmaxover, $ISmobtype) = (500, 15000, 30, "IS");
+- for my $dna (keys %mobs) {
++ for my $dna (sort keys %mobs) {  # meth_islands patch 13: sorted (was Perl hash order)
+   for my $IS (@{$mobs{$dna}}) {
+    next unless $$IS{IS};
+    print "IS test for $$IS{IS}\n" if $verbose;
+@@ -222,7 +222,7 @@ sub Island { # run TIGER to find islands
+ 
+ sub IS { # run TIGER to find IS
+  my ($ISmin, $ISmax, $maxover, $mobtype) = (500, 15000, 30, "IS");
+- for my $dna (keys %mobs) {
++ for my $dna (sort keys %mobs) {  # meth_islands patch 13: sorted (was Perl hash order)
+   for my $mobile (@{$mobs{$dna}}) {
+    RunComp($mobtype, $mobile, $ISmin, $ISmax, $maxover, $dna) if $$mobile{id} =~ /Tnp/;
+   }
+@@ -246,10 +246,13 @@ sub RunComp { # run tigercore.pl script and parse uninterrupted.fa
+   # Three sequence lines
+   $q2 = <IN>;
+   for (0..2) {$align[$_] = <IN>; chomp $align[$_]}
++  my $rec = $q1 . $q2 . join("\n", @align);  # meth_islands patch 13: the whole record breaks bit-score ties
+   die "parse $subdir q1 $q1" unless $q1 =~ s/^>(\S+);\s.*bitsum=([0-9\.]+).*crossover=(\d+); compose=(\S+)//;
+   my ($mob, $bitsum, $crossover, $compos) = ("$mobile{id};$1", $2, $3, $4);
+   #print "$mob\n" if $verbose;
+-  if ($finals{$mob} and $finals{$mob}{bitsum} >= $bitsum) {  # Already saw this island, with better bitsum
++  # meth_islands patch 13: of equally scored records the first one read used to win, and the file order of such
++  # records was Perl's hash order; the lexicographically smaller record now wins whatever the file order
++  if ($finals{$mob} and ($finals{$mob}{bitsum} > $bitsum or ($finals{$mob}{bitsum} == $bitsum and $finals{$mob}{rec} le $rec))) {  # Already saw this island, with better bitsum
+    $finals{$mob}{ct}++;
+    $finals{$mob}{bitlist} .= ",$bitsum";
+    next;
+@@ -297,7 +300,8 @@ sub RunComp { # run tigercore.pl script and parse uninterrupted.fa
+    mid => $mobile{mid}, dna => $dnanow, side => $side[0].$side[1], OL => "$OLL-$OLR", OR => "$ORL-$ORR", OU => "$OUL-$OUR",
+    isleLseq => $seqL, unintSeq => $seqU, isleRseq => $seqR, mobQ1 => $mobQ1, mobQ2 => $mobQ2, type => $mobtype,
+    IS => '', , ISoverlap => '', ISidentical => '', transposon => '', ints => $ints, q1 => $q1out, q2 => $q2out, ends => \@ends,
+-   flanks => $flanksum, context => $overlap, q1convert => "$qS1-$qE1", q1identity => $pctid1, q2identity => $pctid2);
++   flanks => $flanksum, context => $overlap, q1convert => "$qS1-$qE1", q1identity => $pctid1, q2identity => $pctid2,
++   rec => $rec);  # meth_islands patch 13 (internal: not written to any output)
+  }
+  close IN;
+ }
+@@ -308,7 +312,7 @@ sub PrintGff {
+  open OUT, ">$prefix.$mobtype.gff" or die "Can't write $prefix.$mobtype.gff\n";
+  open REJ, ">$prefix.$mobtype.rejects.gff" or die "Can't write $prefix.$mobtype.rejects.gff\n";
+  if ($mobtype eq "ISartifact") {$mobtype = "IS"}
+- for (sort {$finals{$a}{dna} cmp $finals{$b}{dna} || $finals{$a}{L} <=> $finals{$b}{L} || $finals{$a}{R} <=> $finals{$b}{R} } keys %finals) {
++ for (sort {$finals{$a}{dna} cmp $finals{$b}{dna} || $finals{$a}{L} <=> $finals{$b}{L} || $finals{$a}{R} <=> $finals{$b}{R} || $a cmp $b} keys %finals) {  # meth_islands patch 13: last key breaks hash-order ties
+   my $final = $finals{$_};
+   if ($$final{type} eq $mobtype) {
+    my @n = split(/,/, $$final{bitlist});
+@@ -322,7 +326,7 @@ sub PrintGff {
+    for (qw/brief coord compose len context flanks flip bitsum gnm crossover int mid side OL OR OU mobQ1 mobQ2 IS ISoverlap transposon ISidentical q1 q2 q1identity q2identity isleLseq unintSeq isleRseq/)
+    {die "$_ $$final{L}, $$final{R}\n" unless defined $$final{$_}; $out .= "$_=$$final{$_};"}
+    $out .= "mean=$mean;SD=$sd;deltaint=$delta_int;foreign=$forn;housekeep=$hskp;hypoth=$hypoth;delta_GC=$delta_GC;dinuc=$dinuc;FPscore=$overall;project=$prefix;$taxonomy"
+-    . "replicon=$stats{$$final{dna}}{replicon};qlen=$qlenIsland;refannot=;ints=" . join(',', keys %{$$final{ints}});
++    . "replicon=$stats{$$final{dna}}{replicon};qlen=$qlenIsland;refannot=;ints=" . join(',', sort keys %{$$final{ints}});  # meth_islands patch 13: sorted
+    if ($$final{ISidentical} =~ /.+name:IS/) {print(REJ "$out;reject=identical;\n"); next} # if $$final{ISidentical} =~ /.+name:IS/; # Removes any islands with nearly identical (20bp leniency) endpoints as an IS (only from ISFinder)
+    elsif ($$final{IS} =~ /.+/) {print(REJ "$out;reject=IS;\n"); next} #, next if $$final{IS} =~ /.+/; # Removes any IS artifacts, in which a q1/q2 blast hit was to a known IS (either from TIGER or ISFinder)
+    elsif ($$final{crossover} > 2000) {print(REJ "$out;reject=crossover;\n"); next} # if $$final{crossover} > 2000; # Removes islands with crossovers near 2251, our new too-long "max" in TIGERCore
+--- a/bin/tigercore.pl
++++ b/bin/tigercore.pl
+@@ -177,9 +177,12 @@ for my $side (qw/L R/) { # Process q1 blast hits; run and process q2 blast
+   #die "$out\nL: $entry, $proxL, $proxR, $gnmstrand, $crossover\nRef: $db, $refname, $refL, $refR, $refstrand, $crossover\nR: $hitentry, $distL, $distR, $hitstrand\n" if $refname eq 'KB946175.1';
+  }
+  print OUT "# $side side of coordinate: $sides{$side} accessions hit; hit filtering fates:";
+- for (sort {$reasons{$b} <=> $reasons{$a}} keys %reasons) {print OUT " '$_'=$reasons{$_};"} print OUT "\n";
+- for my $isle (sort {keys(%{$outs{$b}}) <=> keys(%{$outs{$a}})} keys %outs) {
+-  for (sort {$outs{$isle}{$b} <=> $outs{$isle}{$a}} keys %{$outs{$isle}}) {print OUT $_}
++ # meth_islands patch 13: total orders. Ties (equal counts, equal bit-score sums) were left in Perl's hash order, which
++ # changes from run to run, and tiger.pl keeps the first of equally scored records: fates by count then name,
++ # candidate islands by number of supporting references then name, a candidate's records by bit-score sum then text.
++ for (sort {$reasons{$b} <=> $reasons{$a} or $a cmp $b} keys %reasons) {print OUT " '$_'=$reasons{$_};"} print OUT "\n";
++ for my $isle (sort {keys(%{$outs{$b}}) <=> keys(%{$outs{$a}}) or $a cmp $b} keys %outs) {
++  for (sort {$outs{$isle}{$b} <=> $outs{$isle}{$a} or $a cmp $b} keys %{$outs{$isle}}) {print OUT $_}
+  }
+  %reasons = ();
+ }

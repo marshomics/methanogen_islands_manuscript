@@ -10,6 +10,9 @@ Baseline mode: with MI_CALLING_BASELINE=1 every helper hands out the files of th
 the working tree, which is how each test is shown to fail on the code the audit examined:
 
     MI_CALLING_BASELINE=1 python -m pytest tests/calling -m "not morty"
+
+MI_CALLING_BASE=<commit> selects another base commit (tools/check_followups.py uses the release before the
+follow-up patches).
 """
 import atexit
 import gzip
@@ -24,7 +27,9 @@ import io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-BASE = "7e09a8fce30f3c93fe83c0a128ad20897509ed32"
+# MI_CALLING_BASE overrides the base commit (default: the commit the audit examined); the follow-up checks use
+# it to show that their tests fail on the release before the follow-up patches (tools/check_followups.py).
+BASE = os.environ.get("MI_CALLING_BASE", "7e09a8fce30f3c93fe83c0a128ad20897509ed32")
 STUBS = os.path.join(HERE, "stubs")
 BASELINE = os.environ.get("MI_CALLING_BASELINE") == "1"
 

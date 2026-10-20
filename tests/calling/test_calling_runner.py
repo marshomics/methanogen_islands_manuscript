@@ -340,6 +340,34 @@ def test_check_mode_validates_inputs(rig):
     assert "50" in rows[longid]["error"]
 
 
+PERL_SEED_KEYS = ("PERL_HASH_SEED", "PERL_PERTURB_KEYS")
+
+
+def test_perl_hash_seed_is_pinned_unless_the_caller_sets_it(rig):
+    """Follow-up to the audit (TIGER patch 13): Perl randomises hash order per process and TIGER broke ties between
+    equally supported calls in that order. The runner runs every calling step with PERL_HASH_SEED=0 and
+    PERL_PERTURB_KEYS=0 (Perl's fixed seed, no key-order perturbation) unless the caller sets them, and records the
+    values used in params.tsv, so a restart with another seed re-runs the genome."""
+    log = os.path.join(rig.tmp, "env_seed.log")
+    env = {k: v for k, v in rig.env.items() if k not in PERL_SEED_KEYS}
+    env.update(STUB_ENV_LOG=log, STUB_ENV_KEYS=",".join(PERL_SEED_KEYS))
+    r = run(["bash", rig.runner, rig.genome("G0073_i1.fna")], env, cwd=rig.tmp)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    seen = env_seen(log)
+    assert {"islander.pl", "tiger.pl", "resolve3.pl", "typing.pl"} <= {n for n, _ in seen}
+    assert all(d == {"PERL_HASH_SEED": "0", "PERL_PERTURB_KEYS": "0"} for _, d in seen), seen
+    par = read_kv(os.path.join(rig.wd("G0073_i1"), "params.tsv"))
+    assert (par["perl_hash_seed"], par["perl_perturb_keys"]) == ("0", "0")
+    os.remove(log)
+    own = dict(env, PERL_HASH_SEED="5", PERL_PERTURB_KEYS="2")
+    r = run(["bash", rig.runner, rig.genome("G0074_i1.fna")], own, cwd=rig.tmp)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    seen = env_seen(log)
+    assert seen and all(d == {"PERL_HASH_SEED": "5", "PERL_PERTURB_KEYS": "2"} for _, d in seen), seen
+    par = read_kv(os.path.join(rig.wd("G0074_i1"), "params.tsv"))
+    assert (par["perl_hash_seed"], par["perl_perturb_keys"]) == ("5", "2")
+
+
 def read_tsv_text(text):
     lines = [l.split("\t") for l in text.splitlines() if l.strip()]
     return [dict(zip(lines[0], r)) for r in lines[1:]]

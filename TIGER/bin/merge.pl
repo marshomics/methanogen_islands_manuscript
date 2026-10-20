@@ -37,7 +37,9 @@ while (<IN>) {
 close IN;
 
 my ($index, %groups) = (0); 
-@comp = sort {$$b{supp} <=> $$a{supp}} @comp;
+# meth_islands patch 13: a total order. Equal support kept the input order, whose ties came from Perl's hash order;
+# (dna, L, R) is the order tiger.pl writes, so untied inputs keep their old order.
+@comp = sort {$$b{supp} <=> $$a{supp} or $$a{dna} cmp $$b{dna} or $$a{L} <=> $$b{L} or $$a{R} <=> $$b{R} or $$a{line} cmp $$b{line}} @comp;
 open MRG, ">$prefix.$type.merge.gff";
 open NOV, ">$prefix.$type.nonoverlap.gff";
 for my $i (@comp) {  # Make groups based on OL, OR
@@ -116,11 +118,13 @@ for my $i (@comp) { # Transfer labels, add supports, for mergers
   #warn "$$j{group} $cat $$j{supp} $support{$cat}{supp}\n";
  }
  push @merge, {};
- my $top = (sort {$support{$b}{supp} <=> $support{$a}{supp}} keys %support)[0];
+ # meth_islands patch 13: equal support (e.g. the L- and R-side queries of one integrase) was decided by Perl's hash
+ # order; it now goes to the higher bit-score sum of the category's representative call, then to the category name
+ my $top = (sort {$support{$b}{supp} <=> $support{$a}{supp} or ($support{$b}{bitsum} // 0) <=> ($support{$a}{bitsum} // 0) or $a cmp $b} keys %support)[0];
  $support{$top}{line} =~ s/^(\S+\t\S+\t\S+\t\S+\t\S+\t)(\S+)/$1$support{$top}{supp}/;
  for (keys %{$support{$top}}) {next if /^reject$/; $merge[-1]{$_} = $support{$top}{$_}}
  for (qw/islander brief context IS/) { # Did these vary within the group?
-  my @vals = sort {$groups{$$i{group}}{$_}{$b} <=> $groups{$$i{group}}{$_}{$a}} keys %{$groups{$$i{group}}{$_}};
+  my @vals = sort {$groups{$$i{group}}{$_}{$b} <=> $groups{$$i{group}}{$_}{$a} or $a cmp $b} keys %{$groups{$$i{group}}{$_}};  # meth_islands patch 13: count ties by value
   for (@vals) {s/,/\//g}
   $merge[-1]{$_ . 's'} = join ',', @vals;
   $merge[-1]{$_ . 's'} =~ s/^,//; $merge[-1]{$_ . 's'} =~ s/,$//;

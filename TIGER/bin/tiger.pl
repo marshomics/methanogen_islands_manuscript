@@ -121,7 +121,7 @@ sub Load_housekeep_enrich {
 sub Island { # run TIGER to find islands
  print "Island mode initiated\n" if $verbose;
  my ($islemin, $islemax, $islemaxover, $islemobtype, $intsTried) = (2000, 200000, 250, "island");
- for my $dna (keys %mobs) {
+ for my $dna (sort keys %mobs) {  # meth_islands patch 13: sorted (was Perl hash order)
   for my $mobile (@{$mobs{$dna}}) {
    next unless $$mobile{id} =~ /Y-Int|S-Int|S-Core/;
    $intsTried ++;
@@ -133,7 +133,7 @@ sub Island { # run TIGER to find islands
  my $ct = scalar(keys %finals);
  print "$ct calls after island mode\n" if $verbose;
  my ($ISmin, $ISmax, $ISmaxover, $ISmobtype) = (500, 15000, 30, "IS");
- for my $dna (keys %mobs) {
+ for my $dna (sort keys %mobs) {  # meth_islands patch 13: sorted (was Perl hash order)
   for my $IS (@{$mobs{$dna}}) {
    next unless $$IS{IS};
    print "IS test for $$IS{IS}\n" if $verbose;
@@ -222,7 +222,7 @@ sub Island { # run TIGER to find islands
 
 sub IS { # run TIGER to find IS
  my ($ISmin, $ISmax, $maxover, $mobtype) = (500, 15000, 30, "IS");
- for my $dna (keys %mobs) {
+ for my $dna (sort keys %mobs) {  # meth_islands patch 13: sorted (was Perl hash order)
   for my $mobile (@{$mobs{$dna}}) {
    RunComp($mobtype, $mobile, $ISmin, $ISmax, $maxover, $dna) if $$mobile{id} =~ /Tnp/;
   }
@@ -246,10 +246,13 @@ sub RunComp { # run tigercore.pl script and parse uninterrupted.fa
   # Three sequence lines
   $q2 = <IN>;
   for (0..2) {$align[$_] = <IN>; chomp $align[$_]}
+  my $rec = $q1 . $q2 . join("\n", @align);  # meth_islands patch 13: the whole record breaks bit-score ties
   die "parse $subdir q1 $q1" unless $q1 =~ s/^>(\S+);\s.*bitsum=([0-9\.]+).*crossover=(\d+); compose=(\S+)//;
   my ($mob, $bitsum, $crossover, $compos) = ("$mobile{id};$1", $2, $3, $4);
   #print "$mob\n" if $verbose;
-  if ($finals{$mob} and $finals{$mob}{bitsum} >= $bitsum) {  # Already saw this island, with better bitsum
+  # meth_islands patch 13: of equally scored records the first one read used to win, and the file order of such
+  # records was Perl's hash order; the lexicographically smaller record now wins whatever the file order
+  if ($finals{$mob} and ($finals{$mob}{bitsum} > $bitsum or ($finals{$mob}{bitsum} == $bitsum and $finals{$mob}{rec} le $rec))) {  # Already saw this island, with better bitsum
    $finals{$mob}{ct}++;
    $finals{$mob}{bitlist} .= ",$bitsum";
    next;
@@ -297,7 +300,8 @@ sub RunComp { # run tigercore.pl script and parse uninterrupted.fa
    mid => $mobile{mid}, dna => $dnanow, side => $side[0].$side[1], OL => "$OLL-$OLR", OR => "$ORL-$ORR", OU => "$OUL-$OUR",
    isleLseq => $seqL, unintSeq => $seqU, isleRseq => $seqR, mobQ1 => $mobQ1, mobQ2 => $mobQ2, type => $mobtype,
    IS => '', , ISoverlap => '', ISidentical => '', transposon => '', ints => $ints, q1 => $q1out, q2 => $q2out, ends => \@ends,
-   flanks => $flanksum, context => $overlap, q1convert => "$qS1-$qE1", q1identity => $pctid1, q2identity => $pctid2);
+   flanks => $flanksum, context => $overlap, q1convert => "$qS1-$qE1", q1identity => $pctid1, q2identity => $pctid2,
+   rec => $rec);  # meth_islands patch 13 (internal: not written to any output)
  }
  close IN;
 }
@@ -308,7 +312,7 @@ sub PrintGff {
  open OUT, ">$prefix.$mobtype.gff" or die "Can't write $prefix.$mobtype.gff\n";
  open REJ, ">$prefix.$mobtype.rejects.gff" or die "Can't write $prefix.$mobtype.rejects.gff\n";
  if ($mobtype eq "ISartifact") {$mobtype = "IS"}
- for (sort {$finals{$a}{dna} cmp $finals{$b}{dna} || $finals{$a}{L} <=> $finals{$b}{L} || $finals{$a}{R} <=> $finals{$b}{R} } keys %finals) {
+ for (sort {$finals{$a}{dna} cmp $finals{$b}{dna} || $finals{$a}{L} <=> $finals{$b}{L} || $finals{$a}{R} <=> $finals{$b}{R} || $a cmp $b} keys %finals) {  # meth_islands patch 13: last key breaks hash-order ties
   my $final = $finals{$_};
   if ($$final{type} eq $mobtype) {
    my @n = split(/,/, $$final{bitlist});
@@ -322,7 +326,7 @@ sub PrintGff {
    for (qw/brief coord compose len context flanks flip bitsum gnm crossover int mid side OL OR OU mobQ1 mobQ2 IS ISoverlap transposon ISidentical q1 q2 q1identity q2identity isleLseq unintSeq isleRseq/)
    {die "$_ $$final{L}, $$final{R}\n" unless defined $$final{$_}; $out .= "$_=$$final{$_};"}
    $out .= "mean=$mean;SD=$sd;deltaint=$delta_int;foreign=$forn;housekeep=$hskp;hypoth=$hypoth;delta_GC=$delta_GC;dinuc=$dinuc;FPscore=$overall;project=$prefix;$taxonomy"
-    . "replicon=$stats{$$final{dna}}{replicon};qlen=$qlenIsland;refannot=;ints=" . join(',', keys %{$$final{ints}});
+    . "replicon=$stats{$$final{dna}}{replicon};qlen=$qlenIsland;refannot=;ints=" . join(',', sort keys %{$$final{ints}});  # meth_islands patch 13: sorted
    if ($$final{ISidentical} =~ /.+name:IS/) {print(REJ "$out;reject=identical;\n"); next} # if $$final{ISidentical} =~ /.+name:IS/; # Removes any islands with nearly identical (20bp leniency) endpoints as an IS (only from ISFinder)
    elsif ($$final{IS} =~ /.+/) {print(REJ "$out;reject=IS;\n"); next} #, next if $$final{IS} =~ /.+/; # Removes any IS artifacts, in which a q1/q2 blast hit was to a known IS (either from TIGER or ISFinder)
    elsif ($$final{crossover} > 2000) {print(REJ "$out;reject=crossover;\n"); next} # if $$final{crossover} > 2000; # Removes islands with crossovers near 2251, our new too-long "max" in TIGERCore

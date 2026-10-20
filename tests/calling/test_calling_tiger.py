@@ -75,7 +75,8 @@ def test_patch_series_reproduces_tracked_tree(tmp_path):
     """CC-03, CC-04: TIGER/ is exactly upstream 566651b plus patches/tiger/NN-*.patch in order. Reverse-applying the
     whole series gives every upstream blob (resolve3.pl absent), patch 01 restores resolve3.pl as blob 5f7824e of
     80eaf84 and patches 01-04 give the baseline tree (resolve3.pl restored BEFORE the dash and modern-Perl
-    rewrites, so a first install is covered); re-applying everything gives the tracked tree."""
+    rewrites, so a first install is covered), patches 01-12 the tracked tree of the release before the follow-up
+    patches (release1, 7e7c0d2); re-applying everything gives the tracked tree."""
     up = {l.split("\t")[0]: l.rstrip("\n").split("\t")[1] for l in open(os.path.join(PDIR, "UPSTREAM.tsv"))}
     assert up["commit"] == UPSTREAM_COMMIT and up["resolve3_blob"] == RESOLVE3_BLOB
     names = [os.path.basename(p) for p in patches()]
@@ -89,8 +90,12 @@ def test_patch_series_reproduces_tracked_tree(tmp_path):
     for p in patches()[1:4]:
         apply(tree, p)
     assert tree_matches(tree, "baseline_blob") == []
+    rel1 = int(up["release1_last_patch"])
+    assert rel1 == 12 and max(int(os.path.basename(p)[:2]) for p in patches()) > rel1
     for p in patches()[4:]:
         apply(tree, p)
+        if int(os.path.basename(p)[:2]) == rel1:
+            assert tree_matches(tree, "release1_blob") == []
     assert tree_matches(tree, "patched_blob") == []
     # the tracked tree is the patched state
     assert tree_matches(os.path.join(REPO, "TIGER"), "patched_blob") == []
@@ -106,11 +111,12 @@ def setup_script(tmp):
 
 
 def test_setup_patches_pristine_and_baseline_trees(tmp_path):
-    """CC-03, CC-04: setup.sh --patch-tiger brings a pristine upstream tree and a baseline (pre-fix setup.sh)
-    tree to the identical patched state, is idempotent, and refuses an unrecognised tree without touching it."""
+    """CC-03, CC-04: setup.sh --patch-tiger brings a pristine upstream tree, a baseline (pre-fix setup.sh) tree and
+    a release1 tree (patches 01-12, the release before the follow-up patches) to the identical patched state, is
+    idempotent, and refuses an unrecognised tree without touching it."""
     setup = setup_script(tmp_path)
     env = dict(os.environ)
-    for name, down_to in (("pristine", 1), ("baseline", 5)):
+    for name, down_to in (("pristine", 1), ("baseline", 5), ("release1", 13)):
         tree = reconstruct(tmp_path / name, down_to)
         r = run(["bash", setup, "--tiger-state", tree], env)
         assert r.stdout.strip().splitlines()[-1] == name, r.stdout + r.stderr

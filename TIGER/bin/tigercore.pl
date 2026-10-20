@@ -177,9 +177,12 @@ for my $side (qw/L R/) { # Process q1 blast hits; run and process q2 blast
   #die "$out\nL: $entry, $proxL, $proxR, $gnmstrand, $crossover\nRef: $db, $refname, $refL, $refR, $refstrand, $crossover\nR: $hitentry, $distL, $distR, $hitstrand\n" if $refname eq 'KB946175.1';
  }
  print OUT "# $side side of coordinate: $sides{$side} accessions hit; hit filtering fates:";
- for (sort {$reasons{$b} <=> $reasons{$a}} keys %reasons) {print OUT " '$_'=$reasons{$_};"} print OUT "\n";
- for my $isle (sort {keys(%{$outs{$b}}) <=> keys(%{$outs{$a}})} keys %outs) {
-  for (sort {$outs{$isle}{$b} <=> $outs{$isle}{$a}} keys %{$outs{$isle}}) {print OUT $_}
+ # meth_islands patch 13: total orders. Ties (equal counts, equal bit-score sums) were left in Perl's hash order, which
+ # changes from run to run, and tiger.pl keeps the first of equally scored records: fates by count then name,
+ # candidate islands by number of supporting references then name, a candidate's records by bit-score sum then text.
+ for (sort {$reasons{$b} <=> $reasons{$a} or $a cmp $b} keys %reasons) {print OUT " '$_'=$reasons{$_};"} print OUT "\n";
+ for my $isle (sort {keys(%{$outs{$b}}) <=> keys(%{$outs{$a}}) or $a cmp $b} keys %outs) {
+  for (sort {$outs{$isle}{$b} <=> $outs{$isle}{$a} or $a cmp $b} keys %{$outs{$isle}}) {print OUT $_}
  }
  %reasons = ();
 }

@@ -21,6 +21,8 @@
 #   MI_PIPELINE_COMMIT  recorded in status.tsv (default: git rev-parse HEAD of the repository, or 'unknown')
 #   OPENBLAS_NUM_THREADS, MKL_NUM_THREADS (default 1), MALLOC_ARENA_MAX (default 4), JAVA_TOOL_OPTIONS (default
 #                  -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g): thread-pool caps for SGE memory limits
+#   PERL_HASH_SEED, PERL_PERTURB_KEYS (default 0 and 0): Perl hash seed and key-order perturbation of every step;
+#                  recorded in params.tsv (a changed value makes a restart re-run the genome)
 #
 # Layout of OUTBASE/<gid>/ (gid = file name minus .gz and the sequence extension, contract 2.3)
 #   genome.fa                staged, decompressed input (TIGER requires this name)
@@ -46,6 +48,13 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # "pthread_create failed (EAGAIN)", a warning prokka then read as GFF. Defaults only; values set by the caller win.
 export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" \
        MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-4}" JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:--XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g}"
+# Perl hash order (follow-up to the 2026 audit; TIGER patch 13): Perl randomises hash order per process, and TIGER
+# broke ties between equally supported calls in that order, so identical runs could differ by 1-3 bp. Patch 13 gives
+# every output-affecting TIGER decision a total order; the seed is pinned as well, so that any order dependence left
+# in code no test covered (prokka, untested TIGER paths) is at least reproducible. PERL_HASH_SEED=0 is Perl's fixed,
+# unrandomised seed and PERL_PERTURB_KEYS=0 turns off key-order perturbation. Defaults only; values set by the caller
+# win (tools/seed_experiment.py varies them to show that the calls do not depend on them).
+export PERL_HASH_SEED="${PERL_HASH_SEED:-0}" PERL_PERTURB_KEYS="${PERL_PERTURB_KEYS:-0}"
 REPO="$(dirname "$HERE")"
 
 usage_error() { echo "run_one_genome.sh: $*" >&2; exit 2; }
@@ -279,7 +288,9 @@ params = [("input", os.path.abspath(fna)), ("input_sha256", env["input_sha256"])
           ("tax", os.environ.get("TAX", "A")), ("nickname", env["nickname"]), ("tiger_mode", mode),
           ("resolve_logic", os.environ.get("RESOLVE_LOGIC", "lenient")),
           ("leave_one_out", os.environ.get("LEAVE_ONE_OUT", "0")), ("refdb_digest", digest),
-          ("assembly_info_digest", info_digest), ("tiger_code", tiger_code)]
+          ("assembly_info_digest", info_digest), ("tiger_code", tiger_code),
+          ("perl_hash_seed", os.environ.get("PERL_HASH_SEED", "")),
+          ("perl_perturb_keys", os.environ.get("PERL_PERTURB_KEYS", ""))]
 with open(os.path.join(prep, "params.tsv"), "w") as fh:
     fh.write("key\tvalue\n" + "".join("%s\t%s\n" % kv for kv in params))
 with open(os.path.join(prep, "reference_db.tsv"), "w") as fh:
