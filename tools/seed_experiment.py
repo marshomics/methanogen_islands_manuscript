@@ -27,8 +27,11 @@ collect  sha256 of each calling output after replacing the task's own paths (OUT
          by placeholders; 'MISSING' when absent. Extra rows: __input__ ('match' when the new run's params.tsv
          input_sha256, the digest of the staged genome, equals the recorded run's), __outcome__ (status.tsv outcome
          and n_islands),
-         __islands__ (islesFinal.gff ID:contig:start-end list) and __uninterrupteds__ (all per-integrase
-         tigercore outputs, concatenated in path order).
+         __islands__ (islesFinal.gff ID:contig:start-end list), __uninterrupteds__ (all per-integrase
+         tigercore outputs, concatenated in path order) and __tree__ (every file of the genome's output tree,
+         as <files>:<digest> over sorted relative paths; logs, params.tsv, status.tsv, BLAST and HMMER binary
+         indexes and the BLAST seqid list loo.bsl, which embeds its creation time, are left out, and '#' lines,
+         where HMMER and Infernal tables record date and command line, are dropped before hashing).
 Standard library only (runs with the cluster environment's python3).
 """
 import argparse
@@ -138,6 +141,32 @@ def cmd_run(a):
     sys.exit(r.returncode)
 
 
+TREE_SKIP_NAMES = {"run.log", "params.tsv", "status.tsv", "loo.bsl"}
+TREE_SKIP_EXT = (".log", ".err", ".out", ".nin", ".nhr", ".nsq", ".njs", ".nog", ".nsd", ".nsi", ".ndb", ".nto", ".ntf",
+                 ".not", ".nos", ".pin", ".phr", ".psq", ".pjs", ".pog", ".psd", ".psi", ".pdb", ".pto", ".ptf", ".pot",
+                 ".pos", ".ssi", ".h3f", ".h3i", ".h3m", ".h3p")
+
+
+def tree_digest(gdir, subs):
+    h, n = hashlib.sha256(), 0
+    entries = []
+    for dp, dn, fn in os.walk(gdir):
+        for f in fn:
+            p = os.path.join(dp, f)
+            if f in TREE_SKIP_NAMES or f.endswith(TREE_SKIP_EXT) or os.path.islink(p) or not os.path.isfile(p):
+                continue
+            entries.append(os.path.relpath(p, gdir))
+    for rel in sorted(entries):
+        with open(os.path.join(gdir, rel), "rb") as fh:
+            data = fh.read()
+        for old, new in subs:
+            data = data.replace(old.encode(), new.encode())
+        data = b"\n".join(l for l in data.split(b"\n") if not l.startswith(b"#"))
+        h.update(rel.encode() + b"\0" + hashlib.sha256(data).hexdigest().encode() + b"\n")
+        n += 1
+    return f"{n}:{h.hexdigest()}" if n else "MISSING"
+
+
 def normalised_digest(path, subs):
     with open(path, "rb") as fh:
         data = fh.read()
@@ -192,6 +221,7 @@ def cmd_collect(a):
                         ident = next((x[3:] for x in f[8].split(";") if x.startswith("ID=")), "?")
                         isl.append(f"{ident}:{f[0]}:{f[3]}-{f[4]}")
         w.writerow(base + ["__islands__", ",".join(isl) if isl else ("none" if os.path.isfile(p) else "MISSING")])
+        w.writerow(base + ["__tree__", tree_digest(gdir, subs) if os.path.isdir(gdir) else "MISSING"])
 
 
 def main():

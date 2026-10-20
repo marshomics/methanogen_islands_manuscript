@@ -14,7 +14,9 @@ collect  one row per element and checkout: ICE.txt (genes counted, ICE genes, IC
          of genes whose top annotation (pfam1, the one ice.pl counts) is RepSAv2, and the best RepSAv2 hit in the
          ICE.hmm domain table ice.pl wrote.
 scores   the distribution behind the cutoff: hmmsearch of ICE.hmm without thresholds (-E 1e3 --domE 1e3) against
-         the proteins of every protein.faa matched by the globs (one island or element each); per file the
+         the proteins of every protein.faa matched by the globs (one island or element each); with --max the
+         acceleration filters are off as well (hmmsearch --max: every protein is scored, so the best score of
+         unrelated proteins is measured instead of being filtered out); mode = default|max; per file the
          number of proteins, the best per-sequence E-value and bit score, and the number of proteins at or below
          the E-value cutoffs 1e-3, 1e-5, 1e-10, 1e-20 (per-sequence E-value and best domain conditional E-value both
          at or below it: the reporting rule of ice.pl's '-E x --domE x').
@@ -147,16 +149,18 @@ def cmd_collect(a):
 def cmd_scores(a):
     files = sorted({p for g in a.faa_glob for p in glob.glob(g)})
     w = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
-    w.writerow(["label", "faa", "proteins", "best_evalue", "best_score"] + [f"n_le_{c}" for c in CUTOFFS])
+    mode = "max" if a.max else "default"
+    w.writerow(["label", "mode", "faa", "proteins", "best_evalue", "best_score"] + [f"n_le_{c}" for c in CUTOFFS])
     tmp = os.path.abspath(a.tmp or ".")
     for faa in files:
         n = sum(1 for l in open(faa) if l.startswith(">"))
-        row = [a.label, faa, n]
+        row = [a.label, mode, faa, n]
         if n == 0:
             w.writerow(row + ["none", "none"] + [0] * len(CUTOFFS))
             continue
         out = os.path.join(tmp, f".scores_{os.getpid()}.domtbl")
-        r = subprocess.run([a.hmmsearch, "--noali", "-E", "1e3", "--domE", "1e3", "--domtblout", out, a.hmm, faa],
+        r = subprocess.run([a.hmmsearch, "--noali", "-E", "1e3", "--domE", "1e3"] + (["--max"] if a.max else []) +
+                           ["--domtblout", out, a.hmm, faa],
                            capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit(f"hmmsearch failed on {faa}: {r.stderr[-500:]}")
@@ -189,7 +193,7 @@ def main():
     c.add_argument("--code", action="append", required=True)
     s = sub.add_parser("scores"); s.add_argument("--hmm", required=True); s.add_argument("--hmmsearch", required=True)
     s.add_argument("--label", required=True); s.add_argument("--faa-glob", action="append", required=True)
-    s.add_argument("--tmp")
+    s.add_argument("--tmp"); s.add_argument("--max", action="store_true")
     a = ap.parse_args()
     {"fetch": cmd_fetch, "run": cmd_run, "collect": cmd_collect, "scores": cmd_scores}[a.cmd](a)
 
