@@ -1,0 +1,10 @@
+# Positive controls of the ICE.hmm protein search (TIGER patch 14; tools/ice_validation.py, gate leaf-F2:C2).
+# Chosen from NCBI annotations made independently of TIGER's RepSAv2 profile; required: 1 = the element's annotation
+# names a RepSA replication protein (the patched ice.pl must find RepSAv2 on it, the unpatched one must not);
+# 0 = exploratory element, reported only. Windows of RefSeq genomes are the RepSA gene +- 8 kb.
+label	accession	start	end	required	evidence
+pSAM2_AJ005260	AJ005260.1			1	S. ambofaciens integrative element pSAM2 (8,820 bp), submitter CDS RepSA 5971-7350
+Salb_RepSA	NZ_CM195964.1	5244815	5262227	1	S. albidoflavus MUM256 (GCF_061310265.1), RefSeq CDS WP_510502128.1 replication initiator protein RepSA 5252815-5254227 (+)
+Svie_RepSA	NZ_CM200238.1	5986809	6004212	1	S. vietnamensis PQJ20 (GCF_062029455.1), RefSeq CDS WP_518508494.1 replication initiator protein RepSA 5994809-5996212 (+)
+Sgri_RepSA	JCEMRK010000017.1	631598	648989	1	S. griseoincarnatus 73-21-15 (GCA_062019862.1), CDS MIV4765712.1 (= WP_514378683.1) replication initiator protein RepSA 639598-640989 (+)
+pCM32_KM260754	KM260754.1			0	Saccharopolyspora endophytica plasmid pCM32 (14,611 bp; TraB, FtsK, Xis, integrase; Rep1-3 of unstated family)

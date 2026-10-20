@@ -6,15 +6,18 @@ run's recorded parameters and reference DB, once per Perl hash seed, and hashes 
 order can change TIGER's calls, different seeds give different outputs; if the calls are independent of hash order,
 every seed gives the same output.
 
-    seed_experiment.py tasks   --run-dir DIR [--run-dir DIR ...] --genomes ID[,ID...] --seeds 0,1,...
+    seed_experiment.py tasks   --run-dir DIR [--run-dir DIR ...] --genomes ID[,ID...]|ALL --seeds 0,1,...
                                --code CHECKOUT --out ROOT --label LABEL  > tasks.tsv
+    seed_experiment.py tasks   --run-dir DIR [...] --genomes ID[,ID...]|ALL --existing --label LABEL > tasks.tsv
     seed_experiment.py run     --tasks tasks.tsv [--index N]   (default: $SGE_TASK_ID; 1-based)
     seed_experiment.py collect --tasks tasks.tsv               > evidence rows (TSV, with header)
 
 tasks    one row per (genome, seed). Parameters come from DIR/per_genome/<gid>/params.tsv (input, tax, tiger_mode,
          resolve_logic) and reference_db.tsv (db_prefix): the run's own reference DB is reused, with leave-one-out.
          ID matches a per-genome directory name exactly or as its prefix up to '_' (GCF_000008865.2 ->
-         GCF_000008865.2_ASM886v2).
+         GCF_000008865.2_ASM886v2); ALL = every genome of the run directories. With --existing the rows describe
+         the run's own per-genome outputs (one row per genome, seed = the perl_hash_seed its params.tsv records,
+         'unset' before patch 13), so collect hashes a finished run the same way as the experiment's runs.
 run      sets the environment run_pipeline.sh exports for one genome (OUTBASE, TAX, CPU=1, LEAVE_ONE_OUT=1,
          TIGER_MODE, RESOLVE_LOGIC, ASSEMBLY_INFO='', TIGER_BIN, MI_PIPELINE_COMMIT, TIGER_DB, GENOME_TO_DB='') plus
          PERL_HASH_SEED=<seed> and PERL_PERTURB_KEYS (0 for seed 0, 2 = DETERMINISTIC otherwise: Perl's own default
@@ -69,10 +72,15 @@ def git_head(code):
 
 
 def cmd_tasks(a):
-    seeds = [s.strip() for s in a.seeds.split(",") if s.strip()]
+    seeds = [s.strip() for s in (a.seeds or "").split(",") if s.strip()]
+    if not a.existing and not (seeds and a.code and a.out):
+        sys.exit("tasks: --seeds, --code and --out are required unless --existing")
     for s in seeds:
         int(s, 16)  # PERL_HASH_SEED is hexadecimal
     wanted = [g.strip() for g in a.genomes.split(",") if g.strip()]
+    if wanted == ["ALL"]:
+        wanted = [os.path.basename(os.path.dirname(p)) for d in a.run_dir
+                  for p in sorted(glob.glob(os.path.join(d, "per_genome", "*", "params.tsv")))]
     found = {}
     for d in a.run_dir:
         for p in sorted(glob.glob(os.path.join(d, "per_genome", "*", "params.tsv"))):
@@ -94,6 +102,12 @@ def cmd_tasks(a):
         ref = read_kv(os.path.join(pdir, "reference_db.tsv"))
         if par.get("leave_one_out") != "1":
             sys.exit(f"{g}: the recorded run did not use leave-one-out")
+        if a.existing:
+            n += 1
+            w.writerow([n, a.label, gid_of(par["input"]), par["input"], par.get("input_sha256", ""), par["tax"],
+                        par["tiger_mode"], par["resolve_logic"], ref["db_prefix"], par.get("perl_hash_seed", "unset"),
+                        os.path.abspath(a.code) if a.code else "", os.path.dirname(pdir)])
+            continue
         for s in seeds:
             n += 1
             out = os.path.join(a.out, a.label, f"seed_{s}")
@@ -140,11 +154,17 @@ def cmd_collect(a):
     for t in tasks:
         code = t["code"]
         if code not in commits:
-            commits[code] = git_head(code)
+            commits[code] = git_head(code) if code else "unknown"
+        if not code:  # an existing run: the commit its status.tsv records
+            st0 = os.path.join(t["outbase"], t["gid"], "status.tsv")
+            commits[code] = read_kv(st0).get("pipeline_commit", "unknown") if os.path.isfile(st0) else "unknown"
         gdir = os.path.join(t["outbase"], t["gid"])
-        subs = sorted({(os.path.realpath(t["outbase"]), "<OUTBASE>"), (t["outbase"], "<OUTBASE>"),
-                       (os.path.realpath(code), "<CODE>"), (code, "<CODE>"), (t["tiger_db"], "<REFDB>")},
-                      key=lambda x: -len(x[0]))
+        cand = {(os.path.realpath(t["outbase"]), "<OUTBASE>"), (t["outbase"], "<OUTBASE>"), (t["tiger_db"], "<REFDB>")}
+        if code:
+            cand |= {(os.path.realpath(code), "<CODE>"), (code, "<CODE>")}
+        # never an empty or root-like string: bytes.replace(b"", x) would insert x between every byte
+        subs = sorted((o, n) for o, n in cand if o and len(o.strip("/")) > 1)
+        subs.sort(key=lambda x: -len(x[0]))
         base = [t["label"], commits[code], t["gid"], t["seed"]]
         for f in FILES:
             p = os.path.join(gdir, f)
@@ -180,10 +200,11 @@ def main():
     t = sub.add_parser("tasks")
     t.add_argument("--run-dir", action="append", required=True)
     t.add_argument("--genomes", required=True)
-    t.add_argument("--seeds", required=True)
-    t.add_argument("--code", required=True)
-    t.add_argument("--out", required=True)
+    t.add_argument("--seeds")
+    t.add_argument("--code")
+    t.add_argument("--out")
     t.add_argument("--label", required=True)
+    t.add_argument("--existing", action="store_true")
     r = sub.add_parser("run")
     r.add_argument("--tasks", required=True)
     r.add_argument("--index", type=int, default=0)
