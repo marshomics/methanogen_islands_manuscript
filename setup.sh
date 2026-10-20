@@ -128,7 +128,7 @@ pfam_state() {  # pfam_state DIR -> ok | problem
 # ----------------------------------------------------------------- verification (tools, modules, scripts)
 TIGER_SCRIPTS="islander.pl tiger.pl tater.pl tfind.pl trna.pl tmrna.pl rfind.pl rfam.pl introns.pl integrase_finder.pl
  dom_to_gff.pl dnaStats.pl island_finder.pl tigercore.pl merge.pl resolve3.pl typing.pl gff2fa.pl makejobs.pl phage.pl
- ice.pl collectSeq.pl relAbun.pl"
+ ice.pl collectSeq.pl relAbun.pl splitFa.pl"
 verify_install() {  # runs inside the environment
   local miss="" t m d
   for t in perl python3 prokka tRNAscan-SE cmscan cmsearch bedtools intersectBed blastn makeblastdb blastdbcmd \

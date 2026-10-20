@@ -407,3 +407,23 @@ def test_typing_size_rule_sums_coordinate_segments(tmp_path):
     assert got["NoNick.6.R"]["typeok"] != "Reject"
     assert got["NoNick.8.K"]["typeok"] != "Reject"
     assert got["NoNick.4.T"]["typeok"] == "Reject"
+
+
+def test_setup_compile_checks_every_script_the_pipeline_runs():
+    """CC-04 follow-up: setup.sh's TIGER_SCRIPTS (compile-checked by --check) is the call graph of the scripts
+    run_one_genome.sh runs (islander.pl, tiger.pl, resolve3.pl, typing.pl and every script they call, as
+    tools/perl_hash_order.py follows it); 7e7c0d2 missed splitFa.pl (called by typing.pl)."""
+    import importlib.util
+    import tempfile
+    spec = importlib.util.spec_from_file_location("pho", os.path.join(REPO, "tools", "perl_hash_order.py"))
+    pho = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pho)
+    tmp = tempfile.mkdtemp()
+    try:
+        bindir = export(os.path.join("TIGER", "bin"), tmp)
+        setup = export("setup.sh", tmp)
+        listed = set(re.search(r'TIGER_SCRIPTS="([^"]*)"', open(setup).read(), re.S).group(1).split())
+        graph = set(pho.closure(bindir, pho.ENTRY))
+        assert listed == graph, f"not compile-checked: {sorted(graph - listed)}; not run: {sorted(listed - graph)}"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
