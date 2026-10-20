@@ -1,0 +1,2 @@
+label	accession	range	length	sequence_sha256	file_sha256	source
+pSAM2_AJ005260	AJ005260.1	1-8820	8820	c6c514f49efd61ba249edb8c381aad389e8f3e12fe7b1c52c1ba942f5ae09f17	85f230ac799cee39209539fc98f80ad1b295ca071ab14be74066d408644e9a96	NCBI efetch (nuccore, FASTA) by tools/ice_validation.py fetch, 2026-10-20; header renamed to the label
