@@ -1,6 +1,6 @@
 key	value
 scenario	S09_contig_split_island
-pipeline_commit	2addb4ed46d9c016b7d4532cbbffbc61119a2de0
+pipeline_commit	ce75e4d263cf7faa518b917ef37dfad943f7ce0f
 result	PASS
 intact_found	no
 cross_found	yes
