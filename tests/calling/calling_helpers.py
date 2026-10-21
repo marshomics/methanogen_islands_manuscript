@@ -34,7 +34,7 @@ STUBS = os.path.join(HERE, "stubs")
 BASELINE = os.environ.get("MI_CALLING_BASELINE") == "1"
 
 # downstream scripts replaced by stubs in a repository copy (run_pipeline.sh tests)
-STUB_PY = ["collect_islands.py", "island_reblast.py", "plot_islands.py", "cluster_islands.py", "family_occupancy.py",
+STUB_PY = ["collect_islands.py", "archaeal_replication.py", "island_reblast.py", "plot_islands.py", "cluster_islands.py", "family_occupancy.py",
            "classify_and_analyze_islands.py", "defense_islands.py", "island_replication_arcogs.py",
            "adaptive_cargo.py", "compare_groups.py", "island_rda.py", "island_betadiv.py", "island_phylo.py",
            "genome_distance.py", "island_marker_sensitivity.py", "island_genome_ecology.py",
@@ -277,7 +277,7 @@ def make_repo_copy(tmp):
     root = os.path.join(tmp, "repo")
     os.makedirs(os.path.join(root, "bin"), exist_ok=True)
     for rel in ("run_pipeline.sh", "setup.sh", "patches", "bin/run_one_genome.sh", "bin/build_tiger_dbs.py",
-                "cluster", "environment.yml"):
+                "cluster", "environment.yml", "refs"):
         export(rel, root)
     export("bin/mi_common", root, baseline=False)    # foundation module (unchanged since BASE)
     for s in STUB_PY:

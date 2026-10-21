@@ -52,9 +52,11 @@ GENOME_TABLE_COLS = ["genome", "status", "n_islands", "n_contigs", "n50_bp", "ti
 FLAG_STEPS = {
     "--reblast": ["reblast"],
     "--cluster-islands": ["cluster", "family_occupancy"],   # family_occupancy needs --reblast too (both in every run)
-    "--classify-mge": ["mge_screen", "classify_mge"],
+    "--classify-mge": ["mge_screen", "classify_mge", "archaeal_replication"],   # archaeal_replication: OK for -t A,
+                                                                               # NOT_APPLICABLE for -t B/M/G
     "--defensefinder": ["defense"],
-    "--replication-arcogs": ["replication_arcogs"],
+    "--replication-arcogs": ["replication_arcogs", "replication_arcogs_search"],  # _search: before classify_mge,
+                                                                                 # -t A with --classify-mge only
     "--annotate-cargo": ["annotate_cargo"],
     "--tree": ["tree"],
     "--compare": ["compare", "adaptive_cargo"],

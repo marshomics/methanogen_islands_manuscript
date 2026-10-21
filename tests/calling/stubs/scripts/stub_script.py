@@ -85,6 +85,9 @@ elif NAME == "classify_and_analyze_islands.py":
     d = opt("--outdir")
     write(os.path.join(d, "island_mge_classification.tsv"), "island_uid\tmge_class\n")
     write(os.path.join(d, "per_genome_class_counts.tsv"), "accession\tphage\n")
+elif NAME == "island_replication_arcogs.py":
+    d = opt("--outdir")
+    write(os.path.join(d, "replication_arcog_hits.tsv"), "accession\tisland_uid\tgene_id\tarCOG\ttier\n")
 elif NAME == "island_reblast.py":
     write(opt("--out-status"), "island_uid\tsubject\tstatus\n")
     write(opt("--out-summary"), "island_uid\tn_present\n")

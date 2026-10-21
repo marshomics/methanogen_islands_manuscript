@@ -98,7 +98,8 @@ Optional analyses:
   --crispr            CRISPR spacer-island matching (minced + blastn)
   --defensefinder F   DefenseFinder systems table  ) both -> islands vs defense systems
   --gff-dir DIR       per-assembly GFF directory   )    (defense_islands.py)
-  --replication-arcogs  island ORFs vs the DNA-replication arCOG HMMs (island_replication_arcogs.py)
+  --replication-arcogs  island ORFs vs the DNA-replication arCOG HMMs (island_replication_arcogs.py); with -t A and
+                        --classify-mge also run before classification as evidence for the MGE tiers
   --hmm-db FILE / --arcog-table FILE   inputs of --replication-arcogs
   --extra-analyses    marker sensitivity, genome ecology, MGE co-occurrence (+ phylogenetic signal with --phylo);
                       needs --classify-mge; the --compare table is their --design
@@ -383,6 +384,12 @@ if [ "$ANNOT" = 1 ]; then
   fi
 fi
 [ "$REPL_ARCOG" = 1 ] && { python3 -c 'import pyhmmer' 2>/dev/null || MISSING="$MISSING python:pyhmmer(--replication-arcogs)"; }
+if [ "$CLASSIFY_MGE" = 1 ] && [ "$TAX" = A ]; then   # archaeal replication screen for the MGE tiers (archaea only)
+  python3 -c 'import pyhmmer' 2>/dev/null || MISSING="$MISSING python:pyhmmer(-t A --classify-mge: archaeal_replication.py)"
+  for f in refs.faa families.tsv screen_config.tsv; do
+    [ -s "$HERE/refs/archaeal_replication/$f" ] || MISSING="$MISSING refs/archaeal_replication/$f"
+  done
+fi
 # TIGER tree: pinned upstream commit + patch series (CC-03); a custom --tiger-bin is recorded, not verified
 TIGER_DIR="$(dirname "$TIGER_BIN")"
 TSTATE="$(bash "$HERE/setup.sh" --tiger-state "$TIGER_DIR" 2>&1 | tail -n 1)"
@@ -436,6 +443,7 @@ if [ -n "$COMPARE" ]; then
 fi
 if [ "$CLASSIFY_MGE" = 1 ]; then
   for o in --genome-table --domain --group-cols --island-sequences; do add_want classify_and_analyze_islands.py "$o"; done
+  [ "$TAX" = A ] && add_want archaeal_replication.py --domain
   [ "$CLUSTER" = 1 ] && add_want classify_and_analyze_islands.py --families
   [ -n "$COMPARE" ] && add_want classify_and_analyze_islands.py --metadata
   [ -n "$COMPARE" ] && [ "$ALLOW_MISSING_META" = 1 ] && add_want classify_and_analyze_islands.py --allow-missing-metadata
@@ -747,6 +755,18 @@ fi
 
 # ----------------------------------------------------------------- 5b. MGE classification
 MGEDIR="$RESULTS/island_mge_analysis"
+ARCHREP_DIR="$RESULTS/archaeal_replication"; ARCOG_PRE="$RESULTS/replication_arcogs_search"
+archaeal_steps_not_run() {  # archaeal_steps_not_run STATUS REASON : the archaea-only tier steps when they do not run
+  if [ "$TAX" != A ]; then
+    na_step archaeal_replication "archaeal input only; -t $TAX uses the existing plasmid-gene searches"
+    [ "$REPL_ARCOG" = 1 ] && na_step replication_arcogs_search "archaeal input only; -t $TAX"
+  elif [ "$1" = NOT_APPLICABLE ]; then
+    na_step archaeal_replication "$2"; [ "$REPL_ARCOG" = 1 ] && na_step replication_arcogs_search "$2"
+  else
+    skip_step archaeal_replication "$2"; [ "$REPL_ARCOG" = 1 ] && skip_step replication_arcogs_search "$2"
+  fi
+  return 0
+}
 if [ "$CLASSIFY_MGE" = 1 ] && island_step_gate mge_screen; then
   MS_OPT=(); [ -n "$GENOMAD_DB" ] && MS_OPT+=(--genomad-db "$GENOMAD_DB"); [ -n "$CHECKV_DB" ] && MS_OPT+=(--checkv-db "$CHECKV_DB"); [ -n "$VIRSORTER_DB" ] && MS_OPT+=(--vs2-db "$VIRSORTER_DB")
   [ -n "$CONJSCAN_PROFILES" ] && MS_OPT+=(--conjscan-profiles "$CONJSCAN_PROFILES")
@@ -761,15 +781,41 @@ if [ "$CLASSIFY_MGE" = 1 ] && island_step_gate mge_screen; then
     [ -s "$RESULTS/mge/checkv/quality_summary.tsv" ] && CA_OPT+=(--checkv "$RESULTS/mge/checkv/quality_summary.tsv")
     [ -s "$RESULTS/mge/vs2/final-viral-score.tsv" ] && CA_OPT+=(--virsorter "$RESULTS/mge/vs2/final-viral-score.tsv")
     CA_META=(); [ -n "$COMPARE" ] && CA_META=(--metadata "$COMPARE")
+    # archaea only: replication evidence for the MGE tiers, before classification (bacteria: the existing
+    # plasmid-gene searches of geNomad, CONJScan and TIGER/Islander only)
+    fresh_outputs "$ARCHREP_DIR" "$ARCOG_PRE"
+    if [ "$TAX" != A ]; then
+      archaeal_steps_not_run NOT_APPLICABLE "archaeal input only; -t $TAX uses the existing plasmid-gene searches"
+    elif [ ! -s "$RESULTS/island_genes.tsv" ]; then
+      archaeal_steps_not_run SKIPPED "input missing: results/island_genes.tsv"
+    else
+      py_step archaeal_replication "$BIN/archaeal_replication.py" --island-genes "$RESULTS/island_genes.tsv" \
+        --outbase "$OUTBASE" --outdir "$ARCHREP_DIR" --domain "$TAX" --cpus "$JOBS"
+      step_ok archaeal_replication && CA_OPT+=(--archrep-dir "$ARCHREP_DIR")
+      if [ "$REPL_ARCOG" = 1 ]; then
+        py_step replication_arcogs_search "$BIN/island_replication_arcogs.py" \
+          --island-calls "$RESULTS/island_calls.tsv" --island-genes "$RESULTS/island_genes.tsv" \
+          --outbase "$OUTBASE" --hmm-db "$HMM_DB" --arcog-table "$ARCOG_TABLE" \
+          --outdir "$ARCOG_PRE" --cpus "$JOBS" "${GT_OPT[@]}" "${DOM_OPT[@]}" "${FAM_OPT[@]}"
+        step_ok replication_arcogs_search && [ -s "$ARCOG_PRE/replication_arcog_hits.tsv" ] && \
+          CA_OPT+=(--arcog-hits "$ARCOG_PRE/replication_arcog_hits.tsv")
+      fi
+    fi
     py_step classify_mge "$BIN/classify_and_analyze_islands.py" "${CA_OPT[@]}" "${CA_META[@]}" \
       "${GT_OPT[@]}" "${DOM_OPT[@]}" "${GRP_OPT[@]}" "${FAM_OPT[@]}" "${AMM_OPT[@]}"
   elif step_ok mge_screen; then
+    archaeal_steps_not_run SKIPPED "input missing: no geNomad gene table"
     record_step classify_mge FAILED 1 "run_mge_screen.sh exited 0 without results/mge/genomad/*_genes.tsv (geNomad or its DB missing?)" 0
   elif [ "$(step_status mge_screen)" = NOT_APPLICABLE ]; then
+    archaeal_steps_not_run NOT_APPLICABLE "mge_screen not applicable"
     na_step classify_mge "mge_screen not applicable"
   else
+    archaeal_steps_not_run SKIPPED "input missing: mge_screen failed"
     skip_step classify_mge "input missing: mge_screen failed"
   fi
+fi
+if [ "$REPL_ARCOG" = 1 ] && [ "$CLASSIFY_MGE" != 1 ]; then
+  na_step replication_arcogs_search "the pre-classification arCOG search feeds classify_mge (--classify-mge not requested)"
 fi
 
 # ----------------------------------------------------------------- 5c. defense systems, replication arCOGs, cargo, genome distances
