@@ -23,10 +23,13 @@ Search (HMMER3 through pyhmmer)
 Family classes (screen_config.tsv)
   * plasmid_specific: an accepted hit is plasmid replication evidence wherever it is found;
   * paralog_prone (archaeal chromosomes carry homologs, e.g. Orc1/Cdc6, MCM): an island protein counts only as an
-    EXTRA COPY: its genome has >= 1 accepted homolog of the same family outside every island (a host copy), and the
-    island protein scores higher (by more than margin_bits) against the family's references than against every host
-    copy, both scored with one profile built from the island protein (comparable bit scores; HMMER filters off, as
-    hmmsearch --max). A sole copy, or a copy closer to a host copy, is reported with its outcome and not credited.
+    EXTRA COPY: its genome has >= 1 accepted homolog of the same family outside every island (a host copy), its
+    identity to its best reference is >= the family's paralog_identity cutoff, and it scores higher (by more than
+    margin_bits) against the family's references than against every host copy, both scored with one profile built
+    from the island protein (comparable bit scores; HMMER filters off, as hmmsearch --max). A sole copy, a copy below
+    the identity cutoff, or a copy closer to a host copy is reported with its outcome and not credited. (The identity
+    cutoff was added after the first calibration run: closeness to the references alone credited 83-100% of
+    chromosomal Orc1/Cdc6 copies, because the 341 plasmid Orc1/Cdc6 references span the family.)
 
 Outputs (--outdir; earlier outputs are replaced)
   archrep_hits.tsv        every accepted protein (island and non-island), best reference, scores, coverage, identity
@@ -105,10 +108,11 @@ def load_refs(refs_dir=REFS_DIR):
 
 
 def load_config(refs_dir=REFS_DIR, path=None):
-    """(thresholds {key: float}, classes {cluster: class}, bases {key: basis}) from screen_config.tsv."""
+    """(thresholds {key: float, 'paralog_identity': {cluster: cutoff}}, classes {cluster: class}, bases {key: basis})
+    from screen_config.tsv; every paralog_prone family needs a paralog_identity cutoff."""
     path = path or os.path.join(refs_dir, "screen_config.tsv")
     cfg = read_table(path)
-    thr, cls, basis = {}, {}, {}
+    thr, cls, basis, ident = {}, {}, {}, {}
     for r in cfg.itertuples(index=False):
         if r.section == "threshold":
             thr[r.key] = float(r.value)
@@ -116,10 +120,18 @@ def load_config(refs_dir=REFS_DIR, path=None):
             if r.value not in CLASSES:
                 raise ValueError(f"{path}: family {r.key} class {r.value!r} not in {CLASSES}")
             cls[r.key] = r.value
+        elif r.section == "paralog_identity":
+            ident[r.key] = float(r.value)
+        else:
+            raise ValueError(f"{path}: unknown section {r.section!r}")
         basis[f"{r.section}:{r.key}"] = r.basis
     miss = [k for k in THRESHOLD_KEYS if k not in thr]
     if miss:
         raise ValueError(f"{path}: missing thresholds {miss}")
+    no_cut = sorted(c for c, v in cls.items() if v == "paralog_prone" and c not in ident)
+    if no_cut:
+        raise ValueError(f"{path}: paralog_prone families without a paralog_identity cutoff: {no_cut}")
+    thr["paralog_identity"] = ident
     return thr, cls, basis
 
 
@@ -303,6 +315,10 @@ def screen_genome(genome, proteome, island_of, refs, profiles, classes, thr, cpu
         if not hc:
             r.update(outcome="sole copy (no host copy outside islands)", credited=0)
             continue
+        cut = thr["paralog_identity"][r["cluster"]]
+        if r["identity"] < cut:
+            r.update(outcome="extra copy below the identity cutoff (%.3f < %.2f)" % (r["identity"], cut), credited=0)
+            continue
         rb, hb = competitive_scores(proteome[r["gene_id"]], fam_refs[r["cluster"]], hc, cpus=cpus)
         r.update(ref_bits_competitive=round(rb, 2), host_bits_competitive=round(hb, 2))
         if rb > hb + thr["margin_bits"]:
@@ -416,6 +432,7 @@ def main(argv=None):
            ("n_islands_credited", int((isl["n_credited"] > 0).sum()) if len(isl) else 0),
            ("pyhmmer_version", pyhmmer.__version__), ("pipeline_commit", git_commit())]
     man += [(f"threshold_{k}", thr[k]) for k in THRESHOLD_KEYS]
+    man += [(f"paralog_identity_{c}", v) for c, v in sorted(thr["paralog_identity"].items())]
     man += [(f"class_{c}", classes[c]) for c in sorted(classes)]
     man += [(f"basis_{k}", v) for k, v in sorted(basis.items())]
     mio.write_tsv_atomic(pd.DataFrame(man, columns=["key", "value"]), os.path.join(a.outdir, "archrep_manifest.tsv"))

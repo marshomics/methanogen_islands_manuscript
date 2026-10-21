@@ -1,0 +1,13 @@
+key	value
+code_commit	daa8d3c99802ea9290e7fdb587b7a40c43ae176b
+morty_job	c040a65f-f58d-41a4-a212-a6d8102673dc
+n_feasible	0
+n_grid_rows	36
+null_at_1e-05_0.5_0.3_margin0	1726/2125
+null_at_1e-05_0.5_0.3_margin40	1664/2125
+sge_job	6270949
+sha256_work/meta.json	55451bbf55747d8ba1e2458b5a6263818e26beb50e7fd6f06ba854d6f9c02270
+sha256_work/pairs.jsonl.gz	a3fe9c6f31fd929e72de51245eec57648778f862c58d097ccb3aa25b756a001a
+sha256_work/records.jsonl.gz	f43662b09a449b72aa91e92b75e597c74611dae4bfe4f3f08ca466a6646c6602
+sha256_work/run_manifest.json	39422139e2d913f2953430cc950feee0aa9d64b00280d8f10f2ced38d62f60fc
+true_at_1e-05_0.5_0.3_margin0	944/991

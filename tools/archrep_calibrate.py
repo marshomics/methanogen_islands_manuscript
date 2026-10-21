@@ -29,15 +29,27 @@ Pre-specified grid and selection rule (fixed before the data were seen)
   * thresholds theta = (evalue, ref_cov, target_cov) over GRID_*; dom_evalue = DOM_EVALUE;
   * family classes at theta: paralog_prone if the prior class is paralog_prone (Orc1/Cdc6, MCM) or the family's
     prevalence (genomes with >= 1 accepted protein) exceeds MAX_PREVALENCE in H or in M; else plasmid_specific;
-  * paralog margin m(theta): the smallest of MARGINS at which the rule credits <= MAX_FALSE_CREDIT of chromosomal
-    copies (H and M genomes with >= 2 accepted copies of a paralog-prone family; each copy judged against the
-    others); theta is infeasible when no margin qualifies;
+  * paralog rule (REVISED 2026-10-21, see below): a chromosomal copy (H and M genomes with >= 2 accepted copies of a
+    paralog-prone family; each copy judged as if it were on an island, the others as host copies) or a plasmid copy
+    is credited when its identity to its best reference is >= the family cutoff tau_f AND it scores higher against
+    the family's references than against every host copy (margin MARGIN bits); tau_f is the smallest of TAU_GRID
+    at which <= MAX_FALSE_CREDIT of the family's chromosomal copies are credited (families with < N_MIN_NULL tested
+    copies use the cutoff selected on the pooled copies of all paralog-prone families; NEVER when no cutoff
+    qualifies);
   * plasmid detection D: a plasmid is detected when >= 1 of its proteins is credited (plasmid-specific family, or
     paralog-prone family with an extra-copy credit against the host chromosome); D_macro = mean of the detection
     rates of the GTDB classes with >= MIN_CLASS_PLASMIDS plasmids (the database is dominated by Halobacteria);
   * selection: among feasible theta with D_macro >= max D_macro - D_TOLERANCE, the highest literature LOO recall R,
     then the lowest background B (H and M genomes with >= 1 accepted plasmid-specific protein), then the smallest
     evalue, the largest ref_cov, the largest target_cov.
+
+Revision (2026-10-21, after the first run): the pre-specified paralog rule (closer to the references than to every
+host copy by a margin of MARGINS = 0-40 bits, no identity requirement; commit daa8d3c, morty job c040a65f) was
+infeasible at every grid point: 83% of the plasmid-host chromosomal Orc1/Cdc6 copies and 100% of the methanogen
+copies were closer to some plasmid reference than to their genome's other copy, because the 341 plasmid Orc1/Cdc6
+references span the family. Its grid is kept as archrep_calibration_prespecified_grid.tsv (made from the same raw
+hits by the daa8d3c code). The identity cutoff above is the only change; thresholds, family classes, grid and the
+selection order are as pre-specified.
 
 Outputs (--out): archrep_calibration_{manifest,grid,families,paralog,strata,loo,selected}.tsv; raw hits and
 paralog scores go to --work (records.jsonl.gz, pairs.jsonl.gz, meta.json; checksums in the manifest).
@@ -69,7 +81,10 @@ GRID_EVALUE = (1e-3, 1e-5, 1e-10, 1e-20)
 GRID_REF_COV = (0.3, 0.5, 0.7)
 GRID_TARGET_COV = (0.2, 0.3, 0.5)
 DOM_EVALUE = 1e-3
-MARGINS = (0.0, 5.0, 10.0, 20.0, 40.0)
+MARGIN = 0.0
+TAU_GRID = (0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95)
+NEVER = 1.01                  # identity cutoff that no protein reaches (the family is never credited)
+N_MIN_NULL = 20
 MAX_PREVALENCE = 0.05
 MAX_FALSE_CREDIT = 0.05
 D_TOLERANCE = 0.01
@@ -79,7 +94,8 @@ Z_DEFAULT = 3000
 TOP_HITS = 60
 META_TSV = "plasmids_clusters_d0.01.representatives.gcf_filled.seqfilled.withpath.mge.filtered.final.tsv"
 CONSTANTS = dict(GRID_EVALUE=GRID_EVALUE, GRID_REF_COV=GRID_REF_COV, GRID_TARGET_COV=GRID_TARGET_COV,
-                 DOM_EVALUE=DOM_EVALUE, MARGINS=MARGINS, MAX_PREVALENCE=MAX_PREVALENCE,
+                 DOM_EVALUE=DOM_EVALUE, MARGIN=MARGIN, TAU_GRID=TAU_GRID, N_MIN_NULL=N_MIN_NULL,
+                 MAX_PREVALENCE=MAX_PREVALENCE,
                  MAX_FALSE_CREDIT=MAX_FALSE_CREDIT, D_TOLERANCE=D_TOLERANCE, MIN_CLASS_PLASMIDS=MIN_CLASS_PLASMIDS,
                  LOO_IDENTITY=LOO_IDENTITY, Z_DEFAULT=Z_DEFAULT, TOP_HITS=TOP_HITS)
 NEG = float("-inf")
@@ -327,12 +343,11 @@ def evaluate(data, theta, detail=False):
     prev = {s: {f: len(has[s][f]) / max(len(units[s]), 1) for f in data.clusters} for s in "HME"}
     classes = {f: "paralog_prone" if data.prior[f] == "paralog_prone" or max(prev["H"][f], prev["M"][f]) >
                MAX_PREVALENCE else "plasmid_specific" for f in data.clusters}
-    # paralog rule on chromosomal copies (null)
+    # paralog rule on chromosomal copies (null): identity cutoff per family + closer to the references
     copies = collections.defaultdict(list)
     for (s, u, t), b in acc.items():
         if s in ("H", "M"):
             copies[(s, u, b["cluster"])].append(t)
-    null = {m: [0, 0] for m in MARGINS}
     null_rows = []
     for (s, u, f), ts in sorted(copies.items()):
         if classes[f] != "paralog_prone" or len(ts) < 2:
@@ -341,13 +356,27 @@ def evaluate(data, theta, detail=False):
             sc = data.pairs.get((s, u, t), {})
             rb = ref_best(data, sc, f, frozenset())
             hb = max((sc.get(f"copy::{d}", (NEG,))[0] for d in ts if d != t), default=NEG)
-            for m in MARGINS:
-                null[m][0] += 1
-                null[m][1] += int(rb > hb + m)
-            null_rows.append((s, u, t, f, rb, hb))
-    null_rate = {m: (null[m][1] / null[m][0] if null[m][0] else 0.0) for m in MARGINS}
-    ok = [m for m in MARGINS if null_rate[m] <= MAX_FALSE_CREDIT]
-    margin = ok[0] if ok else None
+            null_rows.append((s, u, t, f, rb, hb, acc[(s, u, t)]["identity"]))
+
+    def credit(rb, hb, ident, tau):
+        return ident >= tau and rb > hb + MARGIN
+    pp_fams = [f for f in data.clusters if classes[f] == "paralog_prone"]
+    rate = {}
+    for f in pp_fams + ["pooled"]:
+        rows = [r for r in null_rows if f == "pooled" or r[3] == f]
+        rate[f] = {tau: (len(rows), sum(credit(r[4], r[5], r[6], tau) for r in rows)) for tau in TAU_GRID + (NEVER,)}
+
+    def pick(f):
+        n = rate[f][TAU_GRID[0]][0]
+        ok = [tau for tau in TAU_GRID if (rate[f][tau][1] / n if n else 0.0) <= MAX_FALSE_CREDIT]
+        return ok[0] if ok else NEVER
+    tau_pooled = pick("pooled")
+    tau = {f: (pick(f) if rate[f][TAU_GRID[0]][0] >= N_MIN_NULL else tau_pooled) for f in pp_fams}
+    n_null = len(null_rows)
+    n_null_cred = sum(credit(r[4], r[5], r[6], tau[r[3]]) for r in null_rows)
+    fam_ok = all((rate[f][tau[f]][1] / rate[f][tau[f]][0] if rate[f][tau[f]][0] else 0.0) <= MAX_FALSE_CREDIT
+                 for f in pp_fams if rate[f][TAU_GRID[0]][0] >= N_MIN_NULL)
+    feasible = fam_ok and (n_null_cred / n_null if n_null else 0.0) <= MAX_FALSE_CREDIT
     # plasmids
     host_copies = collections.defaultdict(list)
     for (s, u, t), b in acc.items():
@@ -355,7 +384,7 @@ def evaluate(data, theta, detail=False):
             host_copies[(u, b["cluster"])].append(t)
     H = set(data.meta["H_units"])
     credited = collections.defaultdict(list)
-    true_ = {m: [0, 0] for m in MARGINS}
+    true_rows = []
     states = collections.Counter()
     for (s, u, t), b in acc.items():
         if s != "P":
@@ -375,14 +404,20 @@ def evaluate(data, theta, detail=False):
         sc = data.pairs.get((s, u, t), {})
         rb = ref_best(data, sc, f, pair_exclusions(data, (s, u, t), sc))
         hb = max((sc.get(f"copy::{d}", (NEG,))[0] for d in hc), default=NEG)
-        for m in MARGINS:
-            true_[m][0] += 1
-            true_[m][1] += int(rb > hb + m)
-        if margin is not None and rb > hb + margin:
+        true_rows.append((u, t, f, rb, hb, b["identity"]))
+        if credit(rb, hb, b["identity"], tau[f]):
             credited[u].append((t, f, "extra copy closer to plasmid references"))
             states["credited extra copy"] += 1
+        elif b["identity"] < tau[f]:
+            states["extra copy below the identity cutoff"] += 1
         else:
             states["closer to the host copy"] += 1
+    true_rate = {}
+    for f in pp_fams + ["pooled"]:
+        rows = [r for r in true_rows if f == "pooled" or r[2] == f]
+        true_rate[f] = {tt: (len(rows), sum(credit(r[3], r[4], r[5], tt) for r in rows)) for tt in TAU_GRID + (NEVER,)}
+    n_true = len(true_rows)
+    n_true_cred = sum(credit(r[3], r[4], r[5], tau[r[2]]) for r in true_rows)
     plas = data.meta["plasmids"]
     det = {p: int(bool(credited.get(p))) for p in plas}
     by_class = collections.defaultdict(list)
@@ -405,20 +440,19 @@ def evaluate(data, theta, detail=False):
             bg_units.add((s, u))
     B = len(bg_units) / max(len(units["H"]) + len(units["M"]), 1)
     row = {"evalue": theta[0], "ref_cov": theta[1], "target_cov": theta[2], "dom_evalue": DOM_EVALUE,
-           "feasible": margin is not None, "margin_bits": margin if margin is not None else "",
-           "null_tested": null[MARGINS[0]][0],
-           "null_credited_at_margin": null[margin][1] if margin is not None else "",
-           "null_rate_at_margin": round(null_rate[margin], 4) if margin is not None else "",
-           "plasmid_paralog_tested": true_[MARGINS[0]][0],
-           "plasmid_paralog_credited_at_margin": true_[margin][1] if margin is not None else "",
+           "feasible": feasible, "margin_bits": MARGIN,
+           "paralog_identity": ";".join("%s:%s" % (f, tau[f]) for f in pp_fams),
+           "null_tested": n_null, "null_credited": n_null_cred,
+           "null_rate": round(n_null_cred / n_null, 4) if n_null else 0.0,
+           "plasmid_paralog_tested": n_true, "plasmid_paralog_credited": n_true_cred,
            "D_macro": round(D_macro, 4), "D": round(D, 4), "n_plasmids_detected": sum(det.values()),
            "R": round(R, 4), "B": round(B, 4),
            "paralog_prone_families": ";".join(f for f in data.clusters if classes[f] == "paralog_prone")}
     if not detail:
         return row
-    return row, {"acc": acc, "prev": prev, "classes": classes, "null": null, "null_rate": null_rate, "true": true_,
-                 "det": det, "credited": credited, "states": states, "loo": loo, "null_rows": null_rows,
-                 "by_class": by_class, "has": has}
+    return row, {"acc": acc, "prev": prev, "classes": classes, "rate": rate, "true_rate": true_rate, "tau": tau,
+                 "tau_pooled": tau_pooled, "det": det, "credited": credited, "states": states, "loo": loo,
+                 "null_rows": null_rows, "true_rows": true_rows, "by_class": by_class, "has": has}
 
 
 # ================================================================================ outputs
@@ -432,7 +466,6 @@ def write_outputs(data, out, extra_manifest):
     mio.write_tsv_atomic(pd.DataFrame(rows), os.path.join(out, "archrep_calibration_grid.tsv"))
     theta = (sel["evalue"], sel["ref_cov"], sel["target_cov"])
     _, d = evaluate(data, theta, detail=True)
-    margin = sel["margin_bits"]
     n_lit = collections.Counter(data.lit_cluster.values())
     fam_rows = []
     for f in data.clusters:
@@ -448,16 +481,19 @@ def write_outputs(data, out, extra_manifest):
                          "n_plasmids_with_hit": len(d["has"]["P"][f])})
     mio.write_tsv_atomic(pd.DataFrame(fam_rows), os.path.join(out, "archrep_calibration_families.tsv"))
     par = []
-    for m in MARGINS:
-        nt, nc = d["null"][m]
-        tt, tc = d["true"][m]
-        lo, hi = wilson(nc, nt)
-        tlo, thi = wilson(tc, tt)
-        par.append({"margin_bits": m, "chromosomal_tested": nt, "chromosomal_credited": nc,
-                    "false_credit_rate": round(nc / nt, 4) if nt else "", "false_ci_low": round(lo, 4) if nt else "",
-                    "false_ci_high": round(hi, 4) if nt else "", "plasmid_tested": tt, "plasmid_credited": tc,
-                    "true_credit_rate": round(tc / tt, 4) if tt else "", "true_ci_low": round(tlo, 4) if tt else "",
-                    "true_ci_high": round(thi, 4) if tt else "", "selected": int(m == margin)})
+    for f in sorted(d["rate"]):
+        for tt in TAU_GRID + (NEVER,):
+            nt, nc = d["rate"][f][tt]
+            pt, pc = d["true_rate"][f][tt]
+            lo, hi = wilson(nc, nt)
+            tlo, thi = wilson(pc, pt)
+            par.append({"family": f, "identity_cutoff": tt, "chromosomal_tested": nt, "chromosomal_credited": nc,
+                        "false_credit_rate": round(nc / nt, 4) if nt else "", "false_ci_low": round(lo, 4) if nt else "",
+                        "false_ci_high": round(hi, 4) if nt else "", "plasmid_tested": pt, "plasmid_credited": pc,
+                        "true_credit_rate": round(pc / pt, 4) if pt else "", "true_ci_low": round(tlo, 4) if pt else "",
+                        "true_ci_high": round(thi, 4) if pt else "",
+                        "selected": int(f != "pooled" and d["tau"].get(f) == tt) if f != "pooled" else
+                        int(d["tau_pooled"] == tt)})
     mio.write_tsv_atomic(pd.DataFrame(par), os.path.join(out, "archrep_calibration_paralog.tsv"))
     plas = data.meta["plasmids"]
     st = []
@@ -493,13 +529,17 @@ def write_outputs(data, out, extra_manifest):
     mio.write_tsv_atomic(pd.DataFrame(loo_rows), os.path.join(out, "archrep_calibration_loo.tsv"))
     selrows = [("threshold", "evalue", sel["evalue"]), ("threshold", "dom_evalue", DOM_EVALUE),
                ("threshold", "ref_cov", sel["ref_cov"]), ("threshold", "target_cov", sel["target_cov"]),
-               ("threshold", "margin_bits", margin)] + [("family", f, d["classes"][f]) for f in data.clusters]
+               ("threshold", "margin_bits", MARGIN)] + [("family", f, d["classes"][f]) for f in data.clusters] + \
+        [("paralog_identity", f, d["tau"][f]) for f in data.clusters if f in d["tau"]]
     mio.write_tsv_atomic(pd.DataFrame(selrows, columns=["section", "key", "value"]),
                          os.path.join(out, "archrep_calibration_selected.tsv"))
     man = dict(extra_manifest)
     man.update({f"const_{k}": json.dumps(v) for k, v in CONSTANTS.items()})
     man.update({"selected_evalue": sel["evalue"], "selected_ref_cov": sel["ref_cov"],
-                "selected_target_cov": sel["target_cov"], "selected_margin_bits": margin,
+                "selected_target_cov": sel["target_cov"], "selected_margin_bits": MARGIN,
+                "selected_paralog_identity": sel["paralog_identity"], "selected_null_rate": sel["null_rate"],
+                "revision": "2026-10-21 r2: identity cutoff added to the paralog rule after the pre-specified rule "
+                            "(commit daa8d3c, morty job c040a65f) was infeasible at every grid point",
                 "selected_D_macro": sel["D_macro"], "selected_D": sel["D"], "selected_R": sel["R"],
                 "selected_B": sel["B"], "n_grid_rows": len(rows), "n_feasible": sum(1 for r in rows if r["feasible"]),
                 "n_L": len(data.lit_cluster), "n_L_eligible": len(data.loo_eligible),

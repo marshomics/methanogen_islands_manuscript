@@ -114,7 +114,7 @@ def test_paralog_rule_credits_only_extra_copies_closer_to_plasmid_references(scr
     rng = random.Random(5)
     plasmid_orc = first(refs, "C16", "ArchPlas")["seq"]
     host_orc = mutate(rng, plasmid_orc, 0.45)            # the chromosomal copy, outside every island
-    near_ref = mutate(rng, plasmid_orc, 0.10)            # island copy related to the plasmid references
+    near_ref = mutate(rng, plasmid_orc, 0.04)            # island copy close to a plasmid reference (identity ~0.96)
     near_host = mutate(rng, host_orc, 0.10)              # island copy derived from the host copy
     prot = background(rng, 150, "G")
     prot.update({"G_host": host_orc, "G_isl_ref": near_ref, "G_isl_host": near_host})
@@ -124,8 +124,24 @@ def test_paralog_rule_credits_only_extra_copies_closer_to_plasmid_references(scr
     ok, bad = rows["G_isl_ref"], rows["G_isl_host"]
     assert ok["outcome"] == "extra copy closer to plasmid references" and ok["credited"] == 1
     assert ok["ref_bits_competitive"] > ok["host_bits_competitive"] and ok["n_host_copies"] == 1
-    assert bad["outcome"] == "extra copy closer to a host copy" and bad["credited"] == 0
-    assert bad["host_bits_competitive"] >= bad["ref_bits_competitive"]
+    assert bad["outcome"].startswith("extra copy below the identity cutoff") and bad["credited"] == 0
+    # a host copy nearly identical to a plasmid reference, and an island copy derived from it: identity above the
+    # cutoff, but closer to the host copy than to any reference -> not credited
+    rk = random.Random(9)
+    host_k = mutate(rk, plasmid_orc, 0.03)
+    isl_k = mutate(rk, host_k, 0.005)
+    protk = background(rk, 150, "K")
+    protk.update({"K_host": host_k, "K_isl": isl_k})
+    k = by_gene(ar.screen_genome("K", protk, {"K_isl": "K|i1"}, refs, prof, classes, thr))["K_isl"]
+    assert k["identity"] >= thr["paralog_identity"]["C16"]
+    assert k["outcome"] == "extra copy closer to a host copy" and k["credited"] == 0
+    assert k["host_bits_competitive"] >= k["ref_bits_competitive"]
+    # closer to the references than to the host copy, but below the family's identity cutoff: not credited
+    far = mutate(random.Random(8), plasmid_orc, 0.30)
+    prot2 = dict(prot, G_isl_far=far)
+    rows2 = by_gene(ar.screen_genome("G", prot2, {"G_isl_far": "G|i3"}, refs, prof, classes, thr))
+    assert rows2["G_isl_far"]["outcome"].startswith("extra copy below the identity cutoff")
+    assert rows2["G_isl_far"]["credited"] == 0 and rows2["G_isl_far"]["identity"] < thr["paralog_identity"]["C16"]
     # the same island copy in a genome without any copy outside islands: a sole copy is not credited
     solo = background(random.Random(6), 150, "S")
     solo["S_isl_ref"] = near_ref
@@ -192,6 +208,10 @@ def test_config_must_classify_every_family_with_a_known_class(tmp_path):
     bad_class.write_text("".join(ln.replace("C02\tplasmid_specific", "C02\tsometimes") for ln in lines))
     with pytest.raises(ValueError, match="sometimes"):
         ar.load_config(path=str(bad_class))
+    no_cut = tmp_path / "no_cut.tsv"
+    no_cut.write_text("".join(ln for ln in lines if not ln.startswith("paralog_identity\tC16")))
+    with pytest.raises(ValueError, match="C16"):
+        ar.load_config(path=str(no_cut))
     no_thr = tmp_path / "no_thr.tsv"
     no_thr.write_text("".join(ln for ln in lines if "\ttarget_cov\t" not in ln))
     with pytest.raises(ValueError, match="target_cov"):
@@ -231,20 +251,20 @@ def _hit(ref, ref_len, t_len, bits, pvalue=1e-80, ident=0.5):
             "domains": [[pvalue, 1, ref_len, 1, t_len, int(ident * n), n]]}
 
 
-def test_calibration_margin_and_plasmid_credit_on_a_constructed_case():
+def test_calibration_identity_cutoff_and_plasmid_credit_on_a_constructed_case():
     refs = ar.load_refs()
     orc = first(refs, "C16", "ArchPlas")
     rep = first(refs, "C01")
     L = 400
-    rec = lambda s, u, t, ref: {"set": s, "unit": u, "target": t, "Z": 3000, "length": L,
-                                "hits": [_hit(ref["id"], ref["length"], L, 300.0)]}
+    rec = lambda s, u, t, ref, ident=0.5: {"set": s, "unit": u, "target": t, "Z": 3000, "length": L,
+                                           "hits": [_hit(ref["id"], ref["length"], L, 300.0, ident=ident)]}
     records = [rec("H", "h1", "h1_a", orc), rec("H", "h1", "h1_b", orc), rec("H", "h2", "h2_a", orc),
-               rec("M", "m01", "m01_x", rep), rec("P", "ArchPlasT1", "ArchPlasT1_1", orc),
+               rec("M", "m01", "m01_x", rep), rec("P", "ArchPlasT1", "ArchPlasT1_1", orc, ident=0.92),
                rec("P", "ArchPlasT2", "ArchPlasT2_1", rep)]
     o = f"ref::{orc['id']}"
     pairs = [[["H", "h1", "h1_a"], {o: (100.0, 0.5), "copy::h1_b": (400.0, 0.8)}],   # closer to the other copy
-             [["H", "h1", "h1_b"], {o: (150.0, 0.5), "copy::h1_a": (120.0, 0.8)}],   # 30 bits closer to the refs
-             [["P", "ArchPlasT1", "ArchPlasT1_1"], {o: (600.0, 0.7), "copy::h1_a": (300.0, 0.6),
+             [["H", "h1", "h1_b"], {o: (150.0, 0.5), "copy::h1_a": (120.0, 0.8)}],   # closer to the refs, id 0.5
+             [["P", "ArchPlasT1", "ArchPlasT1_1"], {o: (600.0, 0.92), "copy::h1_a": (300.0, 0.6),
                                                     "copy::h1_b": (310.0, 0.6)}]]
     plas = {f"ArchPlasT{i}": {"host": "h1" if i == 1 else "h2", "class": "c__Test", "phylum": "p", "order": "o",
                               "genus": "g", "mge_class": "plasmid", "host_source": "x", "n_proteins": 1}
@@ -254,8 +274,11 @@ def test_calibration_margin_and_plasmid_credit_on_a_constructed_case():
     data = cal.Data(records, pairs, meta)
     row, d = cal.evaluate(data, (1e-5, 0.5, 0.3), detail=True)
     assert d["classes"]["C16"] == "paralog_prone" and d["classes"]["C01"] == "plasmid_specific"   # 1/30 = 3.3%
-    assert d["null"][0.0] == [2, 1] and d["null"][20.0] == [2, 1] and d["null"][40.0] == [2, 0]
-    assert row["feasible"] and row["margin_bits"] == 40.0 and row["null_tested"] == 2
+    # identity 0.5 copies: at the 0.5 cutoff one of two is credited (50%), from 0.6 none
+    assert d["rate"]["C16"][0.5] == (2, 1) and d["rate"]["C16"][0.6] == (2, 0)
+    assert d["tau_pooled"] == 0.6 and d["tau"]["C16"] == 0.6          # < N_MIN_NULL copies: the pooled cutoff
+    assert row["feasible"] and row["null_tested"] == 2 and row["null_credited"] == 0
+    assert row["paralog_identity"] == "C08:0.6;C16:0.6"              # C08 (no tested copies) takes the pooled cutoff
     assert d["det"] == {"ArchPlasT1": 1, "ArchPlasT2": 1, "ArchPlasT3": 0, "ArchPlasT4": 0, "ArchPlasT5": 0}
     assert row["D_macro"] == 0.4 and row["B"] == round(1 / 32, 4)
     assert d["states"]["credited extra copy"] == 1

@@ -22,3 +22,5 @@ family	C13	plasmid_specific	prior
 family	C14	plasmid_specific	prior
 family	C15	plasmid_specific	prior
 family	C16	paralog_prone	prior
+paralog_identity	C08	0.9	provisional
+paralog_identity	C16	0.9	provisional
