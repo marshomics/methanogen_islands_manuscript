@@ -1,6 +1,6 @@
 key	value
 scenario	S05_islander_failure_propagates
-pipeline_commit	ce75e4d263cf7faa518b917ef37dfad943f7ce0f
+pipeline_commit	1e35ace7815f7ea9a39301de3ba0cb6761695fcd
 result	PASS
 rc_islander	1
 outcome	failed

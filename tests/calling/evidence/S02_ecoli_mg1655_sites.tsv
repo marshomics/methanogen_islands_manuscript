@@ -1,6 +1,6 @@
 key	value
 scenario	S02_ecoli_mg1655_sites
-pipeline_commit	ce75e4d263cf7faa518b917ef37dfad943f7ce0f
+pipeline_commit	1e35ace7815f7ea9a39301de3ba0cb6761695fcd
 result	PASS
 expected_sites_found	5/5
 sites	thrW=NC_000913.3:262905-297212(Islander,other); argU=NC_000913.3:564758-586059(Islander,TIGER,Phage1); ydfJ=NC_000913.3:1632282-1652752(TIGER,Phage1); argW=NC_000913.3:2466372-2476586(Islander,Phage2); eutA=NC_000913.3:2558698-2565492(TIGER,other)

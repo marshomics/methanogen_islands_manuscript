@@ -225,6 +225,10 @@ outputs, not these records). From 09:54 UTC on 2026-10-20 to the end of the repl
 used at most 12 slots at once (qacct of the jobs named `mi_*`).
 
 The calling scenarios (S01-S14, CC35; `tests/calling/morty/scenarios.py`, job `b7f01af3`) and the morty pytest (job
-`8ea4081c`: 226 passed; the baseline run's 2 expected failures) ran at ce75e4d. A first pytest run inside job
+`8ea4081c`: 226 passed; the baseline run's 2 expected failures) first ran at ce75e4d. A first pytest run inside job
 `b7f01af3` is not evidence: `qsub -b y` split its `bash -c` command, so it ran under the system python3 without pandas
-(6 collection errors).
+(6 collection errors). That evidence went stale when `docs/fixes/calling.md`, a file the calling leaf owns, changed in
+d8254f7 and 7ee619d (the only calling-owned change since ce75e4d), so both were re-run at 1e35ace: job `1d849669`,
+2026-10-21 04:07-06:43 UTC, clone `repo_scen_1e35ace`, the scenarios capped at 11 SGE slots, then the pytest as SGE
+job 6269684 on node704 (226 passed; the baseline run's 2 expected failures). All 14 scenarios pass again, and the
+regenerated files differ from those of ce75e4d only in the commit, run paths and memory addresses.
