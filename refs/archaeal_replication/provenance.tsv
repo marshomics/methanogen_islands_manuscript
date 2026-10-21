@@ -1,0 +1,13 @@
+key	value
+source	user-provided attachment lit_proteins_with_orc.faa (archaeal plasmid replication proteins), 2026-10-21
+artifact_version	63613746-09f6-4b49-98c6-ab3f62978200
+refs_faa_sha256	86879935eb58b9f2f9225dc9c97dd96e09513b39e52b8c66e5e8a40acf1271de
+refs_faa_bytes	206486
+n_proteins	386
+n_literature	45
+n_database	341
+n_clusters	16
+n_database_plasmids	252
+literature_header	ID|plasmid plasmid cluster=Cnn (family label) aa=N | literature reference
+database_header	ArchPlasNNNNNN_k Orc1/Cdc6 plasmid=ArchPlasNNNNNN arcog=arCOGnnnnn|none aa=N | database Orc1/Cdc6 representative (C16, 80% id)
+families_tsv_sha256	289d6c0d439a484285fa3e385ffe04164a2d52e9849333322f1c9971d80aa63a

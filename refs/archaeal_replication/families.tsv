@@ -1,0 +1,390 @@
+# One row per protein of refs.faa. family = the cluster label of the literature references (C16 also holds the
+# Orc1/Cdc6 database representatives); prior_class = the class before calibration (paralog_prone for protein
+# types with chromosomal copies in archaea: Orc1/Cdc6, MCM); the calibrated class is in screen_config.tsv.
+protein_id	source	cluster	family	protein_type	length_aa	origin	arcog	prior_class
+GS01|pHK2	literature	C01	pHK2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	544	pHK2		plasmid_specific
+GS18|pHSB1	literature	C01	pHK2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	316	pHSB1		plasmid_specific
+GS19|pNB101	literature	C01	pHK2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	388	pNB101		plasmid_specific
+GS22|pHF2	literature	C01	pHK2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	395	pHF2		plasmid_specific
+GS30|pZMX201	literature	C01	pHK2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	386	pZMX201		plasmid_specific
+GS31|pGRB1	literature	C01	pHK2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	316	pGRB1		plasmid_specific
+GS32|pHGN1	literature	C01	pHK2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	338	pHGN1		plasmid_specific
+GS36|pSN	literature	C01	pHK2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	330	pSN		plasmid_specific
+GS02|pSCM201	literature	C02	pSCM201-type Rep	Rep	399	pSCM201		plasmid_specific
+GS21|pZMX101	literature	C02	pSCM201-type Rep	Rep	420	pZMX101		plasmid_specific
+GS03|pHH1	literature	C03	pHH1-type RepH	RepH	1009	pHH1		plasmid_specific
+GS29|pHV2	literature	C03	pHH1-type RepH	RepH	881	pHV2		plasmid_specific
+GS04|pTN2	literature	C04	pTN2-type SF1 helicase	SF1 helicase	569	pTN2		plasmid_specific
+GS05|pP12-1	literature	C04	pTN2-type SF1 helicase	SF1 helicase	569	pP12-1		plasmid_specific
+GS06|pT26-2	literature	C05	pT26-2-type RepA	Rep	701	pT26-2		plasmid_specific
+GS11|pORA1	literature	C05	pT26-2-type RepA	Rep	866	pORA1		plasmid_specific
+GS12|pTIK4	literature	C05	pT26-2-type RepA	Rep	1053	pTIK4		plasmid_specific
+GS07|pTN2	literature	C06	pTN2-type primase-polymerase	primase-polymerase	922	pTN2		plasmid_specific
+GS08|pP12-1	literature	C06	pTN2-type primase-polymerase	primase-polymerase	898	pP12-1		plasmid_specific
+GS09|pXZ1	literature	C07	pXZ1-type Rep	Rep	1077	pXZ1		plasmid_specific
+GS10|pTAU4	literature	C08	pTAU4-type MCM	MCM helicase	759	pTAU4		paralog_prone
+GS37|pMETVU02	literature	C08	pTAU4-type MCM	MCM helicase	948	pMETVU02		paralog_prone
+GS38|pFS01	literature	C08	pTAU4-type MCM	MCM helicase	774	pFS01		paralog_prone
+GS13|pRN1	literature	C09	pRN1-type primase-polymerase	primase-polymerase	904	pRN1		plasmid_specific
+GS14|pRN2	literature	C09	pRN1-type primase-polymerase	primase-polymerase	979	pRN2		plasmid_specific
+GS15|pGT5	literature	C10	pGT5-type RC Rep, superfamily II	rolling-circle Rep (HUH endonuclease)	654	pGT5		plasmid_specific
+GS17|pTN1	literature	C10	pGT5-type RC Rep, superfamily II	rolling-circle Rep (HUH endonuclease)	641	pTN1		plasmid_specific
+GS33|pTP1	literature	C10	pGT5-type RC Rep, superfamily II	rolling-circle Rep (HUH endonuclease)	606	pTP1		plasmid_specific
+GS16|pRT1	literature	C11	pRT1-type Rep	Rep	543	pRT1		plasmid_specific
+GS23|pAMT11	literature	C11	pRT1-type Rep	Rep	616	pAMT11		plasmid_specific
+GS24|pKEF9	literature	C12	pKEF9-type Rep	Rep	106	pKEF9		plasmid_specific
+GS25|pING1	literature	C12	pKEF9-type Rep	Rep	165	pING1		plasmid_specific
+GS26|pARN3	literature	C12	pKEF9-type Rep	Rep	99	pARN3		plasmid_specific
+GS27|pARN4	literature	C12	pKEF9-type Rep	Rep	100	pARN4		plasmid_specific
+GS28|pC2A	literature	C13	pC2A-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	506	pC2A		plasmid_specific
+GS34|pTP2	literature	C14	pTP2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	234	pTP2		plasmid_specific
+GS35|pGS5	literature	C14	pTP2-type RC Rep, superfamily I	rolling-circle Rep (HUH endonuclease)	463	pGS5		plasmid_specific
+GS39|pMTBMA4	literature	C15	pMTBMA4-type Rep	Rep	804	pMTBMA4		plasmid_specific
+GS40|pFZ1	literature	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	364	pFZ1		paralog_prone
+GS41|pFV1	literature	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	364	pFV1		paralog_prone
+GS42|pNRC100	literature	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	342	pNRC100		paralog_prone
+GS43|pMETHO01	literature	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	427	pMETHO01		paralog_prone
+GS44|pMETEV01	literature	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	pMETEV01		paralog_prone
+GS45|pTA1	literature	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	361	pTA1		paralog_prone
+GS46|pPO1	literature	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	363	pPO1		paralog_prone
+ArchPlas000001_17	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	308	ArchPlas000001	arCOG00467	paralog_prone
+ArchPlas000005_173	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	193	ArchPlas000005	arCOG00467	paralog_prone
+ArchPlas000012_117	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	463	ArchPlas000012	arCOG00471	paralog_prone
+ArchPlas000020_19	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	417	ArchPlas000020	arCOG00467	paralog_prone
+ArchPlas000023_261	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	399	ArchPlas000023	arCOG00467	paralog_prone
+ArchPlas000024_231	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	465	ArchPlas000024	arCOG00467	paralog_prone
+ArchPlas000025_541	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	424	ArchPlas000025	arCOG00467	paralog_prone
+ArchPlas000033_26	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	360	ArchPlas000033	arCOG00467	paralog_prone
+ArchPlas000037_70	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	493	ArchPlas000037	arCOG00471	paralog_prone
+ArchPlas000038_70	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	346	ArchPlas000038	arCOG00467	paralog_prone
+ArchPlas000040_7	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	408	ArchPlas000040	arCOG00467	paralog_prone
+ArchPlas000041_213	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	268	ArchPlas000041	arCOG00471	paralog_prone
+ArchPlas000041_412	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	398	ArchPlas000041	arCOG00467	paralog_prone
+ArchPlas000041_527	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	341	ArchPlas000041	arCOG00467	paralog_prone
+ArchPlas000042_29	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	405	ArchPlas000042	arCOG00467	paralog_prone
+ArchPlas000044_120	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	350	ArchPlas000044	arCOG00467	paralog_prone
+ArchPlas000046_89	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	394	ArchPlas000046	arCOG00467	paralog_prone
+ArchPlas000047_6	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	336	ArchPlas000047	arCOG00467	paralog_prone
+ArchPlas000049_151	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	464	ArchPlas000049	arCOG00467	paralog_prone
+ArchPlas000049_191	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	430	ArchPlas000049	arCOG00467	paralog_prone
+ArchPlas000053_12	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	351	ArchPlas000053	arCOG00467	paralog_prone
+ArchPlas000055_248	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	264	ArchPlas000055	arCOG00467	paralog_prone
+ArchPlas000055_251	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	429	ArchPlas000055	arCOG00467	paralog_prone
+ArchPlas000055_57	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	422	ArchPlas000055	arCOG00467	paralog_prone
+ArchPlas000057_162	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	419	ArchPlas000057	arCOG00467	paralog_prone
+ArchPlas000057_67	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	426	ArchPlas000057	arCOG00467	paralog_prone
+ArchPlas000058_132	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	416	ArchPlas000058	arCOG00467	paralog_prone
+ArchPlas000058_144	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	339	ArchPlas000058	arCOG00467	paralog_prone
+ArchPlas000058_147	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	450	ArchPlas000058	arCOG00467	paralog_prone
+ArchPlas000063_98	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	343	ArchPlas000063	arCOG00467	paralog_prone
+ArchPlas000072_9	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	368	ArchPlas000072	arCOG00467	paralog_prone
+ArchPlas000073_93	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	375	ArchPlas000073	arCOG00471	paralog_prone
+ArchPlas000074_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	429	ArchPlas000074	arCOG00467	paralog_prone
+ArchPlas000074_263	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	275	ArchPlas000074	arCOG00467	paralog_prone
+ArchPlas000077_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	302	ArchPlas000077	arCOG00467	paralog_prone
+ArchPlas000081_59	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	428	ArchPlas000081	arCOG00467	paralog_prone
+ArchPlas000083_13	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	426	ArchPlas000083	arCOG00467	paralog_prone
+ArchPlas000083_59	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	344	ArchPlas000083	arCOG00467	paralog_prone
+ArchPlas000085_24	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	335	ArchPlas000085	arCOG00467	paralog_prone
+ArchPlas000085_94	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	351	ArchPlas000085	arCOG00467	paralog_prone
+ArchPlas000090_43	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	340	ArchPlas000090	arCOG00467	paralog_prone
+ArchPlas000092_197	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000092	arCOG00467	paralog_prone
+ArchPlas000095_34	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	423	ArchPlas000095	arCOG00467	paralog_prone
+ArchPlas000097_85	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	401	ArchPlas000097	arCOG00467	paralog_prone
+ArchPlas000099_47	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	419	ArchPlas000099	arCOG00467	paralog_prone
+ArchPlas000115_138	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	398	ArchPlas000115	arCOG00467	paralog_prone
+ArchPlas000121_139	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	410	ArchPlas000121	arCOG00467	paralog_prone
+ArchPlas000126_54	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	401	ArchPlas000126	arCOG00467	paralog_prone
+ArchPlas000127_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000127	arCOG00467	paralog_prone
+ArchPlas000127_34	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	260	ArchPlas000127	arCOG00467	paralog_prone
+ArchPlas000128_4	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	404	ArchPlas000128	arCOG00467	paralog_prone
+ArchPlas000132_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	420	ArchPlas000132	arCOG00467	paralog_prone
+ArchPlas000132_21	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	383	ArchPlas000132	arCOG00467	paralog_prone
+ArchPlas000132_257	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	427	ArchPlas000132	arCOG00467	paralog_prone
+ArchPlas000133_3	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000133	arCOG00467	paralog_prone
+ArchPlas000133_6	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	414	ArchPlas000133	arCOG00467	paralog_prone
+ArchPlas000136_94	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	215	ArchPlas000136		paralog_prone
+ArchPlas000138_19	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	429	ArchPlas000138	arCOG00467	paralog_prone
+ArchPlas000140_22	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	435	ArchPlas000140	arCOG00467	paralog_prone
+ArchPlas000141_62	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	336	ArchPlas000141	arCOG00467	paralog_prone
+ArchPlas000143_20	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	399	ArchPlas000143	arCOG00467	paralog_prone
+ArchPlas000145_16	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	395	ArchPlas000145	arCOG00467	paralog_prone
+ArchPlas000145_41	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	336	ArchPlas000145	arCOG00467	paralog_prone
+ArchPlas000145_43	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	421	ArchPlas000145	arCOG00467	paralog_prone
+ArchPlas000146_13	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	402	ArchPlas000146	arCOG00467	paralog_prone
+ArchPlas000146_80	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	409	ArchPlas000146	arCOG00467	paralog_prone
+ArchPlas000157_17	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000157	arCOG00467	paralog_prone
+ArchPlas000157_179	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	303	ArchPlas000157	arCOG00467	paralog_prone
+ArchPlas000170_156	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	426	ArchPlas000170	arCOG00467	paralog_prone
+ArchPlas000173_266	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	427	ArchPlas000173	arCOG00467	paralog_prone
+ArchPlas000173_323	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	399	ArchPlas000173	arCOG00467	paralog_prone
+ArchPlas000175_131	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	423	ArchPlas000175	arCOG00467	paralog_prone
+ArchPlas000180_50	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	413	ArchPlas000180	arCOG00467	paralog_prone
+ArchPlas000184_302	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	450	ArchPlas000184	arCOG00467	paralog_prone
+ArchPlas000186_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	305	ArchPlas000186	arCOG00467	paralog_prone
+ArchPlas000186_161	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	398	ArchPlas000186	arCOG00467	paralog_prone
+ArchPlas000186_27	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	228	ArchPlas000186	arCOG00467	paralog_prone
+ArchPlas000187_49	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	409	ArchPlas000187	arCOG00467	paralog_prone
+ArchPlas000190_316	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	355	ArchPlas000190	arCOG00471	paralog_prone
+ArchPlas000191_163	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	334	ArchPlas000191	arCOG00467	paralog_prone
+ArchPlas000195_118	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	420	ArchPlas000195	arCOG00467	paralog_prone
+ArchPlas000195_234	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	550	ArchPlas000195	arCOG00467	paralog_prone
+ArchPlas000195_237	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	451	ArchPlas000195	arCOG00471	paralog_prone
+ArchPlas000195_257	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	402	ArchPlas000195	arCOG00467	paralog_prone
+ArchPlas000199_220	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	429	ArchPlas000199	arCOG00467	paralog_prone
+ArchPlas000202_386	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	419	ArchPlas000202	arCOG00467	paralog_prone
+ArchPlas000203_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	407	ArchPlas000203	arCOG00467	paralog_prone
+ArchPlas000207_123	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	247	ArchPlas000207	arCOG00467	paralog_prone
+ArchPlas000214_40	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	339	ArchPlas000214	arCOG00467	paralog_prone
+ArchPlas000215_22	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	230	ArchPlas000215	arCOG00467	paralog_prone
+ArchPlas000216_244	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	460	ArchPlas000216	arCOG00467	paralog_prone
+ArchPlas000220_60	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	412	ArchPlas000220	arCOG00467	paralog_prone
+ArchPlas000220_82	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	406	ArchPlas000220	arCOG00467	paralog_prone
+ArchPlas000223_114	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	511	ArchPlas000223	arCOG00467	paralog_prone
+ArchPlas000225_178	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	464	ArchPlas000225	arCOG00471	paralog_prone
+ArchPlas000225_215	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	399	ArchPlas000225	arCOG00467	paralog_prone
+ArchPlas000225_40	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	477	ArchPlas000225	arCOG00471	paralog_prone
+ArchPlas000227_475	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	193	ArchPlas000227	arCOG00467	paralog_prone
+ArchPlas000228_257	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	309	ArchPlas000228	arCOG00467	paralog_prone
+ArchPlas000228_289	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	398	ArchPlas000228	arCOG00467	paralog_prone
+ArchPlas000228_643	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	399	ArchPlas000228	arCOG00467	paralog_prone
+ArchPlas000233_239	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	333	ArchPlas000233	arCOG00467	paralog_prone
+ArchPlas000233_251	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	425	ArchPlas000233	arCOG00467	paralog_prone
+ArchPlas000233_77	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	337	ArchPlas000233	arCOG00467	paralog_prone
+ArchPlas000235_125	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	440	ArchPlas000235	arCOG00471	paralog_prone
+ArchPlas000236_165	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	506	ArchPlas000236	arCOG00467	paralog_prone
+ArchPlas000242_22	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	445	ArchPlas000242	arCOG00467	paralog_prone
+ArchPlas000248_10	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	483	ArchPlas000248	arCOG00471	paralog_prone
+ArchPlas000248_7	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	194	ArchPlas000248		paralog_prone
+ArchPlas000250_87	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	345	ArchPlas000250	arCOG00467	paralog_prone
+ArchPlas000253_74	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	420	ArchPlas000253	arCOG00467	paralog_prone
+ArchPlas000254_155	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	428	ArchPlas000254	arCOG00467	paralog_prone
+ArchPlas000259_6	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	384	ArchPlas000259	arCOG00467	paralog_prone
+ArchPlas000262_178	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	416	ArchPlas000262	arCOG00467	paralog_prone
+ArchPlas000262_209	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	334	ArchPlas000262	arCOG00467	paralog_prone
+ArchPlas000262_217	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	498	ArchPlas000262	arCOG00471	paralog_prone
+ArchPlas000262_291	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	433	ArchPlas000262	arCOG00467	paralog_prone
+ArchPlas000262_415	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	385	ArchPlas000262	arCOG00467	paralog_prone
+ArchPlas000263_12	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	392	ArchPlas000263	arCOG00467	paralog_prone
+ArchPlas000269_45	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	334	ArchPlas000269	arCOG00467	paralog_prone
+ArchPlas000271_3	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	240	ArchPlas000271	arCOG00467	paralog_prone
+ArchPlas000271_8	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	411	ArchPlas000271	arCOG00467	paralog_prone
+ArchPlas000277_105	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	391	ArchPlas000277	arCOG00467	paralog_prone
+ArchPlas000278_13	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	401	ArchPlas000278	arCOG00467	paralog_prone
+ArchPlas000279_23	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	423	ArchPlas000279	arCOG00467	paralog_prone
+ArchPlas000297_44	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	341	ArchPlas000297	arCOG00467	paralog_prone
+ArchPlas000302_368	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	347	ArchPlas000302	arCOG00467	paralog_prone
+ArchPlas000306_77	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	413	ArchPlas000306	arCOG00467	paralog_prone
+ArchPlas000306_84	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	447	ArchPlas000306	arCOG00467	paralog_prone
+ArchPlas000309_45	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	432	ArchPlas000309	arCOG00467	paralog_prone
+ArchPlas000312_43	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	415	ArchPlas000312	arCOG00467	paralog_prone
+ArchPlas000314_91	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	444	ArchPlas000314	arCOG00467	paralog_prone
+ArchPlas000318_3	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	471	ArchPlas000318	arCOG00467	paralog_prone
+ArchPlas000319_354	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	343	ArchPlas000319	arCOG00467	paralog_prone
+ArchPlas000320_540	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	502	ArchPlas000320	arCOG00471	paralog_prone
+ArchPlas000321_310	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	265	ArchPlas000321	arCOG00467	paralog_prone
+ArchPlas000325_97	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	459	ArchPlas000325	arCOG00471	paralog_prone
+ArchPlas000326_139	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	317	ArchPlas000326	arCOG00467	paralog_prone
+ArchPlas000326_70	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	498	ArchPlas000326	arCOG00471	paralog_prone
+ArchPlas000327_47	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	289	ArchPlas000327	arCOG00471	paralog_prone
+ArchPlas000328_261	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	408	ArchPlas000328	arCOG00467	paralog_prone
+ArchPlas000330_21	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	336	ArchPlas000330	arCOG00467	paralog_prone
+ArchPlas000331_162	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	512	ArchPlas000331	arCOG00471	paralog_prone
+ArchPlas000334_144	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	350	ArchPlas000334	arCOG00467	paralog_prone
+ArchPlas000334_81	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	419	ArchPlas000334	arCOG00467	paralog_prone
+ArchPlas000335_134	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	436	ArchPlas000335	arCOG00467	paralog_prone
+ArchPlas000337_56	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	350	ArchPlas000337	arCOG00467	paralog_prone
+ArchPlas000338_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	227	ArchPlas000338	arCOG00467	paralog_prone
+ArchPlas000338_103	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	240	ArchPlas000338		paralog_prone
+ArchPlas000344_122	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	399	ArchPlas000344	arCOG00467	paralog_prone
+ArchPlas000345_54	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	459	ArchPlas000345	arCOG00467	paralog_prone
+ArchPlas000345_81	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	424	ArchPlas000345	arCOG00467	paralog_prone
+ArchPlas000346_104	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	399	ArchPlas000346	arCOG00467	paralog_prone
+ArchPlas000346_33	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	246	ArchPlas000346	arCOG00467	paralog_prone
+ArchPlas000346_58	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	424	ArchPlas000346	arCOG00467	paralog_prone
+ArchPlas000347_38	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	433	ArchPlas000347	arCOG00467	paralog_prone
+ArchPlas000347_70	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	337	ArchPlas000347	arCOG00467	paralog_prone
+ArchPlas000348_177	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	308	ArchPlas000348	arCOG00467	paralog_prone
+ArchPlas000348_34	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	280	ArchPlas000348	arCOG00467	paralog_prone
+ArchPlas000349_167	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	284	ArchPlas000349	arCOG00467	paralog_prone
+ArchPlas000351_120	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	404	ArchPlas000351	arCOG00467	paralog_prone
+ArchPlas000351_38	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	333	ArchPlas000351	arCOG00467	paralog_prone
+ArchPlas000354_154	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	298	ArchPlas000354	arCOG00467	paralog_prone
+ArchPlas000354_67	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	431	ArchPlas000354	arCOG00467	paralog_prone
+ArchPlas000355_264	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	387	ArchPlas000355	arCOG00468	paralog_prone
+ArchPlas000356_148	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	462	ArchPlas000356	arCOG00471	paralog_prone
+ArchPlas000356_210	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	442	ArchPlas000356	arCOG00467	paralog_prone
+ArchPlas000364_60	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	338	ArchPlas000364	arCOG00467	paralog_prone
+ArchPlas000380_110	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	478	ArchPlas000380	arCOG00467	paralog_prone
+ArchPlas000380_167	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	442	ArchPlas000380	arCOG00467	paralog_prone
+ArchPlas000380_190	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	402	ArchPlas000380	arCOG00467	paralog_prone
+ArchPlas000388_124	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	416	ArchPlas000388	arCOG00467	paralog_prone
+ArchPlas000390_19	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	414	ArchPlas000390	arCOG00467	paralog_prone
+ArchPlas000391_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	294	ArchPlas000391	arCOG00467	paralog_prone
+ArchPlas000396_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	361	ArchPlas000396	arCOG00467	paralog_prone
+ArchPlas000402_448	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	334	ArchPlas000402	arCOG00467	paralog_prone
+ArchPlas000405_115	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	346	ArchPlas000405	arCOG00467	paralog_prone
+ArchPlas000407_3	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	342	ArchPlas000407	arCOG00467	paralog_prone
+ArchPlas000407_40	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	406	ArchPlas000407	arCOG00467	paralog_prone
+ArchPlas000407_44	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	422	ArchPlas000407	arCOG00467	paralog_prone
+ArchPlas000409_223	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	417	ArchPlas000409	arCOG00467	paralog_prone
+ArchPlas000409_232	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000409	arCOG00467	paralog_prone
+ArchPlas000409_414	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	486	ArchPlas000409	arCOG00471	paralog_prone
+ArchPlas000410_18	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	386	ArchPlas000410	arCOG00467	paralog_prone
+ArchPlas000415_42	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	414	ArchPlas000415	arCOG00467	paralog_prone
+ArchPlas000415_43	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	454	ArchPlas000415	arCOG00467	paralog_prone
+ArchPlas000415_5	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	512	ArchPlas000415	arCOG00467	paralog_prone
+ArchPlas000417_10	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	438	ArchPlas000417	arCOG00467	paralog_prone
+ArchPlas000422_186	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	403	ArchPlas000422	arCOG00467	paralog_prone
+ArchPlas000422_242	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000422	arCOG00467	paralog_prone
+ArchPlas000424_166	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	430	ArchPlas000424	arCOG00467	paralog_prone
+ArchPlas000426_18	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	457	ArchPlas000426	arCOG00467	paralog_prone
+ArchPlas000426_265	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	402	ArchPlas000426	arCOG00467	paralog_prone
+ArchPlas000427_130	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	420	ArchPlas000427	arCOG00467	paralog_prone
+ArchPlas000428_645	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	413	ArchPlas000428	arCOG00467	paralog_prone
+ArchPlas000430_248	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	440	ArchPlas000430	arCOG00467	paralog_prone
+ArchPlas000431_52	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	408	ArchPlas000431	arCOG00467	paralog_prone
+ArchPlas000433_2	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	356	ArchPlas000433	arCOG00467	paralog_prone
+ArchPlas000436_150	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	418	ArchPlas000436	arCOG00467	paralog_prone
+ArchPlas000437_43	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000437	arCOG00467	paralog_prone
+ArchPlas000437_88	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	341	ArchPlas000437	arCOG00467	paralog_prone
+ArchPlas000439_63	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	315	ArchPlas000439	arCOG00467	paralog_prone
+ArchPlas000443_49	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000443	arCOG00467	paralog_prone
+ArchPlas000444_48	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	347	ArchPlas000444	arCOG00467	paralog_prone
+ArchPlas000446_113	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	396	ArchPlas000446	arCOG00467	paralog_prone
+ArchPlas000448_128	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	422	ArchPlas000448	arCOG00467	paralog_prone
+ArchPlas000448_79	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	428	ArchPlas000448	arCOG00467	paralog_prone
+ArchPlas000451_231	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	269	ArchPlas000451	arCOG00471	paralog_prone
+ArchPlas000451_38	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	423	ArchPlas000451	arCOG00467	paralog_prone
+ArchPlas000453_284	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	430	ArchPlas000453	arCOG00467	paralog_prone
+ArchPlas000453_303	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	415	ArchPlas000453	arCOG00467	paralog_prone
+ArchPlas000454_61	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	409	ArchPlas000454	arCOG00467	paralog_prone
+ArchPlas000455_325	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	341	ArchPlas000455	arCOG00467	paralog_prone
+ArchPlas000457_11	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	334	ArchPlas000457	arCOG00467	paralog_prone
+ArchPlas000458_127	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	411	ArchPlas000458	arCOG00467	paralog_prone
+ArchPlas000461_1049	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	405	ArchPlas000461	arCOG00467	paralog_prone
+ArchPlas000462_17	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	417	ArchPlas000462	arCOG00467	paralog_prone
+ArchPlas000464_61	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	380	ArchPlas000464	arCOG00467	paralog_prone
+ArchPlas000464_68	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	342	ArchPlas000464	arCOG00467	paralog_prone
+ArchPlas000465_29	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	311	ArchPlas000465	arCOG00467	paralog_prone
+ArchPlas000466_176	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	371	ArchPlas000466	arCOG00467	paralog_prone
+ArchPlas000474_320	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	410	ArchPlas000474	arCOG00467	paralog_prone
+ArchPlas000474_679	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	352	ArchPlas000474	arCOG00467	paralog_prone
+ArchPlas000476_42	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	425	ArchPlas000476	arCOG00467	paralog_prone
+ArchPlas000477_48	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	203	ArchPlas000477		paralog_prone
+ArchPlas000484_493	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	350	ArchPlas000484	arCOG00467	paralog_prone
+ArchPlas000484_679	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	420	ArchPlas000484	arCOG00467	paralog_prone
+ArchPlas000484_793	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	336	ArchPlas000484	arCOG00467	paralog_prone
+ArchPlas000489_150	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	343	ArchPlas000489	arCOG00469	paralog_prone
+ArchPlas000489_27	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	466	ArchPlas000489	arCOG00467	paralog_prone
+ArchPlas000489_582	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	334	ArchPlas000489	arCOG00467	paralog_prone
+ArchPlas000498_184	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	503	ArchPlas000498	arCOG00471	paralog_prone
+ArchPlas000499_158	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	235	ArchPlas000499	arCOG00467	paralog_prone
+ArchPlas000500_228	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	349	ArchPlas000500	arCOG00467	paralog_prone
+ArchPlas000501_194	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	342	ArchPlas000501	arCOG00467	paralog_prone
+ArchPlas000507_12	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	416	ArchPlas000507	arCOG00467	paralog_prone
+ArchPlas000509_38	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	261	ArchPlas000509	arCOG00467	paralog_prone
+ArchPlas000509_96	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	339	ArchPlas000509	arCOG00467	paralog_prone
+ArchPlas000513_172	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	414	ArchPlas000513	arCOG00467	paralog_prone
+ArchPlas000515_58	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	483	ArchPlas000515	arCOG00471	paralog_prone
+ArchPlas000515_84	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	401	ArchPlas000515	arCOG00467	paralog_prone
+ArchPlas000515_97	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	403	ArchPlas000515	arCOG00467	paralog_prone
+ArchPlas000530_46	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	344	ArchPlas000530	arCOG00467	paralog_prone
+ArchPlas000530_7	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	332	ArchPlas000530	arCOG00467	paralog_prone
+ArchPlas000530_85	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	439	ArchPlas000530	arCOG00471	paralog_prone
+ArchPlas000531_78	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	426	ArchPlas000531	arCOG00467	paralog_prone
+ArchPlas000532_48	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	429	ArchPlas000532	arCOG00467	paralog_prone
+ArchPlas000534_294	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	442	ArchPlas000534	arCOG00467	paralog_prone
+ArchPlas000537_16	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	426	ArchPlas000537	arCOG00467	paralog_prone
+ArchPlas000543_11	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	422	ArchPlas000543	arCOG00467	paralog_prone
+ArchPlas000543_35	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	401	ArchPlas000543	arCOG00467	paralog_prone
+ArchPlas000543_55	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	354	ArchPlas000543	arCOG00467	paralog_prone
+ArchPlas000543_8	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	411	ArchPlas000543	arCOG00467	paralog_prone
+ArchPlas000545_134	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	425	ArchPlas000545	arCOG00467	paralog_prone
+ArchPlas000546_101	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	497	ArchPlas000546	arCOG00471	paralog_prone
+ArchPlas000548_411	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	341	ArchPlas000548	arCOG00467	paralog_prone
+ArchPlas000549_111	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	459	ArchPlas000549	arCOG00471	paralog_prone
+ArchPlas000549_122	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	398	ArchPlas000549	arCOG00467	paralog_prone
+ArchPlas000553_61	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000553	arCOG00467	paralog_prone
+ArchPlas000554_5	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	416	ArchPlas000554	arCOG00467	paralog_prone
+ArchPlas000556_203	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	426	ArchPlas000556	arCOG00467	paralog_prone
+ArchPlas000556_76	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	408	ArchPlas000556	arCOG00467	paralog_prone
+ArchPlas000560_53	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	417	ArchPlas000560	arCOG00467	paralog_prone
+ArchPlas000561_273	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	333	ArchPlas000561	arCOG00467	paralog_prone
+ArchPlas000563_121	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	344	ArchPlas000563	arCOG00467	paralog_prone
+ArchPlas000563_55	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	515	ArchPlas000563	arCOG00467	paralog_prone
+ArchPlas000565_252	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	252	ArchPlas000565	arCOG00467	paralog_prone
+ArchPlas000565_328	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	402	ArchPlas000565	arCOG00467	paralog_prone
+ArchPlas000567_199	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	392	ArchPlas000567	arCOG00467	paralog_prone
+ArchPlas000567_200	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	397	ArchPlas000567	arCOG00467	paralog_prone
+ArchPlas000572_165	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	322	ArchPlas000572	arCOG00467	paralog_prone
+ArchPlas000576_110	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	450	ArchPlas000576	arCOG00467	paralog_prone
+ArchPlas000579_275	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	334	ArchPlas000579	arCOG00467	paralog_prone
+ArchPlas000587_8	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	401	ArchPlas000587	arCOG00467	paralog_prone
+ArchPlas000588_54	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	438	ArchPlas000588	arCOG00467	paralog_prone
+ArchPlas000591_327	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	424	ArchPlas000591	arCOG00467	paralog_prone
+ArchPlas000593_27	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	494	ArchPlas000593	arCOG00467	paralog_prone
+ArchPlas000602_50	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	355	ArchPlas000602	arCOG00467	paralog_prone
+ArchPlas000610_658	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	448	ArchPlas000610	arCOG00471	paralog_prone
+ArchPlas000617_135	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	327	ArchPlas000617	arCOG00467	paralog_prone
+ArchPlas000619_35	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	350	ArchPlas000619	arCOG00467	paralog_prone
+ArchPlas000622_150	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	220	ArchPlas000622	arCOG00467	paralog_prone
+ArchPlas000624_28	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	301	ArchPlas000624	arCOG00471	paralog_prone
+ArchPlas000625_286	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	373	ArchPlas000625	arCOG00467	paralog_prone
+ArchPlas000626_232	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	295	ArchPlas000626	arCOG00467	paralog_prone
+ArchPlas000627_294	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	387	ArchPlas000627	arCOG00468	paralog_prone
+ArchPlas000629_394	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	449	ArchPlas000629	arCOG00471	paralog_prone
+ArchPlas000637_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	326	ArchPlas000637	arCOG00467	paralog_prone
+ArchPlas000639_186	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	497	ArchPlas000639	arCOG00471	paralog_prone
+ArchPlas000642_189	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	421	ArchPlas000642	arCOG00467	paralog_prone
+ArchPlas000644_46	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	407	ArchPlas000644	arCOG00467	paralog_prone
+ArchPlas000648_41	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	417	ArchPlas000648	arCOG00467	paralog_prone
+ArchPlas000650_44	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	344	ArchPlas000650	arCOG00467	paralog_prone
+ArchPlas000651_69	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	361	ArchPlas000651	arCOG00467	paralog_prone
+ArchPlas000656_26	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	392	ArchPlas000656	arCOG00467	paralog_prone
+ArchPlas000656_3	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	362	ArchPlas000656	arCOG00467	paralog_prone
+ArchPlas000658_57	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	356	ArchPlas000658	arCOG00467	paralog_prone
+ArchPlas000663_13	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	439	ArchPlas000663	arCOG00467	paralog_prone
+ArchPlas000663_72	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	447	ArchPlas000663	arCOG00467	paralog_prone
+ArchPlas000666_13	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	347	ArchPlas000666	arCOG00467	paralog_prone
+ArchPlas000667_25	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	432	ArchPlas000667	arCOG00467	paralog_prone
+ArchPlas000668_24	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	408	ArchPlas000668	arCOG00467	paralog_prone
+ArchPlas000672_9	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	406	ArchPlas000672	arCOG00467	paralog_prone
+ArchPlas000673_171	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	432	ArchPlas000673	arCOG00467	paralog_prone
+ArchPlas000674_35	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	417	ArchPlas000674	arCOG00467	paralog_prone
+ArchPlas000676_34	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	416	ArchPlas000676	arCOG00467	paralog_prone
+ArchPlas000683_113	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	400	ArchPlas000683	arCOG00467	paralog_prone
+ArchPlas000684_101	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	479	ArchPlas000684	arCOG00471	paralog_prone
+ArchPlas000690_16	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	411	ArchPlas000690	arCOG00467	paralog_prone
+ArchPlas000694_25	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	349	ArchPlas000694	arCOG00467	paralog_prone
+ArchPlas000704_12	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	353	ArchPlas000704	arCOG00467	paralog_prone
+ArchPlas000707_213	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	415	ArchPlas000707	arCOG00467	paralog_prone
+ArchPlas000707_214	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	450	ArchPlas000707	arCOG00471	paralog_prone
+ArchPlas000709_218	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	431	ArchPlas000709	arCOG00467	paralog_prone
+ArchPlas000714_100	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	422	ArchPlas000714	arCOG00467	paralog_prone
+ArchPlas000716_43	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	421	ArchPlas000716	arCOG00467	paralog_prone
+ArchPlas000717_86	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	396	ArchPlas000717	arCOG00467	paralog_prone
+ArchPlas000724_199	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	333	ArchPlas000724	arCOG00467	paralog_prone
+ArchPlas000727_482	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	430	ArchPlas000727	arCOG00467	paralog_prone
+ArchPlas000729_23	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	334	ArchPlas000729	arCOG00467	paralog_prone
+ArchPlas000736_146	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	398	ArchPlas000736	arCOG00467	paralog_prone
+ArchPlas000744_67	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	413	ArchPlas000744	arCOG00467	paralog_prone
+ArchPlas000752_2	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	343	ArchPlas000752	arCOG00467	paralog_prone
+ArchPlas000753_38	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	415	ArchPlas000753	arCOG00467	paralog_prone
+ArchPlas000756_24	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	225	ArchPlas000756	arCOG00467	paralog_prone
+ArchPlas000757_213	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	409	ArchPlas000757	arCOG00467	paralog_prone
+ArchPlas000761_2	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	437	ArchPlas000761	arCOG00467	paralog_prone
+ArchPlas000763_33	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	343	ArchPlas000763	arCOG00467	paralog_prone
+ArchPlas000765_77	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	396	ArchPlas000765	arCOG00467	paralog_prone
+ArchPlas000766_136	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	437	ArchPlas000766	arCOG00467	paralog_prone
+ArchPlas000769_44	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	237	ArchPlas000769	arCOG00467	paralog_prone
+ArchPlas000770_132	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	420	ArchPlas000770	arCOG00467	paralog_prone
+ArchPlas000772_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	206	ArchPlas000772	arCOG00467	paralog_prone
+ArchPlas000779_19	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	268	ArchPlas000779	arCOG00467	paralog_prone
+ArchPlas000784_135	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	417	ArchPlas000784	arCOG00467	paralog_prone
+ArchPlas000786_38	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	352	ArchPlas000786	arCOG00467	paralog_prone
+ArchPlas000787_1	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	407	ArchPlas000787	arCOG00467	paralog_prone
+ArchPlas000787_19	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	417	ArchPlas000787	arCOG00467	paralog_prone
+ArchPlas000787_51	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	416	ArchPlas000787	arCOG00467	paralog_prone
+ArchPlas000787_56	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	410	ArchPlas000787	arCOG00467	paralog_prone
+ArchPlas000790_227	database	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	304	ArchPlas000790	arCOG00467	paralog_prone

@@ -10,7 +10,7 @@ controls_arch (3 H. salinarum, -t A); 'methanogens' = run methanogens (the 73 Ju
 Checks per run
   integrity   every harvested file matches MANIFEST.sha256 (computed on morty); no unlisted files
   freshness   run_info names a 40-hex pipeline_commit that is an ancestor of HEAD, the morty tree had no tracked
-              changes, and no pipeline file (driver, bin/, TIGER/, patches/, cluster/, hmms/*.tsv, setup.sh,
+              changes, and no pipeline file (driver, bin/, TIGER/, patches/, cluster/, hmms/, refs/, setup.sh,
               environment*.yml) changed between that commit and HEAD
   command     exit_code 0; -t matches; every required module flag present; every module flag in the command maps
               to the step(s) it must produce (an unmapped flag fails: no silent pass)
@@ -40,7 +40,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECT = os.path.join(REPO, "tools", "run_expectations")
-PIPELINE_PATHS = ["run_pipeline.sh", "setup.sh", "bin", "cluster", "TIGER", "patches", "hmms",
+PIPELINE_PATHS = ["run_pipeline.sh", "setup.sh", "bin", "cluster", "TIGER", "patches", "hmms", "refs",
                   "environment.yml", "environment-mge.yml", "environment-annotation.yml"]
 MARKER_KEYS = ["gid", "input", "tax", "nickname", "tiger_mode", "rc_islander", "rc_tiger", "rc_resolve",
                "rc_typing", "n_islands", "outcome", "finished_at", "pipeline_commit"]
