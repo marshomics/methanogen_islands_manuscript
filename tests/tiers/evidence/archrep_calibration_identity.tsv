@@ -1,0 +1,12 @@
+# Identity of accepted Orc1/Cdc6 (C16) and MCM (C08) copies to their best reference at the selected thresholds
+# (E <= 1e-05, ref_cov >= 0.3, target_cov >= 0.5); plasmid copies leave-one-out (self and >= 95% identical references removed);
+# from the raw records of the calibration of record (e2ae1a3, records sha256 37497ec9a0055a9b).
+family	set	n_copies	min	q25	median	q75	q95	max	frac_ge_0.9
+C16	methanogen genomes (outside islands)	245	0.23	0.275	0.326	0.354	0.357	0.388	0.0
+C16	plasmid-host chromosomes	1801	0.202	0.356	0.481	0.687	0.892	1.0	0.0405
+C16	plasmids: Halobacteria	1192	0.269	0.715	0.829	0.889	0.934	0.95	0.2173
+C16	plasmids: other classes	17	0.239	0.341	0.376	0.596	0.677	0.706	0.0
+C08	methanogen genomes (outside islands)	73	0.36	0.362	0.362	0.362	0.362	0.363	0.0
+C08	plasmid-host chromosomes	236	0.201	0.323	0.334	0.343	0.414	0.516	0.0
+C08	plasmids: Halobacteria	32	0.216	0.267	0.288	0.321	0.338	0.342	0.0
+C08	plasmids: other classes	12	0.254	0.307	0.394	0.453	0.545	0.634	0.0
