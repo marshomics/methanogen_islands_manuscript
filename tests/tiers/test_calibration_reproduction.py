@@ -90,3 +90,22 @@ def test_check_accepts_only_a_faithful_reproduction(tmp_path, monkeypatch):
     assert check() == ["archrep_calibration_grid.tsv: compared with a record table other than the committed one"]
     os.remove(ev / ct.CAL_REPRO_MANIFEST)
     assert "no reproduction" in ct._calibration_reproduction(rec, REC, [fixed])[0]
+
+
+def test_review_reports_the_reproduction(tmp_path, monkeypatch):
+    import make_calibration_review as mcr
+    monkeypatch.setattr(mcr, "E", str(tmp_path))
+    assert mcr.reproduction({}) == []                                       # no reproduction: no section
+    man = {"code_commit": REC, "sha256_bin/archaeal_replication.py": "old", "sha256_tools/archrep_calibrate.py": "t",
+           "sha256_work/pairs.jsonl.gz": "p0"}
+    rep = dict(man, code_commit=REP, sge_job_id="7", hostname="node527", nslots="4",
+               **{"sha256_bin/archaeal_replication.py": "new", "sha256_work/pairs.jsonl.gz": "p1"})
+    pd.DataFrame(sorted(rep.items()), columns=["key", "value"]).to_csv(tmp_path / ct.CAL_REPRO_MANIFEST, sep="\t",
+                                                                       index=False)
+    rows = [{"kind": "table", "file": "archrep_calibration_grid.tsv", "sha256_record": "a", "sha256_reproduction": "a",
+             "status": "identical"},
+            {"kind": "raw", "file": "meta.json", "sha256_record": "b", "sha256_reproduction": "b", "status": "identical"}]
+    pd.DataFrame(rows).to_csv(tmp_path / ct.CAL_REPRO_TABLE, sep="\t", index=False)
+    txt = "\n".join(mcr.reproduction(man))
+    assert "## Reproduction at later code" in txt and "(`bin/archaeal_replication.py`)" in txt
+    assert "commit bbbbbbb (morty SGE job 7 on node527, 4 slots)" in txt and "2 of 2 files identical - the 1 evidence" in txt
