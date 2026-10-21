@@ -4,8 +4,9 @@
 #   tools/harvest_run.sh <outdir> <dest>
 # Copies: logs/{run_info,steps,versions}.tsv, logs/genomes.list, logs/failed.list (if any),
 # per_genome/*/status.tsv, every *.tsv / *.txt / *.md / *.json under results/ and compare/ smaller than
-# 20 MB (sequence files, figures and tool scratch excluded), then writes MANIFEST.sha256 (sha256sum format,
-# paths relative to <dest>) over everything copied.
+# 20 MB (sequence files, figures and tool scratch excluded), results/mge/conjscan/conjscan.domtblout (the CONJScan
+# hits the classifier reads, so that the classification can be re-derived from a harvest), then writes
+# MANIFEST.sha256 (sha256sum format, paths relative to <dest>) over everything copied.
 set -u
 src=$(cd "$1" && pwd -P) || { echo "no such outdir: $1" >&2; exit 2; }
 dest=$2
@@ -17,6 +18,7 @@ cd "$src" || exit 2
     [ -f "$f" ] && echo "$f"
   done
   ls per_genome/*/status.tsv 2>/dev/null
+  [ -f results/mge/conjscan/conjscan.domtblout ] && echo results/mge/conjscan/conjscan.domtblout
   find results compare -type f \( -name '*.tsv' -o -name '*.txt' -o -name '*.md' -o -name '*.json' \) -size -20M \
        -not -path '*/tmp/*' -not -path '*/iter-0/*' -not -path '*_annotate/*mmseqs2*' 2>/dev/null
 } | sort -u > "$dest/.list"

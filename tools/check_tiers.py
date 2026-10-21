@@ -659,11 +659,114 @@ def part_docs():
     return errs
 
 
+# ================================================================================ runs and effects parts (node-T5)
+RUNS_ROOT = os.path.join(REPO, "tests", "integration", "runs")
+ARCHAEAL_STEPS = ("archaeal_replication", "replication_arcogs_search")
+
+
+def _kv(path):
+    with open(path) as fh:
+        return dict(l.rstrip("\n").split("\t", 1) for l in fh if "\t" in l)
+
+
+def part_runs():
+    """N4: in the final runs every island has a category and tier from the vocabulary; the -t A runs record the
+    archaeal searches (both steps OK, the screen outputs with the bundle's checksums, every island naming both
+    searches) and the -t B run none (both steps NOT_APPLICABLE, no outputs, every island 'not applicable'); every run
+    is fresh (check_run's freshness test); legacy columns equal the 4bf6ac4 harvests island by island and every other
+    harvested file equals them apart from the new files (tier_effects.py's comparison: nothing UNATTRIBUTED)."""
+    caa = _caa()
+    errs = []
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    import check_run
+    bundle = {k: sha256(os.path.join(REFS, f)) for k, f in (("refs_faa_sha256", "refs.faa"),
+                                                            ("families_tsv_sha256", "families.tsv"),
+                                                            ("screen_config_sha256", "screen_config.tsv"))}
+    report = []
+    for run, dom in HARVESTS.items():
+        rd = os.path.join(RUNS_ROOT, run)
+        info = _kv(os.path.join(rd, "logs", "run_info.tsv"))
+        errs += [f"{run}: {e}" for e in check_run.check_fresh(info)]
+        cls = read_tsv(os.path.join(rd, "results", "island_mge_analysis", "island_mge_classification.tsv"))
+        t_errs = _check_tier_table(cls, caa, run)
+        errs += t_errs
+        if any("missing tier columns" in e for e in t_errs):
+            continue
+        steps = {r["step"]: r for r in read_tsv(os.path.join(rd, "logs", "steps.tsv"))}
+        A = os.path.join(rd, "results", "archaeal_replication")
+        S = os.path.join(rd, "results", "replication_arcogs_search")
+        if dom == "A":
+            for st in ARCHAEAL_STEPS:
+                if steps.get(st, {}).get("status") != "OK":
+                    errs.append(f"{run}: step {st} is {steps.get(st, {}).get('status')!r}, not OK")
+            miss = [f for f in ARCHREP_OUTPUTS if not os.path.isfile(os.path.join(A, f))]
+            if miss:
+                errs.append(f"{run}: archaeal screen outputs missing: {miss}")
+            else:
+                man = _kv(os.path.join(A, "archrep_manifest.tsv"))
+                for k, v in bundle.items():
+                    if man.get(k) != v:
+                        errs.append(f"{run}: archrep_manifest {k} {man.get(k)} != bundle {v}")
+                if man.get("pipeline_commit") != info.get("pipeline_commit"):
+                    errs.append(f"{run}: archrep_manifest pipeline_commit differs from the run's")
+            if not os.path.isfile(os.path.join(S, "replication_arcog_hits.tsv")):
+                errs.append(f"{run}: results/replication_arcogs_search/replication_arcog_hits.tsv missing")
+            bad = [r["island_uid"] for r in cls if not (r["archaeal_searches"].startswith(
+                "attached-reference replication screen (") and r["archaeal_searches"].endswith(
+                "replication arCOGs (pre-classification search)"))]
+            if bad:
+                errs.append(f"{run}: {len(bad)} island(s) do not record both archaeal searches, e.g. {bad[0]}")
+            n_s = sum(1 for r in cls if r["archrep_status"] == "searched")
+            report.append(f"{run} (-t A): {len(cls)} islands, both archaeal steps OK, {n_s} islands searched by the "
+                          f"screen, bundle checksums recorded")
+        else:
+            for st in ARCHAEAL_STEPS:
+                if steps.get(st, {}).get("status") != "NOT_APPLICABLE":
+                    errs.append(f"{run}: step {st} is {steps.get(st, {}).get('status')!r}, not NOT_APPLICABLE")
+            for d in (A, S):
+                if os.path.exists(d):
+                    errs.append(f"{run}: {os.path.relpath(d, rd)} exists in a -t {dom} run")
+            bad = [r["island_uid"] for r in cls if r["archaeal_searches"] != "not applicable (bacterial input)"
+                   or r["archrep_status"] != "not applicable (bacterial input)"]
+            if bad:
+                errs.append(f"{run}: {len(bad)} island(s) record archaeal searches, e.g. {bad[0]}")
+            report.append(f"{run} (-t {dom}): {len(cls)} islands, both archaeal steps NOT_APPLICABLE, no archaeal "
+                          "outputs")
+        cats = collections.Counter((r["mge_category"], r["mge_tier"]) for r in cls)
+        report.append("  categories: " + ", ".join(f"{c}{' T' + t if t else ''} {n}" for (c, t), n in sorted(cats.items())))
+    te = _module(os.path.join(REPO, "tests", "integration", "tier_effects.py"), "tier_effects_runs")
+    rows = te.compare(te.OLD_REF)
+    for r in rows:
+        if r["attribution"] == "UNATTRIBUTED":
+            errs.append(f"{r['run']} {r['status']} {r['file']}: UNATTRIBUTED (vs the 4bf6ac4 harvest)")
+    st = collections.Counter((r["run"], r["status"]) for r in rows)
+    for run in HARVESTS:
+        report.append(f"{run} vs 4bf6ac4: " + ", ".join(f"{k} {st[(run, k)]}" for k in
+                                                         ("identical", "metadata", "derived", "changed", "added",
+                                                          "removed")))
+    if not errs:
+        for l in report:
+            print(l)
+    return errs
+
+
+def part_effects():
+    """N10: docs/reports/tier_effects.{md,tsv} regenerated from the final runs equal the committed files."""
+    import subprocess
+    p = subprocess.run([sys.executable, os.path.join(REPO, "tests", "integration", "tier_effects.py"), "--check"],
+                       cwd=REPO, capture_output=True, text=True)
+    print(p.stdout.strip()[-2000:])
+    if p.returncode != 0 or "TIER_EFFECTS_OK" not in p.stdout:
+        return [f"tier_effects.py --check rc={p.returncode}: {p.stderr.strip()[-400:]}"]
+    return []
+
+
 PARTS = {"bundle": (part_bundle, "TIERS_BUNDLE_OK"), "calibration": (part_calibration, "TIERS_CALIBRATION_OK"),
          "decoys": (part_decoys, "TIERS_DECOYS_OK"), "positives": (part_positives, "TIERS_POSITIVES_OK"),
          "columns": (part_columns, "TIERS_COLUMNS_OK"),
          "legacy": (part_legacy, "TIERS_LEGACY_OK"), "criteria": (part_criteria, "TIERS_CRITERIA_OK"),
-         "docs": (part_docs, "TIERS_DOCS_OK")}
+         "docs": (part_docs, "TIERS_DOCS_OK"), "runs": (part_runs, "TIERS_RUNS_OK"),
+         "effects": (part_effects, "TIERS_EFFECTS_OK")}
 ALL_PARTS = ["bundle", "calibration", "columns", "legacy", "criteria", "decoys", "positives", "runs", "docs", "effects"]
 
 
