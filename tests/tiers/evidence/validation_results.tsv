@@ -1,0 +1,392 @@
+set	element	island_uid	stratum	mge_category	mge_tier	mge_tier_rule	mge_secondary_modules	mge_flags	mge_evidence_lines	mge_class	archrep_credited_genes	arcog_replication_genes
+decoy	VD0001	V356_i4__VD0001	V356_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0002	G0366_i3__VD0002	G0366_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0003	G0023_i2__VD0003	G0023_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0023_i2_01203=arCOG00467|core|Initiation (Orc1/Cdc6);G0023_i2_01196=arCOG04455|core|Polymerase D small (PolD/HYS2)
+decoy	VD0004	G0046_i2__VD0004	G0046_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0046_i2_00195=arCOG04121|core|Ribonuclease HII (RnhB);G0046_i2_00221=arCOG04143|associated|Topoisomerase VI-A;G0046_i2_00222=arCOG01165|associated|Topoisomerase VI-B
+decoy	VD0005	G0321_i2__VD0005	G0321_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0321_i2_00528=arCOG00427|associated|Fork processing (RecJ/Cdc45)
+decoy	VD0006	G0078_i1__VD0006	G0078_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0007	G0038_i2__VD0007	G0038_i2	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0008	G0120_i2__VD0008	G0120_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0009	G0416_i3__VD0009	G0416_i3	unclassified		U			mpf_components=1;element:TIGER_empty_site	other		
+decoy	VD0010	G0065_i2__VD0010	G0065_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0011	LL_i39__VD0011	LL_i39	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0012	V137_i1__VD0012	V137_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0013	T150_i1__VD0013	T150_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0014	T150_i1__VD0014	T150_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		T150_i1_01549=arCOG00439|core|Replicative helicase (MCM)
+decoy	VD0015	V115_i2__VD0015	V115_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0016	V043_i2__VD0016	V043_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0017	V013_i1__VD0017	V013_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0018	G0055_i2__VD0018	G0055_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0019	V013_i1__VD0019	V013_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V013_i1_01479=arCOG03013|core|Primase large (PriL/PRI2);V013_i1_01477=arCOG04110|core|Primase small/catalytic (PriS)
+decoy	VD0020	G0220_i2__VD0020	G0220_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0021	G0391_i2__VD0021	G0391_i2	unclassified		U			mpf_components=1;element:TIGER_empty_site	other		
+decoy	VD0022	V187_i2__VD0022	V187_i2	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		V187_i2_00960=arCOG04050|core|Flap endonuclease (FEN1);V187_i2_00927=arCOG04447|core|Polymerase D large (PolD);V187_i2_00968=arCOG01527|associated|Topoisomerase IA (TopA)
+decoy	VD0023	G0349_i1__VD0023	G0349_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0349_i1_01552=arCOG04050|core|Flap endonuclease (FEN1);G0349_i1_01560=arCOG01527|associated|Topoisomerase IA (TopA)
+decoy	VD0024	V221_i4__VD0024	V221_i4	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V221_i4_00632=arCOG00467|core|Initiation (Orc1/Cdc6);V221_i4_00625=arCOG04455|core|Polymerase D small (PolD/HYS2)
+decoy	VD0025	G0361_i1__VD0025	G0361_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0026	G0363_i4__VD0026	G0363_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0027	G0361_i1__VD0027	G0361_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0028	G0385_i1__VD0028	G0385_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0029	G0333_i1__VD0029	G0333_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0030	V107_i2__VD0030	V107_i2	unclassified		U			plasmid_hallmark;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		V107_i2_01607=arCOG00467|core|Initiation (Orc1/Cdc6);V107_i2_01600=arCOG04455|core|Polymerase D small (PolD/HYS2)
+decoy	VD0031	V013_i1__VD0031	V013_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V013_i1_00156=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+decoy	VD0032	G0055_i1__VD0032	G0055_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0033	G0065_i2__VD0033	G0065_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0034	V221_i4__VD0034	V221_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0035	LL_i39__VD0035	LL_i39	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0036	V279_i1__VD0036	V279_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0037	G0305_i3__VD0037	G0305_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0038	G0400_i4__VD0038	G0400_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0039	G0228_i3__VD0039	G0228_i3	unclassified		U			plasmid_hallmark;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		G0228_i3_01396=arCOG00427|associated|Fork processing (RecJ/Cdc45)
+decoy	VD0040	G0046_i2__VD0040	G0046_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0041	V115_i2__VD0041	V115_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0042	T046_i1__VD0042	T046_i1	unclassified		U			plasmid_hallmark;plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0043	T270_i1__VD0043	T270_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0044	G0228_i3__VD0044	G0228_i3	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0045	G0380_i2__VD0045	G0380_i2	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		G0380_i2_00939=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+decoy	VD0046	T061_i1__VD0046	T061_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0047	G0380_i2__VD0047	G0380_i2	unclassified		U			plasmid_hallmark;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		G0380_i2_01289=arCOG00470|core|Clamp loader large (RFCL);G0380_i2_01288=arCOG00469|core|Clamp loader small (RFCS);G0380_i2_01305=arCOG00427|associated|Fork processing (RecJ/Cdc45);G0380_i2_01242=arCOG00551|core|Helicase loading (GINS15);G0380_i2_01385=arCOG00467|core|Initiation (Orc1/Cdc6);G0380_i2_01243=arCOG00488|core|Sliding clamp (PCNA)
+decoy	VD0048	G0228_i3__VD0048	G0228_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0049	G0055_i1__VD0049	G0055_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0055_i1_00558=arCOG00551|core|Helicase loading (GINS15);G0055_i1_00557=arCOG00488|core|Sliding clamp (PCNA)
+decoy	VD0050	G0349_i1__VD0050	G0349_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0051	T198_i1__VD0051	T198_i1	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		T198_i1_00644=arCOG00328|associated|Polymerase B3 (PolB3);T198_i1_00708=arCOG04121|core|Ribonuclease HII (RnhB);T198_i1_00731=arCOG04143|associated|Topoisomerase VI-A;T198_i1_00732=arCOG01165|associated|Topoisomerase VI-B
+decoy	VD0052	V073_i4__VD0052	V073_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0053	G0315_i1__VD0053	G0315_i1	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		G0315_i1_00984=arCOG04447|core|Polymerase D large (PolD)
+decoy	VD0054	G0416_i3__VD0054	G0416_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0055	G0400_i4__VD0055	G0400_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0056	V221_i4__VD0056	V221_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0057	G0315_i1__VD0057	G0315_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0058	T002_i2__VD0058	T002_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0059	T002_i2__VD0059	T002_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0060	G0228_i3__VD0060	G0228_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0061	G0055_i1__VD0061	G0055_i1	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0062	V193_i1__VD0062	V193_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0063	T262_i2__VD0063	T262_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		T262_i2_00612=arCOG04455|core|Polymerase D small (PolD/HYS2)
+decoy	VD0064	V221_i4__VD0064	V221_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0065	G0370_i3__VD0065	G0370_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0066	G0065_i2__VD0066	G0065_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0067	G0354_i4__VD0067	G0354_i4	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0068	G0363_i4__VD0068	G0363_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0069	V115_i2__VD0069	V115_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0070	V137_i1__VD0070	V137_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0071	G0075_i4__VD0071	G0075_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0072	V356_i4__VD0072	V356_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0073	G0416_i3__VD0073	G0416_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0074	G0393_i1__VD0074	G0393_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0075	G0333_i1__VD0075	G0333_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0076	V325_i1__VD0076	V325_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0077	V345_i1__VD0077	V345_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0078	T253_i1__VD0078	T253_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0079	G0415_i1b__VD0079	G0415_i1b	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0080	V043_i2__VD0080	V043_i2	unclassified		U			plasmid_hallmark;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		V043_i2_01070=arCOG00467|core|Initiation (Orc1/Cdc6);V043_i2_01077=arCOG04455|core|Polymerase D small (PolD/HYS2)
+decoy	VD0081	G0055_i1__VD0081	G0055_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0082	V287_i2__VD0082	V287_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0083	G0120_i1__VD0083	G0120_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0084	G0075_i4__VD0084	G0075_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0085	G0055_i1__VD0085	G0055_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0086	G0305_i3__VD0086	G0305_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0087	G0228_i3__VD0087	G0228_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0088	G0393_i1__VD0088	G0393_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0089	G0032_i2__VD0089	G0032_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0090	G0162_i2__VD0090	G0162_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0091	G0361_i1__VD0091	G0361_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0092	G0384_i2__VD0092	G0384_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0093	V115_i2__VD0093	V115_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V115_i2_01594=arCOG04121|core|Ribonuclease HII (RnhB);V115_i2_01571=arCOG04143|associated|Topoisomerase VI-A;V115_i2_01570=arCOG01165|associated|Topoisomerase VI-B
+decoy	VD0094	G0220_i2__VD0094	G0220_i2	unclassified		U			plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+decoy	VD0095	G0411_i1__VD0095	G0411_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0096	V229_i1__VD0096	V229_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0097	G0120_i1__VD0097	G0120_i1	unclassified		U			mpf_components=1;element:TIGER_empty_site	other		
+decoy	VD0098	G0032_i2__VD0098	G0032_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0032_i2_01467=arCOG00439|core|Replicative helicase (MCM)
+decoy	VD0099	G0393_i1__VD0099	G0393_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0393_i1_01505=arCOG00427|associated|Fork processing (RecJ/Cdc45)
+decoy	VD0100	G0317_i1__VD0100	G0317_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0317_i1_00370=arCOG04121|core|Ribonuclease HII (RnhB)
+decoy	VD0101	V229_i1__VD0101	V229_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0102	G0393_i1__VD0102	G0393_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0393_i1_00169=arCOG00429|associated|Fork processing (HAN nuclease)
+decoy	VD0103	G0321_i2__VD0103	G0321_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0321_i2_00454=arCOG00551|core|Helicase loading (GINS15);G0321_i2_00455=arCOG00488|core|Sliding clamp (PCNA)
+decoy	VD0104	LL_i39__VD0104	LL_i39	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0105	G0317_i1__VD0105	G0317_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0317_i1_00237=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+decoy	VD0106	G0065_i2__VD0106	G0065_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0107	V279_i1__VD0107	V279_i1	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0108	G0391_i2__VD0108	G0391_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0109	G0162_i2__VD0109	G0162_i2	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		G0162_i2_00308=arCOG04447|core|Polymerase D large (PolD)
+decoy	VD0110	G0361_i1__VD0110	G0361_i1	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		G0361_i1_01215=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+decoy	VD0111	G0078_i1__VD0111	G0078_i1	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0112	G0415_i1b__VD0112	G0415_i1b	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0113	V269_i2__VD0113	V269_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0114	G0354_i4__VD0114	G0354_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0115	G0315_i1__VD0115	G0315_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0116	V107_i2__VD0116	V107_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0117	V157_i2__VD0117	V157_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V157_i2_01526=arCOG01510|core|ssDNA-binding RPA large (RPA1)
+decoy	VD0118	G0391_i2__VD0118	G0391_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0391_i2_00435=arCOG04281|associated|Primase bacterial-type (DnaG)
+decoy	VD0119	G0078_i1__VD0119	G0078_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0078_i1_00762=arCOG04447|core|Polymerase D large (PolD);G0078_i1_00745=arCOG01510|core|ssDNA-binding RPA large (RPA1)
+decoy	VD0120	G0411_i1__VD0120	G0411_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0121	V187_i2__VD0121	V187_i2	integrated_plasmid	2	IP2		plasmid_score_below_chromosome	rep_gene(archrep);element:TIGER_empty_site	other	V187_i2_01227=C05|Rep|plasmid-specific family	
+decoy	VD0122	G0391_i2__VD0122	G0391_i2	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0123	G0023_i2__VD0123	G0023_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0023_i2_01135=arCOG01510|core|ssDNA-binding RPA large (RPA1)
+decoy	VD0124	V365_i3__VD0124	V365_i3	unclassified		U			t4cp;mpf_components=1;element:TIGER_empty_site	other		
+decoy	VD0125	V115_i2__VD0125	V115_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0126	G0315_i1__VD0126	G0315_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0315_i1_00471=arCOG03013|core|Primase large (PriL/PRI2);G0315_i1_00469=arCOG04110|core|Primase small/catalytic (PriS)
+decoy	VD0127	G0363_i4__VD0127	G0363_i4	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0363_i4_00332=arCOG04447|core|Polymerase D large (PolD)
+decoy	VD0128	T061_i1__VD0128	T061_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0129	LL_i39__VD0129	LL_i39	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0130	G0400_i4__VD0130	G0400_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0131	G0380_i2__VD0131	G0380_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0132	V157_i2__VD0132	V157_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0133	V325_i1__VD0133	V325_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0134	V043_i2__VD0134	V043_i2	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		V043_i2_00844=arCOG00328|associated|Polymerase B3 (PolB3)
+decoy	VD0135	V157_i2__VD0135	V157_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0136	V137_i1__VD0136	V137_i1	unclassified		U			plasmid_hallmark;plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0137	G0078_i1__VD0137	G0078_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0138	G0380_i2__VD0138	G0380_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0139	G0115_i2__VD0139	G0115_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0140	G0220_i2__VD0140	G0220_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0141	G0162_i2__VD0141	G0162_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0162_i2_00518=arCOG00470|core|Clamp loader large (RFCL);G0162_i2_00519=arCOG00469|core|Clamp loader small (RFCS)
+decoy	VD0142	G0010_i1__VD0142	G0010_i1	unclassified		U			mpf_components=1;element:TIGER_empty_site	other		
+decoy	VD0143	G0220_i2__VD0143	G0220_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0220_i2_00346=arCOG00467|core|Initiation (Orc1/Cdc6)
+decoy	VD0144	V107_i2__VD0144	V107_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0145	V157_i2__VD0145	V157_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0146	V279_i1__VD0146	V279_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V279_i1_01547=arCOG04455|core|Polymerase D small (PolD/HYS2)
+decoy	VD0147	G0361_i1__VD0147	G0361_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0361_i1_00690=arCOG01510|core|ssDNA-binding RPA large (RPA1)
+decoy	VD0148	V269_i2__VD0148	V269_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V269_i2_01705=arCOG04447|core|Polymerase D large (PolD)
+decoy	VD0149	T150_i1__VD0149	T150_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0150	T026_i4__VD0150	T026_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0151	V325_i1__VD0151	V325_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V325_i1_00137=arCOG00551|core|Helicase loading (GINS15);V325_i1_00138=arCOG00488|core|Sliding clamp (PCNA)
+decoy	VD0152	G0120_i2__VD0152	G0120_i2	unclassified		U			t4cp;mpf_components=1;element:TIGER_empty_site	other		
+decoy	VD0153	G0333_i1__VD0153	G0333_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0154	G0411_i1__VD0154	G0411_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0411_i1_00195=arCOG01347|core|ATP-dependent DNA ligase I (CDC9)
+decoy	VD0155	T026_i4__VD0155	T026_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0156	V209_i2__VD0156	V209_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0157	G0046_i2__VD0157	G0046_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0158	G0162_i2__VD0158	G0162_i2	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0159	G0380_i2__VD0159	G0380_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0160	V356_i4__VD0160	V356_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0161	G0115_i2__VD0161	G0115_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0162	V269_i2__VD0162	V269_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0163	G0393_i1__VD0163	G0393_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0164	V365_i3__VD0164	V365_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0165	V209_i2__VD0165	V209_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0166	T061_i1__VD0166	T061_i1	unclassified		U			arcog_host_replication(supporting);t4cp;mpf_components=1;element:TIGER_empty_site	other		T061_i1_00541=arCOG03013|core|Primase large (PriL/PRI2);T061_i1_00543=arCOG04110|core|Primase small/catalytic (PriS)
+decoy	VD0167	V073_i4__VD0167	V073_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0168	T270_i1__VD0168	T270_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0169	V073_i4__VD0169	V073_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0170	T198_i1__VD0170	T198_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		T198_i1_01024=arCOG00427|associated|Fork processing (RecJ/Cdc45)
+decoy	VD0171	V043_i2__VD0171	V043_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0172	V013_i1__VD0172	V013_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V013_i1_00485=arCOG00551|core|Helicase loading (GINS15);V013_i1_00486=arCOG00488|core|Sliding clamp (PCNA)
+decoy	VD0173	V157_i2__VD0173	V157_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V157_i2_01187=arCOG00439|core|Replicative helicase (MCM)
+decoy	VD0174	V269_i2__VD0174	V269_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0175	T112_i1a__VD0175	T112_i1a	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0176	V416_i1__VD0176	V416_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0177	V345_i1__VD0177	V345_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0178	V221_i4__VD0178	V221_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0179	V073_i4__VD0179	V073_i4	unclassified		U			plasmid_hallmark;plasmid_marker_homology;element:TIGER_empty_site	other		
+decoy	VD0180	G0317_i1__VD0180	G0317_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0181	G0228_i3__VD0181	G0228_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0182	V229_i1__VD0182	V229_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0183	V193_i1__VD0183	V193_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0184	G0305_i3__VD0184	G0305_i3	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0305_i3_01199=arCOG01347|core|ATP-dependent DNA ligase I (CDC9)
+decoy	VD0185	G0354_i4__VD0185	G0354_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0186	T253_i1__VD0186	T253_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		T253_i1_00683=arCOG01510|core|ssDNA-binding RPA large (RPA1)
+decoy	VD0187	G0162_i2__VD0187	G0162_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0188	V416_i1__VD0188	V416_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0189	G0305_i3__VD0189	G0305_i3	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0190	G0366_i3__VD0190	G0366_i3	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0366_i3_01301=arCOG00551|core|Helicase loading (GINS15);G0366_i3_01300=arCOG00488|core|Sliding clamp (PCNA)
+decoy	VD0191	G0315_i1__VD0191	G0315_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0192	V356_i4__VD0192	V356_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0193	V137_i1__VD0193	V137_i1	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0194	V209_i2__VD0194	V209_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0195	V157_i2__VD0195	V157_i2	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0196	V057_i1__VD0196	V057_i1	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V057_i1_01014=arCOG00439|core|Replicative helicase (MCM)
+decoy	VD0197	G0363_i4__VD0197	G0363_i4	unclassified		U			element:TIGER_empty_site	other		
+decoy	VD0198	G0366_i3__VD0198	G0366_i3	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	plasmid_score_only		
+decoy	VD0199	V187_i2__VD0199	V187_i2	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		V187_i2_01448=arCOG00429|associated|Fork processing (HAN nuclease)
+decoy	VD0200	G0403_i3__VD0200	G0403_i3	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		G0403_i3_01322=arCOG00551|core|Helicase loading (GINS15);G0403_i3_01321=arCOG00488|core|Sliding clamp (PCNA)
+plasmid	ArchPlas000010	VP_ArchPlas000010__ArchPlas000010	Halobacteria	integrated_plasmid	3	IP3			archrep_extra_copy;plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	plasmid_score_only	ArchPlas000010_28=C16|Orc1/Cdc6|extra copy closer to plasmid references	ArchPlas000010_28=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000010_25=arCOG00472|core|Initiation (Orc1/Cdc6)
+plasmid	ArchPlas000062	VP_ArchPlas000062__ArchPlas000062	Halobacteria	ICE	2	ICE2	integrated_plasmid:T3(IP3)	multi_module;archaeal_conjugation_reference_gap	archrep_extra_copy;plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);t4cp;mpf_components=2;element:TIGER_empty_site	ICE	ArchPlas000062_130=C16|Orc1/Cdc6|extra copy closer to plasmid references	ArchPlas000062_130=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000062_213=arCOG07894|associated|Primase large-subunit-like;ArchPlas000062_203=arCOG01510|core|ssDNA-binding RPA large (RPA1)
+plasmid	ArchPlas000076	VP_ArchPlas000076__ArchPlas000076	Halobacteria	integrated_plasmid	2	IP2			tool_virsorter2;rep_gene(arcog);plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	plasmid_score_only		ArchPlas000076_24=arCOG06276|plasmid/viral|Plasmid/viral primase-polymerase (PrimPol)
+plasmid	ArchPlas000159	VP_ArchPlas000159__ArchPlas000159	Halobacteria	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);mpf_components=1;element:TIGER_empty_site	plasmid_score_only		ArchPlas000159_21=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000159_19=arCOG00467|core|Initiation (Orc1/Cdc6)
+plasmid	ArchPlas000198	VP_ArchPlas000198__ArchPlas000198	Halobacteria	integrated_plasmid	2	IP2			checkv_medium_or_better;rep_gene(arcog);plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	plasmid_score_only		ArchPlas000198_15=arCOG06914|plasmid/viral|Phage/plasmid DNA primase (PrimPol)
+plasmid	ArchPlas000240	VP_ArchPlas000240__ArchPlas000240	Halobacteria	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	plasmid_score_only		ArchPlas000240_107=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000240_95=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000240_79=arCOG02258|core|RPA complex subunit;ArchPlas000240_80=arCOG01510|core|ssDNA-binding RPA large (RPA1)
+plasmid	ArchPlas000282	VP_ArchPlas000282__ArchPlas000282	Halobacteria	unclassified		U		plasmid_score_only	tool_virsorter2;checkv_medium_or_better;plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);t4cp;mpf_components=1;element:TIGER_empty_site	plasmid_score_only		ArchPlas000282_22=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000282_121=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000282_149=arCOG00467|core|Initiation (Orc1/Cdc6)
+plasmid	ArchPlas000293	VP_ArchPlas000293__ArchPlas000293	Halobacteria	integrated_plasmid	3	IP3			checkv_medium_or_better;archrep_extra_copy;plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	plasmid_score_only	ArchPlas000293_83=C16|Orc1/Cdc6|extra copy closer to plasmid references	ArchPlas000293_83=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000293_108=arCOG00467|core|Initiation (Orc1/Cdc6)
+plasmid	ArchPlas000294	VP_ArchPlas000294__ArchPlas000294	Halobacteria	ICE	2	ICE2	integrated_plasmid:T2(IP2)	multi_module;archaeal_conjugation_reference_gap	checkv_medium_or_better;rep_gene(arcog);archrep_extra_copy;plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);t4cp;mpf_components=2;element:TIGER_empty_site	ICE	ArchPlas000294_78=C16|Orc1/Cdc6|extra copy closer to plasmid references	ArchPlas000294_43=arCOG06276|plasmid/viral|Plasmid/viral primase-polymerase (PrimPol);ArchPlas000294_78=arCOG00471|core|Initiation (Orc1/Cdc6)
+plasmid	ArchPlas000357	VP_ArchPlas000357__ArchPlas000357	Halobacteria	ICE	2	ICE2	integrated_plasmid:T2(IP2)	multi_module;archaeal_conjugation_reference_gap	rep_gene(arcog);archrep_extra_copy;plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);t4cp;mpf_components=2;element:TIGER_empty_site	ICE	ArchPlas000357_125=C16|Orc1/Cdc6|extra copy closer to plasmid references	ArchPlas000357_108=arCOG06276|plasmid/viral|Plasmid/viral primase-polymerase (PrimPol);ArchPlas000357_125=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000357_72=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000357_81=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000357_78=arCOG07300|associated|PolB-associated, uncharacterized;ArchPlas000357_80=arCOG00329|associated|Polymerase B2, inactivated;ArchPlas000357_111=arCOG02257|core|RPA complex subunit;ArchPlas000357_124=arCOG00488|core|Sliding clamp (PCNA)
+plasmid	ArchPlas000468	VP_ArchPlas000468__ArchPlas000468	Halobacteria	ICE	2	ICE2	integrated_plasmid:T2(IP2)	multi_module;archaeal_conjugation_reference_gap	checkv_medium_or_better;rep_gene(arcog);plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);t4cp;mpf_components=3;element:TIGER_empty_site	ICE		ArchPlas000468_67=arCOG06276|plasmid/viral|Plasmid/viral primase-polymerase (PrimPol);ArchPlas000468_72=arCOG00467|core|Initiation (Orc1/Cdc6);ArchPlas000468_69=arCOG02257|core|RPA complex subunit;ArchPlas000468_50=arCOG02257|core|RPA complex subunit;ArchPlas000468_81=arCOG02257|core|RPA complex subunit;ArchPlas000468_115=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308);ArchPlas000468_90=arCOG00488|core|Sliding clamp (PCNA)
+plasmid	ArchPlas000670	VP_ArchPlas000670__ArchPlas000670	Halobacteria	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		ArchPlas000670_28=arCOG00467|core|Initiation (Orc1/Cdc6)
+plasmid	ArchPlas000699	VP_ArchPlas000699__ArchPlas000699	Halobacteria	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000771	VP_ArchPlas000771__ArchPlas000771	Halobacteria	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);t4cp;mpf_components=1;element:TIGER_empty_site	plasmid_score_only		ArchPlas000771_5=arCOG00467|core|Initiation (Orc1/Cdc6)
+plasmid	ArchPlas000795	VP_ArchPlas000795__ArchPlas000795	Halobacteria	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000112	VP_ArchPlas000112__ArchPlas000112	Methanobacteria	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000322	VP_ArchPlas000322__ArchPlas000322	Methanobacteria	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		ArchPlas000322_32=arCOG03013|core|Primase large (PriL/PRI2);ArchPlas000322_31=arCOG04110|core|Primase small/catalytic (PriS);ArchPlas000322_91=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000480	VP_ArchPlas000480__ArchPlas000480	Methanobacteria	unclassified		U			element:TIGER_empty_site	other		
+plasmid	ArchPlas000520	VP_ArchPlas000520__ArchPlas000520	Methanobacteria	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000016	VP_ArchPlas000016__ArchPlas000016	Methanococci	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000059	VP_ArchPlas000059__ArchPlas000059	Methanococci	integrated_plasmid	2	IP2			tool_virsorter2;rep_gene(archrep);plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	plasmid_score_only	ArchPlas000059_9=C06|primase-polymerase|plasmid-specific family	
+plasmid	ArchPlas000070	VP_ArchPlas000070__ArchPlas000070	Methanococci	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000111	VP_ArchPlas000111__ArchPlas000111	Methanococci	integrated_plasmid	2	IP2			rep_gene(arcog);plasmid_score_gt_chromosome;element:TIGER_empty_site	plasmid_score_only		ArchPlas000111_2=arCOG07629|plasmid/viral|Plasmid RepA-like helicase+primase
+plasmid	ArchPlas000118	VP_ArchPlas000118__ArchPlas000118	Methanococci	unclassified		U			plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	other		ArchPlas000118_25=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000366	VP_ArchPlas000366__ArchPlas000366	Methanococci	unclassified		U			plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	other		ArchPlas000366_16=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000381	VP_ArchPlas000381__ArchPlas000381	Methanococci	integrated_plasmid	2	IP2			rep_gene(arcog);plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	other		ArchPlas000381_38=arCOG07629|plasmid/viral|Plasmid RepA-like helicase+primase;ArchPlas000381_17=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000382	VP_ArchPlas000382__ArchPlas000382	Methanococci	unclassified		U			plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	other		ArchPlas000382_11=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000383	VP_ArchPlas000383__ArchPlas000383	Methanococci	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000595	VP_ArchPlas000595__ArchPlas000595	Methanococci	unclassified		U			plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+plasmid	ArchPlas000616	VP_ArchPlas000616__ArchPlas000616	Methanococci	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000678	VP_ArchPlas000678__ArchPlas000678	Methanococci	integrated_plasmid	3	IP3			archrep_extra_copy;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	other	ArchPlas000678_3=C08|MCM helicase|extra copy closer to plasmid references	ArchPlas000678_3=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000679	VP_ArchPlas000679__ArchPlas000679	Methanococci	unclassified		U			plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	other		ArchPlas000679_3=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000680	VP_ArchPlas000680__ArchPlas000680	Methanococci	unclassified		U			element:TIGER_empty_site	other		
+plasmid	ArchPlas000681	VP_ArchPlas000681__ArchPlas000681	Methanococci	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		ArchPlas000681_8=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000129	VP_ArchPlas000129__ArchPlas000129	Methanosarcinia	unclassified		U			element:TIGER_empty_site	other		
+plasmid	ArchPlas000131	VP_ArchPlas000131__ArchPlas000131	Methanosarcinia	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000401	VP_ArchPlas000401__ArchPlas000401	Methanosarcinia	unclassified		U			plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+plasmid	ArchPlas000492	VP_ArchPlas000492__ArchPlas000492	Methanosarcinia	integrated_plasmid	2	IP2			rep_gene(archrep);plasmid_score_gt_chromosome;element:TIGER_empty_site	other	ArchPlas000492_1=C13|rolling-circle Rep (HUH endonuclease)|plasmid-specific family	
+plasmid	ArchPlas000659	VP_ArchPlas000659__ArchPlas000659	Methanosarcinia	unclassified		U			element:TIGER_empty_site	other		
+plasmid	ArchPlas000660	VP_ArchPlas000660__ArchPlas000660	Methanosarcinia	unclassified		U			plasmid_marker_homology;arcog_host_replication(supporting);mpf_components=1;element:TIGER_empty_site	other		ArchPlas000660_49=arCOG07300|associated|PolB-associated, uncharacterized;ArchPlas000660_48=arCOG00329|associated|Polymerase B2, inactivated
+plasmid	ArchPlas000796	VP_ArchPlas000796__ArchPlas000796	Methanosarcinia	unclassified		U			checkv_medium_or_better;plasmid_marker_homology;arcog_host_replication(supporting);mpf_components=1;element:TIGER_empty_site	other		ArchPlas000796_71=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000573	VP_ArchPlas000573__ArchPlas000573	Micrarchaeia	unclassified		U			tool_virsorter2;plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+plasmid	ArchPlas000797	VP_ArchPlas000797__ArchPlas000797	Nanosalinia	IME	2	IME2		archaeal_conjugation_reference_gap	plasmid_score_gt_chromosome;relaxase(accession);element:TIGER_empty_site	IME		
+plasmid	ArchPlas000798	VP_ArchPlas000798__ArchPlas000798	Nanosalinia	IME	2	IME2		archaeal_conjugation_reference_gap	plasmid_score_gt_chromosome;relaxase(accession);element:TIGER_empty_site	IME		
+plasmid	ArchPlas000799	VP_ArchPlas000799__ArchPlas000799	Nanosalinia	unclassified		U			plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+plasmid	ArchPlas000649	VP_ArchPlas000649__ArchPlas000649	Nitrososphaeria	integrated_plasmid	2	IP2	IME:T2(IME2)	multi_module	plasmid_hallmark;plasmid_score_gt_chromosome;plasmid_marker_homology;relaxase(accession);element:TIGER_empty_site	plasmid		
+plasmid	ArchPlas000137	VP_ArchPlas000137__ArchPlas000137	Thermococci	integrated_plasmid	2	IP2	IME:T2(IME2)	multi_module	rep_gene(archrep);plasmid_score_gt_chromosome;relaxase(accession);element:TIGER_empty_site	IME	ArchPlas000137_3=C10|rolling-circle Rep (HUH endonuclease)|plasmid-specific family	
+plasmid	ArchPlas000142	VP_ArchPlas000142__ArchPlas000142	Thermococci	unclassified		U			plasmid_marker_homology;element:TIGER_empty_site	other		
+plasmid	ArchPlas000174	VP_ArchPlas000174__ArchPlas000174	Thermococci	integrated_plasmid	2	IP2			rep_gene(archrep);plasmid_score_gt_chromosome;element:TIGER_empty_site	plasmid_score_only	ArchPlas000174_2=C05|Rep|plasmid-specific family	
+plasmid	ArchPlas000376	VP_ArchPlas000376__ArchPlas000376	Thermococci	unclassified		U			arcog_host_replication(supporting);element:TIGER_empty_site	other		ArchPlas000376_4=arCOG00439|core|Replicative helicase (MCM)
+plasmid	ArchPlas000386	VP_ArchPlas000386__ArchPlas000386	Thermococci	integrated_plasmid	2	IP2			rep_gene(archrep);plasmid_score_gt_chromosome;element:TIGER_empty_site	other	ArchPlas000386_10=C05|Rep|plasmid-specific family	
+plasmid	ArchPlas000395	VP_ArchPlas000395__ArchPlas000395	Thermococci	ICE	2	ICE2		archaeal_conjugation_reference_gap	checkv_medium_or_better;t4cp;mpf_components=2;element:TIGER_empty_site	ICE		
+plasmid	ArchPlas000114	VP_ArchPlas000114__ArchPlas000114	Thermoprotei	unclassified		U			tool_virsorter2;plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+plasmid	ArchPlas000404	VP_ArchPlas000404__ArchPlas000404	Thermoprotei	unclassified		U			plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+plasmid	ArchPlas000788	VP_ArchPlas000788__ArchPlas000788	Thermoprotei	unclassified		U			element:TIGER_empty_site	other		
+plasmid	ArchPlas000789	VP_ArchPlas000789__ArchPlas000789	Thermoprotei	unclassified		U			element:TIGER_empty_site	other		
+plasmid	ArchPlas000056	VP_ArchPlas000056__ArchPlas000056	Thermoprotei_A	ICE	2	ICE2	integrated_plasmid:T2(IP2)	multi_module;archaeal_conjugation_reference_gap	rep_gene(archrep);plasmid_score_gt_chromosome;plasmid_marker_homology;t4cp;mpf_components=2;element:TIGER_empty_site	ICE	ArchPlas000056_17=C12|Rep|plasmid-specific family	
+plasmid	ArchPlas000104	VP_ArchPlas000104__ArchPlas000104	Thermoprotei_A	integrated_plasmid	2	IP2			rep_gene(archrep,arcog);plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	plasmid_score_only	ArchPlas000104_10=C09|primase-polymerase|plasmid-specific family	ArchPlas000104_10=arCOG06914|plasmid/viral|Phage/plasmid DNA primase (PrimPol)
+plasmid	ArchPlas000105	VP_ArchPlas000105__ArchPlas000105	Thermoprotei_A	integrated_plasmid	2	IP2	provirus:T3(PV3)	multi_module	tool_checkv;tool_virsorter2;viral_signal;rep_gene(archrep,arcog);plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	virus	ArchPlas000105_6=C09|primase-polymerase|plasmid-specific family	ArchPlas000105_6=arCOG06914|plasmid/viral|Phage/plasmid DNA primase (PrimPol)
+plasmid	ArchPlas000106	VP_ArchPlas000106__ArchPlas000106	Thermoprotei_A	integrated_plasmid	2	IP2			rep_gene(archrep,arcog);plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	plasmid_score_only	ArchPlas000106_7=C09|primase-polymerase|plasmid-specific family	ArchPlas000106_7=arCOG06914|plasmid/viral|Phage/plasmid DNA primase (PrimPol)
+plasmid	ArchPlas000113	VP_ArchPlas000113__ArchPlas000113	Thermoprotei_A	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000119	VP_ArchPlas000119__ArchPlas000119	Thermoprotei_A	unclassified		U		plasmid_score_only	tool_virsorter2;plasmid_score_gt_chromosome;plasmid_marker_homology;mpf_components=1;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000221	VP_ArchPlas000221__ArchPlas000221	Thermoprotei_A	ICE	2	ICE2		archaeal_conjugation_reference_gap	tool_virsorter2;plasmid_score_gt_chromosome;plasmid_marker_homology;t4cp;mpf_components=2;element:TIGER_empty_site	ICE		
+plasmid	ArchPlas000222	VP_ArchPlas000222__ArchPlas000222	Thermoprotei_A	ICE	2	ICE2		archaeal_conjugation_reference_gap	plasmid_score_gt_chromosome;plasmid_marker_homology;t4cp;mpf_components=2;element:TIGER_empty_site	ICE		
+plasmid	ArchPlas000368	VP_ArchPlas000368__ArchPlas000368	Thermoprotei_A	ICE	2	ICE2		archaeal_conjugation_reference_gap	plasmid_score_gt_chromosome;plasmid_marker_homology;t4cp;mpf_components=2;element:TIGER_empty_site	ICE		
+plasmid	ArchPlas000369	VP_ArchPlas000369__ArchPlas000369	Thermoprotei_A	ICE	2	ICE2		archaeal_conjugation_reference_gap	plasmid_score_gt_chromosome;plasmid_marker_homology;t4cp;mpf_components=2;element:TIGER_empty_site	ICE		
+plasmid	ArchPlas000372	VP_ArchPlas000372__ArchPlas000372	Thermoprotei_A	integrated_plasmid	2	IP2			tool_virsorter2;rep_gene(archrep);plasmid_score_gt_chromosome;plasmid_marker_homology;mpf_components=1;element:TIGER_empty_site	plasmid_score_only	ArchPlas000372_29=C12|Rep|plasmid-specific family	
+plasmid	ArchPlas000375	VP_ArchPlas000375__ArchPlas000375	Thermoprotei_A	ICE	2	ICE2		archaeal_conjugation_reference_gap	tool_virsorter2;plasmid_score_gt_chromosome;plasmid_marker_homology;t4cp;mpf_components=2;element:TIGER_empty_site	ICE		
+plasmid	ArchPlas000400	VP_ArchPlas000400__ArchPlas000400	Thermoprotei_A	unclassified		U		plasmid_score_only	plasmid_score_gt_chromosome;plasmid_marker_homology;mpf_components=1;element:TIGER_empty_site	plasmid_score_only		
+plasmid	ArchPlas000504	VP_ArchPlas000504__ArchPlas000504	Thermoprotei_A	ICE	2	ICE2		archaeal_conjugation_reference_gap	tool_virsorter2;plasmid_score_gt_chromosome;plasmid_marker_homology;t4cp;mpf_components=2;element:TIGER_empty_site	ICE		
+plasmid	ArchPlas000594	VP_ArchPlas000594__ArchPlas000594	Thermoprotei_A	ICE	2	ICE2		archaeal_conjugation_reference_gap	tool_virsorter2;checkv_medium_or_better;plasmid_score_gt_chromosome;plasmid_marker_homology;t4cp;mpf_components=2;element:TIGER_empty_site	ICE		
+virus	NC_009452	VV_NC_009452__NC_009452	Ampullaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_009452_5=arCOG15271|plasmid/viral|Casposon protein-primed PolB
+virus	NC_028787	VV_NC_028787__NC_028787	Ampullaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_028787_2=arCOG15271|plasmid/viral|Casposon protein-primed PolB
+virus	NC_028938	VV_NC_028938__NC_028938	Ampullaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_028938_4=arCOG15271|plasmid/viral|Casposon protein-primed PolB
+virus	NC_062738	VV_NC_062738__NC_062738	Anaerodiviridae	phage_plasmid	2	PP2	provirus:T2(PV2);integrated_plasmid:T2(IP2)	multi_module;archaeal_virus_reference_gap	virion_module_partial;tool_checkv;tool_virsorter2;tool_genomad_virus;rep_gene(archrep);plasmid_score_gt_chromosome;element:TIGER_empty_site	virus	VV_NC_062738_11=C05|Rep|plasmid-specific family	
+virus	NC_077214	VV_NC_077214__NC_077214	Aoguangviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_077214_52=arCOG01347|core|ATP-dependent DNA ligase I (CDC9);VV_NC_077214_60=arCOG00469|core|Clamp loader small (RFCS);VV_NC_077214_64=arCOG00488|core|Sliding clamp (PCNA)
+virus	NC_133254	VV_NC_133254__NC_133254	Armatusviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_133254_58=arCOG00488|core|Sliding clamp (PCNA)
+virus	NC_006268	VV_NC_006268__NC_006268	Bicaudaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_007409	VV_NC_007409__NC_007409	Bicaudaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_marker_homology;element:TIGER_empty_site	virus		
+virus	NC_020077	VV_NC_020077__NC_020077	Bicaudaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;element:TIGER_empty_site	virus		
+virus	NC_023585	VV_NC_023585__NC_023585	Bicaudaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;element:TIGER_empty_site	virus		
+virus	NC_029011	VV_NC_029011__NC_029011	Bicaudaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;element:TIGER_empty_site	virus		
+virus	NC_029020	VV_NC_029020__NC_029020	Bicaudaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_029103	VV_NC_029103__NC_029103	Bicaudaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	virus		
+virus	NC_043030	VV_NC_043030__NC_043030	Clavaviridae	unclassified		U			plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+virus	NC_020158	VV_NC_020158__NC_020158	Druskaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_020158_78=arCOG00470|core|Clamp loader large (RFCL);VV_NC_020158_87=arCOG00469|core|Clamp loader small (RFCS);VV_NC_020158_82=arCOG00328|associated|Polymerase B3 (PolB3);VV_NC_020158_135=arCOG02942|associated|Ribonuclease HI (RnhA)
+virus	NC_021327	VV_NC_021327__NC_021327	Druskaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_021327_78=arCOG00470|core|Clamp loader large (RFCL);VV_NC_021327_86=arCOG00469|core|Clamp loader small (RFCS);VV_NC_021327_81=arCOG00328|associated|Polymerase B3 (PolB3);VV_NC_021327_134=arCOG02942|associated|Ribonuclease HI (RnhA)
+virus	NC_021330	VV_NC_021330__NC_021330	Druskaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_021330_75=arCOG00470|core|Clamp loader large (RFCL);VV_NC_021330_83=arCOG00469|core|Clamp loader small (RFCS);VV_NC_021330_78=arCOG00328|associated|Polymerase B3 (PolB3);VV_NC_021330_125=arCOG02942|associated|Ribonuclease HI (RnhA)
+virus	NC_074641	VV_NC_074641__NC_074641	Fervensviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_074641_42=arCOG00439|core|Replicative helicase (MCM)
+virus	NC_001338	VV_NC_001338__NC_001338	Fuselloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_005265	VV_NC_005265__NC_005265	Fuselloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_005360	VV_NC_005360__NC_005360	Fuselloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_005361	VV_NC_005361__NC_005361	Fuselloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_009986	VV_NC_009986__NC_009986	Fuselloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_011217	VV_NC_011217__NC_011217	Fuselloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_013585	VV_NC_013585__NC_013585	Fuselloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_013587	VV_NC_013587__NC_013587	Fuselloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_013588	VV_NC_013588__NC_013588	Fuselloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_020882	VV_NC_020882__NC_020882	Fuselloviridae	integrated_plasmid	2	IP2	provirus:T3(PV3)	multi_module;plasmid_score_below_chromosome	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;rep_gene(arcog);element:TIGER_empty_site	virus		VV_NC_020882_13=arCOG06914|plasmid/viral|Phage/plasmid DNA primase (PrimPol)
+virus	NC_005872	VV_NC_005872__NC_005872	Globuloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_006556	VV_NC_006556__NC_006556	Globuloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_074653	VV_NC_074653__NC_074653	Globuloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_074654	VV_NC_074654__NC_074654	Globuloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_008695	VV_NC_008695__NC_008695	Graaviviridae	provirus	2	PV2		archaeal_virus_reference_gap	virion_module_partial;tool_checkv;tool_virsorter2;tool_genomad_virus;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_008695_16=arCOG00467|core|Initiation (Orc1/Cdc6);VV_NC_008695_31=arCOG00439|core|Replicative helicase (MCM)
+virus	NC_021537	VV_NC_021537__NC_021537	Graaviviridae	phage_plasmid	2	PP2	provirus:T2(PV2);integrated_plasmid:T2(IP2)	multi_module;archaeal_virus_reference_gap	virion_module_partial;tool_checkv;tool_virsorter2;tool_genomad_virus;rep_gene(arcog);plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_021537_23=arCOG06276|plasmid/viral|Plasmid/viral primase-polymerase (PrimPol);VV_NC_021537_34=arCOG00488|core|Sliding clamp (PCNA)
+virus	NC_028256	VV_NC_028256__NC_028256	Guttaviridae	unclassified		U			tool_checkv;plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+virus	NC_003345	VV_NC_003345__NC_003345	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_003345_63=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_004927	VV_NC_004927__NC_004927	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_004927_63=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_020159	VV_NC_020159__NC_020159	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_020159_43=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_021320	VV_NC_021320__NC_021320	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_021320_52=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_021321	VV_NC_021321__NC_021321	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_021321_55=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_021335	VV_NC_021335__NC_021335	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_021335_42=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_062740	VV_NC_062740__NC_062740	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_062740_52=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_062758	VV_NC_062758__NC_062758	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_062758_51=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_062760	VV_NC_062760__NC_062760	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_062760_42=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_062763	VV_NC_062763__NC_062763	Hafunaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_062763_51=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_021329	VV_NC_021329__NC_021329	Haloferuviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	virus		
+virus	NC_062739	VV_NC_062739__NC_062739	Haloferuviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_062739_59=arCOG00439|core|Replicative helicase (MCM);VV_NC_062739_65=arCOG00488|core|Sliding clamp (PCNA)
+virus	NC_062762	VV_NC_062762__NC_062762	Haloferuviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_062762_14=arCOG00439|core|Replicative helicase (MCM)
+virus	NC_021328	VV_NC_021328__NC_021328	Halomagnusviridae	provirus	1	PV1		archaeal_virus_reference_gap	virion_module_complete;tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_021328_173=arCOG01347|core|ATP-dependent DNA ligase I (CDC9);VV_NC_021328_48=arCOG00328|associated|Polymerase B3 (PolB3);VV_NC_021328_104=arCOG02942|associated|Ribonuclease HI (RnhA)
+virus	NC_007914	VV_NC_007914__NC_007914	Halspiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_007914_8=arCOG15271|plasmid/viral|Casposon protein-primed PolB
+virus	NC_133304	VV_NC_133304__NC_133304	Kairosviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_001902	VV_NC_001902__NC_001902	Leisingerviridae	provirus	2	PV2		archaeal_virus_reference_gap	virion_module_partial;tool_checkv;tool_virsorter2;tool_genomad_virus;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_002628	VV_NC_002628__NC_002628	Leisingerviridae	provirus	2	PV2		archaeal_virus_reference_gap	virion_module_partial;tool_checkv;tool_virsorter2;tool_genomad_virus;element:TIGER_empty_site	virus		
+virus	NC_003214	VV_NC_003214__NC_003214	Lipothrixviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_003214_6=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+virus	NC_009884	VV_NC_009884__NC_009884	Lipothrixviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_010152	VV_NC_010152__NC_010152	Lipothrixviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_010152_9=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+virus	NC_010153	VV_NC_010153__NC_010153	Lipothrixviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_010153_7=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+virus	NC_010154	VV_NC_010154__NC_010154	Lipothrixviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_010154_8=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+virus	NC_010155	VV_NC_010155__NC_010155	Lipothrixviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_010155_10=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+virus	NC_010537	VV_NC_010537__NC_010537	Lipothrixviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_010537_10=arCOG00553|associated|Replicative SF2 helicase (Hjm/Hel308)
+virus	NC_048037	VV_NC_048037__NC_048037	Lipothrixviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_021322	VV_NC_021322__NC_021322	Madisaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_021322_43=arCOG00488|core|Sliding clamp (PCNA)
+virus	NC_042347	VV_NC_042347__NC_042347	Ovaliviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_013758	VV_NC_013758__NC_013758	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_017087	VV_NC_017087__NC_017087	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_017088	VV_NC_017088__NC_017088	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_017089	VV_NC_017089__NC_017089	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;element:TIGER_empty_site	virus		
+virus	NC_017090	VV_NC_017090__NC_017090	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_023592	VV_NC_023592__NC_023592	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_047928	VV_NC_047928__NC_047928	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_048156	VV_NC_048156__NC_048156	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_048158	VV_NC_048158__NC_048158	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_048160	VV_NC_048160__NC_048160	Pleolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_038017	VV_NC_038017__NC_038017	Portogloboviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_055116	VV_NC_055116__NC_055116	Portogloboviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_062757	VV_NC_062757__NC_062757	Pyrstoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_062757_55=arCOG00439|core|Replicative helicase (MCM);VV_NC_062757_41=arCOG00488|core|Sliding clamp (PCNA)
+virus	NC_004086	VV_NC_004086__NC_004086	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_004087	VV_NC_004087__NC_004087	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_009965	VV_NC_009965__NC_009965	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_025375	VV_NC_025375__NC_025375	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_034619	VV_NC_034619__NC_034619	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	virus		
+virus	NC_034620	VV_NC_034620__NC_034620	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_034623	VV_NC_034623__NC_034623	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_034625	VV_NC_034625__NC_034625	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_034627	VV_NC_034627__NC_034627	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	virus		
+virus	NC_034628	VV_NC_034628__NC_034628	Rudiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_021319	VV_NC_021319__NC_021319	Saparoviridae	provirus	1	PV1		archaeal_virus_reference_gap	virion_module_complete;tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_021340	VV_NC_021340__NC_021340	Saparoviridae	provirus	2	PV2		archaeal_virus_reference_gap	virion_module_complete;tool_checkv;tool_virsorter2;tool_genomad_virus;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_021471	VV_NC_021471__NC_021471	Shortaselviridae	provirus	2	PV2		archaeal_virus_reference_gap	virion_module_partial;tool_checkv;tool_virsorter2;tool_genomad_virus;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_021471_42=arCOG00439|core|Replicative helicase (MCM);VV_NC_021471_37=arCOG00488|core|Sliding clamp (PCNA)
+virus	NC_003158	VV_NC_003158__NC_003158	Simuloviridae	unclassified		U			tool_virsorter2;plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	other		
+virus	NC_074651	VV_NC_074651__NC_074651	Simuloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_074652	VV_NC_074652__NC_074652	Simuloviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	virus		
+virus	NC_062756	VV_NC_062756__NC_062756	Soleiviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_062756_41=arCOG00328|associated|Polymerase B3 (PolB3)
+virus	NC_007217	VV_NC_007217__NC_007217	Sphaerolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_016989	VV_NC_016989__NC_016989	Sphaerolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_020998	VV_NC_020998__NC_020998	Sphaerolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_030848	VV_NC_030848__NC_030848	Sphaerolipoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_030848_9=arCOG00488|core|Sliding clamp (PCNA)
+virus	NC_043427	VV_NC_043427__NC_043427	Spiraviridae	unclassified		U			tool_virsorter2;element:TIGER_empty_site	other		
+virus	NC_062761	VV_NC_062761__NC_062761	Suolaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_029548	VV_NC_029548__NC_029548	Tristromaviridae	unclassified		U			tool_genomad_virus;plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+virus	NC_038931	VV_NC_038931__NC_038931	Tristromaviridae	unclassified		U			element:TIGER_empty_site	other		
+virus	NC_074637	VV_NC_074637__NC_074637	Tristromaviridae	unclassified		U			tool_genomad_virus;plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+virus	NC_005892	VV_NC_005892__NC_005892	Turriviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_014099	VV_NC_014099__NC_014099	Turriviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_005830	VV_NC_005830__NC_005830	Ungulaviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_052650	VV_NC_052650__NC_052650	Vertoviridae	provirus	2	PV2		archaeal_virus_reference_gap	virion_module_complete;tool_checkv;tool_virsorter2;tool_genomad_virus;plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_052650_59=arCOG00488|core|Sliding clamp (PCNA)
+virus	NC_054953	VV_NC_054953__NC_054953	Vertoviridae	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;plasmid_marker_homology;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_054953_67=arCOG00467|core|Initiation (Orc1/Cdc6)
+virus	NC_028268	VV_NC_028268__NC_028268	Yamazakiviridae	unclassified		U			tool_virsorter2;checkv_medium_or_better;element:TIGER_empty_site	other		
+virus	NC_074642	VV_NC_074642__NC_074642	unclassified Caudoviricetes	integrated_plasmid	2	IP2	provirus:T3(PV3)	multi_module	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;rep_gene(arcog);plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		VV_NC_074642_59=arCOG06914|plasmid/viral|Phage/plasmid DNA primase (PrimPol)
+virus	NC_092586	VV_NC_092586__NC_092586	unclassified Caudoviricetes	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_133305	VV_NC_133305__NC_133305	unclassified Caudoviricetes	provirus	2	PV2	integrated_plasmid:T2(IP2)	multi_module;archaeal_virus_reference_gap	virion_module_partial;tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;rep_gene(archrep);element:TIGER_empty_site	virus	VV_NC_133305_13=C05|Rep|plasmid-specific family	
+virus	NC_134205	VV_NC_134205__NC_134205	unclassified Caudoviricetes	phage_plasmid	2	PP2	provirus:T2(PV2);integrated_plasmid:T2(IP2)	multi_module;archaeal_virus_reference_gap	virion_module_partial;tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;rep_gene(arcog);plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		VV_NC_134205_81=arCOG06914|plasmid/viral|Phage/plasmid DNA primase (PrimPol)
+virus	NC_077159	VV_NC_077159__NC_077159	unclassified Varidnaviria	unclassified		U			tool_virsorter2;plasmid_score_gt_chromosome;element:TIGER_empty_site	other		
+virus	NC_009597	VV_NC_009597__NC_009597	unclassified unclassified DNA viruses	provirus	3	PV3		archaeal_virus_reference_gap	tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_028992	VV_NC_028992__NC_028992	unclassified unclassified DNA viruses	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;element:TIGER_empty_site	virus		
+virus	NC_029027	VV_NC_029027__NC_029027	unclassified unclassified DNA viruses	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;checkv_medium_or_better;viral_signal;plasmid_score_gt_chromosome;plasmid_marker_homology;element:TIGER_empty_site	virus		
+virus	NC_016899	VV_NC_016899__NC_016899	unclassified unclassified viruses	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;arcog_host_replication(supporting);element:TIGER_empty_site	virus		VV_NC_016899_2=arCOG00439|core|Replicative helicase (MCM)
+virus	NC_035464	VV_NC_035464__NC_035464	unclassified unclassified viruses	unclassified		U			tool_genomad_virus;element:TIGER_empty_site	other		
+virus	NC_036595	VV_NC_036595__NC_036595	unclassified unclassified viruses	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		
+virus	NC_025213	VV_NC_025213__NC_025213	unclassified virus	provirus	3	PV3		archaeal_virus_reference_gap	tool_checkv;tool_virsorter2;tool_genomad_virus;viral_signal;plasmid_score_gt_chromosome;element:TIGER_empty_site	virus		

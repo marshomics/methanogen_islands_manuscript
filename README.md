@@ -894,7 +894,11 @@ family classes and these cutoffs come from a calibration on the 799 plasmids of 
 against plasmid-host and methanogen chromosomes ([`docs/archaeal_replication_calibration.md`](docs/archaeal_replication_calibration.md)):
 at most 3.1% of chromosomal Orc1/Cdc6 copies would be credited, and the references recognise thermococcal and
 crenarchaeal plasmids far better than methanogen plasmids, so a methanogen island without archaeal replication
-evidence is not evidence against a plasmid origin.
+evidence is not evidence against a plasmid origin. The categories were validated on decoy windows of the methanogen
+chromosomes, held-out archaeal plasmids and archaeal virus genomes
+([`docs/tier_validation.md`](docs/tier_validation.md)): at most 1 of 200 decoys reaches Tier 2 (none Tier 1). Novel
+archaeal plasmids get a plasmid category in 18-24% (at most Tier 2: no archaeal partition gene is recognised), and
+archaeal viruses get provirus in 90-100% (mostly Tier 3, viral signal only).
 
 ## Why a wrapper
 

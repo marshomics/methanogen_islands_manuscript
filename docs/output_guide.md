@@ -229,7 +229,7 @@ Other columns: the component flags and the genes behind them (`capsid`, `termina
 
 ## MGE categories and evidence tiers (`--classify-mge`)
 
-Alongside the legacy classes above (unchanged, still used by the downstream analyses), `island_mge_classification.tsv` assigns each island a mechanism-defined category with an ordinal evidence tier. The rules are in [mge_tier_criteria.md](mge_tier_criteria.md) (generated from the classifier's rule table; a copy is written to `results/island_mge_analysis/mge_tier_criteria.md`), the calibration of the archaeal screen in [archaeal_replication_calibration.md](archaeal_replication_calibration.md). `island_calls.tsv` gets `mge_category` and `mge_tier`; `results/island_mge_analysis/mge_category_summary.tsv` counts islands per category, tier and rule.
+Alongside the legacy classes above (unchanged, still used by the downstream analyses), `island_mge_classification.tsv` assigns each island a mechanism-defined category with an ordinal evidence tier. The rules are in [mge_tier_criteria.md](mge_tier_criteria.md) (generated from the classifier's rule table; a copy is written to `results/island_mge_analysis/mge_tier_criteria.md`), the calibration of the archaeal screen in [archaeal_replication_calibration.md](archaeal_replication_calibration.md), the validation on decoys and archaeal positives in [tier_validation.md](tier_validation.md). `island_calls.tsv` gets `mge_category` and `mge_tier`; `results/island_mge_analysis/mge_category_summary.tsv` counts islands per category, tier and rule.
 
 | column | content |
 |--------|---------|

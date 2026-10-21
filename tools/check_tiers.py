@@ -664,7 +664,8 @@ def part_docs():
         if f"`{f}`" not in sec:
             errs.append(f"output_guide: flag {f} not documented")
     for o in ["mge_category_summary.tsv", "mge_tier_criteria.md", "results/archaeal_replication/",
-              "results/replication_arcogs_search/", "(mge_tier_criteria.md)", "(archaeal_replication_calibration.md)"] \
+              "results/replication_arcogs_search/", "(mge_tier_criteria.md)", "(archaeal_replication_calibration.md)",
+              "(tier_validation.md)"] \
             + ARCHREP_OUTPUTS:
         if o not in sec:
             errs.append(f"output_guide: {o} not mentioned in the tier section")
@@ -689,7 +690,8 @@ def part_docs():
                 errs.append(f"README: category {v} not named")
         for t in ["`mge_tier`", "`mge_tier_rule`", "`-t A`", "386", "refs/archaeal_replication/",
                   "bin/archaeal_replication.py", "--replication-arcogs", "Bacterial inputs use neither",
-                  "docs/mge_tier_criteria.md", "docs/archaeal_replication_calibration.md", "TIGER's own Pfam"]:
+                  "docs/mge_tier_criteria.md", "docs/archaeal_replication_calibration.md", "docs/tier_validation.md",
+                  "TIGER's own Pfam"]:
             if t not in rsec:
                 errs.append(f"README: tier section lacks {t!r}")
     if "[Categories and evidence tiers](#categories-and-evidence-tiers)" not in readme:
@@ -701,7 +703,7 @@ def part_docs():
         errs.append("CHANGELOG: the top entry is not the tier release")
     for t in ["`mge_category`", "`mge_tier`", "bin/archaeal_replication.py", "`-t A` only", "replication_arcogs_search",
               "NOT_APPLICABLE", "TIGER Pfam typing (every input domain)", "Rule revision", "docs/mge_tier_criteria.md",
-              "docs/archaeal_replication_calibration.md"]:
+              "docs/archaeal_replication_calibration.md", "docs/tier_validation.md", "rule revision after a validation gate"]:
         if t not in top:
             errs.append(f"CHANGELOG: top entry lacks {t!r}")
     errs += part_criteria()

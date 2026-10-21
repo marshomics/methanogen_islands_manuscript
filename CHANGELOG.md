@@ -59,6 +59,36 @@ integration runs. Gate ledgers: `.unlazy/tiers/`.
   are supporting evidence only.
 - For `-t B/M/G` both archaeal steps are NOT_APPLICABLE and the tier columns say so.
 
+### Changes made by the validation
+
+- **VirSorter2 circular inputs (classifier ingest).** VirSorter2 2.2.4 (`scripts/circular-linear-split.py`) treats an
+  input whose first 10 bp recur at its 3' end as circular and records it without the duplicated overlap. The
+  stale-output guard compared that length with the renamed FASTA and stopped classification on 21 complete virus
+  and plasmid genomes of the validation. The guard now applies VirSorter2's own rule to the renamed FASTA; any other
+  length difference still stops the run, and without the FASTA the check stays strict. No island of the integration
+  runs was affected.
+- **IP2 (rule revision after a validation gate).** A non-conjugative geNomad plasmid hallmark counts as replication
+  evidence only with geNomad plasmid score >= chromosome score, as in PP2 and the legacy R3 rule. Before the
+  revision, 7 of 200 methanogen chromosome windows were integrated_plasmid Tier 2 on one hallmark-flagged radical
+  SAM protein with chromosome-like scores (plasmid 0.03, chromosome 0.95). The plasmid gate failed as a result
+  (17/71 held-out plasmids against 10 x 4% of decoys). A Rep gene still needs no score support. The pre-revision
+  scoring is kept, and the revision was confirmed on a second set selected afterwards
+  (`docs/tier_validation.md`).
+
+### Validation (`docs/tier_validation.md`, `tools/tier_validation.py`)
+
+- **Method.** Elements ran through the real MGE screen, the archaeal screens and the classifier (`--domain A`) on
+  morty. Set A: 200 decoy windows of the methanogen chromosomes, 71 held-out archaeal plasmids, 120 archaeal virus
+  genomes. After the IP2 revision, a confirmation set B was selected before scoring: 200 new decoys, 17 plasmids and
+  16 viruses.
+- **Decoys.** At Tier 1-2: 8/200 before the revision, 1/200 after it (set A) and 0/200 in set B. At Tier 1: 0 in
+  every scoring.
+- **Positives.** Held-out plasmids got a plasmid category in 17/71 (set A) and 3/17 (set B). Archaeal viruses got
+  provirus or phage_plasmid in 108/120 and 16/16, almost all on viral signal only (Tier 3).
+- **Tier ceiling for archaeal plasmids.** No held-out plasmid reached Tier 1: no archaeal partition gene is recognised,
+  so there is no replicon module. Conjugative plasmids are called ICE, with the replicon as a secondary module when
+  one is detected.
+
 ### Pipeline
 
 - `run_pipeline.sh` runs `archaeal_replication` and `replication_arcogs_search` before `classify_mge` and records

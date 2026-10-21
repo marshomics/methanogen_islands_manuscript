@@ -1,0 +1,9 @@
+set	mge_category	mge_tier	n	of	rate	ci_low	ci_high
+decoy	unclassified		200	200	1.0	0.9812	1.0
+plasmid	ICE	2	3	17	0.1765	0.0619	0.4103
+plasmid	IME	1	1	17	0.0588	0.0105	0.2698
+plasmid	integrated_plasmid	2	1	17	0.0588	0.0105	0.2698
+plasmid	integrated_plasmid	3	2	17	0.1176	0.0329	0.3434
+plasmid	provirus	2	2	17	0.1176	0.0329	0.3434
+plasmid	unclassified		8	17	0.4706	0.2617	0.6904
+virus	provirus	3	16	16	1.0	0.8064	1.0

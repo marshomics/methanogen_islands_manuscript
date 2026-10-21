@@ -1,0 +1,24 @@
+
+  using the CONJscan HMM hits recorded in the screen manifest: /ebio/abt3_scratch/jmarsh/software/science/integration/tier_validation/work/mge/conjscan/conjscan.domtblout
+ERROR: MGE tool outputs do not match the island map (stale or mixed runs?):
+  - VirSorter2 input length of isl000213 is 35130 but the renamed FASTA says 35141
+  - VirSorter2 input length of isl000229 is 7634 but the renamed FASTA says 7732
+  - VirSorter2 input length of isl000242 is 25211 but the renamed FASTA says 25511
+  - VirSorter2 input length of isl000246 is 4803 but the renamed FASTA says 4858
+  - VirSorter2 input length of isl000264 is 37773 but the renamed FASTA says 37840
+  - VirSorter2 input length of isl000275 is 37119 but the renamed FASTA says 37129
+  - VirSorter2 input length of isl000286 is 101734 but the renamed FASTA says 102319
+  - VirSorter2 input length of isl000287 is 101522 but the renamed FASTA says 102105
+  - VirSorter2 input length of isl000288 is 102518 but the renamed FASTA says 103257
+  - VirSorter2 input length of isl000305 is 39274 but the renamed FASTA says 39784
+  - VirSorter2 input length of isl000307 is 77366 but the renamed FASTA says 77672
+  - VirSorter2 input length of isl000308 is 75592 but the renamed FASTA says 75898
+  - VirSorter2 input length of isl000309 is 68187 but the renamed FASTA says 68527
+  - VirSorter2 input length of isl000310 is 75863 but the renamed FASTA says 76134
+  - VirSorter2 input length of isl000311 is 74173 but the renamed FASTA says 74519
+  - VirSorter2 input length of isl000312 is 68708 but the renamed FASTA says 69048
+  - VirSorter2 input length of isl000313 is 73876 but the renamed FASTA says 74196
+  - VirSorter2 input length of isl000314 is 76443 but the renamed FASTA says 76759
+  - VirSorter2 input length of isl000315 is 55914 but the renamed FASTA says 56593
+  - VirSorter2 input length of isl000316 is 74866 but the renamed FASTA says 75181
+  ... (21 problems)

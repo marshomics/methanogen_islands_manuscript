@@ -260,6 +260,16 @@ A tier layer next to the class of section 1; the class, its rules and every down
 * **Tests.** `tests/tiers/` (rules, screen, wiring); `tools/check_tiers.py` checks the reference bundle, the
   calibration, the columns, legacy equality and the criteria document.
 
+Changes made by the validation (`docs/tier_validation.md`):
+* **Classifier ingest.** VirSorter2 2.2.4 records a circular input (first 10 bp recurring at the 3' end) without the
+  duplicated overlap. The MC-19 length guard now applies that rule to the renamed FASTA; it had stopped
+  classification on 21 complete virus and plasmid genomes. Any other difference still stops the run, and without the
+  FASTA the check stays strict (`tests/mge/test_ingest.py::test_vs2_circular_trimming_is_not_a_mismatch`).
+* **IP2.** A non-conjugative geNomad plasmid hallmark counts as replication evidence only with plasmid score >=
+  chromosome score, as in PP2 and legacy R3. This is a revision after the V2 gate: 7 of 200 decoys had been
+  integrated_plasmid Tier 2 on a hallmark-flagged radical SAM protein. The revision was confirmed on a second set
+  selected afterwards: decoys at Tier 1-2 were 1/200 in set A after the revision and 0/200 in set B.
+
 Limitations of the tier layer:
 * The attached references recognise thermococcal and crenarchaeal plasmids far more often than methanogen plasmids
   (detected: Thermococci 6/11, Thermoprotei_A 12/23; Methanococci 2/18, Methanosarcinia 1/16, Methanobacteria 0/9).
@@ -270,5 +280,7 @@ Limitations of the tier layer:
 * geNomad, CheckV and VirSorter2 are trained mostly on bacteria and phages, and CONJScan's models come mostly from
   bacterial systems. Archaeal provirus and phage-plasmid calls carry the flag `archaeal_virus_reference_gap`, archaeal
   ICE and IME calls `archaeal_conjugation_reference_gap`; the tier itself is not lowered.
+* No held-out archaeal plasmid reached Tier 1. IP1 needs a replicon module (Rep plus Par or another hallmark), and
+  no archaeal partition gene is recognised by the current panels.
 * Tiers are ordinal evidence levels, not calibrated probabilities.
 
