@@ -244,6 +244,11 @@ above). The hunks of `patches/tiger/13-sorted-tie-breaks.patch` are the complete
 | tiger.pl | 7 | 124, 136, 155, 190, 225, 325, 498 | 311 |
 | tigercore.pl | 0 |  | 180, 181, 182 |
 
+The patch's own header predates its final extent: it counts 86 `sort keys` sites and calls the two end pairs 1-3 bp
+apart. The hunks convert 90 hash iterations (the scanner's 90 iteration sites in 7e7c0d2) and fix its 12 comparators,
+and the end pairs differ by 1 bp at the start and 2 bp at the end. The header is left unchanged so that the patch
+series stays the one the final runs used (`tools/check_run.py` treats any change under `patches/` as new code).
+
 Hash-seed guard: `bin/run_one_genome.sh` runs the calling steps with `PERL_HASH_SEED=0` and `PERL_PERTURB_KEYS=0`
 unless the caller sets them, and records both in `params.tsv` (`perl_hash_seed`, `perl_perturb_keys`; the
 `status.tsv` contract is unchanged). With the sorted orders the outputs no longer depend on the seed; the guard keeps
