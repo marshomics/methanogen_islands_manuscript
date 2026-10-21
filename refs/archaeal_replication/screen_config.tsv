@@ -1,0 +1,24 @@
+# Thresholds and family classes of bin/archaeal_replication.py. PROVISIONAL until the calibration
+# (tools/archrep_calibrate.py; tests/tiers/evidence/archrep_calibration*.tsv) selects them; basis says which.
+section	key	value	basis
+threshold	evalue	1e-05	provisional
+threshold	dom_evalue	0.001	provisional
+threshold	ref_cov	0.5	provisional
+threshold	target_cov	0.3	provisional
+threshold	margin_bits	0	provisional
+family	C01	plasmid_specific	prior
+family	C02	plasmid_specific	prior
+family	C03	plasmid_specific	prior
+family	C04	plasmid_specific	prior
+family	C05	plasmid_specific	prior
+family	C06	plasmid_specific	prior
+family	C07	plasmid_specific	prior
+family	C08	paralog_prone	prior
+family	C09	plasmid_specific	prior
+family	C10	plasmid_specific	prior
+family	C11	plasmid_specific	prior
+family	C12	plasmid_specific	prior
+family	C13	plasmid_specific	prior
+family	C14	plasmid_specific	prior
+family	C15	plasmid_specific	prior
+family	C16	paralog_prone	prior
