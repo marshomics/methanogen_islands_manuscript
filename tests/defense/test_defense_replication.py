@@ -77,6 +77,23 @@ def test_proteome_size_is_z(tmp_path):
     assert Z == {"G1": 37} and len(recs) == 2 and missing == []
 
 
+def test_proteome_under_the_genome_directory(tmp_path):
+    """island_proteins() finds per_genome/<genome>/protein/protein.faa when the per-genome directory (the input file's
+    stem, island_genes column genome) differs from the accession (GCF_000006805.1_ASM680v1 vs GCF_000006805.1);
+    before, such genomes were reported without proteome and none of their islands was searched."""
+    base = tmp_path / "pg"
+    gdir = "GCF_000001.1_ASM1v1"
+    (base / gdir / "protein").mkdir(parents=True)
+    with open(base / gdir / "protein" / "protein.faa", "w") as fh:
+        for i in range(5):
+            fh.write(f">X_{i:05d} hypothetical protein\nMKVLLAW\n")
+    genes = T.write_tsv(str(tmp_path / "g.tsv"), ["genome", "accession", "island_id", "gene_id", "gene_type"],
+                        [(gdir, "GCF_000001.1", "I1", "X_00001", "CDS")])
+    isl = pd.DataFrame({"accession": ["GCF_000001.1"], "island_id": ["I1"], "island_uid": ["GCF_000001.1__I1"]})
+    recs, n_genes, n_found, Z, missing = ira.island_proteins(genes, isl, str(base))
+    assert Z == {"GCF_000001.1": 5} and len(recs) == 1 and missing == []
+
+
 def test_coverage_is_the_union_of_accepted_domains():
     """DC-17: coverage = union of the HMM intervals of the domains passing --dom-evalue / model length, so a
     split hit (two domains of 30%) counts 60%; a domain above the domain threshold does not count."""

@@ -363,11 +363,24 @@ def load_island_genes(path):
     if "gene_type" in genes.columns:
         genes = genes[genes["gene_type"].isin(["CDS", ""])]
     genes = genes.copy()
+    if "genome" not in genes.columns:
+        genes["genome"] = genes["accession"]
     genes["accession"] = genes["accession"].map(mio.norm_acc)
     try:
         return keys.add_uid(genes)
     except ValueError as e:
         raise ValueError(f"{path}: {e}") from e
+
+
+def proteome_path(outbase, acc, dirs=()):
+    """per_genome/<genome>/protein/protein.faa of an accession: the per-genome directories island_genes.tsv names for
+    it (column genome: the input file's stem, e.g. GCF_000006805.1_ASM680v1 for accession GCF_000006805.1), then a
+    directory named by the accession; None when there is none."""
+    for d in [str(x) for x in dirs if str(x)] + [acc]:
+        p = os.path.join(outbase, d, "protein", "protein.faa")
+        if os.path.isfile(p):
+            return p
+    return None
 
 
 def git_commit():
@@ -398,9 +411,10 @@ def main(argv=None):
     genes = load_island_genes(a.island_genes)
     profiles = build_profiles(refs)
     rows, searched, missing = [], {}, []
+    dirs = {acc: sorted(set(g["genome"].astype(str))) for acc, g in genes.groupby("accession")}
     for acc in sorted(genes["accession"].unique()):
-        faa = os.path.join(a.outbase, acc, "protein", "protein.faa")
-        if not os.path.isfile(faa):
+        faa = proteome_path(a.outbase, acc, dirs.get(acc, []))
+        if faa is None:
             missing.append(acc)
             continue
         prot = load_proteome(faa)

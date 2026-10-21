@@ -147,8 +147,12 @@ def island_proteins(genes_path, islands, outbase):
     recs, n_genes, n_found = [], collections.Counter(g["island_uid"]), collections.Counter()
     Z, missing = {}, []
     for genome, gg in g.groupby("accession"):
-        faa = os.path.join(outbase, genome, "protein", "protein.faa")
-        if not os.path.isfile(faa):
+        # the per-genome directory is named by the input file's stem (column genome, e.g. GCF_000006805.1_ASM680v1),
+        # which can differ from the accession (GCF_000006805.1); a directory named by the accession is the fallback
+        dirs = sorted(set(gg["genome"].astype(str))) if "genome" in gg.columns else []
+        faa = next((p for p in (os.path.join(outbase, d, "protein", "protein.faa") for d in dirs + [genome] if d)
+                    if os.path.isfile(p)), None)
+        if faa is None:
             missing.append(genome)
             continue
         seqs = read_fasta(faa)

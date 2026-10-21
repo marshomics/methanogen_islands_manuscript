@@ -158,4 +158,10 @@ June), while the Prokka GFF (`GCF_000006805.1_ASM680v1.gff`) and the DefenseFind
 ids to accessions with the genome table (`genome` -> `accession`) for the GFF files, the DefenseFinder genome names and
 the `--genome-list` sequence hashes; two files that map to one accession stop the run. Test:
 `test_inputs_named_by_ncbi_genome_id_map_to_the_accession` (the same data with NCBI-style names give identical tables).
+`island_replication_arcogs.py` had the same mismatch for the Prokka proteomes (found by the tier release's
+integration runs, 2026-10-21). It looked for `per_genome/<accession>/protein/protein.faa`, while the per-genome
+directory is named by the input file's stem, so genomes with NCBI-style names were reported without proteome and
+none of their islands was searched (the three H. salinarum controls since the 2026-10-19 runs). It now uses the
+per-genome directories that `island_genes.tsv` lists for the accession (column `genome`), then one named by the
+accession. Test: `test_proteome_under_the_genome_directory`.
 

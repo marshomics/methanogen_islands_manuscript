@@ -89,6 +89,19 @@ integration runs. Gate ledgers: `.unlazy/tiers/`.
   so there is no replicon module. Conjugative plasmids are called ICE, with the replicon as a secondary module when
   one is detected.
 
+### Proteomes of NCBI-named genomes (found by the integration runs)
+
+- **Problem.** `island_replication_arcogs.py` and the new `archaeal_replication.py` looked for the Prokka proteome
+  under `per_genome/<accession>/`. The per-genome directory is named by the input file's stem, and that differs from
+  the accession for NCBI-style names: `GCF_000006805.1_ASM680v1` against `GCF_000006805.1`. Such genomes were
+  reported "without proteome", and none of their islands was searched, while the step still ended OK. The three
+  H. salinarum controls were affected; this was already the case in the 2026-10-19 and 2026-10-20 runs (the
+  replication-arCOG analysis searched 0 of their 4 islands). Genomes named like their accession, such as the 73
+  methanogens, were not affected.
+- **Fix.** Both scripts look in the per-genome directories that `island_genes.tsv` lists for the accession (column
+  `genome`), then in one named by the accession. Tests: `tests/tiers/test_archaeal_replication.py` and
+  `tests/defense/test_defense_replication.py` (`test_proteome_*_genome_directory`); both fail on the previous code.
+
 ### Pipeline
 
 - `run_pipeline.sh` runs `archaeal_replication` and `replication_arcogs_search` before `classify_mge` and records

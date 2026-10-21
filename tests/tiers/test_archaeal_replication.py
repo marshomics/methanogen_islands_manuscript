@@ -193,6 +193,35 @@ def test_cli_outputs_islands_and_manifest(tmp_path):
     assert cen[["accession", "cluster", "n_on_islands", "n_outside_islands"]].values.tolist() == [["G1", "C05", "1", "0"]]
 
 
+def test_proteome_is_found_under_the_genome_directory(tmp_path):
+    """The per-genome directory is named by the input file's stem (island_genes column genome), which differs from the
+    accession for NCBI-style names (GCF_000006805.1_ASM680v1 vs GCF_000006805.1): the proteome is found there (found
+    missing for the 3 H. salinarum controls of the integration run at 1530ea6)."""
+    rng = random.Random(9)
+    refs = ar.load_refs()
+    gdir, acc = "GCF_000001.1_ASM1v1", "GCF_000001.1"
+    outbase = tmp_path / "per_genome"
+    (outbase / gdir / "protein").mkdir(parents=True)
+    prot = background(rng, 80, "GCF_000001_1_ASM1v1")
+    prot["GCF_000001_1_ASM1v1_rep"] = mutate(rng, first(refs, "C05")["seq"], 0.2)
+    with open(outbase / gdir / "protein" / "protein.faa", "w") as fh:
+        for k, s in prot.items():
+            fh.write(f">{k} product\n{s}*\n")
+    pd.DataFrame([{"genome": gdir, "accession": acc, "island_id": "GCF_000001_1_ASM1v1.1.X",
+                   "gene_id": "GCF_000001_1_ASM1v1_rep", "gene_type": "CDS"}]).to_csv(
+        tmp_path / "island_genes.tsv", sep="\t", index=False)
+    out = tmp_path / "out"
+    p = subprocess.run([sys.executable, SCRIPT, "--island-genes", str(tmp_path / "island_genes.tsv"), "--outbase",
+                        str(outbase), "--outdir", str(out), "--domain", "A"], capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr
+    man = dict(pd.read_csv(out / "archrep_manifest.tsv", sep="\t", dtype=str, keep_default_na=False).values)
+    assert man["n_genomes_searched"] == "1" and man["genomes_without_proteome"] == ""
+    isl = pd.read_csv(out / "archrep_islands.tsv", sep="\t", dtype=str, keep_default_na=False)
+    assert list(isl["status"]) == ["searched"] and list(isl["credited_families"]) == ["C05"]
+    assert ar.proteome_path(str(outbase), acc, [gdir]).endswith(gdir + "/protein/protein.faa")
+    assert ar.proteome_path(str(outbase), acc, []) is None             # not under the accession
+
+
 @pytest.mark.parametrize("domain", ["B", "M", "G"])
 def test_bacterial_domains_are_not_applicable(tmp_path, domain):
     out = tmp_path / "out"
