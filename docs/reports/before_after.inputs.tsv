@@ -1,0 +1,15 @@
+# Inputs of docs/reports/before_after.{md,tsv} (tools/before_after_record.py; gate node-F4:N9).
+# generator_commit	2321e7975855748b3075b46c42a8d5adaf0d9907
+# verdict	BEFORE_AFTER_ATTRIBUTED_OK: 45 headlines, 34 changed June->fixed, 36 changed fixed->v2
+option	path	digest
+--v2	tests/integration/runs/methanogens	dir:b1d84f8ebdb000e46915a5aebde67b54c822b9eaa11851d1810b41e4f0220835
+--fixed	../i4_followup/after	dir:6b3e1f4358a37c51f927e3d4b8ca1e2357713de7d2069731b66d02c320a91dde
+--fixed-extra	../i4_followup/after_ea/gtdb	dir:2a0e4e28bb1d0ae3250e0a6eb6f0fd6a32b88ff31d9322f8be1308a775036df1
+--before-extra	../i4_followup/before_ea/probeA	dir:9b1d88e467196f4d2c1d8be99ffd57c94ba2649b26612ef23d27b0b981db117c
+--june	tests/fixtures/june/output	dir:0f83773491535b19bcb8289332310c1ae564bd4d3124c4e284d4675205eb5b5a
+--aggregation	../../hpc/7302027f-3d93-4ddd-a367-f54a0689c01f/out	dir:17619dc87a505890773ea9b72da4a0eb724b3719606e2d59d7b7f0d73cbd52bb
+--signatures-offline	../i4_followup_report.tsv	524a948a04da9eee34de625576be5a30e1f23ef275bb1707d7a68671366f1f33
+--signatures-run	../signatures_run_followup.tsv	896b0746e3920410516107f455e5c5df0d85a922c25612a088f195b8abfa7b4d
+--notes	docs/reports/before_after_review.md	0f7b25565319bd354938a3ca15aec8bd6820aecf044ba48697d0e08f32a7c494
+--out	docs/reports/before_after.md	output
+--tsv	docs/reports/before_after.tsv	output

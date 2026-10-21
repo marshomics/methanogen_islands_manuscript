@@ -1,4 +1,6 @@
-All 45 headline rows were read against the tables they summarise. The June -> fixed column isolates the
+All 45 headline rows were read against the tables they summarise; v2 is the methanogen run of the current release
+(the 2026-10-20 follow-up, pipeline commit 4bf6ac4; the 2026-10-19 values are in this file's git history at 7e7c0d2).
+The June -> fixed column isolates the
 downstream fixes (the same 76 islands, the same geNomad scores, the June re-BLAST and DefenseFinder tables). The
 fixed -> v2 column adds everything upstream of the downstream scripts: the island set, the family clustering and the
 re-BLAST statuses changed; the MGE screen did not (section 'Upstream sources'). Numbers are quoted from the tables
@@ -8,8 +10,10 @@ directory (`after/`, the June calls).
 ### 1. Island calls (A1-A12)
 
 - **Eight islands only in v2, none lost.** All eight are in 7 of the 13 genomes that TIGER now runs with `-cross`
-  because they are draft assemblies (L06; A9: cross 13, intact 60); 2 of the 8 are 'Inferred' joins across a contig
-  break (A5). Seven are classed virus and one other (`results/island_mge_analysis/island_mge_classification.tsv`),
+  because they are draft assemblies (L06; A9: cross 13, intact 60); 1 of the 8 is an 'Inferred' join across a contig
+  break (A5). The 2026-10-19 run had 2: there TIGER's hash order had written G0315_i2.13.CMD as an inferred join, while
+  its TIGER-supported record, which TIGER patch 13 now always selects, is equally valid (both are among the old code's
+  hash-seed draws). Seven are classed virus and one other (`results/island_mge_analysis/island_mge_classification.tsv`),
   which is why virus islands rise from 29 to 36 (C1). G0315_i2 and G0393_i1 had no island in June and have islands
   now: no_islands 16 -> 14, genomes with >=1 island 57 -> 59 (A2, A3).
 - **The gain is not uniform across the compared groups.** The 13 cross-mode drafts are 8 of the 39 Gabon genomes,
@@ -17,12 +21,14 @@ directory (`after/`, the June calls).
   (`results/extra_analyses/genome_ecology/per_genome_traits.tsv`, `results/island_summary_per_genome.tsv`). The 7
   genomes that gained islands are 6 Gabon genomes and G0315_i2. Recovering islands split by a contig break is a real
   gain in sensitivity, but it adds islands to one location only (see C5 and G3).
-- **One boundary change, V115_i2.** Its `.9.CMD` element is 691892-700901 in v2 and 691893-700903 in June. This is
-  not caused by a fix: the calling code is identical in the October runs 3ab80a0 and 7234c7c (they differ only in
-  `bin/collect_islands.py`, which runs after calling), yet the same element in V287_i2 ended at 1180185-1189194 in
-  one and at the June coordinates 1180186-1189196 in the other (`tests/integration/tiger_replicates.tsv`). TIGER
-  breaks ties between equally supported reference hits in Perl hash order, which changes between runs; the ends move
-  by 1-3 bp. Recorded as a known limitation in CHANGELOG.md.
+- **Two boundary changes, V115_i2 and V287_i2 (resolved in the 2026-10-20 release).** The same 9-kb `.9.CMD` element
+  of both genomes has two equally supported end pairs (1 bp apart at the start, 2 bp at the end). Until 2026-10-19
+  TIGER chose between them in Perl's per-process hash order, so the ends changed between runs of the same code
+  (`tests/integration/tiger_replicates.tsv`; the 2026-10-19 run had drawn the shorter pair for V115_i2 and the June
+  pair for V287_i2; over 7 hash seeds the old code drew the shorter pair 4 times for V115_i2 and once for V287_i2). TIGER
+  patch 13 chooses in sorted order, the end pair with crossover 7 in both genomes: V115_i2 691892-700901 (June
+  691893-700903) and V287_i2 1180185-1189194 (June 1180186-1189196). The hash-seed panel shows both pairs among the
+  old code's draws and a single result under patch 13 (`tests/calling/evidence/hash_seed_panel.tsv`).
 - **A2 (L01, CC-14).** The 16 no_islands genomes on the June calls are June's 13 MISSING_islesFinal genomes (finished
   with rc 0 and no island) and 3 'completed' genomes whose only candidate was a reject (G0075_i4, G0162_i2,
   G0305_i3).
@@ -52,14 +58,18 @@ directory (`after/`, the June calls).
   `NoNick.171.Chlam_PMP_DUF772` (170.6 kb) was called plasmid in June from one plasmid-module gene (rule R3), although
   geNomad scores it chromosome (0.905). The 23 'other (strong)' islands become provisional (MC-07). The scores are
   raw, not calibrated (MC-08, C3).
-- **fixed -> v2**: the 8 new islands and one transition. V115_i2 `.9.CMD` goes from plasmid_score_only to other:
-  with the 1-bp-shorter TIGER call its geNomad plasmid score is 0.6863 instead of 0.7201, below the 0.7 minimum of
-  rule R6 (`island_mge_classification.tsv`). Its class therefore depends on TIGER's tie-breaking (section 1).
+- **fixed -> v2**: the 8 new islands and two transitions. The `.9.CMD` elements of V115_i2 and V287_i2 go from
+  plasmid_score_only to other: with the end pair patch 13 chooses (9010 instead of 9011 bp) their geNomad plasmid
+  score is 0.6863 instead of 0.7201, below the 0.7 minimum of rule R6 (`island_mge_classification.tsv`). Before the
+  2026-10-20 release the class of these two elements followed TIGER's hash order (section 1; resolved in the
+  2026-10-20 release); it no longer changes between runs.
 - **C4 (CS-06, MC-12) is stable.** 2 of 3 class x species tests are significant on the June calls and in v2:
-  plasmid_score_only islands are carried by 17 of 22 M. intestini and 5 of 36 M. smithii island-carrying genomes
-  (OR 0.0703, q=0.003), other islands by 4 of 22 and 20 of 36 (OR 6.5, q=0.018)
+  plasmid_score_only islands are carried by 17 of 22 M. intestini and 4 of 36 M. smithii island-carrying genomes
+  (OR 0.0697, q=0.003), other islands by 4 of 22 and 21 of 36 (OR 6.58, q=0.018)
   (`compare/stats/mge_class_enrichment_by_species.tsv`). G2's one significant term agrees (plasmid_score_only load
-  ~ species, q=0.0289 on the June calls, 0.0231 in v2; `results/extra_analyses/genome_ecology/count_glm_lr_tests.tsv`).
+  ~ species, q=0.0289 on the June calls, 0.0266 in v2; `results/extra_analyses/genome_ecology/count_glm_lr_tests.tsv`).
+  V287_i2's transition (above) moved one M. smithii genome from plasmid_score_only to other carriage; no test changes
+  its conclusion (2026-10-19: 5 of 36 and 20 of 36, OR 0.0703 and 6.5, the same q).
 - **C5 is new in v2 and provisional.** 1 of 8 German island-carrying genomes carries a virus island vs 32 of 50 others
   (q=0.018; `compare/stats/mge_class_enrichment_by_location.tsv`); on the June calls 1 of 8 vs 26 of 49 (q=0.243).
   The 6 added carriers are exactly the 6 Gabon genomes that gained a cross-mode virus island; the 2 German drafts
@@ -75,7 +85,7 @@ directory (`after/`, the June calls).
   per CDS and treated co-located genes as independent. The gene table now has 1306 defense genes in 57 genomes on the
   June calls (1335 in 59 genomes in v2) and its odds ratio is descriptive (4.39; 4.16). Inference is at system level:
   43 systems on islands vs 7.63 expected (O/E 5.63, p=5.09e-20) on the June calls, 44 vs 7.97 (O/E 5.52,
-  p=4.45e-20) in v2. **The enrichment of defense systems on islands survives every fix.**
+  p=4.44e-20) in v2. **The enrichment of defense systems on islands survives every fix.**
 - **D7.** June's 4 enriched and 5 depleted subtypes treated systems as independent units. Counting island-family
   acquisitions, none is significant on the June calls (min q 0.0936); in v2 PD-Lambda-1 (q=0.00155) and PD-T4-7
   (q=0.0196) are. In `results/defense_islands/defense_subtype_enrichment.tsv`, PD-Lambda-1 has 3 island-borne
@@ -107,7 +117,7 @@ directory (`after/`, the June calls).
 ### 6. Families and between-group comparisons (F1-F9)
 
 - **F1.** v2 clusters all 84 islands with the fixed rule (CS-01: no chaining through one-sided aligned fractions)
-  into 30 families (14 singletons). The offline tree keeps June's family assignments (19 families), so 64 of 2775
+  into 30 families (14 singletons). The offline tree keeps June's family assignments (19 families), so 63 of 2701
   pairs of identical islands are grouped differently (Upstream sources: FAMILIES).
 - **F2, F5 (CS-00, CS-04, CS-11).** June keyed islands by non-unique TIGER ids: 29 of 57 genome columns of the family
   matrix were all zero, and only 35 family x genome cells were 'present'. With unique keys every carrier is present
@@ -132,9 +142,10 @@ directory (`after/`, the June calls).
 - **G2 (EA-06 to EA-10).** June's unkeyed metadata gave every genome the same genome size (1 distinct value); there are
   now 73. The one significant term is described under C4.
 - **G3 (EA-12 to EA-17): new in v2 and provisional.** June's null was never permuted (observed = expected in all 10
-  pairs). In v2, virus and plasmid_score_only islands co-occur more than expected (10 genomes vs 5.70, q=0.0222;
-  `results/extra_analyses/mge_cooccurrence/cooccurrence_observed_expected.tsv`); on the June calls 6 vs 4.20
-  (q=0.355). Like C5, the result appears only with the cross-mode virus islands.
+  pairs). In v2, virus and plasmid_score_only islands co-occur more than expected (9 genomes vs 5.10, q=0.033;
+  `results/extra_analyses/mge_cooccurrence/cooccurrence_observed_expected.tsv`; 2026-10-19: 10 vs 5.70, q=0.0222,
+  before V287_i2's transition); on the June calls 6 vs 4.20 (q=0.355). Like C5, the result appears only with the
+  cross-mode virus islands.
 
 ### Conclusions
 

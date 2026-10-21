@@ -195,11 +195,16 @@ same result on a workstation (morty-marked tests skipped) and on an SGE node (al
 Perl randomises the order of hash keys per process. TIGER's scripts looped over hashes, numbered items and chose
 among equals in that order, so identical runs on identical inputs could differ. A seed experiment on 7e7c0d2
 (`tools/seed_experiment.py`, `PERL_HASH_SEED` 0-6, evidence `tests/calling/evidence/hash_seed_panel.tsv`, label `old`)
-showed four kinds of difference: the 9-kb `.9.CMD` element of V115_i2 and V287_i2 called 1-3 bp apart (equal
-support of the integrase's left- and right-side queries, decided in `merge.pl`), the reference genome reported for a
-call (`gnm=`) when several references give the same bit-score sum (`tiger.pl`), transposase serial numbers in
-`genome.gff` (`annot=Tnp_<family>.<n>`, numbered in hash order by `tater.pl`), and the row order of `genome.stats`,
-`resolve3.gff`, `islesFinal.gff`, `isles.fa` and `uninterrupteds.txt`.
+showed these kinds of difference: the 9-kb `.9.CMD` element of V115_i2 and V287_i2 called with ends 1 bp (start) and
+2 bp (end) apart (equal support of the integrase's left- and right-side queries, decided in `merge.pl`), the
+reference genome reported for a call (`gnm=`, with its reference hit `OU=`) when several references give the same
+bit-score sum (`tiger.pl`), which of an island's records is written when they are equally valid (a TIGER-supported
+record or an inferred join across a contig break, as for G0315_i2.13.CMD; another of the same candidates), which piece
+of an island across a contig's origin `tandem=` names, the order of the integrase list `ints=`, transposase serial
+numbers in `genome.gff` (`annot=Tnp_<family>.<n>`, numbered in hash order by `tater.pl`), and the row order of
+`genome.stats`, `resolve3.gff`, `islesFinal.gff`, `isles.fa` and `uninterrupteds.txt`. The follow-up methanogen run
+shows the same kinds against the 2026-10-19 run (`docs/reports/followup_effects.md`; every changed record explained by
+`tools/island_change_check.py`).
 
 Rule: in every script the pipeline runs (24, the call graph from `islander.pl`, `tiger.pl`, `resolve3.pl` and
 `typing.pl`) hash keys are visited in sorted (string) order -- `keys %h` in a loop, `join`, slice or `return` became
