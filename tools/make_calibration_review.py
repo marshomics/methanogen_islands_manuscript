@@ -113,7 +113,29 @@ def render():
     L.append("%d of the %d literature references in families with >= 2 members find a member of their own family at the "
              "selected thresholds after removing themselves and references >= 95%% identical (`archrep_calibration_loo.tsv`);"
              " not recalled: %s." % (len(el) - len(miss), len(el), ", ".join(miss) or "none"))
+    L += reproduction(man)
     return "\n".join(L) + "\n"
+
+
+def reproduction(man):
+    """The calibration re-run at later pinned code (archrep_calibration_reproduction*.tsv), when there is one."""
+    if not os.path.isfile(os.path.join(E, "archrep_calibration_reproduction_manifest.tsv")):
+        return []
+    rm = {r["key"]: r["value"] for r in rd("archrep_calibration_reproduction_manifest.tsv")}
+    comp = rd("archrep_calibration_reproduction.tsv")
+    changed = sorted(k[len("sha256_"):] for k in man if k.startswith("sha256_") and not k.startswith("sha256_work/")
+                     and man[k] != rm.get(k))
+    same = [r for r in comp if r["status"] == "identical"]
+    other = ["%s %s" % (r["file"], r["status"]) for r in comp if r["status"] != "identical"]
+    return ["", "## Reproduction at later code", "",
+            "Code pinned by this calibration changed after the run (%s). The calibration was run again at commit %s "
+            "(morty SGE job %s on %s, %s slots) on the same inputs and compared with this run "
+            "(`archrep_calibration_reproduction.tsv`): %d of %d files identical - the %d evidence tables byte for byte, "
+            "records.jsonl.gz and pairs.jsonl.gz after decompression, meta.json and the plasmid-host gene calls%s. The "
+            "thresholds, classes and rates above therefore hold for the code at %s."
+            % (", ".join("`%s`" % c for c in changed) or "none", rm["code_commit"][:7], rm["sge_job_id"],
+               rm["hostname"], rm["nslots"], len(same), len(comp), sum(r["kind"] == "table" for r in comp),
+               ("; not identical: " + ", ".join(other)) if other else "", rm["code_commit"][:7])]
 
 
 if __name__ == "__main__":
