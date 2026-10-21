@@ -1,0 +1,9 @@
+key	value
+content	NAME and ACC of every model in TIGER's Pfam database (one row per model), used to map the Pfam names that TIGER writes to island_genes.tsv (pfam, pfam_all) to accessions for the classifier's panels
+source_file	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/TIGER/db/Pfam-A.hmm (TIGER installation on morty; not tracked in git)
+source_header	HMMER3/b [3.0 | March 2010]
+source_bytes	1034096658
+source_sha256	f0c30add35e8ddbb145a66356005488c133680ea51958928ca7c2238366a3b64
+n_models	12273
+pfam_release	25.0 (12,273 families is the Pfam 25.0 family count; the file carries no release field)
+extracted	2026-10-21 with: awk '/^NAME/{n=$2} /^ACC/{print n"\t"$2}' Pfam-A.hmm

@@ -1242,7 +1242,7 @@ def summary_index(tab, key="seq_name"):
 
 
 def build_classification(calls, gnm, map_uid, checkv, vs2, conj_hits, genes_df, thr, fallback=False,
-                         fa_len=None, conjugation_search="geNomad CONJscan annotations"):
+                         fa_len=None, conjugation_search="geNomad CONJscan annotations", collect=None):
     """Classify every island in ``calls``.
 
     gnm: dict(genes=DataFrame, scores={seq: {...}}, psum, vsum, prov) or None for --annotation-fallback.
@@ -1280,6 +1280,7 @@ def build_classification(calls, gnm, map_uid, checkv, vs2, conj_hits, genes_df, 
         ev = empty_evidence()
         ints = integrase_intervals(cr, gtab.get(uid))
         text_mode = gnm is None
+        gcoords = []
         if text_mode:
             for g in gtab.get(uid, []):
                 is_int = str(g.get("category", "")).lower() == "integrase"
@@ -1294,6 +1295,7 @@ def build_classification(calls, gnm, map_uid, checkv, vs2, conj_hits, genes_df, 
                 except (TypeError, ValueError):
                     giv = None
                 is_int = bool(giv) and any(overlap_frac(giv, iv) >= 0.5 for iv in ints)
+                gcoords.append((g["gene"], giv))
                 cj = [g.get("annotation_conjscan", "")] + sorted(conj_hits.get(g["gene"], []))
                 rec = add_gene(ev, g["gene"], g.get("annotation_description", ""), g.get("annotation_accessions", ""),
                                ";".join(x for x in cj if not _is_na(x)), g.get("plasmid_hallmark", ""),
@@ -1301,6 +1303,9 @@ def build_classification(calls, gnm, map_uid, checkv, vs2, conj_hits, genes_df, 
                 rec.update(island_uid=uid, source="geNomad")
                 gene_rows.append(rec)
         mf = module_flags(ev)
+        if collect is not None:          # evidence for the tier layer (add_tier_columns); legacy columns unaffected
+            collect[uid] = {"ev": ev, "gcoords": gcoords, "segs": island_segments(cr), "prokka": gtab.get(uid, []),
+                            "text_mode": text_mode}
         sc = gnm["scores"].get(sid, {}) if (gnm is not None and sid is not None) else {}
         ps, vsr = psum_i.get(sid, {}), vsum_i.get(sid, {})
         cv, v2 = (checkv.get(sid) if sid else None) or {}, (vs2.get(sid) if sid else None) or {}
@@ -2441,10 +2446,476 @@ def write_criteria_doc(outdir, thr, method, cls, score_type, manifest, reproduce
     print("  doc: classification_criteria.md")
 
 
+# ===================================================================================== mechanism categories and tiers
+# The legacy classification above (mge_class, mge_confidence, decision_rule and every other legacy column) is left
+# exactly as it was. The tier layer adds mechanism-defined categories with ordinal tiers (1 = strongest) from the
+# same gene evidence plus three further evidence sources:
+#   * TIGER's own Pfam annotation of the island genes (island_genes.tsv pfam/pfam_all; every domain), typed with the
+#     same panels and vetoes as geNomad's annotation accessions;
+#   * archaeal input only (--domain A): the attached-reference replication screen (bin/archaeal_replication.py,
+#     --archrep-dir) and the pre-classification replication-arCOG search (--arcog-hits). Ignored for B/M/G.
+# Prokka genes are mapped onto geNomad genes by coordinate overlap (>= 50% of the shorter gene), so one protein is
+# one gene in every count. TIER_RULES is the single statement of the criteria; docs/mge_tier_criteria.md is
+# generated from it (--print-tier-criteria) and decide_tier() implements exactly these sentences.
+TIER_CATEGORIES = ("phage_plasmid", "provirus", "integrated_plasmid", "ICE", "IME", "unclassified", "not_screened")
+TIER_LABEL = {1: "Tier 1 (strong)", 2: "Tier 2 (moderate)", 3: "Tier 3 (weak)"}
+TIER_RULES = [
+    ("PP1", "phage_plasmid", 1, "virion module (a major-capsid gene plus a large-terminase or portal gene, distinct "
+     "genes) that is complete (a tail gene) or corroborated by >= 1 virus tool, AND a replicon module (a Rep gene plus a "
+     "Par gene or another non-conjugative plasmid-hallmark gene, distinct genes), AND geNomad plasmid score >= "
+     "chromosome score."),
+    ("PP2", "phage_plasmid", 2, "virion module AND either a replicon module without the PP1 support, or a single "
+     "replication gene (Rep or non-conjugative plasmid hallmark) with geNomad plasmid score >= chromosome score."),
+    ("PV1", "provirus", 1, "complete virion module (tail gene) AND >= 1 virus tool (CheckV viral genes > host genes; "
+     "VirSorter2 max_score >= {vms}; geNomad confidently virus or a geNomad provirus region) AND CheckV quality Medium "
+     "or better AND element evidence (TIGER empty site or Islander tRNA/tmRNA site)."),
+    ("PV2", "provirus", 2, "virion module not meeting PV1 (no tail gene, no tool support, CheckV below Medium or not "
+     "determined, or no element evidence)."),
+    ("PV3", "provirus", 3, "no virion module; viral signal only: geNomad confidently virus (top score >= {gms}) with "
+     ">= {mvh} virus-hallmark gene(s), or >= 2 of the 3 virus tools. Archaeal input: undetected virion genes are weak "
+     "evidence (archaeal viruses are poorly represented in the tools' references)."),
+    ("ICE1", "ICE", 1, "complete conjugation module: relaxase AND T4CP AND VirB4 AND >= 1 further MPF component "
+     "(distinct genes)."),
+    ("ICE2", "ICE", 2, ">= 2 distinct MPF components (T4CP counted) with a T4CP or a relaxase, not complete. Archaeal "
+     "conjugation is capped here unless complete."),
+    ("ICE3", "ICE", 3, ">= 2 distinct MPF components without T4CP or relaxase (possibly a non-conjugative T4SS)."),
+    ("IP1", "integrated_plasmid", 1, "replicon module AND geNomad plasmid score > chromosome score AND plasmid "
+     "homology (a geNomad plasmid-specific marker gene besides the integrase; archaeal input also a credited "
+     "attached-reference replication gene or a plasmid/viral replication arCOG) AND element evidence."),
+    ("IP2", "integrated_plasmid", 2, "a replication gene not meeting IP1: a Rep gene (geNomad annotation or TIGER "
+     "Pfam on the panels; archaeal input also a credited plasmid-specific attached-reference family or a "
+     "plasmid/viral replication arCOG other than casposon PolB) or a non-conjugative geNomad plasmid hallmark."),
+    ("IP3", "integrated_plasmid", 3, "archaeal input only: the only replication evidence is a credited extra copy of a "
+     "paralog-prone family (Orc1/Cdc6 or MCM closer to the plasmid references than to every host copy)."),
+    ("IME1", "IME", 1, "relaxase without an MPF module (< 2 MPF components); the relaxase is a CONJScan MOB profile hit."),
+    ("IME2", "IME", 2, "as IME1, the relaxase from a verified panel accession (geNomad annotation or TIGER Pfam)."),
+    ("IME3", "IME", 3, "as IME1, the relaxase from annotation text only."),
+    ("U", "unclassified", "", "screened, no rule above applies. Flag plasmid_score_only when geNomad is confidently "
+     "plasmid without a replication gene: score-only evidence never defines a category."),
+    ("NS", "not_screened", "", "no geNomad record (not in the screened FASTA or dropped by geNomad): no category or "
+     "tier (legacy R0)."),
+]
+# selection: best (lowest) tier; ties by this order (module evidence before signal-only evidence)
+TIER_PRECEDENCE = ["PP1", "PP2", "PV1", "PV2", "ICE1", "ICE2", "ICE3", "IP1", "IP2", "IP3", "IME1", "IME2", "IME3",
+                   "PV3"]
+TIER_SELECTION = ("Every rule that applies gives a candidate (category, tier); within a category the best tier counts. "
+                  "The island gets the candidate with the best (lowest) tier; ties are broken by the order phage_plasmid, "
+                  "provirus (virion module), ICE, integrated_plasmid, IME, provirus (signal only). All other candidates "
+                  "are listed in mge_secondary_modules (flag multi_module).")
+CASPOSON_ARCOGS = frozenset({"arCOG15271"})   # casposon protein-primed PolB: a transposon-like element, not a plasmid
+TIER_COLUMNS = ["mge_category", "mge_tier", "mge_tier_label", "mge_tier_rule", "mge_secondary_modules",
+                "mge_evidence_lines", "mge_flags", "provirus_state", "element_evidence", "tiger_typing_support",
+                "tier_virion_genes", "tier_rep_genes", "tier_par_genes", "tier_conjugation_genes",
+                "tiger_pfam_components", "archaeal_searches", "archrep_status", "archrep_credited_genes",
+                "archrep_paralog_genes", "arcog_replication_genes"]
+TIGER_PFAM_MAP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "refs", "tiger_pfam",
+                              "pfam25_names.tsv")
+
+
+def tier_rule_text(thr):
+    fmt = dict(gms=thr["genomad_min_score"], vms=thr["vs2_min_score"], mvh=int(thr["min_virus_hallmark"]))
+    return [(rid, cat, tier, txt.format(**fmt)) for rid, cat, tier, txt in TIER_RULES]
+
+
+def tier_criteria_markdown(thr=None):
+    thr = dict(DEFAULT_THR, **(thr or {}))
+    L = ["# MGE categories and evidence tiers", "",
+         "Generated by `bin/classify_and_analyze_islands.py --print-tier-criteria` from its rule table (TIER_RULES); "
+         "the columns are written to `island_mge_classification.tsv` (and `mge_category`, `mge_tier` to "
+         "`island_calls.tsv`). The legacy classification (`mge_class`, `mge_confidence`, `decision_rule`) is unchanged.",
+         "", "## Evidence sources", "",
+         "- Every input: geNomad gene annotations, marker classes, hallmark flags and scores; CONJScan profiles "
+         "(geNomad annotation and the island-protein hmmsearch); CheckV; VirSorter2; TIGER and Islander island calls "
+         "(element evidence, typing); TIGER's Pfam annotation of the island genes (island_genes.tsv), typed with the "
+         "same panels and negative-control vetoes as the geNomad accessions.",
+         "- Archaeal input (`--domain A`) only: the attached-reference replication screen (bin/archaeal_replication.py; "
+         "386 archaeal plasmid replication proteins, 16 families; thresholds and family classes from the calibration "
+         "in refs/archaeal_replication/screen_config.tsv) and the replication-arCOG search run before classification "
+         "(plasmid/viral-tier arCOGs count as replication genes except casposon PolB; core and associated arCOGs are "
+         "reported as host-type replication machinery and define nothing). Bacterial input uses neither.",
+         "- One protein is one gene: Prokka genes are mapped to geNomad genes by coordinate overlap (>= 50% of the "
+         "shorter gene) before counting distinct genes.", "",
+         "## Rules", "", "| rule | category | tier | criterion |", "|---|---|---|---|"]
+    for rid, cat, tier, txt in tier_rule_text(thr):
+        L.append("| %s | %s | %s | %s |" % (rid, cat, tier if tier != "" else "-", txt))
+    L += ["", "## Selection", "", TIER_SELECTION, "",
+          "## Other columns", "",
+          "- `mge_evidence_lines`: the independent evidence lines present (virion, tools, replication, homology, "
+          "conjugation, element).",
+          "- `provirus_state`: intact (complete virion module and CheckV Medium or better), partial (virion module "
+          "otherwise), signal only (PV3); empty for other categories.",
+          "- `element_evidence`: TIGER empty site, Islander tRNA/tmRNA site, or inferred by TIGER's island resolution; "
+          "the target-site class.",
+          "- `tiger_typing_support`: whether TIGER's own typing (phage / ICE) agrees with the category; reported, not "
+          "used by the rules.",
+          "- `archaeal_searches`, `archrep_*`, `arcog_replication_genes`: the archaeal searches and their island hits "
+          "(`not applicable` for bacterial input).",
+          "- `mge_flags`: plasmid_score_only, multi_module, plasmid_score_below_chromosome, boundaries_inferred, "
+          "archaeal_virus_reference_gap, archaeal_conjugation_reference_gap, annotation_fallback."]
+    return "\n".join(L) + "\n"
+
+
+def load_tiger_pfam_map(path=TIGER_PFAM_MAP):
+    """{Pfam name: accession without version} of TIGER's Pfam database (refs/tiger_pfam/pfam25_names.tsv)."""
+    if not path or not os.path.isfile(path):
+        warn("TIGER Pfam name table %s not found: TIGER's Pfam annotation is not used" % path)
+        return {}
+    t = mio.read_tsv(path)
+    return {n: a.split(".")[0] for n, a in zip(t["name"], t["accession"])}
+
+
+def load_archrep(path):
+    """bin/archaeal_replication.py outputs -> (hits by island_uid, island rows by uid, manifest dict) or None."""
+    if not path:
+        return None
+    d = path if os.path.isdir(path) else os.path.dirname(path)
+    files = {k: os.path.join(d, "archrep_%s.tsv" % k) for k in ("hits", "islands", "manifest")}
+    miss = [f for f in files.values() if not os.path.isfile(f)]
+    if miss:
+        raise IngestError("archaeal replication screen output incomplete in %s: missing %s" % (d, miss))
+    hits = mio.read_tsv(files["hits"])
+    by = {}
+    for r in hits.to_dict("records"):
+        if r.get("island_uid"):
+            by.setdefault(r["island_uid"], []).append(r)
+    isl = {r["island_uid"]: r for r in mio.read_tsv(files["islands"]).to_dict("records")}
+    man = dict(zip(*[mio.read_tsv(files["manifest"])[c] for c in ("key", "value")]))
+    return {"hits": by, "islands": isl, "manifest": man}
+
+
+def load_arcog_hits(path):
+    """replication_arcog_hits.tsv of the pre-classification arCOG search -> {island_uid: [rows]} or None."""
+    if not path:
+        return None
+    if not os.path.isfile(path):
+        raise IngestError("replication-arCOG hits table not found: %s" % path)
+    by = {}
+    for r in mio.read_tsv(path).to_dict("records"):
+        by.setdefault(r.get("island_uid", ""), []).append(r)
+    return by
+
+
+def map_prokka_to_genomad(segs, prokka_rows, gcoords):
+    """{Prokka gene_id: gene key}; the key is the geNomad gene overlapping >= 50% of the shorter gene (best overlap),
+    else 'prokka:<gene_id>'."""
+    out = {}
+    for g in prokka_rows or []:
+        gid = str(g.get("gene_id", ""))
+        if not gid:
+            continue
+        key = "prokka:" + gid
+        try:
+            iv = local_interval(segs, str(g.get("replicon", "")) or None, int(float(g["gene_start"])),
+                                int(float(g["gene_end"])))
+        except (TypeError, ValueError, KeyError):
+            iv = None
+        if iv and gcoords:
+            best = max(((overlap_frac(iv, giv), name) for name, giv in gcoords if giv), default=(0.0, ""))
+            if best[0] >= 0.5:
+                key = best[1]
+        out[gid] = key
+    return out
+
+
+def _checkv_ok(q):
+    return str(q or "").strip().lower().startswith(("complete", "high", "medium"))
+
+
+def element_evidence(row):
+    sc = str(row.get("source_class", "") or "")
+    parts = []
+    if sc in ("TIGER", "both"):
+        parts.append("TIGER empty site")
+    if sc in ("Islander", "both"):
+        parts.append("Islander tRNA/tmRNA site")
+    if sc == "Inferred":
+        parts.append("inferred by TIGER island resolution")
+    if not parts:
+        parts.append("caller %s" % (sc or "NA"))
+    site = str(row.get("site_class", "") or "")
+    if site and not _is_na(site):
+        parts.append("target %s" % site)
+    return "; ".join(parts), sc in ("TIGER", "Islander", "both")
+
+
+def tier_evidence(row, ctx, thr, tiger_map, archrep=None, arcog=None, mode="geNomad"):
+    """Evidence variables of one island for decide_tier(): the legacy gene evidence (ctx['ev'], geNomad genes) plus
+    TIGER Pfam genes and, for --domain A, the archaeal screens; every gene counted once (mapped keys)."""
+    import copy
+    ev = copy.deepcopy(ctx.get("ev") or empty_evidence())
+    archaea = str(thr.get("domain", "")).upper() == "A"
+    key_of = map_prokka_to_genomad(ctx.get("segs") or [], ctx.get("prokka") or [], ctx.get("gcoords") or [])
+    integrase = set(ev["integrase_genes"]) | set(ev["integrase_overlap_genes"])
+    rep_src = {k: {"genomad"} for k in ev["rep_genes"]}          # before TIGER Pfam genes are added to the lists
+    tiger_comp = []
+    for g in ctx.get("prokka") or []:
+        gid = str(g.get("gene_id", ""))
+        if str(g.get("category", "")).strip().lower() == "integrase" or gid not in key_of:
+            continue
+        names = [n.strip() for n in re.split(r"[,;]", str(g.get("pfam_all") or g.get("pfam") or "")) if n.strip()]
+        accs = sorted({tiger_map[n] for n in names if n in tiger_map})
+        if not accs:
+            continue
+        comps, _veto = type_gene("", ";".join(accs), "")
+        key = key_of[gid]
+        if "integrase" in comps or key in integrase:
+            continue
+        for c, why in sorted(comps.items()):
+            tiger_comp.append("%s=%s" % (gid, c))
+            if c in ("capsid", "terminase_large", "terminase_small", "portal", "tail", "rep", "par", "relaxase"):
+                if key not in ev[c + "_genes"]:
+                    ev[c + "_genes"].append(key)
+                if c == "relaxase":
+                    ev["relaxase_kinds"].add("tiger_pfam")
+            elif c in MPF_COMPONENTS or c.startswith("MPF:"):
+                ev["mpf"].setdefault(c, [])
+                if key not in ev["mpf"][c]:
+                    ev["mpf"][c].append(key)
+    for item in tiger_comp:
+        gid, c = item.split("=", 1)
+        if c == "rep":
+            rep_src.setdefault(key_of[gid], set()).add("tiger_pfam")
+    extra_copy, ar_cred, ar_para, arcog_lines, arcog_host = set(), [], [], [], []
+    a_status, a_text = "not applicable (bacterial input)", "not applicable (bacterial input)"
+    uid = row.get("island_uid", "")
+    if archaea:
+        a_status = "not run"
+        if archrep is not None:
+            isl = archrep["islands"].get(uid)
+            a_status = isl.get("status", "") if isl else "island not in the screen output"
+            for h in archrep["hits"].get(uid, []):
+                key = key_of.get(h["gene_id"], "prokka:" + h["gene_id"])
+                desc = "%s=%s|%s|%s" % (h["gene_id"], h["cluster"], h["protein_type"], h["outcome"])
+                if h.get("family_class") == "paralog_prone":
+                    ar_para.append(desc)
+                if str(h.get("credited")) == "1":
+                    ar_cred.append(desc)
+                    if h.get("family_class") == "plasmid_specific":
+                        rep_src.setdefault(key, set()).add("archrep:" + h["cluster"])
+                    else:
+                        extra_copy.add(key)
+        if arcog is not None:
+            for h in arcog.get(uid, []):
+                key = key_of.get(h["gene_id"], "prokka:" + h["gene_id"])
+                tier = str(h.get("tier", ""))
+                desc = "%s=%s|%s|%s" % (h["gene_id"], h.get("arCOG", h.get("profile_id", "")), tier, h.get("subsystem", ""))
+                if tier == "plasmid/viral" and h.get("arCOG", h.get("profile_id")) not in CASPOSON_ARCOGS:
+                    rep_src.setdefault(key, set()).add("arcog:" + str(h.get("arCOG", "")))
+                    arcog_lines.append(desc)
+                else:
+                    arcog_host.append(desc)
+        parts = []
+        if archrep is not None:
+            m = archrep["manifest"]
+            parts.append("attached-reference replication screen (%s references; E <= %s, ref cov >= %s, target cov >= "
+                         "%s; basis %s)" % (m.get("n_references", "?"), m.get("threshold_evalue", "?"),
+                                            m.get("threshold_ref_cov", "?"), m.get("threshold_target_cov", "?"),
+                                            m.get("basis_threshold:evalue", "?")))
+        else:
+            parts.append("attached-reference replication screen not run")
+        parts.append("replication arCOGs (pre-classification search)" if arcog is not None
+                     else "replication-arCOG search not run")
+        a_text = "; ".join(parts)
+    rep = set(rep_src)
+    extra_copy -= rep
+    par = set(ev["par_genes"]) - rep
+    mph = int(thr["min_plasmid_hallmark"])
+    hall = (set(ev["plasmid_hallmark_nonconj_genes"]) - rep - par) if mph >= 1 else set()
+    hall_ok = mph >= 1 and len(set(ev["plasmid_hallmark_nonconj_genes"])) >= mph     # as legacy plasmid_module
+    mf = module_flags(ev)
+    p, c = _f(row.get("genomad_plasmid_score")), _f(row.get("genomad_chromosome_score"))
+    tools = _i(row.get("n_corroborations")) if mode == "geNomad" else 0
+    top, conf = str(row.get("genomad_argmax", "") or ""), bool(_i(row.get("genomad_confident")))
+    mvh = int(thr["min_virus_hallmark"])
+    viral_signal = mode == "geNomad" and ((top == "virus" and conf and (mvh <= 0 or _i(row.get("virus_hallmark")) >= mvh))
+                                          or tools >= 2)
+    elem_txt, elem = element_evidence(row)
+    kinds = set(ev["relaxase_kinds"])
+    comps = set(c_ for c_ in mf["mpf_components"].split(";") if c_)
+    homology = _i(row.get("n_plasmid_markers")) >= 1 or (archaea and any(
+        s.startswith(("archrep:", "arcog:")) for v in rep_src.values() for s in v))
+    e = {"virion": bool(mf["virion_module"]), "virion_full": bool(mf["virion_full"]), "tools": tools,
+         "checkv_ok": _checkv_ok(row.get("checkv_quality")), "element": elem, "viral_signal": bool(viral_signal),
+         "rep": bool(rep), "replicon": bool(rep) and bool(par | hall),
+         "rep_line": bool(rep) or hall_ok, "extra_copy": bool(extra_copy) and archaea,
+         "p_ge_c": p == p and c == c and p >= c, "p_gt_c": p == p and c == c and p > c, "homology": bool(homology),
+         "relaxase": bool(mf["relaxase"]), "relaxase_kinds": kinds, "t4cp": "T4CP" in comps, "virb4": "VirB4" in comps,
+         "n_mpf": mf["n_mpf_components"], "screened": mode != "geNomad" or bool(_i(row.get("has_genomad"))),
+         "genomad_plasmid_confident": top == "plasmid" and conf, "archaea": archaea, "mode": mode,
+         "boundaries_inferred": str(row.get("source_class", "")) == "Inferred"}
+    lines = []
+    if e["virion"]:
+        lines.append("virion_module_complete" if e["virion_full"] else "virion_module_partial")
+    for k, lab in (("cv_viral", "tool_checkv"), ("vs2_viral", "tool_virsorter2"), ("genomad_viral", "tool_genomad_virus")):
+        if mode == "geNomad" and _i(row.get(k)):
+            lines.append(lab)
+    if e["checkv_ok"]:
+        lines.append("checkv_medium_or_better")
+    if e["viral_signal"] and not e["virion"]:
+        lines.append("viral_signal")
+    srcs = sorted({s.split(":")[0] for v in rep_src.values() for s in v})
+    if rep:
+        lines.append("rep_gene(%s)" % ",".join(srcs))
+    if par:
+        lines.append("par_gene")
+    if hall:
+        lines.append("plasmid_hallmark")
+    if e["replicon"]:
+        lines.append("replicon_module")
+    if e["extra_copy"]:
+        lines.append("archrep_extra_copy")
+    if e["p_gt_c"]:
+        lines.append("plasmid_score_gt_chromosome")
+    elif e["p_ge_c"]:
+        lines.append("plasmid_score_ge_chromosome")
+    if _i(row.get("n_plasmid_markers")) >= 1:
+        lines.append("plasmid_marker_homology")
+    if arcog_host:
+        lines.append("arcog_host_replication(supporting)")
+    if e["relaxase"]:
+        lines.append("relaxase(%s)" % ",".join(sorted(kinds)))
+    if e["t4cp"]:
+        lines.append("t4cp")
+    if e["n_mpf"]:
+        lines.append("mpf_components=%d" % e["n_mpf"])
+    lines.append("element:" + ("TIGER_empty_site" if str(row.get("source_class")) in ("TIGER", "both") else "")
+                 + ("+" if str(row.get("source_class")) == "both" else "")
+                 + ("Islander_tRNA_site" if str(row.get("source_class")) in ("Islander", "both") else "")
+                 + ("inferred" if e["boundaries_inferred"] else "")
+                 + ("" if str(row.get("source_class")) in ("TIGER", "Islander", "both", "Inferred") else "none"))
+    vir = sorted(set(ev["capsid_genes"]) | set(ev["terminase_large_genes"]) | set(ev["portal_genes"]) | set(ev["tail_genes"]))
+    conj = sorted(set(ev["relaxase_genes"]) | {g for v in ev["mpf"].values() for g in v})
+    e["display"] = {"mge_evidence_lines": ";".join(lines), "element_evidence": elem_txt,
+                    "tier_virion_genes": ";".join(vir), "tier_rep_genes": ";".join(
+                        "%s(%s)" % (k, ",".join(sorted(rep_src[k]))) for k in sorted(rep_src)),
+                    "tier_par_genes": ";".join(sorted(par)), "tier_conjugation_genes": ";".join(conj),
+                    "tiger_pfam_components": ";".join(tiger_comp), "archaeal_searches": a_text,
+                    "archrep_status": a_status, "archrep_credited_genes": ";".join(ar_cred),
+                    "archrep_paralog_genes": ";".join(ar_para),
+                    "arcog_replication_genes": ";".join(arcog_lines + arcog_host)}
+    return e
+
+
+def tier_candidates(e):
+    """{category: (tier, rule)} of every rule that applies (best tier per category)."""
+    cand = {}
+
+    def put(rule, cat, tier):
+        if cat not in cand or tier < cand[cat][0]:
+            cand[cat] = (tier, rule)
+    if e["virion"]:
+        if (e["virion_full"] or e["tools"] >= 1) and e["replicon"] and e["p_ge_c"]:
+            put("PP1", "phage_plasmid", 1)
+        elif e["replicon"] or (e["rep_line"] and e["p_ge_c"]):
+            put("PP2", "phage_plasmid", 2)
+        if e["virion_full"] and e["tools"] >= 1 and e["checkv_ok"] and e["element"]:
+            put("PV1", "provirus", 1)
+        else:
+            put("PV2", "provirus", 2)
+    elif e["viral_signal"]:
+        put("PV3", "provirus", 3)
+    if e["n_mpf"] >= 2:
+        if e["relaxase"] and e["t4cp"] and e["virb4"] and e["n_mpf"] >= 3:
+            put("ICE1", "ICE", 1)
+        elif e["t4cp"] or e["relaxase"]:
+            put("ICE2", "ICE", 2)
+        else:
+            put("ICE3", "ICE", 3)
+    if e["rep_line"]:
+        if e["replicon"] and e["p_gt_c"] and e["homology"] and e["element"]:
+            put("IP1", "integrated_plasmid", 1)
+        else:
+            put("IP2", "integrated_plasmid", 2)
+    elif e["extra_copy"]:
+        put("IP3", "integrated_plasmid", 3)
+    if e["relaxase"] and e["n_mpf"] < 2:
+        k = e["relaxase_kinds"]
+        if "conjscan" in k:
+            put("IME1", "IME", 1)
+        elif k & {"accession", "tiger_pfam"}:
+            put("IME2", "IME", 2)
+        else:
+            put("IME3", "IME", 3)
+    return cand
+
+
+def decide_tier(e):
+    """(category, tier, rule, secondary [(category, tier, rule)], flags) by TIER_RULES and TIER_SELECTION."""
+    flags = []
+    if e["mode"] != "geNomad":
+        flags.append("annotation_fallback")
+    if not e["screened"]:
+        return "not_screened", "", "NS", [], flags
+    cand = tier_candidates(e)
+    if e["boundaries_inferred"]:
+        flags.append("boundaries_inferred")
+    if not cand:
+        if e["genomad_plasmid_confident"]:
+            flags.append("plasmid_score_only")
+        return "unclassified", "", "U", [], flags
+    order = sorted(cand.items(), key=lambda kv: (kv[1][0], TIER_PRECEDENCE.index(kv[1][1])))
+    cat, (tier, rule) = order[0]
+    sec = [(c, t, r) for c, (t, r) in order[1:]]
+    if sec:
+        flags.append("multi_module")
+    if cat == "integrated_plasmid" and not e["p_ge_c"]:
+        flags.append("plasmid_score_below_chromosome")
+    if e["archaea"] and cat in ("provirus", "phage_plasmid"):
+        flags.append("archaeal_virus_reference_gap")
+    if e["archaea"] and cat in ("ICE", "IME"):
+        flags.append("archaeal_conjugation_reference_gap")
+    return cat, tier, rule, sec, flags
+
+
+def provirus_state(cat, e):
+    if cat not in ("provirus", "phage_plasmid"):
+        return ""
+    if e["virion"]:
+        return "intact (complete virion module, CheckV Medium or better)" if (e["virion_full"] and e["checkv_ok"]) \
+            else "partial (virion module incomplete or CheckV below Medium)"
+    return "signal only (no virion module)"
+
+
+def tiger_typing_support(row, cat):
+    t = str(row.get("tiger_type", "") or "").strip()
+    tl = t.lower()
+    if tl in ("", "na", "nan"):
+        return "not typed"
+    if tl == "other":
+        return "TIGER other (no typing)"
+    if tl == "reject":
+        return "TIGER reject"
+    agree = {"phage": ("provirus", "phage_plasmid"), "ice": ("ICE", "IME"),
+             "phage_ice": ("provirus", "phage_plasmid", "ICE", "IME")}.get(tl, ())
+    return ("agrees (TIGER %s)" if cat in agree else "differs (TIGER %s)") % t
+
+
+def add_tier_columns(cls, ctx, thr, tiger_map, archrep=None, arcog=None, mode="geNomad"):
+    """Append TIER_COLUMNS to the classification table (legacy columns untouched)."""
+    cls = cls.copy()
+    out = {c: [] for c in TIER_COLUMNS}
+    for row in cls.to_dict("records"):
+        e = tier_evidence(row, ctx.get(row["island_uid"], {}), thr, tiger_map, archrep, arcog, mode)
+        cat, tier, rule, sec, flags = decide_tier(e)
+        vals = {"mge_category": cat, "mge_tier": tier, "mge_tier_label": TIER_LABEL.get(tier, {
+            "unclassified": "no MGE module", "not_screened": "not screened"}.get(cat, "")),
+            "mge_tier_rule": rule, "mge_secondary_modules": ";".join("%s:T%s(%s)" % s for s in sec),
+            "mge_flags": ";".join(flags), "provirus_state": provirus_state(cat, e),
+            "tiger_typing_support": tiger_typing_support(row, cat)}
+        vals.update(e["display"])
+        for c in TIER_COLUMNS:
+            out[c].append(vals.get(c, ""))
+    for c in TIER_COLUMNS:
+        cls[c] = out[c]
+    return cls
+
+
 def merge_into_calls(calls_path, cls):
     """--update-calls: add classification columns to island_calls.tsv (atomic rewrite)."""
     add = ["mge_class", "mge_confidence", "decision_rule", "genomad_call", "genomad_confident", "genomad_argmax",
-           "plasmid_evidence_score", "plasmid_evidence_tier", "ice_evidence_score", "ice_evidence_tier", "ice_completeness"]
+           "plasmid_evidence_score", "plasmid_evidence_tier", "ice_evidence_score", "ice_evidence_tier", "ice_completeness",
+           "mge_category", "mge_tier"]
+    add = [c for c in add if c in cls.columns]
     calls = mio.read_tsv(calls_path)
     tmp = keys.add_uid(calls)
     hit = cls.set_index("island_uid")
@@ -2504,6 +2975,7 @@ OUTPUT_PATTERNS = ["island_mge_classification.tsv", "gene_evidence.tsv", "classi
                    "classification_parameters.tsv", "mge_class_summary.tsv", "per_genome_class_counts.tsv",
                    "class_vs_tiger_type.tsv", "metadata_join_report.tsv", "analysis_blocks.tsv", "cmp_*.tsv",
                    "cargo_enrichment_by_class.tsv", "plasmid_*.tsv", "ice_*.tsv", "fig_*.png", "fig_*.svg",
+                   "mge_category_summary.tsv", "mge_tier_criteria.md",
                    os.path.join("sequences", "islands_*.fna")]
 
 
@@ -2664,6 +3136,9 @@ def summaries(cls, outdir):
                          os.path.join(outdir, "mge_class_summary.tsv"))
     ct = pd.crosstab(cls["mge_class"], cls["tiger_type"].replace("", "NA")).reset_index()
     mio.write_tsv_atomic(ct, os.path.join(outdir, "class_vs_tiger_type.tsv"))
+    if "mge_category" in cls.columns:
+        mio.write_tsv_atomic(cls.groupby(["mge_category", "mge_tier", "mge_tier_rule"]).size().rename("n").reset_index(),
+                             os.path.join(outdir, "mge_category_summary.tsv"))
 
 
 def run(args):
@@ -2703,10 +3178,22 @@ def run(args):
         warn("geNomad not configured: using --annotation-fallback (text-based, all calls provisional)")
         inp = {"gnm": None, "map_uid": {}, "fa_len": None, "checkv": {}, "vs2": {}, "conj": {}, "manifest": {},
                "conjugation_search": "annotation text only", "genetic_codes": set()}
+    tier_ctx = {}
     cls, gdf, method = build_classification(calls, inp["gnm"], inp["map_uid"], inp["checkv"], inp["vs2"], inp["conj"],
                                             genes_df, thr, fallback=inp["gnm"] is None, fa_len=inp["fa_len"],
-                                            conjugation_search=inp["conjugation_search"])
+                                            conjugation_search=inp["conjugation_search"], collect=tier_ctx)
     cls = add_layer_columns(cls)
+    archrep = arcog = None
+    if thr["domain"] == "A":
+        archrep, arcog = load_archrep(args.archrep_dir), load_arcog_hits(args.arcog_hits)
+        if archrep is None:
+            warn("--domain A without --archrep-dir: the attached-reference replication screen is not used")
+    elif args.archrep_dir or args.arcog_hits:
+        warn("--archrep-dir/--arcog-hits ignored for --domain %s: archaeal searches apply to archaeal input only"
+             % thr["domain"])
+    cls = add_tier_columns(cls, tier_ctx, thr, load_tiger_pfam_map(args.tiger_pfam_map), archrep, arcog,
+                           mode="geNomad" if method == "geNomad" else "annotation_fallback")
+    mio.write_text_atomic(tier_criteria_markdown(thr), os.path.join(outdir, "mge_tier_criteria.md"))
     score_type = cls["genomad_score_type"].iloc[0] if method == "geNomad" else "not used"
     n_uncl = int((cls["mge_class"] == "unclassified").sum())
     if n_uncl:
@@ -2883,7 +3370,15 @@ def build_parser():
     ap.add_argument("--virsorter-bin", default="virsorter")
     ap.add_argument("--conjscan-hits", default="", help="CONJscan hmmsearch --domtblout of the island proteins "
                     "(default: the one recorded in mge_screen_manifest.tsv, if any)")
-    ap.add_argument("--island-genes", default="", help="island_genes.tsv (integrase coordinates, cargo categories)")
+    ap.add_argument("--island-genes", default="", help="island_genes.tsv (integrase coordinates, cargo categories, "
+                    "TIGER Pfam annotation for the tiers)")
+    ap.add_argument("--archrep-dir", default="", help="--domain A: output dir of bin/archaeal_replication.py "
+                    "(archrep_hits/islands/manifest.tsv); ignored for B/M/G")
+    ap.add_argument("--arcog-hits", default="", help="--domain A: replication_arcog_hits.tsv of the replication-arCOG "
+                    "search run before classification; ignored for B/M/G")
+    ap.add_argument("--tiger-pfam-map", default=TIGER_PFAM_MAP, help="TIGER Pfam name -> accession table "
+                    "(default refs/tiger_pfam/pfam25_names.tsv)")
+    ap.add_argument("--print-tier-criteria", action="store_true", help="print the tier criteria document and exit")
     ap.add_argument("--island-summary", default="", help="deprecated alias source of the genome table")
     ap.add_argument("--genome-table", default="", help="results/island_summary_per_genome.tsv (genome universe)")
     ap.add_argument("--replicon-summary", default="")
@@ -2927,6 +3422,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.selftest:
         return selftest()
+    if args.print_tier_criteria:
+        sys.stdout.write(tier_criteria_markdown())
+        return 0
     if not args.island_calls:
         ap.error("--island-calls is required (or use --selftest)")
     if not 0 < args.genomad_min_score <= 1:
