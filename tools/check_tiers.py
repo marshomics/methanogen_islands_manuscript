@@ -368,7 +368,195 @@ def part_criteria():
     return []
 
 
-PARTS = {"bundle": (part_bundle, "TIERS_BUNDLE_OK"), "columns": (part_columns, "TIERS_COLUMNS_OK"),
+# ================================================================================ calibration part (leaf-T1:A3)
+EVID = os.path.join(REPO, "tests", "tiers", "evidence")
+CAL_FILES = ["manifest", "grid", "families", "paralog", "strata", "loo", "selected"]
+CAL_PINNED = ["bin/archaeal_replication.py", "tools/archrep_calibrate.py", "refs/archaeal_replication/refs.faa",
+              "refs/archaeal_replication/families.tsv"]
+
+
+def _git_ok(*args):
+    import subprocess
+    return subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True).returncode == 0
+
+
+def part_calibration():
+    """A3: calibration evidence made on morty (SGE) by the committed screen code and references, unchanged since its
+    commit; coverage of the specified data sets; the selection rule reproduces the selected row; screen_config.tsv
+    equals the selection; the paralog rule credits <= 5% of chromosomal Orc1/Cdc6 and MCM copies."""
+    errs = []
+    paths = {k: os.path.join(EVID, f"archrep_calibration_{k}.tsv") for k in CAL_FILES}
+    miss = [os.path.relpath(p, REPO) for p in paths.values() if not os.path.isfile(p)]
+    if miss:
+        return [f"missing evidence {miss}"]
+    man = {r["key"]: r["value"] for r in read_tsv(paths["manifest"])}
+    commit = man.get("code_commit", "")
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return [f"manifest code_commit {commit!r} is not a full commit id"]
+    if not _git_ok("merge-base", "--is-ancestor", commit, "HEAD"):
+        errs.append(f"code_commit {commit[:10]} is not an ancestor of HEAD")
+    for rel in CAL_PINNED:
+        if not _git_ok("diff", "--quiet", commit, "--", rel):
+            errs.append(f"{rel} changed since the calibration commit {commit[:10]}")
+        want = man.get(f"sha256_{rel}")
+        if want != sha256(os.path.join(REPO, rel)):
+            errs.append(f"{rel}: sha256 differs from the manifest")
+    if not man.get("sge_job_id") or not re.fullmatch(r"node\d+.*|morty.*", man.get("hostname", "")):
+        errs.append(f"not an SGE job on morty: host {man.get('hostname')!r}, job {man.get('sge_job_id')!r}")
+    if not man.get("nslots", "").isdigit() or int(man["nslots"]) > 12:
+        errs.append(f"nslots {man.get('nslots')!r} (at most 12)")
+    want_n = {"n_L": 45, "n_L_eligible": 42, "n_P_plasmids": 799, "n_M_genomes": 73, "n_E_genomes": 4}
+    for k, v in want_n.items():
+        if man.get(k) != str(v):
+            errs.append(f"manifest {k}={man.get(k)} (expected {v})")
+    if int(man.get("n_H_assemblies", "0")) < 200:
+        errs.append(f"only {man.get('n_H_assemblies')} plasmid-host assemblies with labelled chromosomes")
+    if "4bf6ac48e73087206c463830ecf90b60d9c370cc" not in man.get("input_methanogen_run_info", ""):
+        errs.append("methanogen negatives are not the 4bf6ac4 reference run")
+    # selection reproduces
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    import archrep_calibrate as cal
+    grid = read_tsv(paths["grid"])
+    rows = [dict(r, feasible=r["feasible"] == "True", D_macro=float(r["D_macro"]), R=float(r["R"]), B=float(r["B"]),
+                 evalue=float(r["evalue"]), ref_cov=float(r["ref_cov"]), target_cov=float(r["target_cov"]))
+            for r in grid]
+    if len(rows) != len(cal.GRID_EVALUE) * len(cal.GRID_REF_COV) * len(cal.GRID_TARGET_COV):
+        errs.append(f"grid has {len(rows)} rows")
+    sel = cal.select_row(rows)
+    marked = [r for r in rows if r["selected"] == "1"]
+    if marked != [sel]:
+        errs.append("the selection rule does not reproduce the selected grid row")
+    for k in ("evalue", "ref_cov", "target_cov"):
+        if float(man.get(f"selected_{k}", "nan")) != sel[k]:
+            errs.append(f"manifest selected_{k} differs from the grid")
+    # screen_config equals the selection
+    selected = {(r["section"], r["key"]): r["value"] for r in read_tsv(paths["selected"])}
+    cfg = read_tsv(os.path.join(REFS, "screen_config.tsv"))
+    got = {(r["section"], r["key"]): r["value"] for r in cfg}
+    if set(got) != set(selected):
+        errs.append(f"screen_config keys differ from the selection: {sorted(set(got) ^ set(selected))[:6]}")
+    for k, v in selected.items():
+        if k in got and (float(got[k]) != float(v) if k[0] != "family" else got[k] != v):
+            errs.append(f"screen_config {k} = {got[k]} but the calibration selected {v}")
+    bad_basis = [r["key"] for r in cfg if not r["basis"].startswith("calibration " + commit[:7])]
+    if bad_basis:
+        errs.append(f"screen_config rows without basis 'calibration {commit[:7]}': {bad_basis[:5]}")
+    # paralog gate at the selected cutoffs
+    par = read_tsv(paths["paralog"])
+    cut = {r["key"]: float(r["value"]) for r in read_tsv(paths["selected"]) if r["section"] == "paralog_identity"}
+    for fam in ("C16", "C08"):
+        r = [x for x in par if x["family"] == fam and x["selected"] == "1"]
+        if len(r) != 1 or float(r[0]["identity_cutoff"]) != cut.get(fam):
+            errs.append(f"{fam}: selected paralog row missing or not at the configured cutoff")
+        elif r[0]["false_credit_rate"] and float(r[0]["false_credit_rate"]) > 0.05:
+            errs.append(f"{fam}: {r[0]['chromosomal_credited']}/{r[0]['chromosomal_tested']} chromosomal copies credited")
+    if float(sel.get("null_rate", "1")) > 0.05:
+        errs.append(f"pooled chromosomal credit rate {sel.get('null_rate')} > 0.05")
+    pre = [r for r in read_tsv(os.path.join(EVID, "archrep_calibration_prespecified_grid.tsv"))]
+    if not pre or any(r["feasible"] == "True" for r in pre):
+        errs.append("pre-specified grid missing or not entirely infeasible (the revision would be unjustified)")
+    if not errs:
+        c16 = [x for x in par if x["family"] == "C16" and x["selected"] == "1"][0]
+        c08 = [x for x in par if x["family"] == "C08" and x["selected"] == "1"][0]
+        print(f"calibration {commit[:7]} on {man['hostname']} (SGE {man['sge_job_id']}, {man['nslots']} slots): "
+              f"E <= {sel['evalue']}, ref_cov >= {sel['ref_cov']}, target_cov >= {sel['target_cov']}; "
+              f"Orc1/Cdc6 cutoff {c16['identity_cutoff']} ({c16['chromosomal_credited']}/{c16['chromosomal_tested']} "
+              f"chromosomal credited), MCM cutoff {c08['identity_cutoff']} ({c08['chromosomal_credited']}/"
+              f"{c08['chromosomal_tested']}); D_macro {sel['D_macro']}, R {sel['R']}")
+    return errs
+
+
+# ================================================================================ validation parts (leaf-T4)
+VSETS = os.path.join(REPO, "tests", "tiers", "validation_sets")
+FROZEN = ["bin", "refs", "run_pipeline.sh", "hmms/arcog_replication.tsv"]
+
+
+def _validation_common():
+    errs = []
+    need = [os.path.join(EVID, f"validation_{k}.tsv") for k in ("results", "summary", "gates", "manifest")] + \
+        [os.path.join(VSETS, f) for f in ("decoys.tsv", "plasmids.tsv", "viruses.tsv", "selection_manifest.tsv")]
+    miss = [os.path.relpath(p, REPO) for p in need if not os.path.isfile(p)]
+    if miss:
+        return None, None, [f"missing {miss}"]
+    man = {r["key"]: r["value"] for r in read_tsv(os.path.join(EVID, "validation_manifest.tsv"))}
+    commit = man.get("code_commit", "")
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return None, None, [f"validation code_commit {commit!r}"]
+    if not _git_ok("merge-base", "--is-ancestor", commit, "HEAD"):
+        errs.append(f"validation commit {commit[:10]} is not an ancestor of HEAD")
+    for rel in FROZEN:
+        if not _git_ok("diff", "--quiet", commit, "--", rel):
+            errs.append(f"{rel} changed since the validation commit {commit[:10]} (not the frozen code)")
+    for f in sorted(os.listdir(VSETS)):
+        want = man.get(f"sha256_validation_sets/{f}")
+        if want and want != sha256(os.path.join(VSETS, f)):
+            errs.append(f"validation_sets/{f} changed after the classification run")
+    if not all(man.get(f"sha256_validation_sets/{f}") for f in ("decoys.tsv", "plasmids.tsv", "viruses.tsv")):
+        errs.append("classification manifest lacks the selection checksums")
+    if not man.get("sge_job_id") or not re.fullmatch(r"node\d+.*", man.get("hostname", "")) or \
+            not man.get("nslots", "").isdigit() or int(man["nslots"]) > 12:
+        errs.append(f"not an SGE job on morty within 12 slots: {man.get('hostname')}, {man.get('sge_job_id')}, "
+                    f"{man.get('nslots')}")
+    for k, v in man.items():
+        if k.startswith("step_") and not v.startswith("rc=0"):
+            errs.append(f"{k}: {v}")
+    res = read_tsv(os.path.join(EVID, "validation_results.tsv"))
+    return man, res, errs
+
+
+def part_decoys():
+    """V1: decoys at Tier 1 or 2 in any category <= 5%, at Tier 1 <= 1% (recomputed from the per-element results)."""
+    man, res, errs = _validation_common()
+    if res is None:
+        return errs
+    n_sel = len(read_tsv(os.path.join(VSETS, "decoys.tsv")))
+    d = [r for r in res if r["set"] == "decoy"]
+    if len(d) != n_sel or n_sel < 100:
+        errs.append(f"{len(d)} decoy results for {n_sel} selected decoys")
+    t12 = sum(r["mge_tier"] in ("1", "2") for r in d)
+    t1 = sum(r["mge_tier"] == "1" for r in d)
+    if d and t12 / len(d) > 0.05:
+        errs.append(f"{t12}/{len(d)} decoys at Tier 1-2 (> 5%)")
+    if d and t1 / len(d) > 0.01:
+        errs.append(f"{t1}/{len(d)} decoys at Tier 1 (> 1%)")
+    if not errs:
+        cats = collections.Counter((r["mge_category"], r["mge_tier"]) for r in d)
+        print(f"decoys {len(d)}: Tier 1-2 {t12} ({t12 / len(d):.3f}), Tier 1 {t1}; categories {sorted(cats.items())}")
+    return errs
+
+
+def part_positives():
+    """V2: a result row per selected element; plasmid categories on held-out plasmids and provirus/phage_plasmid on
+    archaeal viruses at >= 10 x max(decoy rate, 1/N decoys)."""
+    man, res, errs = _validation_common()
+    if res is None:
+        return errs
+    n = {s: len(read_tsv(os.path.join(VSETS, f))) for s, f in (("decoy", "decoys.tsv"), ("plasmid", "plasmids.tsv"),
+                                                              ("virus", "viruses.tsv"))}
+    got = collections.Counter(r["set"] for r in res)
+    for s in n:
+        if got[s] != n[s]:
+            errs.append(f"{s}: {got[s]} result rows for {n[s]} selected elements")
+    d = [r for r in res if r["set"] == "decoy"]
+    floor = 1.0 / len(d) if d else 1.0
+    out = []
+    for s, cats in (("plasmid", {"integrated_plasmid", "phage_plasmid"}), ("virus", {"provirus", "phage_plasmid"})):
+        dr = sum(r["mge_category"] in cats for r in d) / len(d) if d else 0.0
+        pos = [r for r in res if r["set"] == s]
+        pr = sum(r["mge_category"] in cats for r in pos) / len(pos) if pos else 0.0
+        if pr < 10 * max(dr, floor):
+            errs.append(f"{s}: rate {pr:.3f} < 10 x max(decoy {dr:.3f}, 1/{len(d)})")
+        out.append(f"{s} {pr:.3f} vs decoy {dr:.3f}")
+    if not os.path.getsize(os.path.join(EVID, "validation_summary.tsv")):
+        errs.append("validation_summary.tsv empty")
+    if not errs:
+        print("; ".join(out))
+    return errs
+
+
+PARTS = {"bundle": (part_bundle, "TIERS_BUNDLE_OK"), "calibration": (part_calibration, "TIERS_CALIBRATION_OK"),
+         "decoys": (part_decoys, "TIERS_DECOYS_OK"), "positives": (part_positives, "TIERS_POSITIVES_OK"),
+         "columns": (part_columns, "TIERS_COLUMNS_OK"),
          "legacy": (part_legacy, "TIERS_LEGACY_OK"), "criteria": (part_criteria, "TIERS_CRITERIA_OK")}
 ALL_PARTS = ["bundle", "calibration", "columns", "legacy", "criteria", "decoys", "positives", "runs", "docs", "effects"]
 
