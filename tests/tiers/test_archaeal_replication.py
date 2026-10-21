@@ -70,14 +70,15 @@ def test_reference_bundle_matches_attachment():
 def test_planted_plasmid_specific_reference_is_found_and_credited(screen):
     refs, thr, classes, prof = screen
     rng = random.Random(1)
-    rep = first(refs, "C01")
+    ps = sorted(c for c, v in classes.items() if v == "plasmid_specific")      # as calibrated (screen_config.tsv)
+    rep = next(r for r in refs if r["cluster"] in ps and not r["id"].startswith("ArchPlas"))
     prot = background(rng, 150, "G1")
     prot["G1_planted"] = mutate(rng, rep["seq"], 0.15)
     island_of = {"G1_planted": "G1|i1", "G1_00001": "G1|i1", "G1_00002": "G1|i2"}
     rows = by_gene(ar.screen_genome("G1", prot, island_of, refs, prof, classes, thr))
     assert set(rows) == {"G1_planted"}, "random proteins must not be accepted"
     r = rows["G1_planted"]
-    assert r["cluster"] == "C01" and r["family_class"] == "plasmid_specific"
+    assert r["cluster"] == rep["cluster"] and r["family_class"] == "plasmid_specific"
     assert r["credited"] == 1 and r["outcome"] == "plasmid-specific family"
     assert r["ref_cov"] >= 0.9 and r["target_cov"] >= 0.9 and 0.8 <= r["identity"] <= 0.9
     assert r["Z"] == len(prot)

@@ -1,0 +1,49 @@
+level	stratum	n_plasmids	n_detected	detection_rate	ci_low	ci_high	in_macro_average
+phylum	Halobacteriota	728	165	0.2266	0.1977	0.2584	0
+phylum	Thermoproteota	28	12	0.4286	0.2651	0.6093	0
+phylum	AGJL01	18	2	0.1111	0.031	0.328	0
+phylum	Methanobacteriota_B	11	6	0.5455	0.2801	0.7873	0
+phylum	Methanobacteriota	9	0	0.0	0.0	0.2991	0
+phylum	Nanohalarchaeota	3	0	0.0	0.0	0.5615	0
+phylum	Micrarchaeota	1	0	0.0	0.0	0.7935	0
+phylum	Thermoplasmatota	1	0	0.0	0.0	0.7935	0
+class	Halobacteria	711	164	0.2307	0.2012	0.263	1
+class	Thermoprotei_A	23	12	0.5217	0.3296	0.7076	1
+class	Methanococci	18	2	0.1111	0.031	0.328	1
+class	Methanosarcinia	16	1	0.0625	0.0111	0.2833	1
+class	Thermococci	11	6	0.5455	0.2801	0.7873	1
+class	Methanobacteria	9	0	0.0	0.0	0.2991	1
+class	Thermoprotei	4	0	0.0	0.0	0.4899	0
+class	Nanosalinia	3	0	0.0	0.0	0.5615	0
+class	Archaeoglobi	1	0	0.0	0.0	0.7935	0
+class	Micrarchaeia	1	0	0.0	0.0	0.7935	0
+class	Nitrososphaeria	1	0	0.0	0.0	0.7935	0
+class	Thermoplasmata	1	0	0.0	0.0	0.7935	0
+order	Halobacteriales	711	164	0.2307	0.2012	0.263	0
+order	Sulfolobales	23	12	0.5217	0.3296	0.7076	0
+order	Methanococcales	18	2	0.1111	0.031	0.328	0
+order	Methanosarcinales	14	1	0.0714	0.0127	0.3147	0
+order	Thermococcales	11	6	0.5455	0.2801	0.7873	0
+order	Methanobacteriales	9	0	0.0	0.0	0.2991	0
+order	Nanosalinales	3	0	0.0	0.0	0.5615	0
+order	Thermofilales	3	0	0.0	0.0	0.5615	0
+order	Methanotrichales	2	0	0.0	0.0	0.6576	0
+order	Archaeoglobales	1	0	0.0	0.0	0.7935	0
+order	Burarchaeales	1	0	0.0	0.0	0.7935	0
+order	Nitrososphaerales	1	0	0.0	0.0	0.7935	0
+order	Thermoplasmatales	1	0	0.0	0.0	0.7935	0
+order	Thermoproteales	1	0	0.0	0.0	0.7935	0
+mge_class	plasmid	408	74	0.1814	0.147	0.2217	0
+mge_class	plasmid_with_viral_genes	385	111	0.2883	0.2453	0.3355	0
+mge_class	prophage_bearing_plasmid	5	0	0.0	0.0	0.4345	0
+mge_class	phage_plasmid	1	0	0.0	0.0	0.7935	0
+host_source	existing_metadata	482	96	0.1992	0.166	0.2371	0
+host_source	ncbi_strain_exact	176	55	0.3125	0.2486	0.3844	0
+host_source	ncbi_sequence_link	110	26	0.2364	0.1667	0.3238	0
+host_source	unresolved	31	8	0.2581	0.137	0.4325	0
+state	paralog-prone plasmid proteins						0
+paralog_state	closer to the host copy	2					0
+paralog_state	credited extra copy	209					0
+paralog_state	extra copy below the identity cutoff	831					0
+paralog_state	host chromosome not labelled	249					0
+paralog_state	sole copy (no host chromosome copy)	61					0

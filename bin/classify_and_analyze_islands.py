@@ -2534,7 +2534,10 @@ def tier_criteria_markdown(thr=None):
          "(plasmid/viral-tier arCOGs count as replication genes except casposon PolB; core and associated arCOGs are "
          "reported as host-type replication machinery and define nothing). Bacterial input uses neither.",
          "- One protein is one gene: Prokka genes are mapped to geNomad genes by coordinate overlap (>= 50% of the "
-         "shorter gene) before counting distinct genes.", "",
+         "shorter gene) before counting distinct genes.",
+         "- Calibration of the archaeal screen (thresholds, family classes, paralog identity cutoffs, the measured "
+         "recall and chromosomal hit rates, and the rule revision after the first run): "
+         "docs/archaeal_replication_calibration.md.", "",
          "## Rules", "", "| rule | category | tier | criterion |", "|---|---|---|---|"]
     for rid, cat, tier, txt in tier_rule_text(thr):
         L.append("| %s | %s | %s | %s |" % (rid, cat, tier if tier != "" else "-", txt))

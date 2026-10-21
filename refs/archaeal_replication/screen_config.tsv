@@ -1,26 +1,29 @@
-# Thresholds and family classes of bin/archaeal_replication.py. PROVISIONAL until the calibration
-# (tools/archrep_calibrate.py; tests/tiers/evidence/archrep_calibration*.tsv) selects them; basis says which.
+# Thresholds, family classes and paralog identity cutoffs of bin/archaeal_replication.py, selected by the calibration
+# (tools/archrep_calibrate.py run at e2ae1a3; rule revision r2: identity cutoff, see the tool docstring).
 section	key	value	basis
-threshold	evalue	1e-05	provisional
-threshold	dom_evalue	0.001	provisional
-threshold	ref_cov	0.5	provisional
-threshold	target_cov	0.3	provisional
-threshold	margin_bits	0	provisional
-family	C01	plasmid_specific	prior
-family	C02	plasmid_specific	prior
-family	C03	plasmid_specific	prior
-family	C04	plasmid_specific	prior
-family	C05	plasmid_specific	prior
-family	C06	plasmid_specific	prior
-family	C07	plasmid_specific	prior
-family	C08	paralog_prone	prior
-family	C09	plasmid_specific	prior
-family	C10	plasmid_specific	prior
-family	C11	plasmid_specific	prior
-family	C12	plasmid_specific	prior
-family	C13	plasmid_specific	prior
-family	C14	plasmid_specific	prior
-family	C15	plasmid_specific	prior
-family	C16	paralog_prone	prior
-paralog_identity	C08	0.9	provisional
-paralog_identity	C16	0.9	provisional
+threshold	evalue	1e-05	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+threshold	dom_evalue	0.001	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+threshold	ref_cov	0.3	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+threshold	target_cov	0.5	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+threshold	margin_bits	0.0	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C01	paralog_prone	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C02	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C03	paralog_prone	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C04	paralog_prone	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C05	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C06	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C07	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C08	paralog_prone	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C09	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C10	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C11	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C12	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C13	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C14	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C15	plasmid_specific	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+family	C16	paralog_prone	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+paralog_identity	C01	0.9	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+paralog_identity	C03	0.9	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+paralog_identity	C04	0.9	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+paralog_identity	C08	0.6	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+paralog_identity	C16	0.9	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)

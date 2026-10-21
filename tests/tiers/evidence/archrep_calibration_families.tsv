@@ -1,0 +1,17 @@
+cluster	family	prior_class	class	n_references	n_literature	loo_eligible	loo_recalled	prev_H	n_H	prev_M	n_M	prev_E	n_E	n_plasmids_with_hit
+C01	pHK2-type RC Rep, superfamily I	plasmid_specific	paralog_prone	8	8	8	8	0.1129	28	0.0	0	0.0	0	7
+C02	pSCM201-type Rep	plasmid_specific	plasmid_specific	2	2	2	2	0.0081	2	0.0	0	0.0	0	3
+C03	pHH1-type RepH	plasmid_specific	paralog_prone	2	2	2	1	0.0847	21	0.0	0	0.0	0	74
+C04	pTN2-type SF1 helicase	plasmid_specific	paralog_prone	2	2	2	2	0.1774	44	0.0	0	0.0	0	5
+C05	pT26-2-type RepA	plasmid_specific	plasmid_specific	3	3	3	3	0.0	0	0.0411	3	0.0	0	2
+C06	pTN2-type primase-polymerase	plasmid_specific	plasmid_specific	2	2	2	2	0.004	1	0.0	0	0.0	0	2
+C07	pXZ1-type Rep	plasmid_specific	plasmid_specific	1	1	0	0	0.004	1	0.0	0	0.0	0	0
+C08	pTAU4-type MCM	paralog_prone	paralog_prone	3	3	3	3	0.7702	191	1.0	73	0.0	0	40
+C09	pRN1-type primase-polymerase	plasmid_specific	plasmid_specific	2	2	2	2	0.0202	5	0.0	0	0.0	0	5
+C10	pGT5-type RC Rep, superfamily II	plasmid_specific	plasmid_specific	3	3	3	3	0.0	0	0.0	0	0.0	0	2
+C11	pRT1-type Rep	plasmid_specific	plasmid_specific	2	2	2	2	0.0	0	0.0	0	0.0	0	0
+C12	pKEF9-type Rep	plasmid_specific	plasmid_specific	4	4	4	4	0.0081	2	0.0	0	0.0	0	7
+C13	pC2A-type RC Rep, superfamily I	plasmid_specific	plasmid_specific	1	1	0	0	0.0	0	0.0	0	0.0	0	1
+C14	pTP2-type RC Rep, superfamily I	plasmid_specific	plasmid_specific	2	2	2	1	0.0161	4	0.0	0	0.0	0	1
+C15	pMTBMA4-type Rep	plasmid_specific	plasmid_specific	1	1	0	0	0.0	0	0.0	0	0.0	0	0
+C16	pFZ1-type Orc1/Cdc6	paralog_prone	paralog_prone	348	7	7	7	1.0	248	1.0	73	0.0	0	627
