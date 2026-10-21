@@ -2519,7 +2519,8 @@ TIER_RULES = [
      "attached-reference replication gene or a plasmid/viral replication arCOG) AND element evidence."),
     ("IP2", "integrated_plasmid", 2, "a replication gene not meeting IP1: a Rep gene (geNomad annotation or TIGER "
      "Pfam on the panels; archaeal input also a credited plasmid-specific attached-reference family or a "
-     "plasmid/viral replication arCOG other than casposon PolB) or a non-conjugative geNomad plasmid hallmark."),
+     "plasmid/viral replication arCOG other than casposon PolB), or a non-conjugative geNomad plasmid hallmark with "
+     "geNomad plasmid score >= chromosome score (a hallmark without plasmid support is not replication evidence)."),
     ("IP3", "integrated_plasmid", 3, "archaeal input only: the only replication evidence is a credited extra copy of a "
      "paralog-prone family (Orc1/Cdc6 or MCM closer to the plasmid references than to every host copy)."),
     ("IME1", "IME", 1, "relaxase without an MPF module (< 2 MPF components); the relaxase is a CONJScan MOB profile hit."),
@@ -2762,6 +2763,7 @@ def tier_evidence(row, ctx, thr, tiger_map, archrep=None, arcog=None, mode="geNo
     hall_ok = mph >= 1 and len(set(ev["plasmid_hallmark_nonconj_genes"])) >= mph     # as legacy plasmid_module
     mf = module_flags(ev)
     p, c = _f(row.get("genomad_plasmid_score")), _f(row.get("genomad_chromosome_score"))
+    p_ge_c = p == p and c == c and p >= c
     tools = _i(row.get("n_corroborations")) if mode == "geNomad" else 0
     top, conf = str(row.get("genomad_argmax", "") or ""), bool(_i(row.get("genomad_confident")))
     mvh = int(thr["min_virus_hallmark"])
@@ -2775,8 +2777,8 @@ def tier_evidence(row, ctx, thr, tiger_map, archrep=None, arcog=None, mode="geNo
     e = {"virion": bool(mf["virion_module"]), "virion_full": bool(mf["virion_full"]), "tools": tools,
          "checkv_ok": _checkv_ok(row.get("checkv_quality")), "element": elem, "viral_signal": bool(viral_signal),
          "rep": bool(rep), "replicon": bool(rep) and bool(par | hall),
-         "rep_line": bool(rep) or hall_ok, "extra_copy": bool(extra_copy) and archaea,
-         "p_ge_c": p == p and c == c and p >= c, "p_gt_c": p == p and c == c and p > c, "homology": bool(homology),
+         "rep_line": bool(rep) or (hall_ok and p_ge_c), "extra_copy": bool(extra_copy) and archaea,
+         "p_ge_c": p_ge_c, "p_gt_c": p == p and c == c and p > c, "homology": bool(homology),
          "relaxase": bool(mf["relaxase"]), "relaxase_kinds": kinds, "t4cp": "T4CP" in comps, "virb4": "VirB4" in comps,
          "n_mpf": mf["n_mpf_components"], "screened": mode != "geNomad" or bool(_i(row.get("has_genomad"))),
          "genomad_plasmid_confident": top == "plasmid" and conf, "archaea": archaea, "mode": mode,

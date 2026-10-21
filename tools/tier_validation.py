@@ -28,6 +28,10 @@ Validation sets (rules fixed before scoring; seed SEED)
             is one NC_ accession (single segment), length >= MIN_LEN; at most PER_FAMILY per virus family.
             Pseudo-genome = a methanogen proteome of the reference run (the i-th genome in sorted order for the i-th
             virus, cycling) + the virus proteins (prodigal -p meta); island = the virus genome.
+  Confirmation set (select --confirm-of DIR --sets DIR/confirm; seed SEED + CONFIRM_SEED_OFFSET): chosen by the same
+  rules but disjoint from the sets in DIR - decoy windows also FLANK bp away from DIR's windows (ids VC....), held-out
+  plasmids and viruses not in DIR (the Virus-Host DB download of DIR's selection reused) - to confirm a rule revised
+  after a gate result on data that played no part in the revision (score --tag confirm).
   Every element is given element evidence (source TIGER), so decoys and positives are scored alike; for decoys
   this is conservative (Tier 1 rules that need element evidence can fire). Plasmids and viruses have no TIGER Pfam
   annotation (no TIGER run on them).
@@ -71,6 +75,7 @@ MIN_LEN = 2000
 MAX_PLASMID = 200000
 PER_CLASS = 15
 PER_FAMILY = 10
+CONFIRM_SEED_OFFSET = 100   # seed of a confirmation set (select --confirm-of)
 VHDB_URL = "https://www.genome.jp/ftp/db/virushostdb/virushostdb.tsv"
 EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 CAT_PLASMID = {"integrated_plasmid", "phage_plasmid"}
@@ -133,7 +138,7 @@ def _segments(row):
     return segs
 
 
-def select_decoys(run, rng):
+def select_decoys(run, rng, avoid=None, prefix="VD"):
     calls = mio.read_tsv(os.path.join(run, "results", "island_calls.tsv"))
     ok = calls[~calls.get("qc_pass", pd.Series(["1"] * len(calls))).str.lower().isin(("0", "false", "no"))]
     lengths = sorted(int(float(x)) for x in ok["length_bp"])
@@ -146,6 +151,8 @@ def select_decoys(run, rng):
     contigs = {g: {k: len(v) for k, v in read_fasta(os.path.join(pg, g, "genome.fa")).items()} for g in genomes}
     glen = [sum(contigs[g].values()) for g in genomes]
     out, taken = [], collections.defaultdict(list)
+    for r in (avoid.to_dict("records") if avoid is not None else []):    # windows of an earlier set, +- FLANK
+        taken[(r["genome"], r["contig"])].append((int(r["start"]) - FLANK, int(r["end"]) + FLANK))
     while len(out) < N_DECOYS:
         L = rng.choice(lengths)
         for _attempt in range(1000):
@@ -159,14 +166,14 @@ def select_decoys(run, rng):
             if any(not (e < a or s > b) for a, b in excl[(g, c)] + taken[(g, c)]):
                 continue
             taken[(g, c)].append((s - FLANK, e + FLANK))
-            out.append({"element": "VD%04d" % (len(out) + 1), "genome": g, "contig": c, "start": s, "end": e,
+            out.append({"element": "%s%04d" % (prefix, len(out) + 1), "genome": g, "contig": c, "start": s, "end": e,
                         "length_bp": L})
             break
     return pd.DataFrame(out), {"n_island_lengths": len(lengths), "n_genomes": len(genomes),
                                "island_calls_sha256": sha256(os.path.join(run, "results", "island_calls.tsv"))}
 
 
-def select_plasmids(db, calwork, rng):
+def select_plasmids(db, calwork, rng, exclude=frozenset()):
     sys.path.insert(0, os.path.join(REPO, "bin"))
     import archaeal_replication as ar
     pm = mio.read_tsv(os.path.join(db, META_TSV))
@@ -189,6 +196,8 @@ def select_plasmids(db, calwork, rng):
         if r["archplas_id"] in origin or r["archplas_id"] in near or not MIN_LEN <= size <= MAX_PLASMID:
             continue
         pool.append(r)
+    n_pool = len(pool)
+    pool = [r for r in pool if r["archplas_id"] not in exclude]
     by_class = collections.defaultdict(list)
     for r in sorted(pool, key=lambda x: x["archplas_id"]):
         by_class[r["gtdb_class"]].append(r)
@@ -201,14 +210,18 @@ def select_plasmids(db, calwork, rng):
                         "gtdb_class": cl, "gtdb_genus": r["gtdb_genus"], "size_bp": int(float(r["size_bp"])),
                         "mge_class": r["mge_class"]})
     info = {"n_plasmids": len(pm), "n_with_reference": len(set(pm["archplas_id"]) & origin),
-            "n_near_reference": len(near), "n_pool": len(pool), "meta_sha256": sha256(os.path.join(db, META_TSV)),
+            "n_near_reference": len(near), "n_pool": n_pool, "n_pool_after_exclusion": len(pool),
+            "meta_sha256": sha256(os.path.join(db, META_TSV)),
             "calibration_records_sha256": sha256(os.path.join(calwork, "records.jsonl.gz"))}
     return pd.DataFrame(out), info
 
 
-def select_viruses(work, rng):
+def select_viruses(work, rng, exclude=frozenset(), vhdb=""):
     p = os.path.join(work, "virushostdb.tsv")
-    subprocess.run(["curl", "-s", "-f", "-m", "300", "-o", p, VHDB_URL], check=True)
+    if vhdb:
+        shutil.copyfile(vhdb, p)            # the earlier set's download: the same database release for both sets
+    else:
+        subprocess.run(["curl", "-s", "-f", "-m", "300", "-o", p, VHDB_URL], check=True)
     t = pd.read_csv(p, sep="\t", dtype=str, keep_default_na=False)
     rows = []
     for r in t.to_dict("records"):
@@ -230,13 +243,15 @@ def select_viruses(work, rng):
             uniq.append(r)
     by_fam = collections.defaultdict(list)
     for r in uniq:
-        by_fam[r["virus_family"]].append(r)
+        if r["element"] not in exclude:
+            by_fam[r["virus_family"]].append(r)
     out = []
     for f in sorted(by_fam):
         rr = by_fam[f]
         out += sorted(rr if len(rr) <= PER_FAMILY else rng.sample(rr, PER_FAMILY), key=lambda x: x["element"])
     return pd.DataFrame(out), {"virushostdb_sha256": sha256(p), "virushostdb_rows": len(t),
-                               "n_archaeal_single_refseq": len(uniq), "downloaded_utc": _now()}
+                               "n_archaeal_single_refseq": len(uniq), "n_excluded": len(exclude),
+                               "downloaded_utc": _now() if not vhdb else "reused " + vhdb}
 
 
 def fetch_viruses(acc, dest):
@@ -259,13 +274,23 @@ def _now():
 
 
 def cmd_select(a):
-    os.makedirs(SETS, exist_ok=True)
+    sets = a.sets
+    os.makedirs(sets, exist_ok=True)
     os.makedirs(a.work, exist_ok=True)
-    info = {"seed": SEED, "selected_utc": _now(), "host": socket.gethostname(), "methanogen_run": a.methanogens,
+    seed = SEED + (CONFIRM_SEED_OFFSET if a.confirm_of else 0)
+    info = {"seed": seed, "selected_utc": _now(), "host": socket.gethostname(), "methanogen_run": a.methanogens,
             "db": a.db, "calibration_work": a.calwork}
-    dec, i1 = select_decoys(a.methanogens, random.Random(SEED))
-    pla, i2 = select_plasmids(a.db, a.calwork, random.Random(SEED + 1))
-    vir, i3 = select_viruses(a.work, random.Random(SEED + 2))
+    prev = {}
+    if a.confirm_of:
+        # a confirmation set: disjoint from the earlier set (decoy windows apart by FLANK, other plasmids and viruses)
+        prev = {n: mio.read_tsv(os.path.join(a.confirm_of, n + ".tsv")) for n in ("decoys", "plasmids", "viruses")}
+        info.update(confirm_of=os.path.relpath(a.confirm_of, REPO), **{
+            "confirm_of_sha256_%s.tsv" % n: sha256(os.path.join(a.confirm_of, n + ".tsv")) for n in prev})
+    dec, i1 = select_decoys(a.methanogens, random.Random(seed), prev.get("decoys"), "VC" if a.confirm_of else "VD")
+    pla, i2 = select_plasmids(a.db, a.calwork, random.Random(seed + 1),
+                              frozenset(prev["plasmids"]["element"]) if prev else frozenset())
+    vir, i3 = select_viruses(a.work, random.Random(seed + 2),
+                             frozenset(prev["viruses"]["element"]) if prev else frozenset(), a.virushostdb)
     seqs = fetch_viruses(list(vir["element"]), os.path.join(a.work, "viruses.fna"))
     vir["refseq_version"] = [seqs.get(x, ("", ""))[0] for x in vir["element"]]
     vir["length_bp"] = [len(seqs.get(x, ("", ""))[1]) for x in vir["element"]]
@@ -275,7 +300,7 @@ def cmd_select(a):
     vir = vir[(vir["length_bp"] >= MIN_LEN)].reset_index(drop=True)
     write_fasta(os.path.join(a.work, "viruses.fna"), [(seqs[x][0], seqs[x][1]) for x in vir["element"]])
     for name, df in (("decoys", dec), ("plasmids", pla), ("viruses", vir)):
-        mio.write_tsv_atomic(df, os.path.join(SETS, name + ".tsv"))
+        mio.write_tsv_atomic(df, os.path.join(sets, name + ".tsv"))
     info.update({f"decoys_{k}": v for k, v in i1.items()})
     info.update({f"plasmids_{k}": v for k, v in i2.items()})
     info.update({f"viruses_{k}": v for k, v in i3.items()})
@@ -285,9 +310,9 @@ def cmd_select(a):
                                       MIN_LEN=MIN_LEN, MAX_PLASMID=MAX_PLASMID, PER_CLASS=PER_CLASS,
                                       PER_FAMILY=PER_FAMILY)))
     for name in ("decoys", "plasmids", "viruses"):
-        info[f"sha256_{name}.tsv"] = sha256(os.path.join(SETS, name + ".tsv"))
+        info[f"sha256_{name}.tsv"] = sha256(os.path.join(sets, name + ".tsv"))
     mio.write_tsv_atomic(pd.DataFrame(sorted(info.items()), columns=["key", "value"]),
-                         os.path.join(SETS, "selection_manifest.tsv"))
+                         os.path.join(sets, "selection_manifest.tsv"))
     print(f"[select] decoys {len(dec)}, plasmids {len(pla)} ({pla['gtdb_class'].nunique()} classes), viruses "
           f"{len(vir)} ({vir['virus_family'].nunique()} families); missing {len(missing)}, short {len(short)}")
     return 0
@@ -334,7 +359,7 @@ def cmd_build(a):
         shutil.rmtree(pg_out)
     os.makedirs(pg_out)
     calls, genes, seqs, gt = [], [], [], {}
-    dec = mio.read_tsv(os.path.join(SETS, "decoys.tsv"))
+    dec = mio.read_tsv(os.path.join(a.sets, "decoys.tsv"))
     run = a.methanogens
     for g, sub in dec.groupby("genome"):
         gdir = os.path.join(run, "per_genome", g)
@@ -359,7 +384,7 @@ def cmd_build(a):
                            annot=f["annot"])
                 genes.append(row)
     # plasmids: host chromosome proteins + plasmid proteins
-    pla = mio.read_tsv(os.path.join(SETS, "plasmids.tsv"))
+    pla = mio.read_tsv(os.path.join(a.sets, "plasmids.tsv"))
     pfa = read_fasta(os.path.join(a.db, "representative_plasmids.fasta"))
     pfaa = os.path.join(a.db, "representative_plasmids.faa")
     pprot = read_fasta(pfaa)
@@ -392,7 +417,7 @@ def cmd_build(a):
             s, e, st = pcoord[k]
             genes.append(_gene(acc, pid, pid, k, s, e, st, "TIGER"))
     # viruses: methanogen background proteome + virus proteins
-    vir = mio.read_tsv(os.path.join(SETS, "viruses.tsv"))
+    vir = mio.read_tsv(os.path.join(a.sets, "viruses.tsv"))
     vfa = {k.split(".")[0]: (k, s) for k, s in read_fasta(os.path.join(w, "viruses.fna")).items()}
     bg = sorted(g for g in os.listdir(os.path.join(run, "per_genome"))
                 if os.path.isfile(os.path.join(run, "per_genome", g, "protein", "protein.faa")))
@@ -465,12 +490,18 @@ def cmd_classify(a):
                 os.path.join(w, "archaeal_replication", "archrep_manifest.tsv"),
                 os.path.join(w, "replication_arcogs_search", "replication_arcog_hits.tsv")]
         miss = [x for x in need if not os.path.isfile(x)]
-        if miss or old.get("code_commit") != a.reuse_searches:
-            raise SystemExit("--reuse-searches %s: missing %s or classify_manifest code_commit %s" % (
-                a.reuse_searches, miss, old.get("code_commit")))
-        for name, _cmd in steps:
-            reused.append(("step_%s" % name, "reused from code %s: %s" % (a.reuse_searches, old.get("step_" + name))))
-            print(f"[classify] {name}: reused from {a.reuse_searches[:7]} ({old.get('step_' + name)})", flush=True)
+        origin = {}
+        for name, _cmd in steps:          # follow an earlier reuse back to the run that produced the outputs
+            v = str(old.get("step_" + name, ""))
+            m = re.fullmatch(r"reused from code ([0-9a-f]{40}): (.*)", v)
+            origin[name] = (m.group(1), m.group(2)) if m else (old.get("code_commit", ""), v)
+        bad = {n: o for n, (o, _v) in origin.items() if o != a.reuse_searches}
+        if miss or bad:
+            raise SystemExit("--reuse-searches %s: missing %s; outputs from other code: %s" % (a.reuse_searches, miss,
+                                                                                                bad))
+        for name, (o, v) in origin.items():
+            reused.append(("step_%s" % name, "reused from code %s: %s" % (o, v)))
+            print(f"[classify] {name}: reused from {o[:7]} ({v})", flush=True)
         steps = []
     for name, cmd in steps:
         t0 = time.time()
@@ -502,7 +533,8 @@ def cmd_classify(a):
            ("nslots", os.environ.get("NSLOTS", "")), ("finished_utc", _now())] + \
           reused + [("step_%s" % n, "rc=%s seconds=%s" % (rc, s)) for n, rc, s in log] + \
           [("sha256_code/%s" % f, sha256(os.path.join(REPO, f))) for f in CODE_DIGESTS] + \
-          [("sha256_validation_sets/%s" % f, sha256(os.path.join(SETS, f))) for f in sorted(os.listdir(SETS))]
+          [("sha256_validation_sets/%s" % os.path.relpath(os.path.join(a.sets, f), SETS), sha256(os.path.join(a.sets, f)))
+           for f in sorted(os.listdir(a.sets)) if os.path.isfile(os.path.join(a.sets, f))]
     mio.write_tsv_atomic(pd.DataFrame(man, columns=["key", "value"]), os.path.join(w, "classify_manifest.tsv"))
     return p.returncode
 
@@ -514,8 +546,10 @@ def cmd_score(a):
     calls = mio.read_tsv(os.path.join(w, "island_calls.tsv"))
     vset = dict(zip(calls["island_uid"], calls["validation_set"]))
     by = {r["island_uid"]: r for r in cls.to_dict("records")}
-    sel = {"decoy": mio.read_tsv(os.path.join(SETS, "decoys.tsv")), "plasmid": mio.read_tsv(os.path.join(SETS, "plasmids.tsv")),
-           "virus": mio.read_tsv(os.path.join(SETS, "viruses.tsv"))}
+    sel = {"decoy": mio.read_tsv(os.path.join(a.sets, "decoys.tsv")),
+           "plasmid": mio.read_tsv(os.path.join(a.sets, "plasmids.tsv")),
+           "virus": mio.read_tsv(os.path.join(a.sets, "viruses.tsv"))}
+    ev = lambda name: os.path.join(EVID, "validation%s_%s.tsv" % ("_" + a.tag if a.tag else "", name))
     rows, missing = [], []
     for s, df in sel.items():
         for r in df.to_dict("records"):
@@ -534,7 +568,7 @@ def cmd_score(a):
                          "arcog_replication_genes": c["arcog_replication_genes"]})
     res = pd.DataFrame(rows)
     os.makedirs(EVID, exist_ok=True)
-    mio.write_tsv_atomic(res, os.path.join(EVID, "validation_results.tsv"))
+    mio.write_tsv_atomic(res, ev("results"))
     summ = []
     for s, g in res.groupby("set"):
         n = len(g)
@@ -542,7 +576,7 @@ def cmd_score(a):
             lo, hi = wilson(len(gg), n)
             summ.append({"set": s, "mge_category": cat, "mge_tier": tier, "n": len(gg), "of": n,
                          "rate": round(len(gg) / n, 4), "ci_low": round(lo, 4), "ci_high": round(hi, 4)})
-    mio.write_tsv_atomic(pd.DataFrame(summ), os.path.join(EVID, "validation_summary.tsv"))
+    mio.write_tsv_atomic(pd.DataFrame(summ), ev("summary"))
     d = res[res["set"] == "decoy"]
     nd = len(d)
     t12 = int(d["mge_tier"].isin(["1", "2"]).sum())
@@ -566,11 +600,11 @@ def cmd_score(a):
           "plasmid_category_rate_heldout_plasmids": pr >= 10 * max(dp, floor),
           "virus_category_rate_archaeal_viruses": vr >= 10 * max(dv, floor)}
     mio.write_tsv_atomic(pd.DataFrame([{"gate": k, "value": v_, "criterion": c, "pass": int(ok[k]) if k in ok else ""}
-                                       for k, v_, c in gates]), os.path.join(EVID, "validation_gates.tsv"))
+                                       for k, v_, c in gates]), ev("gates"))
     man = dict(mio.read_tsv(os.path.join(w, "classify_manifest.tsv")).values)
     man.update(missing=";".join(missing[:20]), scored_utc=_now())
     mio.write_tsv_atomic(pd.DataFrame(sorted(man.items()), columns=["key", "value"]),
-                         os.path.join(EVID, "validation_manifest.tsv"))
+                         ev("manifest"))
     for k, v_, c in gates:
         print(f"  {k}: {v_} {c} {'PASS' if ok.get(k) else ('FAIL' if k in ok else '')}")
     return 0 if all(ok.values()) else 1
@@ -582,10 +616,18 @@ def main(argv=None):
     for name in ("select", "build", "classify", "score"):
         p = sub.add_parser(name)
         p.add_argument("--work", required=True)
+        p.add_argument("--sets", default=SETS, help="validation-set directory (default tests/tiers/validation_sets)")
         if name in ("select", "build"):
             p.add_argument("--methanogens", required=True)
             p.add_argument("--db", required=True)
             p.add_argument("--calwork", required=True, help="calibration work dir (records.jsonl.gz, host_genes/)")
+        if name == "select":
+            p.add_argument("--confirm-of", default="", metavar="DIR",
+                           help="select a confirmation set disjoint from the sets in DIR (seed SEED + %d)"
+                                % CONFIRM_SEED_OFFSET)
+            p.add_argument("--virushostdb", default="", help="reuse this Virus-Host DB download")
+        if name == "score":
+            p.add_argument("--tag", default="", help="evidence files validation_<tag>_*.tsv (default validation_*.tsv)")
         if name == "build":
             p.add_argument("--prodigal", default="prodigal")
         if name == "classify":

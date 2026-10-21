@@ -1,0 +1,11 @@
+gate	value	criterion	pass
+n_decoys	200.0		
+n_plasmids	71.0		
+n_viruses	120.0		
+missing_rows	0.0	0	1
+decoy_tier12_rate	0.04	<= 0.05	1
+decoy_tier1_rate	0.0	<= 0.01	1
+decoy_plasmid_category_rate	0.04		
+decoy_virus_category_rate	0.0		
+plasmid_category_rate_heldout_plasmids	0.2394	>= 0.4000	0
+virus_category_rate_archaeal_viruses	0.9	>= 0.0500	1

@@ -474,14 +474,26 @@ VSETS = os.path.join(REPO, "tests", "tiers", "validation_sets")
 FROZEN = ["bin", "refs", "run_pipeline.sh", "hmms/arcog_replication.tsv"]
 
 
-def _validation_common():
+SEARCH_CODE = ["bin/run_mge_screen.sh", "bin/archaeal_replication.py", "bin/island_replication_arcogs.py", "bin/mi_common",
+               "refs/archaeal_replication", "hmms/arcog_replication.tsv"]
+# the validation of record: set A re-scored after the IP2 revision, and the confirmation set B selected afterwards;
+# the pre-revision scoring of set A is kept (validation_prerevision_*) and reported, not gated
+VALIDATION_SETS = [("set A (revision-informed)", "", VSETS), ("set B (confirmation)", "confirm",
+                                                              os.path.join(VSETS, "confirm"))]
+
+
+def _evid(tag, name):
+    return os.path.join(EVID, "validation%s_%s.tsv" % ("_" + tag if tag else "", name))
+
+
+def _validation_common(tag="", vsets=VSETS):
     errs = []
-    need = [os.path.join(EVID, f"validation_{k}.tsv") for k in ("results", "summary", "gates", "manifest")] + \
-        [os.path.join(VSETS, f) for f in ("decoys.tsv", "plasmids.tsv", "viruses.tsv", "selection_manifest.tsv")]
+    need = [_evid(tag, k) for k in ("results", "summary", "gates", "manifest")] + \
+        [os.path.join(vsets, f) for f in ("decoys.tsv", "plasmids.tsv", "viruses.tsv", "selection_manifest.tsv")]
     miss = [os.path.relpath(p, REPO) for p in need if not os.path.isfile(p)]
     if miss:
         return None, None, [f"missing {miss}"]
-    man = {r["key"]: r["value"] for r in read_tsv(os.path.join(EVID, "validation_manifest.tsv"))}
+    man = {r["key"]: r["value"] for r in read_tsv(_evid(tag, "manifest"))}
     commit = man.get("code_commit", "")
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         return None, None, [f"validation code_commit {commit!r}"]
@@ -490,56 +502,58 @@ def _validation_common():
     for rel in FROZEN:
         if not _git_ok("diff", "--quiet", commit, "--", rel):
             errs.append(f"{rel} changed since the validation commit {commit[:10]} (not the frozen code)")
-    for f in sorted(os.listdir(VSETS)):
-        want = man.get(f"sha256_validation_sets/{f}")
-        if want and want != sha256(os.path.join(VSETS, f)):
-            errs.append(f"validation_sets/{f} changed after the classification run")
-    if not all(man.get(f"sha256_validation_sets/{f}") for f in ("decoys.tsv", "plasmids.tsv", "viruses.tsv")):
+    prefix = os.path.relpath(vsets, VSETS)
+    key = (lambda f: f"sha256_validation_sets/{f}") if prefix == "." else (lambda f: f"sha256_validation_sets/{prefix}/{f}")
+    for f in sorted(os.listdir(vsets)):
+        want = man.get(key(f))
+        if want and os.path.isfile(os.path.join(vsets, f)) and want != sha256(os.path.join(vsets, f)):
+            errs.append(f"{os.path.relpath(os.path.join(vsets, f), REPO)} changed after the classification run")
+    if not all(man.get(key(f)) for f in ("decoys.tsv", "plasmids.tsv", "viruses.tsv")):
         errs.append("classification manifest lacks the selection checksums")
     if not man.get("sge_job_id") or not re.fullmatch(r"node\d+.*", man.get("hostname", "")) or \
             not man.get("nslots", "").isdigit() or int(man["nslots"]) > 12:
         errs.append(f"not an SGE job on morty within 12 slots: {man.get('hostname')}, {man.get('sge_job_id')}, "
                     f"{man.get('nslots')}")
     for k, v in man.items():
-        if k.startswith("step_") and not v.startswith("rc=0"):
+        if not k.startswith("step_"):
+            continue
+        m = re.fullmatch(r"reused from code ([0-9a-f]{40}): (rc=\d+ .*)", v)
+        if m:      # a search step kept from an earlier run: rc 0 there, and the search code unchanged since
+            if not m.group(2).startswith("rc=0"):
+                errs.append(f"{k}: {v}")
+            if not _git_ok("diff", "--quiet", m.group(1), commit, "--", *SEARCH_CODE):
+                errs.append(f"{k}: search code changed between {m.group(1)[:10]} and {commit[:10]}")
+        elif not v.startswith("rc=0"):
             errs.append(f"{k}: {v}")
-    res = read_tsv(os.path.join(EVID, "validation_results.tsv"))
+    res = read_tsv(_evid(tag, "results"))
     return man, res, errs
 
 
-def part_decoys():
-    """V1: decoys at Tier 1 or 2 in any category <= 5%, at Tier 1 <= 1% (recomputed from the per-element results)."""
-    man, res, errs = _validation_common()
-    if res is None:
-        return errs
-    n_sel = len(read_tsv(os.path.join(VSETS, "decoys.tsv")))
+def _decoy_gate(res, vsets, what):
+    errs = []
+    n_sel = len(read_tsv(os.path.join(vsets, "decoys.tsv")))
     d = [r for r in res if r["set"] == "decoy"]
     if len(d) != n_sel or n_sel < 100:
-        errs.append(f"{len(d)} decoy results for {n_sel} selected decoys")
+        errs.append(f"{what}: {len(d)} decoy results for {n_sel} selected decoys")
     t12 = sum(r["mge_tier"] in ("1", "2") for r in d)
     t1 = sum(r["mge_tier"] == "1" for r in d)
     if d and t12 / len(d) > 0.05:
-        errs.append(f"{t12}/{len(d)} decoys at Tier 1-2 (> 5%)")
+        errs.append(f"{what}: {t12}/{len(d)} decoys at Tier 1-2 (> 5%)")
     if d and t1 / len(d) > 0.01:
-        errs.append(f"{t1}/{len(d)} decoys at Tier 1 (> 1%)")
-    if not errs:
-        cats = collections.Counter((r["mge_category"], r["mge_tier"]) for r in d)
-        print(f"decoys {len(d)}: Tier 1-2 {t12} ({t12 / len(d):.3f}), Tier 1 {t1}; categories {sorted(cats.items())}")
-    return errs
+        errs.append(f"{what}: {t1}/{len(d)} decoys at Tier 1 (> 1%)")
+    cats = collections.Counter((r["mge_category"], r["mge_tier"]) for r in d)
+    return errs, f"{what}: decoys {len(d)}, Tier 1-2 {t12} ({t12 / max(len(d), 1):.3f}), Tier 1 {t1}; " \
+                 f"categories {sorted(cats.items())}"
 
 
-def part_positives():
-    """V2: a result row per selected element; plasmid categories on held-out plasmids and provirus/phage_plasmid on
-    archaeal viruses at >= 10 x max(decoy rate, 1/N decoys)."""
-    man, res, errs = _validation_common()
-    if res is None:
-        return errs
-    n = {s: len(read_tsv(os.path.join(VSETS, f))) for s, f in (("decoy", "decoys.tsv"), ("plasmid", "plasmids.tsv"),
+def _positive_gate(res, vsets, what):
+    errs = []
+    n = {s: len(read_tsv(os.path.join(vsets, f))) for s, f in (("decoy", "decoys.tsv"), ("plasmid", "plasmids.tsv"),
                                                               ("virus", "viruses.tsv"))}
     got = collections.Counter(r["set"] for r in res)
     for s in n:
         if got[s] != n[s]:
-            errs.append(f"{s}: {got[s]} result rows for {n[s]} selected elements")
+            errs.append(f"{what}: {s}: {got[s]} result rows for {n[s]} selected elements")
     d = [r for r in res if r["set"] == "decoy"]
     floor = 1.0 / len(d) if d else 1.0
     out = []
@@ -548,12 +562,51 @@ def part_positives():
         pos = [r for r in res if r["set"] == s]
         pr = sum(r["mge_category"] in cats for r in pos) / len(pos) if pos else 0.0
         if pr < 10 * max(dr, floor):
-            errs.append(f"{s}: rate {pr:.3f} < 10 x max(decoy {dr:.3f}, 1/{len(d)})")
+            errs.append(f"{what}: {s}: rate {pr:.3f} < 10 x max(decoy {dr:.3f}, 1/{len(d)})")
         out.append(f"{s} {pr:.3f} vs decoy {dr:.3f}")
-    if not os.path.getsize(os.path.join(EVID, "validation_summary.tsv")):
-        errs.append("validation_summary.tsv empty")
+    return errs, f"{what}: " + "; ".join(out)
+
+
+def _prerevision_note(gate):
+    p = _evid("prerevision", "results")
+    if not os.path.isfile(p):
+        return
+    res = read_tsv(p)
+    man = {r["key"]: r["value"] for r in read_tsv(_evid("prerevision", "manifest"))}
+    errs, line = gate(res, VSETS, "set A before the IP2 revision (code %s; not gated)" % man.get("code_commit", "?")[:7])
+    print(line + ("; failed then: " + "; ".join(errs) if errs else ""))
+
+
+def _validation_part(gate):
+    errs, lines = [], []
+    for what, tag, vsets in VALIDATION_SETS:
+        man, res, e = _validation_common(tag, vsets)
+        errs += [f"{what}: {x}" for x in e]
+        if res is None:
+            continue
+        e2, line = gate(res, vsets, what)
+        errs += e2
+        lines.append(line)
     if not errs:
-        print("; ".join(out))
+        _prerevision_note(gate)
+        for l in lines:
+            print(l)
+    return errs
+
+
+def part_decoys():
+    """V1: decoys at Tier 1 or 2 in any category <= 5%, at Tier 1 <= 1% (recomputed from the per-element results), in
+    the revision-informed set A and in the confirmation set B."""
+    return _validation_part(_decoy_gate)
+
+
+def part_positives():
+    """V2: a result row per selected element; plasmid categories on held-out plasmids and provirus/phage_plasmid on
+    archaeal viruses at >= 10 x max(decoy rate, 1/N decoys), in set A and in the confirmation set B."""
+    errs = _validation_part(_positive_gate)
+    for _what, tag, _v in VALIDATION_SETS:
+        if os.path.isfile(_evid(tag, "summary")) and not os.path.getsize(_evid(tag, "summary")):
+            errs.append(f"{os.path.relpath(_evid(tag, 'summary'), REPO)} empty")
     return errs
 
 

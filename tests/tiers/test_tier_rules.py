@@ -166,6 +166,27 @@ def test_archaeal_evidence_changes_the_outcome_for_archaea_only():
     assert tier_of("B", ARCH, c=ctx(G1, dict(gene_id="G1_00002", gene_start=2001, gene_end=2600)), row=strong)[0][2] == "U"
 
 
+def test_plasmid_hallmark_needs_plasmid_support():
+    """IP2 revision after the validation gate (leaf-T4:V2): a non-conjugative geNomad plasmid hallmark is replication
+    evidence only with geNomad plasmid score >= chromosome score (7 of 200 methanogen chromosome windows carried a
+    hallmark-flagged radical SAM protein with chromosome-like scores); a Rep gene needs no score support."""
+    def with_hallmark():
+        c = ctx(G1)
+        c["ev"]["plasmid_hallmark_nonconj_genes"].append("isl_1")
+        return c
+    for dom in ("A", "B"):
+        assert tier_of(dom, c=with_hallmark())[0] == ("unclassified", "", "U")          # ROW: plasmid 0.1 < 0.8
+        supported = dict(ROW, genomad_plasmid_score=0.5, genomad_chromosome_score=0.4)
+        assert tier_of(dom, c=with_hallmark(), row=supported)[0] == ("integrated_plasmid", 2, "IP2")
+        equal = dict(ROW, genomad_plasmid_score=0.45, genomad_chromosome_score=0.45)
+        assert tier_of(dom, c=with_hallmark(), row=equal)[0] == ("integrated_plasmid", 2, "IP2")
+        c = ctx(G1)
+        c["ev"]["rep_genes"].append("isl_1")
+        assert tier_of(dom, c=c)[0] == ("integrated_plasmid", 2, "IP2")                  # a Rep gene: no support needed
+    (res, e) = tier_of("B", c=with_hallmark())
+    assert "plasmid_hallmark" in e["display"]["mge_evidence_lines"]                       # still reported
+
+
 PFAM = {"Phage_capsid": "PF05065", "Terminase_6": "PF03237", "Phage_portal": "PF04860", "Rep_3": "PF01051"}
 
 
