@@ -141,10 +141,36 @@ Source tables (sha256):
 | `d12b610bdbf674a7461f2d769e4ed86d9dd62f9f262956c8731f002ccbfe8a49` | `/ebio/abt3_projects2/databases_no-backup/GTDB/release207/metadata/bac120_metadata_r207.tsv` |
 | `1ea838781efe91adffe0ca0a5cd8f04741c6db5f13769b228e6a9ff8ae9623b3` | `/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/ar53_metadata.tsv` |
 
-## Final runs (gates I1-I4; harvested into `tests/integration/runs/`)
+## Final runs (follow-up release, 2026-10-20; harvested into `tests/integration/runs/`)
 
-Every run below used the pipeline at commit `7234c7c5dee7` (no tracked changes in the morty checkout; later commits
-change only tests, tools and documentation, so `tools/check_run.py` accepts them as fresh). Values are read from each
+Every run below used the pipeline at commit `4bf6ac48e730` (the clone `integration/repo_final_4bf6ac4` on morty, no
+tracked changes, run root `integration/runs_4bf6ac4`; later commits change only tests, tools and documentation, so
+`tools/check_run.py` accepts them as fresh). Values are read from each harvest's `logs/run_info.tsv`,
+`environment.tsv` or `info.tsv` and from the SGE submission records. Morty job `04b83903` submitted the runs; the
+methanogen run was resubmitted independently of it (SGE 6264409), because `qsub -sync y` tied the first submission
+(6263935) to that job's run clock; 6263935 was deleted before it started.
+
+| harvest | SGE job | host | started - finished (UTC, 2026-10-20) | checker |
+|---|---|---|---|---|
+| `methanogens` (73 genomes, June module set) | 6264409 | node607 | 17:51:31 - 23:50:24 | `check_run.py --run methanogens`: RUN_METHANOGENS_OK |
+| `controls_bact` (4 E. coli, `-t B`) | 6263939 | node518 | 16:55:31 - 19:08:53 | `check_run.py --run controls`: RUN_CONTROLS_OK (baseline-call recall 35/38) |
+| `controls_arch` (3 H. salinarum, `-t A`) | 6265695 | node704 | 19:09:31 - 20:06:04 | as above (4/6) |
+| `latent_calling` (L10, CC-08, CC-26, section C) | 6265701 | node522 | 19:09:33 - 20:24:38 | `check_signatures.py` section C |
+| `latent_cargo` (DC-27, section D) | 6266027 | node527 | after `controls_bact`, finished by 20:26:50 | `check_signatures.py` section D |
+
+`tools/check_signatures.py` on these harvests: SIGNATURES_ABSENT_OK, 32 signatures; as for the 2026-10-19 runs, 11
+re-rendered tables equal the harvested ones within rtol 1e-9, not byte for byte. ICE.hmm negative controls: SGE
+6267309 (node522, 23:52:30-23:53:04), `tests/calling/evidence/ice_negative_controls.tsv`. Evidence of
+`docs/reports/followup_effects.md` (morty jobs on the login node, reading files only): `90c72a29` (the L10
+reference-DB manifests, the control runs' island FASTA records), `715db754` (the methanogen harvest's package and its
+FASTA records), `1bc38d0f` (the latent runs' final GFF digests) and `f6ab09c9` (the panel's attribute draws, the latent
+candidate support, the methanogen run's changed island records; `tests/integration/followup_morty_checks.tsv`).
+
+## Runs of the 2026-10-19 release (superseded on 2026-10-20; their harvests are in git at `7e7c0d2`)
+
+Every run below used the pipeline at commit `7234c7c5dee7` (no tracked changes in the morty checkout; the commits
+that followed until the follow-up release changed only tests, tools and documentation, so `tools/check_run.py`
+accepted them as fresh until then). Values are read from each
 harvest's `logs/run_info.tsv`, `environment.tsv` or `info.tsv`; "job" is the id of the morty job that ran it.
 
 | harvest | job | host | started - finished (UTC, 2026-10-19) | checker |
@@ -162,6 +188,43 @@ only within rtol 1e-9 (host floating point) and the NB-vs-Poisson statistic at i
 The Aggregation June validation (`tests/aggregation/june_validation_job.sh`, job `7302027f`, SGE 6255939, node515,
 code of commit `29f6e03`) is summarised in `tests/aggregation/evidence/june_validation_morty.tsv`.
 
-TIGER calls differ by 1-3 bp between runs of identical calling code (`tiger_replicates.tsv`; CHANGELOG, known
+TIGER calls differ by 1-2 bp between runs of identical calling code (`tiger_replicates.tsv`; CHANGELOG, known
 limitations): the methanogen run is one draw, and its V115_i2 `.9.CMD` call is the only island boundary that
-differs from the June calls.
+differs from the June calls. (Resolved in the 2026-10-20 release: the differences came from Perl's per-process hash
+order, which TIGER's scripts followed when choosing among equally supported candidates; patch 13 replaces those
+choices with a sorted order and `bin/run_one_genome.sh` pins `PERL_HASH_SEED=0`, so repeated runs give identical
+calls. See "Hash-seed experiments" below.)
+
+## Hash-seed experiments (follow-up release; gates leaf-F1:T4 and node-F4:N7)
+
+`tools/seed_experiment.py` re-runs `bin/run_one_genome.sh` of a checkout on genomes of a finished run, with that run's
+recorded parameters and reference DB (leave-one-out), once per Perl hash seed (`PERL_HASH_SEED`; `PERL_PERTURB_KEYS`
+0 for seed 0, 2 otherwise; CPU=1), and hashes the calling outputs (`collect`).
+
+| evidence | code | SGE arrays (morty, 2026-10-20) | driver jobs | result |
+|---|---|---|---|---|
+| `tests/calling/evidence/hash_seed_panel.tsv`, label `old` | 7e7c0d2 (no patch 13) | 6257504 (84 tasks); 6258302 (5 re-runs of a start-up directory race); 6260254 (7 re-runs, below) | `2b4c5768`, then `0f83fbda`, `1e52ef39`, `a6c3a1d8` | calls vary with the seed in V115_i2 and V287_i2 |
+| same file, label `new` | ce75e4d (patches 13-14) | 6258302 (84 tasks) | as above | one digest per file and genome: `check_determinism.py --panel` DETERMINISM_PANEL_OK |
+| same file, label `recorded` | 7234c7c (the 2026-10-19 runs, calling as 7e7c0d2) | none (`collect --existing`) | `a6c3a1d8` | an old draw of each genome |
+| `tests/integration/hash_seed_replicate.tsv`, label `production` | 4bf6ac4 (the final runs, seed 0) | none (`collect --existing` of runs_4bf6ac4: output_v2, controls_bact, controls_arch) | `9cedfe12` (collect) | 80 genomes (73 methanogens, 7 controls); seed 0 as each `params.tsv` records |
+| same file, label `replicate` | 4bf6ac4, seed 1 (calling only) | 6266061 (7 controls), 6266827 (71 methanogens), 6267310 (2 methanogens); 2026-10-20 20:40 to 2026-10-21 02:09 UTC | `0ed88ac1`, `b7e620d5`, `1b9f0ab8` | 1,280 of 1,280 genome-files identical to production: `check_determinism.py --replicate` DETERMINISM_REPLICATE_OK |
+
+Two incidents, both without effect on the evidence: the baseline array's wrapper (job `2b4c5768`) submitted it with
+`qsub -sync y` and reached its run clock at 10:42 UTC, so SGE deleted the array with 7 tasks running (CFT073 seeds 3-6,
+GCF_004799605.1 seeds 3, 4 and 6); they were re-run from scratch in array 6260254. From 09:22 to 09:54 UTC 13-14 slots
+were in use instead of 12 (SGE accounting: the baseline array refilled up to its own cap of 10 while the patched array
+held 4); drivers 2-3 set both arrays' caps so that their sum stays within 12.
+
+The replicate (label `replicate`) re-called every genome of the final runs. The task list of array 6266827 was built
+while the production methanogen run (SGE 6264409) was still running, so it covers the 71 genomes that had a production
+`params.tsv` then; array 6267310 covered the other two (V365_i3, V416_i1). A first driver for 6266827 (`0eb42185`)
+ended before submitting anything: the job runner starts scripts under `bash -eo pipefail`, and a loop over earlier
+waves' task files (none yet) returned 1; the drivers now `set +e`. All 80 replicate `params.tsv` record
+`perl_hash_seed` 1 and `perl_perturb_keys` 2, all 80 production ones 0 and 0 (read on morty; the oracle compares
+outputs, not these records). From 09:54 UTC on 2026-10-20 to the end of the replicate, this session's SGE jobs
+used at most 12 slots at once (qacct of the jobs named `mi_*`).
+
+The calling scenarios (S01-S14, CC35; `tests/calling/morty/scenarios.py`, job `b7f01af3`) and the morty pytest (job
+`8ea4081c`: 226 passed; the baseline run's 2 expected failures) ran at ce75e4d. A first pytest run inside job
+`b7f01af3` is not evidence: `qsub -b y` split its `bash -c` command, so it ran under the system python3 without pandas
+(6 collection errors).

@@ -1,5 +1,127 @@
 # Changelog
 
+## 2026-10-20 — follow-up release: TIGER hash order, ICE.hmm search, figure titles
+
+Three follow-ups to the 2026-10-19 release, each validated by its own run with a positive control that fails on
+the 2026-10-19 code (7e7c0d2). Gate ledgers: `.unlazy/followups/`.
+
+### TIGER: calls no longer depend on Perl's hash order (patch 13)
+
+- **Problem.** Perl randomises hash order per process, and TIGER's scripts looped over hashes, numbered items and
+  chose among equals in that order. A hash-seed experiment on 7e7c0d2 (12 genomes x 7 seeds, `PERL_HASH_SEED` 0-6)
+  found seed-dependent output in every genome: the row order of `resolve3.gff` (12 of 12 genomes), `islesFinal.gff`
+  (11) and `genome.stats` (6), the transposase serial numbers in `genome.gff` (9), and in two genomes the calls
+  themselves: the 9-kb `.9.CMD` element of V115_i2 and V287_i2 has two equally supported end pairs (1 bp apart at the
+  start, 2 bp at the end), and the seed decided which one was called.
+- **Fix.** `patches/tiger/13-sorted-tie-breaks.patch`: every script the pipeline runs (24, the call graph from
+  `islander.pl`, `tiger.pl`, `resolve3.pl` and `typing.pl`) visits hash keys in sorted order and ends every sort of
+  hash keys with the key itself (102 sites in 7e7c0d2; `tools/perl_hash_order.py` checks both rules). Rules where an
+  order decides something are listed in `docs/fixes/calling.md`; each change only adds lower-priority keys or fixes an
+  order that was arbitrary.
+- **Hash-seed guard.** `bin/run_one_genome.sh` runs the calling steps with `PERL_HASH_SEED=0` and
+  `PERL_PERTURB_KEYS=0` unless the caller sets them; `params.tsv` records both (`perl_hash_seed`,
+  `perl_perturb_keys`).
+- **Validation.** The same 12 genomes and 7 seeds on the patched code (ce75e4d) give one digest per output file and
+  genome, the whole output tree included, and every island it calls is among the old code's draws
+  (`tests/calling/evidence/hash_seed_panel.tsv`; `tools/check_determinism.py --panel`: DETERMINISM_PANEL_OK). In both
+  tie genomes the sorted rule chooses the end pair with crossover 7 (V115_i2 691892-700901, V287_i2 1180185-1189194).
+  On the full dataset, the final runs (code 4bf6ac4, seed 0; 80 genomes: 73 methanogens and the 7 controls) and a
+  calling-only replicate at seed 1 agree in every calling output file: 1,280 of 1,280 genome-files
+  (`tests/integration/hash_seed_replicate.tsv`; `tools/check_determinism.py --replicate`: DETERMINISM_REPLICATE_OK).
+- `setup.sh` upgrades trees of the 2026-10-19 release (`release1` state: upstream + patches 01-12) and compile-checks
+  `splitFa.pl` too (24 scripts).
+
+### TIGER: ice.pl searches ICE.hmm against the island's proteins (patch 14)
+
+- **Problem.** `TIGER/db/ICE.hmm` holds one protein profile, RepSAv2 (the replication protein of actinobacterial
+  integrative and conjugative elements), and upstream `ice.pl` searched it against the island's nucleotide sequence,
+  so RepSAv2 was never annotated. The other ICE families of `db/ICEhmm.txt` are counted from the Pfam-A annotation,
+  which works; 16 of the 47 (Pfam-B and other names absent from Pfam-A 25.0) can never be found.
+- **Fix.** `ice.pl` annotates the island first, searches `ICE.hmm` against `protein/protein.faa` with
+  `-E 1e-5 --domE 1e-5` and merges the hits through `tater.pl -extraDoms`; counting and call rules are unchanged.
+- **Validation.** On four actinobacterial ICEs (pSAM2 AJ005260.1 and RepSA loci of *S. albidoflavus*, *S.
+  vietnamensis* and *S. griseoincarnatus*), 7e7c0d2's `ice.pl` annotates no RepSAv2 gene and the patched one annotates
+  one per element (E = 1.1e-151 to 2.3e-188); with one ICE gene among 13-23 genes their ICE call stays 0. The cutoff
+  1e-5 lies about three orders of magnitude below the best of 4,706 proteins of all 139 islands of the 2026-10-19 runs
+  (E = 7.2e-3 with HMMER's filters off), and the follow-up runs' islands give the same result (139 islands, 4,706
+  proteins, best E = 7.2e-3, none at E <= 1e-3; `tests/calling/evidence/ice_negative_controls.tsv`,
+  `tools/check_ice_validation.py --negatives`: ICE_NEGATIVES_OK).
+- **Correction.** The 2026-10-19 notes said that TIGER could not type an island as ICE at all; that was inaccurate
+  (only `ICE.hmm` was affected). README, output guide and analysis plan are rewritten; `docs/fixes/calling.md`, the
+  patch header, `resolutions/calling.json` and the 2026-10-19 entry carry the note *Corrected 2026-10-20*.
+
+### Figures: titles keep clear of the panels
+
+- `cmp_family_sharing` (`compare_groups.py`) and `fig_co_03_prevalence` (`island_mge_cooccurrence.py`) are drawn
+  with constrained layout, which reserves space for the figure title (it overlapped the two-line panel titles,
+  respectively touched the left panel's title). A renderer-based check (`tools/check_figure_layout.py`) measures every
+  figure the two scripts draw on real inputs: no layout issue now, the two defects with 7e7c0d2's scripts.
+
+### Effects on the results
+
+- **Report.** `docs/reports/followup_effects.md` (and `.tsv`) compares every harvested file of the 2026-10-19 runs
+  (7234c7c) with the follow-up runs (4bf6ac4) and attributes each difference to patch 13 or 14
+  (`tests/integration/followup_rules.tsv`; evidence `tests/integration/followup_morty_checks.tsv` and
+  `followup_fasta_check.tsv`); none is unattributed (`followup_effects.py --check`: FOLLOWUP_EFFECTS_OK). Patch 14
+  annotates no ICE.hmm gene in these runs' islands, so no ICE score changes.
+- **Controls (4 E. coli, 3 H. salinarum).** The same calls. Patch 13's sorted orders change only how results are
+  listed: an island's integrases (6 E. coli islands), the order of the island FASTA (the MGE screen numbers islands in
+  that order, so its IDs and the file digests change; the 35 records are the same), skani's pair orientation (2 of 43
+  pairs, values identical), CheckV completeness in the last digits (below 1e-12 relative: floating-point sums in input
+  order) and transposase serial numbers. `tools/check_run.py --run controls`: RUN_CONTROLS_OK (baseline-call recall
+  35/38 and 4/6, as on 2026-10-19).
+- **Methanogens (73 genomes).** One call changed: V287_i2's `.9.CMD` element is now 1180185-1189194 (June and
+  2026-10-19: 1180186-1189196), the end pair patch 13 also chooses for V115_i2 (both 9,010 bp). Its geNomad plasmid
+  score is then 0.6863 instead of 0.7201, below the 0.7 of rule R6, so it is classed other instead of
+  plasmid_score_only, as V115_i2's has been since 2026-10-19: other 27, plasmid_score_only 21, virus 36 islands.
+  17 islands keep their call but TIGER now writes another of their equally valid records: another reference genome
+  (12) or another hit in the same reference (2), the TIGER-supported record of G0315_i2.13.CMD instead of an inferred
+  join across a contig break, and the other piece's name for two islands across a contig's origin;
+  `tools/island_change_check.py` explains every changed field (the panel's draws, the same candidate restated against
+  another reference, another of the same candidates). The class tables and statistics follow; no test changes its
+  conclusion at q < 0.05. plasmid_score_only is carried by 4 instead of 5 of 36 M. smithii genomes (q = 0.003
+  unchanged); virus and plasmid_score_only islands co-occur in 9 genomes vs 5.10 expected (2026-10-19: 10 vs 5.70; q
+  0.033 instead of 0.0222). Two unadjusted p-values cross 0.05, neither significant after BH correction before or
+  after: other-class load ~ coding density (p 0.021 -> 0.067) and virus/other co-occurrence (one-sided p 0.056 ->
+  0.026). `check_run.py --run methanogens`: RUN_METHANOGENS_OK; `tools/check_signatures.py`: SIGNATURES_ABSENT_OK.
+- **Before/after report.** `docs/reports/before_after.md` is regenerated from the new harvest: two boundary changes
+  against June (V115_i2 and V287_i2, both the sorted tie-break) and two plasmid_score_only -> other transitions
+  (`tools/check_followups.py --part before-after`: FOLLOWUP_BEFORE_AFTER_OK).
+- **Latent-signature runs.** The before side runs the June code, whose hash order is not pinned, so its island
+  attributes are other draws of the old code's values; the after side has patch 13's sorted choices and patch 14's
+  annotation lines in its logs. Every signature is still detected before and absent after.
+
+### Tests and tooling
+
+- `tools/seed_experiment.py`, `tools/check_determinism.py` (panel and replicate oracles), `tools/perl_hash_order.py`,
+  `tools/ice_validation.py`, `tools/check_ice_validation.py`, `tools/check_figure_layout.py`,
+  `tools/figure_layout.py`, `tools/check_followups.py` (series, tie unit, seed guard, hash scan, documentation claims,
+  before/after inputs), `tools/before_after_record.py` (records the before/after report's inputs and digests so that
+  the report can be re-generated and compared), `tests/integration/followup_effects.py` (every harvested file of the
+  2026-10-19 runs against the follow-up runs, each difference attributed by `tests/integration/followup_rules.tsv`)
+  with its morty-side evidence tools `tools/attr_draws.py` (the values each TIGER island attribute takes across the
+  old code's hash-seed draws), `tools/fasta_record_check.py` (island FASTA records with and without order),
+  `tools/candidate_support.py` (whether a changed reference hit is the same TIGER candidate restated against another
+  equally supporting reference genome, or another of the same candidates) and `tools/island_change_check.py` (why an
+  island's TIGER record differs between two runs when its call does not); tests in
+  `tests/calling/test_calling_determinism.py`, `test_calling_ice.py` (morty), `test_calling_tiger.py`,
+  `test_calling_runner.py`, `tests/stats/test_stats_figure_layout.py`, `tests/extra/test_extra_figure_layout.py`,
+  `tests/integration/test_followup_effects.py`, `tests/integration/test_evidence_tools.py`.
+
+### Known limitations
+
+- In `fig_co_03_prevalence` the stratum labels of the right panel overlap when the design has dozens of strata (48
+  in the 300-genome GTDB test of the extra leaf); with the methanogen design (6 strata) they do not.
+- TIGER calls few islands ICE: 16 of its 47 ICE families cannot be found in Pfam-A 25.0; use the MGE classes.
+- In `cmp_load_raincloud_by_species` and `cmp_load_raincloud_by_location` (`compare_groups.py`) the group-size labels
+  (n=) are drawn just above the axis maximum, so they touch the highest points of a group that reaches it (M.
+  intestini and Gabon, 4 islands, in the methanogen run); the labels stay legible. Not changed in this release.
+- The effects report attributes a table that a run computes from other harvested tables when its script is the same
+  in both runs' commits (apart from figure layout) and every change of the run's other files is attributed; such
+  tables were not recomputed from counterfactual inputs.
+- The ICE.hmm cutoff is validated on four RepSAv2-carrying actinobacterial elements; the protein-level search finds
+  no RepSAv2 in the methanogen or control islands, so it does not change their results.
+
 ## 2026-10-19 — audit fix release
 
 This release resolves the 162 findings of the 2026 audit of the pipeline as it stood in June 2026 (code of
@@ -374,7 +496,9 @@ What a user of the June 2026 version will see differently:
   moved V115_i2's element below the 0.7 geNomad plasmid score (`plasmid_score_only` -> `other`). A fixed hash seed
   (`PERL_HASH_SEED=0`) or a sorted tie-break would make calls reproducible; neither is part of this release (each
   needs its own validation). *Resolved in the 2026-10-20 release: TIGER patch 13 (sorted tie-breaks) and a pinned
-  hash seed, validated by a hash-seed experiment.*
+  hash seed, validated by a 12-genome, 7-seed panel (`tests/calling/evidence/hash_seed_panel.tsv`,
+  DETERMINISM_PANEL_OK) and a seed-1 replicate of all 80 genomes of the final runs
+  (`tests/integration/hash_seed_replicate.tsv`, DETERMINISM_REPLICATE_OK).*
 - **System tools on morty's compute nodes.** `/usr/bin` on the nodes provides pfscan, Infernal, HMMER and BLAST+ in
   other versions than the validated environment. Run the pipeline with that environment first on PATH (as the job
   scripts do); the preflight records the version and path of every tool in `logs/versions.tsv`.
