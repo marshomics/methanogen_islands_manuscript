@@ -1,0 +1,35 @@
+key	value
+calibration_work	/ebio/abt3_scratch/jmarsh/software/science/integration/archrep_cal_daa8d3c/work
+confirm_of	tests/tiers/validation_sets
+confirm_of_sha256_decoys.tsv	c4762312bdaa7d7a9040efd015240d0fa06bdedcf6f45957d4c0f788a18cafcf
+confirm_of_sha256_plasmids.tsv	22819dd35183b86e7ef6832fc6ddb99ee2c0bca483610190c876e0ffa89720c0
+confirm_of_sha256_viruses.tsv	3285d68ed963aefaea58554f68f0506f30c279b273e83544096da6ad86c310d5
+db	/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db
+decoys_island_calls_sha256	449c1c6a1ff6407272caeed3d5216a84ed273ebf3874e0e5a596608679b9e2cf
+decoys_n_genomes	73
+decoys_n_island_lengths	84
+host	morty
+methanogen_run	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/output_v2
+n_decoys	200
+n_plasmids	17
+n_viruses	16
+plasmids_calibration_records_sha256	f43662b09a449b72aa91e92b75e597c74611dae4bfe4f3f08ca466a6646c6602
+plasmids_meta_sha256	0232d2a5c3f88d39f8eb5048a61ec7264197294a45976d3fca65f84e365f6354
+plasmids_n_near_reference	436
+plasmids_n_plasmids	799
+plasmids_n_pool	241
+plasmids_n_pool_after_exclusion	170
+plasmids_n_with_reference	252
+rules	"{""N_DECOYS"": 200, ""FLANK"": 5000, ""HELDOUT_IDENTITY"": 0.95, ""MIN_LEN"": 2000, ""MAX_PLASMID"": 200000, ""PER_CLASS"": 15, ""PER_FAMILY"": 10}"
+seed	20261121
+selected_utc	2026-10-21T13:54:50+00:00
+sha256_decoys.tsv	4c19b9fd27d08ab163a62218b5cb79b125794f06beb515789aea31e450933a3d
+sha256_plasmids.tsv	2fe9be432fdd5744ee50691abcb40775237a644a223a11a1911e62f03c837f14
+sha256_viruses.tsv	b99b4c25086d537003106608cd4e764b996910d8e81ac02aab20c1f059e5f7b9
+viruses_below_min_len	
+viruses_downloaded_utc	reused /ebio/abt3_scratch/jmarsh/software/science/integration/tier_validation/work/virushostdb.tsv
+viruses_missing	
+viruses_n_archaeal_single_refseq	136
+viruses_n_excluded	120
+viruses_virushostdb_rows	42742
+viruses_virushostdb_sha256	9c31143d6c3fd0631aebda03065d2667d0d0b12ed38eaa40357361e5add644f5
