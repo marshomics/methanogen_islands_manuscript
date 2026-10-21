@@ -83,9 +83,12 @@ def trees(tmp_path, monkeypatch):
     monkeypatch.setattr(fe, "OLD_ROOT", [old])
     monkeypatch.setattr(fe, "NEW_ROOT", [new])
 
-    def build(mutations=None):
+    def build(mutations=None, old_mutations=None):
+        import shutil
+        shutil.rmtree(old, ignore_errors=True)
+        shutil.rmtree(new, ignore_errors=True)
         for run, dom in te.RUNS.items():
-            harvest(old, run, dom, False)
+            harvest(old, run, dom, False, (old_mutations or {}).get(run))
             harvest(new, run, dom, True, (mutations or {}).get(run))
         return {(r["run"], r["file"]): r for r in te.compare("unused")}
     return build
@@ -137,6 +140,48 @@ def test_archaeal_outputs_in_bacterial_run_unattributed(trees):
         f["results/archaeal_replication/archrep_hits.tsv"] = "gene_id\n"
     got = trees({"controls_bact": m})
     assert got[("controls_bact", "results/archaeal_replication/archrep_hits.tsv")]["attribution"] == "UNATTRIBUTED"
+
+
+def test_volatile_tool_outputs(trees):
+    """T7: skani edges equal per pair (order, orientation, temporary names), mmseqs2 hits in another order; a changed
+    value is not attributed."""
+    skani_old = ("Ref_file\tQuery_file\tANI\tAlign_fraction_ref\tAlign_fraction_query\tRef_name\tQuery_name\n"
+                 "/tmp/jmarsh/mi_integ_1/island_seqs_ab12/000001.fa\t/tmp/jmarsh/mi_integ_1/island_seqs_ab12/000002.fa"
+                 "\t95.1\t40.0\t30.0\tA\tB\n"
+                 "/tmp/jmarsh/mi_integ_1/island_seqs_ab12/000003.fa\t/tmp/jmarsh/mi_integ_1/island_seqs_ab12/000002.fa"
+                 "\t90.0\t20.0\t10.0\tC\tB\n")
+    skani_new = ("Ref_file\tQuery_file\tANI\tAlign_fraction_ref\tAlign_fraction_query\tRef_name\tQuery_name\n"
+                 "/tmp/jmarsh/mi_integ_9/island_seqs_zz99/000002.fa\t/tmp/jmarsh/mi_integ_9/island_seqs_zz99/000003.fa"
+                 "\t90.0\t10.0\t20.0\tB\tC\n"
+                 "/tmp/jmarsh/mi_integ_9/island_seqs_zz99/000001.fa\t/tmp/jmarsh/mi_integ_9/island_seqs_zz99/000002.fa"
+                 "\t95.1\t40.0\t30.0\tA\tB\n")
+    mm = "results/mge/genomad/x_find_proviruses/x_provirus_mmseqs2.tsv"
+    old_m = {"methanogens": lambda f: f.update({"results/families/_skani_edges.tsv": skani_old, mm: "h1\tPF1\nh2\tPF2\n"})}
+    def new_m(f):
+        f.update({"results/families/_skani_edges.tsv": skani_new, mm: "h2\tPF2\nh1\tPF1\n"})
+    got = trees({"methanogens": new_m}, old_m)
+    assert got[("methanogens", "results/families/_skani_edges.tsv")]["rule"] == "T7"
+    assert got[("methanogens", mm)]["rule"] == "T7"
+    def changed(f):
+        f.update({"results/families/_skani_edges.tsv": skani_new.replace("95.1", "95.2"), mm: "h2\tPF2\nh1\tPF3\n"})
+    got = trees({"methanogens": changed}, old_m)
+    assert got[("methanogens", "results/families/_skani_edges.tsv")]["attribution"] == "UNATTRIBUTED"
+    assert got[("methanogens", mm)]["attribution"] == "UNATTRIBUTED"
+
+
+def test_proteome_fix_attribution(trees):
+    """T6: replication_arcogs outputs may change only in a run whose old analysis found no proteome at all."""
+    isl = "results/replication_arcogs/replication_arcog_islands.tsv"
+    hits = "results/replication_arcogs/replication_arcog_hits.tsv"
+    old_m = {r: (lambda f: f.update({isl: "island_uid\tproteome_found\nG1|i1\tno\n", hits: "gene_id\n"}))
+             for r in ("controls_arch", "methanogens")}
+    def new_m(f):
+        f.update({isl: "island_uid\tproteome_found\nG1|i1\tyes\n", hits: "gene_id\nG1_00001\n"})
+    got = trees({"controls_arch": new_m}, old_m)
+    assert got[("controls_arch", hits)]["rule"] == "T6" and got[("controls_arch", isl)]["rule"] == "T6"
+    old_yes = {"methanogens": lambda f: f.update({isl: "island_uid\tproteome_found\nG1|i1\tyes\n", hits: "gene_id\n"})}
+    got = trees({"methanogens": new_m}, old_yes)
+    assert got[("methanogens", hits)]["attribution"] == "UNATTRIBUTED"
 
 
 def test_removed_and_other_changes_unattributed(trees):

@@ -23,7 +23,14 @@ added or removed. Only these differences are attributed; anything else is UNATTR
       results/archaeal_replication/archrep_*.tsv and results/replication_arcogs_search/replication_arcog_*.tsv in -t A
       runs only;
   T5  added results/mge/conjscan/conjscan.domtblout, when the screen manifest names it (conjscan_hits):
-      tools/harvest_run.sh now keeps the CONJScan hits the classifier reads (a harvest change, not a new output).
+      tools/harvest_run.sh now keeps the CONJScan hits the classifier reads (a harvest change, not a new output);
+  T6  results/replication_arcogs/* of a run in which the old replication-arCOG analysis found no proteome for any
+      island (replication_arcog_islands.tsv proteome_found 'no' throughout) and the new one found it for at least one:
+      the proteome-lookup fix (per_genome/<genome> for NCBI-named genomes, cb6571b);
+  T7  three intermediate outputs of external tools whose code, version and input are unchanged, equal once row order,
+      temporary file names, pair orientation (skani) and floating-point rounding (CheckV, relative 1e-12) are
+      removed: results/families/_skani_edges.tsv, results/mge/checkv/completeness.tsv and geNomad's
+      *_provirus_mmseqs2.tsv; nothing derived from them differs (every such file is compared on its own row).
 No file may be removed. The latent runs are not compared here: they re-run the June code, which pins no Perl hash seed,
 and are checked by tools/check_signatures.py (node-T5:N8).
 
@@ -151,6 +158,37 @@ def rule_steps(o, n, ctx):
 
 
 CHANGED_RULES = {CLASS: rule_class, CALLS: rule_calls, STEPS: rule_steps}
+ARCOG_ISLANDS = "results/replication_arcogs/replication_arcog_islands.tsv"
+VOLATILE = [
+    ("results/families/_skani_edges.tsv", "tmpfa+skani_pairs+sort_lines", None,
+     "skani: the same pairs (ANI, alignment fractions); temporary file names, pair orientation and order differ"),
+    ("results/mge/checkv/completeness.tsv", "renamed+sort_lines", 1e-12,
+     "CheckV: the same completeness estimates within a relative 1e-12 (floating-point sums)"),
+    ("results/mge/genomad/*_find_proviruses/*_provirus_mmseqs2.tsv", "sort_lines", None,
+     "geNomad's provirus integrase search (mmseqs2): the same hits in another order"),
+]
+
+
+def proteome_fix_applies(ctx):
+    """T6 condition: the old replication-arCOG analysis found no proteome for any island, the new one for some."""
+    if ARCOG_ISLANDS not in ctx["old"] or ARCOG_ISLANDS not in ctx["new"]:
+        return False
+    ho, ro = table(ctx["old"][ARCOG_ISLANDS])
+    hn, rn = table(ctx["new"][ARCOG_ISLANDS])
+    if "proteome_found" not in ho or "proteome_found" not in hn or not ro:
+        return False
+    old_found = [dict(zip(ho, r))["proteome_found"] for r in ro]
+    new_found = [dict(zip(hn, r))["proteome_found"] for r in rn]
+    return all(v == "no" for v in old_found) and any(v == "yes" for v in new_found)
+
+
+def rule_volatile(rel, o, n, ctx):
+    for pat, spec, rtol, what in VOLATILE:
+        if fnmatch.fnmatch(rel, pat):
+            a, b = fe.transformed(spec, o, n, ctx)
+            ok = (a == b) if rtol is None else fe.close_tables(a, b, rtol)
+            return ("T7", what) if ok else None
+    return None
 
 
 CONJSCAN_HITS = "results/mge/conjscan/conjscan.domtblout"
@@ -184,7 +222,10 @@ def compare(ref):
     rows = []
     for run, dom in RUNS.items():
         o, n = fe.old_files(ref, run), fe.new_files(run)
-        ctx = {"run": run, "domain": dom, "new": n, "tier_columns": caa.TIER_COLUMNS}
+        ctx = {"run": run, "domain": dom, "new": n, "old": o, "tier_columns": caa.TIER_COLUMNS,
+               "isl_old": fe.id_map(o, {}, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
+               "isl_new": fe.id_map({}, n, "results/mge/island_seq_map.tsv", "new_id", "island_uid")}
+        fix = proteome_fix_applies(ctx)
         status, no, nn = {}, {}, {}
         for rel in sorted(set(o) | set(n)):
             if rel not in o or rel not in n:
@@ -206,6 +247,13 @@ def compare(ref):
                 rule = "derived" if st == "derived" else ""
             elif st == "changed" and rel in CHANGED_RULES:
                 got = CHANGED_RULES[rel](no[rel], nn[rel], ctx)
+                rule, attr = got if got else ("", "UNATTRIBUTED")
+            elif st == "changed" and fix and rel.startswith("results/replication_arcogs/"):
+                rule, attr = "T6", ("the proteome-lookup fix (cb6571b): the old run found no proteome for these "
+                                    "genomes (input file names differ from their accessions) and searched none of "
+                                    "their islands")
+            elif st == "changed" and any(fnmatch.fnmatch(rel, v[0]) for v in VOLATILE):
+                got = rule_volatile(rel, no[rel], nn[rel], ctx)
                 rule, attr = got if got else ("", "UNATTRIBUTED")
             elif st == "added":
                 got = added_rule(rel, dom, n)
