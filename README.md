@@ -162,7 +162,7 @@ MGE classification:
 
 | Option | Meaning | Default |
 |--------|---------|---------|
-| `--classify-mge` | classify each island into an MGE class (`run_mge_screen.sh` + `classify_and_analyze_islands.py`); see [Classifying islands into MGE classes](#classifying-islands-into-mge-classes) | off |
+| `--classify-mge` | classify each island into an MGE class and a mechanism category with an evidence tier (`run_mge_screen.sh` + `classify_and_analyze_islands.py`; with `-t A` also the archaeal replication screen `archaeal_replication.py` before classification); see [Classifying islands into MGE classes](#classifying-islands-into-mge-classes) and [Categories and evidence tiers](#categories-and-evidence-tiers) | off |
 | `--genomad-db DIR` | geNomad database (required by `--classify-mge`) | environment variable `GENOMAD_DB`, else none |
 | `--checkv-db DIR` | CheckV database; optional corroboration, CheckV is skipped without it | environment variable `CHECKVDB`, else none |
 | `--virsorter-db DIR` | VirSorter2 database; optional corroboration, VirSorter2 is skipped without it | environment variable `VIRSORTER_DB`, else none |
@@ -177,7 +177,7 @@ Defense, cargo and replication:
 | `--annotate-cargo` | curated cargo annotation of the islands (`annotate_cargo.sh`: DefenseFinder with AntiDefenseFinder, AMRFinderPlus `--plus`, ISEScan, whichever are installed) | off |
 | `--defensefinder-models DIR` | DefenseFinder models (`defense-finder update --models-dir DIR`) for `--annotate-cargo`; needed where `~/.macsyfinder` holds two Cas model packages | environment variable `DEFENSEFINDER_MODELS`, else not passed |
 | `--amrfinder-db DIR` | AMRFinderPlus database for `--annotate-cargo` | environment variable `AMRFINDER_DB`, else not passed |
-| `--replication-arcogs` | island proteins against the DNA-replication arCOG panel (`island_replication_arcogs.py`); needs an existing `--hmm-db` and `--arcog-table` | off |
+| `--replication-arcogs` | island proteins against the DNA-replication arCOG panel (`island_replication_arcogs.py`); needs an existing `--hmm-db` and `--arcog-table`; with `-t A --classify-mge` the search also runs before classification and feeds the evidence tiers (archaeal input only) | off |
 | `--hmm-db FILE` | arCOG HMM database of `--replication-arcogs` (HMMER3, read with pyhmmer). `hmms/hmm/` is not tracked in the repository: put the database there or give its path | `hmms/hmm/arCOGs_combined.h3m`, or the `HMM_DB` environment variable |
 | `--arcog-table FILE` | replication arCOG panel of `--replication-arcogs` | `hmms/arcog_replication.tsv`, or the `ARCOG_TABLE` environment variable |
 
@@ -230,7 +230,7 @@ and records it in `logs/versions.tsv` (component, version, path, needed by):
 - the tools of the requested optional steps: skani (`--cluster-islands`), mash (`--tree`), minced and Java
   (`--crispr`), geNomad and an existing `--genomad-db` directory when one is given (`--classify-mge`), CheckV
   and VirSorter2 when their databases are given, prodigal plus at least one of DefenseFinder, AMRFinderPlus or
-  ISEScan (`--annotate-cargo`), pyhmmer (`--replication-arcogs`);
+  ISEScan (`--annotate-cargo`), pyhmmer (`--replication-arcogs`, and `-t A` with `--classify-mge`);
 - the TIGER tree (`setup.sh --tiger-state`: the bundled tree must be `patched`) and its database
   (`setup.sh --db-state` must be `ok`), the pinned upstream commit, the sha256 of `resolve3.pl`, `typing.pl`,
   `tiger.pl` and `islander.pl`, and the pipeline commit (flagged when the checkout has uncommitted changes);
@@ -867,6 +867,34 @@ it. TIGER's typing (`tiger_type`) is a note only and never decides a class; TIGE
 [TIGER's ICE typing](docs/output_guide.md#tigers-ice-typing)). Install the
 tools via `environment-mge.yml` (each needs a one-time database download); method and caveats are in
 [`docs/analysis_plan.md`](docs/analysis_plan.md).
+
+### Categories and evidence tiers
+
+Next to the class above (kept for the downstream analyses), every island gets a **mechanism-defined category**
+(`mge_category`: `provirus`, `phage_plasmid`, `integrated_plasmid`, `ICE`, `IME`, or `unclassified` /
+`not_screened`) with an ordinal **evidence tier** (`mge_tier` 1 strong, 2 moderate, 3 weak) and the rule that set
+both (`mge_tier_rule`). A category is defined by encoded machinery (virion module, replicon module, conjugation
+module, relaxase); score-only evidence never defines one. Tiers count independent lines of evidence: module
+completeness, agreement of the virus tools, CheckV quality, geNomad plasmid support, homology to plasmid proteins,
+and element evidence (a TIGER empty site or an Islander tRNA/tmRNA site). Islands carrying more than one module list
+the others in `mge_secondary_modules`. The rules are generated from the classifier's rule table into
+[`docs/mge_tier_criteria.md`](docs/mge_tier_criteria.md); the columns are described in
+[`docs/output_guide.md`](docs/output_guide.md#mge-categories-and-evidence-tiers---classify-mge). `island_calls.tsv`
+gets `mge_category` and `mge_tier`.
+
+Evidence sources: for every input the established searches of geNomad (annotations, markers, hallmarks, scores),
+CONJScan, CheckV, VirSorter2 and TIGER/Islander, including TIGER's own Pfam annotation of the island genes. For
+archaeal input (`-t A`) only, two more: the replication-arCOG search (with `--replication-arcogs`, run before
+classification as well as after it) and a homology screen against 386 archaeal plasmid replication proteins
+(`refs/archaeal_replication/`: 45 literature references in 16 families and 341 plasmid Orc1/Cdc6
+representatives; `bin/archaeal_replication.py`). Bacterial inputs use neither. Orc1/Cdc6 and MCM, which archaeal
+chromosomes also carry, count only as an extra copy on the island that is closer to the plasmid references than to
+every host copy and at least 90% (Orc1/Cdc6) or 60% (MCM) identical to its best reference. The thresholds, the
+family classes and these cutoffs come from a calibration on the 799 plasmids of the archaeal plasmid database
+against plasmid-host and methanogen chromosomes ([`docs/archaeal_replication_calibration.md`](docs/archaeal_replication_calibration.md)):
+at most 3.1% of chromosomal Orc1/Cdc6 copies would be credited, and the references recognise thermococcal and
+crenarchaeal plasmids far better than methanogen plasmids, so a methanogen island without archaeal replication
+evidence is not evidence against a plasmid origin.
 
 ## Why a wrapper
 

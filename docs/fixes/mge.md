@@ -236,3 +236,39 @@ the baseline test logs are in `tests/mge/evidence/`.
   table does.
 * The heatmap and cargo tests cover the categories present in `island_genes.tsv`; categories carried by every unit
   are reported, not tested.
+
+## 6. Categories and evidence tiers (2026-10-21, gate ledgers `.unlazy/tiers/`)
+A tier layer next to the class of section 1; the class, its rules and every downstream output are unchanged
+(byte-identical on the June fixture and the three 4bf6ac4 integration runs).
+
+* **Rules.** `TIER_RULES` in `classify_and_analyze_islands.py` defines the categories and tiers (PP, PV, ICE, IP, IME,
+  U, NS). The island's category is the one with the best tier; ties are broken by `TIER_PRECEDENCE` (signal-only
+  provirus last). Criteria: `docs/mge_tier_criteria.md`, generated from the table (`--print-tier-criteria`); columns:
+  `docs/output_guide.md`.
+* **Evidence per input domain.** Every domain uses geNomad (annotations, markers, hallmarks, scores), CONJScan, CheckV,
+  VirSorter2, TIGER/Islander element evidence and TIGER's Pfam 25.0 annotation of the island genes. Archaeal input
+  (`-t A`) adds the archaeal replication screen (`bin/archaeal_replication.py`) and, with `--replication-arcogs`, the
+  replication-arCOG search run before classification. `--archrep-dir` and `--arcog-hits` are refused for other
+  domains.
+* **One protein, one gene.** Prokka genes (TIGER Pfam, archaeal screens) are mapped onto geNomad genes by coordinate
+  overlap of at least 50% of the shorter gene. A Prokka gene without a geNomad counterpart is listed as
+  `prokka:<locus>`.
+* **Paralog-prone replication proteins.** Orc1/Cdc6, MCM and the families classed with them by the calibration count
+  only as an extra island copy that is closer to the plasmid references than to every host copy and at least as
+  identical to its best reference as the family's cutoff (`refs/archaeal_replication/screen_config.tsv`). The
+  calibration is reviewed in `docs/archaeal_replication_calibration.md`.
+* **Tests.** `tests/tiers/` (rules, screen, wiring); `tools/check_tiers.py` checks the reference bundle, the
+  calibration, the columns, legacy equality and the criteria document.
+
+Limitations of the tier layer:
+* The attached references recognise thermococcal and crenarchaeal plasmids far more often than methanogen plasmids
+  (detected: Thermococci 6/11, Thermoprotei_A 12/23; Methanococci 2/18, Methanosarcinia 1/16, Methanobacteria 0/9).
+  In a methanogen island, missing archaeal replication evidence is not evidence against a plasmid origin.
+* Orc1/Cdc6 is credited only at >= 90% identity to a reference, i.e. for close relatives of database plasmids
+  (208 of 1,007 plasmid copies at the cutoff).
+* TIGER's Pfam database is release 25.0 (2011); families added later are not typed from it.
+* geNomad, CheckV and VirSorter2 are trained mostly on bacteria and phages, and CONJScan's models come mostly from
+  bacterial systems. Archaeal provirus and phage-plasmid calls carry the flag `archaeal_virus_reference_gap`, archaeal
+  ICE and IME calls `archaeal_conjugation_reference_gap`; the tier itself is not lowered.
+* Tiers are ordinal evidence levels, not calibrated probabilities.
+

@@ -262,14 +262,17 @@ def part_legacy():
     return errs
 
 
+TIER_FLAGS = frozenset({"plasmid_score_only", "multi_module", "plasmid_score_below_chromosome", "boundaries_inferred",
+                        "archaeal_virus_reference_gap", "archaeal_conjugation_reference_gap", "annotation_fallback"})
+
+
 def _check_tier_table(cls, caa, what):
     errs = []
     rule = {rid: (cat, str(t)) for rid, cat, t, _x in caa.TIER_RULES}
     miss = [c for c in caa.TIER_COLUMNS if c not in cls[0]] if cls else ["<empty table>"]
     if miss:
         return [f"{what}: missing tier columns {miss}"]
-    flags_ok = {"plasmid_score_only", "multi_module", "plasmid_score_below_chromosome", "boundaries_inferred",
-                "archaeal_virus_reference_gap", "archaeal_conjugation_reference_gap", "annotation_fallback"}
+    flags_ok = TIER_FLAGS
     sec_rx = re.compile(r"^(%s):T([123])\((\w+)\)$" % "|".join(caa.TIER_CATEGORIES))
     for r in cls:
         u = r["island_uid"]
@@ -554,10 +557,113 @@ def part_positives():
     return errs
 
 
+# ================================================================================ docs part (node-T5:N9)
+ARCHREP_OUTPUTS = ["archrep_hits.tsv", "archrep_host_copies.tsv", "archrep_islands.tsv", "archrep_manifest.tsv"]
+
+
+def _section(text, heading):
+    """Text of the markdown section starting at the line `heading` up to the next heading of the same or higher
+    level; '' when absent."""
+    lines = text.splitlines()
+    level = len(heading) - len(heading.lstrip("#"))
+    for i, l in enumerate(lines):
+        if l.strip() == heading:
+            out = []
+            for m in lines[i + 1:]:
+                h = len(m) - len(m.lstrip("#"))
+                if m.startswith("#") and 0 < h <= level:
+                    break
+                out.append(m)
+            return "\n".join(out)
+    return ""
+
+
+def part_docs():
+    """N9: output_guide documents every tier column, category, rule, flag, step and output; README and CHANGELOG
+    describe categories, tiers and the archaeal searches (archaea only); docs/mge_tier_criteria.md is present and
+    equals the generated document."""
+    caa = _caa()
+    errs = []
+    rd = lambda *p: open(os.path.join(REPO, *p)).read()
+    guide = rd("docs", "output_guide.md")
+    sec = _section(guide, "## MGE categories and evidence tiers (`--classify-mge`)")
+    if not sec:
+        return ["docs/output_guide.md: section '## MGE categories and evidence tiers (`--classify-mge`)' missing"]
+    table_cols = set()
+    for l in sec.splitlines():
+        if l.startswith("| `"):
+            table_cols |= set(re.findall(r"`([a-z_]+)`", l.split("|")[1]))
+    for c in caa.TIER_COLUMNS:
+        if c not in table_cols:
+            errs.append(f"output_guide: tier column {c} not in the column table")
+    for c in sorted(table_cols - set(caa.TIER_COLUMNS)):
+        errs.append(f"output_guide: column table lists {c}, not a tier column")
+    for v in caa.TIER_CATEGORIES:
+        if f"`{v}`" not in sec:
+            errs.append(f"output_guide: category {v} not documented")
+    rules = [rid for rid, _c, _t, _x in caa.TIER_RULES]
+    rule_txt = re.sub(r"`([A-Z]+)(\d)`-`\1(\d)`", lambda m: " ".join(
+        f"`{m.group(1)}{k}`" for k in range(int(m.group(2)), int(m.group(3)) + 1)), sec)
+    for rid in rules:
+        if f"`{rid}`" not in rule_txt:
+            errs.append(f"output_guide: rule {rid} not documented")
+    for f in sorted(TIER_FLAGS):
+        if f"`{f}`" not in sec:
+            errs.append(f"output_guide: flag {f} not documented")
+    for o in ["mge_category_summary.tsv", "mge_tier_criteria.md", "results/archaeal_replication/",
+              "results/replication_arcogs_search/", "(mge_tier_criteria.md)", "(archaeal_replication_calibration.md)"] \
+            + ARCHREP_OUTPUTS:
+        if o not in sec:
+            errs.append(f"output_guide: {o} not mentioned in the tier section")
+    if not re.search(r"`island_calls\.tsv` gets `mge_category` and `mge_tier`", sec):
+        errs.append("output_guide: island_calls.tsv columns mge_category/mge_tier not documented")
+    for st in ("archaeal_replication", "replication_arcogs_search"):
+        row = [l for l in guide.splitlines() if l.startswith(f"| `{st}` |")]
+        if not row:
+            errs.append(f"output_guide: step {st} not in the step table")
+        elif "NOT_APPLICABLE" not in row[0] or "-t B/M/G" not in row[0]:
+            errs.append(f"output_guide: step {st} row does not say it is NOT_APPLICABLE for -t B/M/G")
+    if not any(l.startswith("| `results/archaeal_replication/`, `results/replication_arcogs_search/` |")
+               for l in guide.splitlines()):
+        errs.append("output_guide: the archaeal result directories are not in 'Other result directories'")
+    readme = rd("README.md")
+    rsec = _section(readme, "### Categories and evidence tiers")
+    if not rsec:
+        errs.append("README: section '### Categories and evidence tiers' missing")
+    else:
+        for v in caa.TIER_CATEGORIES:
+            if f"`{v}`" not in rsec:
+                errs.append(f"README: category {v} not named")
+        for t in ["`mge_tier`", "`mge_tier_rule`", "`-t A`", "386", "refs/archaeal_replication/",
+                  "bin/archaeal_replication.py", "--replication-arcogs", "Bacterial inputs use neither",
+                  "docs/mge_tier_criteria.md", "docs/archaeal_replication_calibration.md", "TIGER's own Pfam"]:
+            if t not in rsec:
+                errs.append(f"README: tier section lacks {t!r}")
+    if "[Categories and evidence tiers](#categories-and-evidence-tiers)" not in readme:
+        errs.append("README: options table does not link the tier section")
+    ch = rd("CHANGELOG.md")
+    first = ch.split("\n## ", 2)
+    top = first[1] if len(first) > 1 else ""
+    if not top.startswith("2026-10-21 — MGE categories with evidence tiers"):
+        errs.append("CHANGELOG: the top entry is not the tier release")
+    for t in ["`mge_category`", "`mge_tier`", "bin/archaeal_replication.py", "`-t A` only", "replication_arcogs_search",
+              "NOT_APPLICABLE", "TIGER Pfam typing (every input domain)", "Rule revision", "docs/mge_tier_criteria.md",
+              "docs/archaeal_replication_calibration.md"]:
+        if t not in top:
+            errs.append(f"CHANGELOG: top entry lacks {t!r}")
+    errs += part_criteria()
+    if not errs:
+        print(f"output_guide: {len(caa.TIER_COLUMNS)} tier columns, {len(caa.TIER_CATEGORIES)} categories, "
+              f"{len(rules)} rules, {len(TIER_FLAGS)} flags, 2 steps, {len(ARCHREP_OUTPUTS)} screen outputs documented; "
+              "README and CHANGELOG describe categories, tiers and the archaeal-only searches")
+    return errs
+
+
 PARTS = {"bundle": (part_bundle, "TIERS_BUNDLE_OK"), "calibration": (part_calibration, "TIERS_CALIBRATION_OK"),
          "decoys": (part_decoys, "TIERS_DECOYS_OK"), "positives": (part_positives, "TIERS_POSITIVES_OK"),
          "columns": (part_columns, "TIERS_COLUMNS_OK"),
-         "legacy": (part_legacy, "TIERS_LEGACY_OK"), "criteria": (part_criteria, "TIERS_CRITERIA_OK")}
+         "legacy": (part_legacy, "TIERS_LEGACY_OK"), "criteria": (part_criteria, "TIERS_CRITERIA_OK"),
+         "docs": (part_docs, "TIERS_DOCS_OK")}
 ALL_PARTS = ["bundle", "calibration", "columns", "legacy", "criteria", "decoys", "positives", "runs", "docs", "effects"]
 
 

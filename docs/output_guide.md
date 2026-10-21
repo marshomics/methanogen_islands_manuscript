@@ -96,6 +96,8 @@ Status: `OK` (exit 0); `FAILED` (non-zero exit other than 3, or an expected outp
 | `cluster_outputs` | `--cluster-islands` | recorded only as FAILED, when clustering exited 0 without its family tables |
 | `family_occupancy` | `--cluster-islands` + `--reblast` | `family_occupancy.py` |
 | `mge_screen` | `--classify-mge` | `run_mge_screen.sh` (geNomad, CheckV, VirSorter2, CONJScan) |
+| `archaeal_replication` | `--classify-mge` | `archaeal_replication.py` (attached-reference replication screen) for `-t A`, before `classify_mge`; NOT_APPLICABLE for `-t B/M/G` |
+| `replication_arcogs_search` | `--replication-arcogs` | `island_replication_arcogs.py` without classification, into `results/replication_arcogs_search/`, for `-t A` with `--classify-mge`, before `classify_mge`; NOT_APPLICABLE for `-t B/M/G` or without `--classify-mge` |
 | `classify_mge` | `--classify-mge` | `classify_and_analyze_islands.py`; FAILED when the screen exited 0 without geNomad gene tables |
 | `defense` | `--defensefinder` + `--gff-dir` | `defense_islands.py` |
 | `replication_arcogs` | `--replication-arcogs` | `island_replication_arcogs.py` |
@@ -225,6 +227,32 @@ python3 bin/island_reblast.py \
 
 Other columns: the component flags and the genes behind them (`capsid`, `terminase`, `portal`, `tail`, `virion_module`, `virion_full`, `rep_gene`, `par_gene`, `plasmid_hallmark`, `plasmid_hallmark_nonconj`, `plasmid_hallmark_annotations`, `plasmid_module`, `plasmid_support`, `relaxase`, `relaxase_evidence`, `t4cp`, `mpf_components`, `n_mpf_components`, `conj_full` — which, with `relaxase`, replaces the June columns `conjugation` and `t4ss` — `integrase_genes`, `n_plasmid_markers`, `n_plasmid_markers_integrase`); geNomad results (`genomad_argmax`, `genomad_argmax_score`, `genomad_confident`, `genomad_call` — blank unless geNomad is confident — `genomad_score_type`, provirus regions); corroboration (`cv_viral`, `vs2_viral`, `genomad_viral`, `n_corroborations`); `annotation_coverage`; the evidence layers `plasmid_evidence_score`/`_tier` and `ice_evidence_score`/`_tier` (distinct genes; no integrase layer), `ice_completeness`, `mobility` (never "non-mobilizable": without a relaxase it reads "no relaxase detected"), `rep_family`; and `tiger_type`, TIGER's own typing as a note. `classification_criteria.md` states the rules and thresholds of the run, generated from the rule table the code applies, and how many calls were reproduced from the written table; `gene_evidence.tsv` gives the typing of every gene; `per_genome_class_counts.tsv` has every analysed genome (`status`, `n_islands`, one count column per class).
 
+## MGE categories and evidence tiers (`--classify-mge`)
+
+Alongside the legacy classes above (unchanged, still used by the downstream analyses), `island_mge_classification.tsv` assigns each island a mechanism-defined category with an ordinal evidence tier. The rules are in [mge_tier_criteria.md](mge_tier_criteria.md) (generated from the classifier's rule table; a copy is written to `results/island_mge_analysis/mge_tier_criteria.md`), the calibration of the archaeal screen in [archaeal_replication_calibration.md](archaeal_replication_calibration.md). `island_calls.tsv` gets `mge_category` and `mge_tier`; `results/island_mge_analysis/mge_category_summary.tsv` counts islands per category, tier and rule.
+
+| column | content |
+|--------|---------|
+| `mge_category` | `provirus`, `phage_plasmid`, `integrated_plasmid`, `ICE`, `IME`; `unclassified` (screened, no rule applies; score-only evidence never defines a category); `not_screened` (no geNomad record) |
+| `mge_tier` | `1` (strong), `2` (moderate), `3` (weak); empty for `unclassified` and `not_screened` |
+| `mge_tier_label` | `Tier 1 (strong)`, `Tier 2 (moderate)`, `Tier 3 (weak)`, `no MGE module`, `not screened` |
+| `mge_tier_rule` | the rule that set category and tier: `PP1`-`PP2`, `PV1`-`PV3`, `ICE1`-`ICE3`, `IP1`-`IP3`, `IME1`-`IME3`, `U`, `NS` |
+| `mge_secondary_modules` | the other categories whose rules also apply, `category:T<tier>(rule)`; the island's category is the one with the best tier (ties: phage_plasmid, provirus, ICE, integrated_plasmid, IME, signal-only provirus) |
+| `mge_evidence_lines` | the evidence lines present: virion module (complete or partial), each virus tool, CheckV Medium or better, viral signal, Rep (with its sources), Par, plasmid hallmark, replicon module, archaeal extra copy, plasmid score above or equal to the chromosome score, plasmid-marker homology, host-type replication arCOGs (supporting only), relaxase (with its evidence), T4CP, number of MPF components, element evidence |
+| `mge_flags` | `plasmid_score_only`, `multi_module`, `plasmid_score_below_chromosome`, `boundaries_inferred`, `archaeal_virus_reference_gap`, `archaeal_conjugation_reference_gap`, `annotation_fallback` |
+| `provirus_state` | `intact` (complete virion module and CheckV Medium or better), `partial`, `signal only`; provirus and phage_plasmid only |
+| `element_evidence` | `TIGER empty site`, `Islander tRNA/tmRNA site` (both count as element evidence), or `inferred by TIGER island resolution`, followed by the target-site class |
+| `tiger_typing_support` | whether TIGER's own phage/ICE typing agrees with the category: `agrees (TIGER <type>)`, `differs (TIGER <type>)`, `TIGER other (no typing)`, `TIGER reject`, `not typed`; reported, not used by the rules |
+| `tier_virion_genes`, `tier_rep_genes`, `tier_par_genes`, `tier_conjugation_genes` | the genes behind the tier modules after merging geNomad, TIGER Pfam and (archaea) the archaeal screens; geNomad gene names, or `prokka:<locus>` for a gene without a geNomad counterpart; `tier_rep_genes` lists each gene's sources (`genomad`, `tiger_pfam`, `archrep:<family>`, `arcog:<arCOG>`) |
+| `tiger_pfam_components` | island genes typed from TIGER's Pfam annotation (Pfam 25.0 names mapped through `refs/tiger_pfam/pfam25_names.tsv`), `gene=component`; every input domain |
+| `archaeal_searches` | the archaeal searches used and their thresholds; `not applicable (bacterial input)` for `-t B/M/G` |
+| `archrep_status` | `searched`, `no island proteins`, `no proteome`, `island not in the screen output`, `not run`, `not applicable (bacterial input)` |
+| `archrep_credited_genes` | island genes credited by the attached-reference screen, `gene=family|protein type|outcome` |
+| `archrep_paralog_genes` | island hits of paralog-prone families (Orc1/Cdc6, MCM and the families classed with them) with their outcome: extra copy credited, below the identity cutoff, closer to a host copy, or sole copy |
+| `arcog_replication_genes` | replication-arCOG hits of the island (`gene=arCOG|tier|subsystem`); plasmid/viral-tier arCOGs other than casposon PolB count as replication genes, core and associated arCOGs are supporting evidence only |
+
+Archaeal inputs (`-t A`) also get `results/archaeal_replication/` (`archrep_hits.tsv`: every accepted protein with its best reference, scores, coverage, identity and paralog outcome; `archrep_host_copies.tsv`: accepted copies per genome and family on and off islands; `archrep_islands.tsv`; `archrep_manifest.tsv`: reference and configuration checksums, thresholds, commit) and, with `--replication-arcogs`, `results/replication_arcogs_search/` (the arCOG search run before classification; the enrichment step after classification still writes `results/replication_arcogs/`).
+
 ## Other result directories
 
 | Directory | Written by | Described in |
@@ -232,6 +260,7 @@ Other columns: the component flags and the genes behind them (`capsid`, `termina
 | `results/families/` | `cluster_islands.py` | [README: Island families](../README.md#island-families) |
 | `results/family_occupancy/` | `family_occupancy.py` | [README: Comparative analyses](../README.md#comparative-analyses-within--between-species-conditions--geography) |
 | `results/mge/`, `results/island_mge_analysis/` | `run_mge_screen.sh`, `classify_and_analyze_islands.py` | [README: Classifying islands](../README.md#classifying-islands-into-mge-classes) |
+| `results/archaeal_replication/`, `results/replication_arcogs_search/` | `archaeal_replication.py`, `island_replication_arcogs.py` (`-t A`) | [MGE categories and evidence tiers](#mge-categories-and-evidence-tiers---classify-mge) |
 | `results/defense_islands/` | `defense_islands.py` | [README: defense systems](../README.md#islands-in-the-context-of-defense-systems) |
 | `results/curated_cargo.tsv`, `results/cargo_raw/`, `results/replication_arcogs/` | `annotate_cargo.sh`, `island_replication_arcogs.py` | [README: curated cargo](../README.md#curated-cargo-and-dna-replication-arcogs) |
 | `results/extra_analyses/` | the four extra-analysis scripts | [README: Extra analyses](../README.md#extra-analyses) |

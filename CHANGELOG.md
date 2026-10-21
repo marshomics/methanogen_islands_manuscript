@@ -1,5 +1,71 @@
 # Changelog
 
+## 2026-10-21 — MGE categories with evidence tiers; archaeal replication screen
+
+Every classified island now also gets a mechanism-defined MGE category with an ordinal evidence tier, for bacterial
+and archaeal input. Two searches feed it for archaeal input only. The legacy class (`mge_class`, `mge_confidence`,
+`decision_rule`) and every downstream output are unchanged: byte-identical on the June fixture and the three 4bf6ac4
+integration runs. Gate ledgers: `.unlazy/tiers/`.
+
+### Categories and tiers (`classify_and_analyze_islands.py`)
+
+- **Problem.** The class is one label with a two-level confidence (`strong`/`provisional`). It does not say how many
+  independent lines of evidence support a call, it puts a score-only call (`plasmid_score_only`) next to
+  mechanism-defined ones, and it ignores TIGER's own Pfam annotation of the island genes.
+- **Change.** 20 columns in `island_mge_classification.tsv` (described in `docs/output_guide.md`):
+  - `mge_category`: `provirus`, `phage_plasmid`, `integrated_plasmid`, `ICE`, `IME`, `unclassified` or `not_screened`.
+  - `mge_tier`: 1 strong, 2 moderate, 3 weak.
+  - The rule that set them: `PP1`-`PP2`, `PV1`-`PV3`, `ICE1`-`ICE3`, `IP1`-`IP3`, `IME1`-`IME3`, `U` or `NS`.
+  - Secondary modules, evidence lines, flags, provirus state and element evidence.
+  - The genes behind each module and the archaeal evidence.
+
+  A category needs encoded machinery (virion, replicon or conjugation module, or a relaxase), and a tier counts
+  independent lines of evidence; a score alone never defines a category. The rules are a table in the classifier.
+  They are written to `docs/mge_tier_criteria.md` and to `results/island_mge_analysis/mge_tier_criteria.md`
+  (`--print-tier-criteria` prints them). `island_calls.tsv` gains `mge_category` and `mge_tier`; the new
+  `mge_category_summary.tsv` counts islands per category, tier and rule.
+- **TIGER Pfam typing (every input domain).** Island genes that TIGER annotated with Pfam 25.0 (`TIGER/db/Pfam-A.hmm`)
+  are typed with the same accession rules as geNomad's annotations. Their names are mapped to accessions through
+  `refs/tiger_pfam/pfam25_names.tsv` (provenance in `refs/tiger_pfam/provenance.tsv`), and each gene is merged with
+  the geNomad gene that covers at least 50% of the shorter of the two.
+
+### Archaeal replication screen (`bin/archaeal_replication.py`, `-t A` only)
+
+- **Reference set.** 386 archaeal plasmid replication proteins (`refs/archaeal_replication/`), searched as
+  single-sequence profiles (pyhmmer) against the genome's Prokka proteome with proteome-scale E-values:
+  - 45 literature references in 16 families (C01-C16);
+  - 341 Orc1/Cdc6 representatives of 252 plasmids of the archaeal plasmid database (family C16).
+- **Thresholds.** Calibrated by `tools/archrep_calibrate.py` on the 799 plasmids of the database, the chromosomes of
+  their 351 host assemblies and 73 methanogens. Evidence is in `tests/tiers/evidence/archrep_calibration_*.tsv`, the
+  review in `docs/archaeal_replication_calibration.md`. Selected: E-value <= 1e-5, reference coverage >= 0.3, protein
+  coverage >= 0.5 and domain i-Evalue <= 1e-3.
+- **Paralog-prone families.** Orc1/Cdc6 (C16), MCM (C08) and the families with chromosomal copies (C01, C03, C04)
+  count only as an extra island copy. That copy must be closer to the plasmid references than to every host copy and
+  at least 90% identical to its best reference (MCM 60%). With these cutoffs:
+  - 64 of 2,143 chromosomal copies are credited (2.99%; Orc1/Cdc6 64 of 2,036, 3.14%);
+  - 208 of 1,042 plasmid copies are credited.
+- **Detection.** 185 of the 799 plasmids are detected (macro-average over classes 0.245). Per class: Halobacteria
+  164/711, Thermococci 6/11, Thermoprotei_A 12/23, Methanococci 2/18, Methanosarcinia 1/16, Methanobacteria 0/9.
+  Leave-one-out recall of the literature references is 40 of 42. No family hits the four E. coli genomes.
+- **Rule revision.** The paralog rule fixed before the calibration (daa8d3c: closer to the references than to every
+  host copy, by 0-40 bits) failed its false-credit limit at all 36 grid points. The identity cutoff was added
+  afterwards. Both grids are kept (`archrep_calibration_prespecified_grid.tsv`).
+
+### Replication arCOGs before classification (`-t A` only)
+
+- With `--classify-mge --replication-arcogs`, `island_replication_arcogs.py` also runs before classification (step
+  `replication_arcogs_search`, `results/replication_arcogs_search/`).
+- Plasmid/viral-tier arCOGs count as replication genes, except casposon PolB (arCOG15271). Core and associated arCOGs
+  are supporting evidence only.
+- For `-t B/M/G` both archaeal steps are NOT_APPLICABLE and the tier columns say so.
+
+### Pipeline
+
+- `run_pipeline.sh` runs `archaeal_replication` and `replication_arcogs_search` before `classify_mge` and records
+  them in the run records.
+- Preflight checks pyhmmer and the reference files.
+- `tools/check_run.py` requires the steps when their options are set.
+
 ## 2026-10-20 — follow-up release: TIGER hash order, ICE.hmm search, figure titles
 
 Three follow-ups to the 2026-10-19 release, each validated by its own run with a positive control that fails on
