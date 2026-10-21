@@ -784,6 +784,37 @@ def load_map(path, legacy=False):
     return dict(zip(df["new_id"], df["island_uid"]))
 
 
+VS2_CIRCULAR_PREFIX = 10   # VirSorter2 2.2.4 scripts/circular-linear-split.py
+
+
+def vs2_input_length(seq):
+    """The input length VirSorter2 (2.2.4, scripts/circular-linear-split.py; iter-0/pp-seqname-length.tsv) records for
+    a sequence: when its first 10 bp occur again at a later position i (the last occurrence at or after position 10)
+    and seq[i:] equals the start of the sequence, VirSorter2 treats it as circular and removes the duplicated 3'
+    overlap (length i); otherwise the full length."""
+    prefix = seq[:VS2_CIRCULAR_PREFIX]
+    i = seq.rfind(prefix, VS2_CIRCULAR_PREFIX)
+    if i != -1 and seq[i:] == seq[:len(seq) - i]:
+        return i
+    return len(seq)
+
+
+def fasta_vs2_lengths(path):
+    """{name: vs2_input_length(sequence)} of a FASTA file."""
+    out, name, parts = {}, None, []
+    with open(path) as fh:
+        for line in fh:
+            if line.startswith(">"):
+                if name is not None:
+                    out[name] = vs2_input_length("".join(parts))
+                name, parts = line[1:].split()[0], []
+            else:
+                parts.append(line.strip())
+    if name is not None:
+        out[name] = vs2_input_length("".join(parts))
+    return out
+
+
 def fasta_lengths(path):
     out, name, n = {}, None, 0
     with open(path) as fh:
@@ -905,8 +936,10 @@ def load_genomad_tables(run):
     return genes, scores, psum, vsum, prov
 
 
-def check_consistency(map_ids, scores, genes, psum, vsum, checkv, vs2, fa_len, uid_len):
-    """MC-19: geNomad/CheckV/VS2 results must belong to the island map. Raises IngestError on any mismatch."""
+def check_consistency(map_ids, scores, genes, psum, vsum, checkv, vs2, fa_len, uid_len, vs2_len=None):
+    """MC-19: geNomad/CheckV/VS2 results must belong to the island map. Raises IngestError on any mismatch.
+    VirSorter2's input lengths are compared with ``vs2_len`` (the renamed FASTA after VirSorter2's own circular-overlap
+    trimming, fasta_vs2_lengths) when given, otherwise with the reference lengths."""
     errs = []
     ids, seqs = set(map_ids), set(scores)
     if ids != seqs:
@@ -922,12 +955,13 @@ def check_consistency(map_ids, scores, genes, psum, vsum, checkv, vs2, fa_len, u
     ref_name = "renamed FASTA" if fa_len else "island_calls length_bp"
     checked = Counter()
 
-    def cmp(tool, sid, length):
-        if length != length or sid not in ref or ref[sid] is None:
+    def cmp(tool, sid, length, against=None, against_name=""):
+        r_, nm = (ref, ref_name) if against is None else (against, against_name)
+        if length != length or sid not in r_ or r_[sid] is None:
             return
         checked[tool] += 1
-        if int(round(length)) != int(ref[sid]):
-            errs.append("%s length of %s is %d but the %s says %d" % (tool, sid, int(length), ref_name, int(ref[sid])))
+        if int(round(length)) != int(r_[sid]):
+            errs.append("%s length of %s is %d but the %s says %d" % (tool, sid, int(length), nm, int(r_[sid])))
     for tab, tool in ((psum, "geNomad plasmid_summary"), (vsum, "geNomad virus_summary")):
         if tab is not None and "length" in tab.columns:
             for r in tab.to_dict("records"):
@@ -945,7 +979,8 @@ def check_consistency(map_ids, scores, genes, psum, vsum, checkv, vs2, fa_len, u
                 errs.append("VirSorter2 screened %d sequence(s), the island map lists %d (%d differ)"
                             % (len(vin), len(ids), len(vin ^ ids)))
             for s2, ln in e.items():
-                cmp("VirSorter2 input", s2, ln)
+                cmp("VirSorter2 input", s2, ln, vs2_len,
+                    "renamed FASTA after VirSorter2's circular-overlap trimming")
         elif sid not in ids:
             errs.append("VirSorter2 sequence %s is not in the island map" % sid)
     if errs:
@@ -3100,6 +3135,7 @@ def resolve_inputs(args, calls, outdir):
     checkv, vs2 = load_checkv(args.checkv), load_vs2(args.virsorter)
     conj = load_conjscan_hits(conj_path)
     fa_len = fasta_lengths(renamed) if renamed else None
+    vs2_len = fasta_vs2_lengths(renamed) if renamed else None
     uid2sid = {u: s for s, u in map_uid.items()}
     uid_len = {}
     for r in calls.to_dict("records"):
@@ -3107,7 +3143,7 @@ def resolve_inputs(args, calls, outdir):
         segs = island_segments(r)
         if sid and len(segs) == 1 and num(r.get("length_bp")) == num(r.get("length_bp")):
             uid_len[sid] = int(num(r["length_bp"]))
-    checked = check_consistency(list(map_uid), scores, genes, psum, vsum, checkv, vs2, fa_len, uid_len)
+    checked = check_consistency(list(map_uid), scores, genes, psum, vsum, checkv, vs2, fa_len, uid_len, vs2_len)
     if fa_len:
         bad = [s for s, ln in fa_len.items() if s in uid_len and uid_len[s] != ln]
         if bad:

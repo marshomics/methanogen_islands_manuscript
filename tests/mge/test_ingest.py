@@ -315,6 +315,36 @@ def test_lengths_must_match(june_copy, tmp_path):
         p.stderr[-2000:]
 
 
+def test_vs2_circular_trimming_is_not_a_mismatch(tmp_path):
+    """VirSorter2 2.2.4 records a circular input (terminal direct repeat) without its duplicated 3' overlap
+    (scripts/circular-linear-split.py): the length check applies the same rule to the renamed FASTA, and any other
+    VirSorter2 length difference is still a mismatch (found by the tier validation: 21 complete virus and plasmid
+    genomes with terminal repeats)."""
+    core = "ATGACCGTTAGCATTGCAGGTCAATCGGATCCTAGGCTTAAGCGTACGATCGTTGACCATG" * 20
+    rep = core[:57]
+    circ = core + rep                      # 57 bp terminal direct repeat
+    assert caa.vs2_input_length(circ) == len(core)
+    lin = "GGGGGCCCCC" + "AT" * 500       # prefix never recurs: linear
+    assert caa.vs2_input_length(lin) == len(lin)
+    # the last later occurrence of the 10-bp prefix decides (here its tail is not the sequence start: linear)
+    tricky = "ACGTACGTAC" + "T" * 200 + "ACGTACGTAC" + "G" * 50 + "ACGTACGTAC" + "GG"
+    assert caa.vs2_input_length(tricky) == len(tricky)
+    fa = tmp_path / "renamed.fna"
+    fa.write_text(">isl1\n%s\n>isl2\n%s\n" % (circ, lin))
+    vlen = caa.fasta_vs2_lengths(str(fa))
+    assert vlen == {"isl1": len(core), "isl2": len(lin)}
+    fa_len = caa.fasta_lengths(str(fa))
+    scores = {"isl1": {}, "isl2": {}}
+    genes = pd.DataFrame({"gene": ["isl1_1", "isl2_1"]})
+    ok = {"__inputs__": {"isl1": len(core), "isl2": len(lin)}}
+    assert caa.check_consistency(["isl1", "isl2"], scores, genes, None, None, {}, ok, fa_len, {}, vlen)
+    bad = {"__inputs__": {"isl1": len(core) - 1, "isl2": len(lin)}}
+    with pytest.raises(caa.IngestError, match="VirSorter2 input length of isl1"):
+        caa.check_consistency(["isl1", "isl2"], scores, genes, None, None, {}, bad, fa_len, {}, vlen)
+    with pytest.raises(caa.IngestError, match="VirSorter2 input length of isl1"):   # without sequences: strict
+        caa.check_consistency(["isl1", "isl2"], scores, genes, None, None, {}, ok, fa_len, {})
+
+
 def test_island_ids_with_pipe_are_refused(june_ws, tmp_path):
     """MC-19: island ids with '|' (28 of the 76 June ids) are not contract island keys; without the explicit
     --legacy-island-ids path the classifier stops with an explanation instead of mis-joining them."""

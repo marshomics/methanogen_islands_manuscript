@@ -432,6 +432,12 @@ def cmd_build(a):
 
 
 # ================================================================================ classify
+CODE_DIGESTS = ["bin/run_mge_screen.sh", "bin/archaeal_replication.py", "bin/island_replication_arcogs.py",
+               "refs/archaeal_replication/refs.faa", "refs/archaeal_replication/families.tsv",
+               "refs/archaeal_replication/screen_config.tsv", "hmms/arcog_replication.tsv",
+               "bin/classify_and_analyze_islands.py"]
+
+
 def cmd_classify(a):
     w, B, t = a.work, os.path.join(REPO, "bin"), str(a.cpus)
     steps = [
@@ -449,7 +455,23 @@ def cmd_classify(a):
                                        "--outdir", os.path.join(w, "replication_arcogs_search"), "--cpus", t,
                                        "--genome-table", os.path.join(w, "genome_table.tsv"), "--domain", "A"]),
     ]
-    log = []
+    log, reused = [], []
+    if a.reuse_searches:
+        # the searches' outputs of an earlier classify run are kept (their code must be unchanged; recorded here and
+        # checked with git where the code has history): only the classifier runs again
+        old = dict(mio.read_tsv(os.path.join(w, "classify_manifest.tsv")).values) \
+            if os.path.isfile(os.path.join(w, "classify_manifest.tsv")) else {}
+        need = [os.path.join(w, "mge", "mge_screen_manifest.tsv"),
+                os.path.join(w, "archaeal_replication", "archrep_manifest.tsv"),
+                os.path.join(w, "replication_arcogs_search", "replication_arcog_hits.tsv")]
+        miss = [x for x in need if not os.path.isfile(x)]
+        if miss or old.get("code_commit") != a.reuse_searches:
+            raise SystemExit("--reuse-searches %s: missing %s or classify_manifest code_commit %s" % (
+                a.reuse_searches, miss, old.get("code_commit")))
+        for name, _cmd in steps:
+            reused.append(("step_%s" % name, "reused from code %s: %s" % (a.reuse_searches, old.get("step_" + name))))
+            print(f"[classify] {name}: reused from {a.reuse_searches[:7]} ({old.get('step_' + name)})", flush=True)
+        steps = []
     for name, cmd in steps:
         t0 = time.time()
         p = subprocess.run(cmd, capture_output=True, text=True)
@@ -478,7 +500,8 @@ def cmd_classify(a):
     commit = os.environ.get("MI_CODE_COMMIT", "unknown")
     man = [("code_commit", commit), ("hostname", socket.gethostname()), ("sge_job_id", os.environ.get("JOB_ID", "")),
            ("nslots", os.environ.get("NSLOTS", "")), ("finished_utc", _now())] + \
-          [("step_%s" % n, "rc=%s seconds=%s" % (rc, s)) for n, rc, s in log] + \
+          reused + [("step_%s" % n, "rc=%s seconds=%s" % (rc, s)) for n, rc, s in log] + \
+          [("sha256_code/%s" % f, sha256(os.path.join(REPO, f))) for f in CODE_DIGESTS] + \
           [("sha256_validation_sets/%s" % f, sha256(os.path.join(SETS, f))) for f in sorted(os.listdir(SETS))]
     mio.write_tsv_atomic(pd.DataFrame(man, columns=["key", "value"]), os.path.join(w, "classify_manifest.tsv"))
     return p.returncode
@@ -569,6 +592,9 @@ def main(argv=None):
             for o in ("--genomad-db", "--checkv-db", "--vs2-db", "--conjscan", "--hmm-db"):
                 p.add_argument(o, required=True)
             p.add_argument("--cpus", type=int, default=1)
+            p.add_argument("--reuse-searches", default="", metavar="COMMIT",
+                           help="keep the MGE screen, archaeal screen and arCOG search outputs of the classify run at "
+                                "COMMIT (its classify_manifest.tsv) and re-run the classifier only")
     a = ap.parse_args(argv)
     return {"select": cmd_select, "build": cmd_build, "classify": cmd_classify, "score": cmd_score}[a.cmd](a)
 
