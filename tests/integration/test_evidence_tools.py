@@ -65,8 +65,9 @@ def test_candidate_support_same_candidate_other_reference(tmp_path):
 
 
 def test_candidate_support_other_candidate_selected(tmp_path):
+    # the same candidates, the R2 one selected now: a choice among the same candidates (verdict tie, not ok)
     r = support(tmp_path, pick="R2")
-    assert r["result"] == "fail" and "different candidates selected" in r["detail"]
+    assert r["result"] == "tie" and "another of the same candidates selected" in r["detail"]
 
 
 def test_candidate_support_other_database(tmp_path):
@@ -122,3 +123,121 @@ def test_fasta_record_check_order_set_and_renamed_ids(tmp_path):
                                       str(tmp_path / "new"), "--label", "controls")}
     r = rows["results/island_sequences.fna"]
     assert (r["same_set"], r["only_old"], r["only_new"]) == ("no", "G1.1", "G1.3")
+
+
+def test_attr_draws_records_gff_columns_and_absent_attributes(tmp_path):
+    dirs = []
+    for seed, (src, strand, kv) in enumerate((("Inferred", "-", {"supp": "0"}), ("TIGER", "+", {"supp": "27", "OU": "1-9"}))):
+        d = str(tmp_path / f"seed_{seed}" / "G0001_i1")
+        line = f"c73\t{src}\tisland\t18092\t22476\t9.421\t{strand}\t{seed * 42.19:g}\tID=G0001_i1.13.CMD;" + ";".join(
+            f"{k}={v}" for k, v in kv.items()) + "\n"
+        write(os.path.join(d, "islesFinal.gff"), "##gff-version 3\n" + line)
+        dirs += ["--draw", d]
+    rows = {r["key"]: r["detail"] for r in run("attr_draws.py", *dirs)}
+    assert rows["islesFinal.gff|G0001_i1|13.CMD|_source"] == "Inferred;TIGER"
+    assert rows["islesFinal.gff|G0001_i1|13.CMD|_strand"] == "+;-"
+    assert rows["islesFinal.gff|G0001_i1|13.CMD|_phase"] == "0;42.19"
+    assert rows["islesFinal.gff|G0001_i1|13.CMD|OU"] == ";1-9"          # absent in one draw: ''
+
+
+def isles(base, gid, rows):
+    """islesFinal.gff and the candidate file with the same islands (rows: (start, end, source, strand, attr string))."""
+    text = "##gff-version 3\n" + "".join(f"c1\t{src}\tisland\t{s}\t{e}\t2\t{st}\t.\tID={gid}.{a}\n" for s, e, src, st, a in rows)
+    write(os.path.join(base, "islesFinal.gff"), text)
+    write(os.path.join(base, "genome.island.merge.gff"), text)
+    write(os.path.join(base, "genome.island.gff"), text.replace(f"ID={gid}.", "brief="))
+    return base
+
+
+def island_change(tmp_path, old_rows, new_rows, draws=None):
+    od = isles(str(tmp_path / "old" / "G0001_i1"), "G0001_i1", old_rows)
+    nd = isles(str(tmp_path / "new" / "G0001_i1"), "G0001_i1", new_rows)
+    args = ["--pair", "methanogens", "G0001_i1", od, nd]
+    if draws:
+        p = tmp_path / "draws.tsv"
+        p.write_text("check\trun\tkey\tresult\tdetail\n" + "".join(
+            f"attr_draws\t*\tislesFinal.gff|G0001_i1|{k}\tok\t{v}\n" for k, v in draws.items()))
+        args = ["--draws", str(p)] + args
+    return {r["key"]: (r["result"], r["detail"]) for r in run("island_change_check.py", *args)}
+
+
+def test_island_change_explanations(tmp_path):
+    same = (100, 900, "TIGER", "+", "8.CMD;bitsum=5;gnm=A;OU=10-20")
+    old = [same, (1000, 2000, "TIGER", "+", "9.CMD;gnm=A;OU=1-9;tandem=C1-5(2);C9-12(2)"),
+           (3000, 4000, "Inferred", "-", "13.CMD;supp=0"), (5000, 6000, "TIGER", "+", "15.HYP;bitsum=7")]
+    new = [same, (1000, 2000, "TIGER", "+", "9.CMD;gnm=B;OU=7-15;tandem=C9-12(2);C1-5(2)"),
+           (3000, 4000, "TIGER", "+", "13.CMD;supp=27"), (5000, 6001, "TIGER", "+", "15.HYP;bitsum=7")]
+    rows = island_change(tmp_path, old, new, draws={"13.CMD|_source": "Inferred;TIGER", "13.CMD|_strand": "+;-",
+                                                    "13.CMD|supp": "0;27"})
+    assert "G0001_i1|G0001_i1.8.CMD" not in rows                         # unchanged: no row
+    assert rows["G0001_i1|G0001_i1.9.CMD"] == ("ok", "OU:reference; gnm:reference; tandem:order")
+    assert rows["G0001_i1|G0001_i1.13.CMD"] == ("ok", "_source:draws; _strand:draws; supp:draws")
+    assert rows["G0001_i1|G0001_i1.15.HYP"][0] == "call"
+
+
+def test_island_change_unexplained(tmp_path):
+    old = [(1000, 2000, "TIGER", "+", "9.CMD;gnm=A;bitsum=5")]
+    rows = island_change(tmp_path, old, [(1000, 2000, "TIGER", "+", "9.CMD;gnm=A;bitsum=6")])
+    assert rows["G0001_i1|G0001_i1.9.CMD"][0] == "fail" and "unexplained: bitsum" in rows["G0001_i1|G0001_i1.9.CMD"][1]
+    # without a draw, a source change is not explained by anything
+    rows = island_change(tmp_path, old, [(1000, 2000, "Inferred", "+", "9.CMD;gnm=A;bitsum=5")])
+    assert rows["G0001_i1|G0001_i1.9.CMD"][0] == "fail"
+
+
+def test_candidate_support_integrase_list_order(tmp_path):
+    od = genome_dir(str(tmp_path / "old" / "G0001_i1"), "A")
+    nd = genome_dir(str(tmp_path / "new" / "G0001_i1"), "B")
+    for d, ints in ((od, "Y-Int.5,Y-Int.4"), (nd, "Y-Int.4,Y-Int.5")):
+        p = os.path.join(d, "genome.island.gff")
+        write(p, open(p).read().replace("brief=3.namA;", f"brief=3.namA;ints={ints};"))
+    r = run("candidate_support.py", "--pair", "latent_calling", "S/after/per_genome/G0001_i1", od, nd)[0]
+    assert r["result"] == "ok"
+
+
+def test_attr_draws_masks_the_draw_directory(tmp_path):
+    dirs = []
+    for seed in (0, 1):
+        d = str(tmp_path / f"seed_{seed}" / "G0001_i1")
+        write(os.path.join(d, "islesFinal.gff"), f"##gff-version 3\nc1\tTIGER\tisland\t1\t9\t2\t+\t.\tID=X.13.CMD;db={d}/loo_db\n")
+        dirs += ["--draw", d]
+    rows = {r["key"]: r["detail"] for r in run("attr_draws.py", *dirs)}
+    assert rows["islesFinal.gff|G0001_i1|13.CMD|db"] == "<DIR>/loo_db"
+
+
+def test_island_change_selection_piece_and_lists(tmp_path):
+    # 9.CMD: the candidates are the same, another one is selected (OU, side, flip, unintSeq follow the selection)
+    od, nd = str(tmp_path / "old" / "G0001_i1"), str(tmp_path / "new" / "G0001_i1")
+    cands = ("c1\tTIGER\tisland\t1000\t2000\t2\t+\t.\tbrief=9.CMD;side=L2;flip=1;bitsum=5;gnm=A;OU=1-9;unintSeq=AC\n"
+             "c1\tTIGER\tisland\t1000\t2000\t2\t+\t.\tbrief=9.CMD;side=R2;flip=0;bitsum=5;gnm=A;OU=3-9;unintSeq=GT\n")
+    final = {"old": "ID=G0001_i1.9.CMD;side=L2;flip=1;bitsum=5;gnm=A;OU=1-9;unintSeq=AC",
+             "new": "ID=G0001_i1.9.CMD;side=R2;flip=0;bitsum=5;gnm=A;OU=3-9;unintSeq=GT"}
+    cross = {"old": "ID=G0001_i1.42.HYP;coord=c1/259392-279461+c1/1-21618;tandem=C1-21618(60);ints=Y-Int.5,Y-Int.4",
+             "new": "ID=G0001_i1.42.HYP;coord=c1/259392-279461+c1/1-21618;tandem=C259392-279461(60);ints=Y-Int.4,Y-Int.5"}
+    for side, d in (("old", od), ("new", nd)):
+        text = ("##gff-version 3\n" + f"c1\tTIGER\tisland\t1000\t2000\t2\t+\t.\t{final[side]}\n"
+                + f"c1\tTIGER\tisland\t259392\t279461\t2\t+\t.\t{cross[side]}\n")
+        write(os.path.join(d, "islesFinal.gff"), text)
+        write(os.path.join(d, "genome.island.merge.gff"), text)
+        write(os.path.join(d, "genome.island.gff"), "##gff-version 3\n" + cands)
+    rows = {r["key"]: (r["result"], r["detail"]) for r in run("island_change_check.py", "--pair", "methanogens",
+                                                               "G0001_i1", od, nd)}
+    assert rows["G0001_i1|G0001_i1.9.CMD"][0] == "ok"
+    assert set(rows["G0001_i1|G0001_i1.9.CMD"][1].split("; ")) == {"OU:selection", "flip:selection", "side:selection",
+                                                                     "unintSeq:selection"}
+    assert rows["G0001_i1|G0001_i1.42.HYP"] == ("ok", "ints:order; tandem:piece")
+    # a tandem value that is not a piece of the island is not explained
+    p = os.path.join(nd, "islesFinal.gff")
+    write(p, open(p).read().replace("tandem=C259392-279461(60)", "tandem=C5-9(60)"))
+    rows = {r["key"]: r["result"] for r in run("island_change_check.py", "--pair", "methanogens", "G0001_i1", od, nd)}
+    assert rows["G0001_i1|G0001_i1.42.HYP"] == "fail"
+
+
+def test_island_change_sees_the_support_column(tmp_path):
+    # GFF column 8 holds TIGER's support as a % of the genome's best (island_calls supp_pct_of_genome_max)
+    od = isles(str(tmp_path / "old" / "G0001_i1"), "G0001_i1", [(1000, 2000, "TIGER", "+", "9.CMD;gnm=A")])
+    nd = isles(str(tmp_path / "new" / "G0001_i1"), "G0001_i1", [(1000, 2000, "TIGER", "+", "9.CMD;gnm=A")])
+    p = os.path.join(nd, "islesFinal.gff")
+    write(p, open(p).read().replace("\t2\t+\t.\t", "\t2\t+\t42.19\t"))
+    rows = {r["key"]: (r["result"], r["detail"]) for r in run("island_change_check.py", "--pair", "methanogens",
+                                                               "G0001_i1", od, nd)}
+    assert rows["G0001_i1|G0001_i1.9.CMD"][0] == "fail" and "_phase" in rows["G0001_i1|G0001_i1.9.CMD"][1]

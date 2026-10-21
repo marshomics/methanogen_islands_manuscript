@@ -395,3 +395,67 @@ def test_attr_draws_reference_hit_without_a_reference_change(tmp_path):
 
 def test_attr_draws_support_change_is_never_a_reference_restatement(tmp_path):
     assert not _attr_draws(tmp_path, SAME_CAND % "ok")(_island_gff(gnm="REF_B", OU="702340-702330", bitsum="30000"))
+
+
+RECORDS_HEAD = "genome\tisland_uid\ttiger_island_id\tstart\tend\tsource\texample_ref\tmge_class\n"
+
+
+def _calls(rows):
+    return (RECORDS_HEAD + "".join("\t".join(r) + "\n" for r in rows)).encode()
+
+
+def _records_ctx(tmp_path, ok_keys):
+    p = tmp_path / "checks.tsv"
+    p.write_text("check\trun\tkey\tresult\tdetail\n" + "".join(f"island_change\tmethanogens\t{k}\tok\tgnm:reference\n"
+                                                               for k in ok_keys))
+    ctx = {"run": "methanogens", "islands": set(), "genomes": set(), "changes": {},
+           "uid_tiger": {"G1__G1.8.CMD": "G1|G1.8.CMD", "G1__G1.9.CMD": "G1|G1.9.CMD"}}
+    return str(p), ctx
+
+
+OLD_CALLS = [["G1", "G1__G1.8.CMD", "G1.8.CMD", "100", "900", "TIGER", "V416_i1", "other"],
+             ["G1", "G1__G1.9.CMD", "G1.9.CMD", "1000", "2000", "Inferred", "", "virus"]]
+
+
+def test_records_in_accepts_record_columns_of_explained_islands(tmp_path):
+    path, ctx = _records_ctx(tmp_path, ["G1|G1.8.CMD", "G1|G1.9.CMD"])
+    new = [list(r) for r in OLD_CALLS]
+    new[0][6], new[1][5] = "T046_i1", "TIGER"
+    cond = f"records_in:{path}:source,example_ref:sort_lines"
+    assert fe.one_condition(cond, None, _calls(OLD_CALLS), _calls(new[::-1]), ctx, "results/island_calls.tsv")
+    # a column outside the record columns (the MGE class) is not explained by a TIGER record change
+    new[1][7] = "other"
+    assert not fe.one_condition(cond, None, _calls(OLD_CALLS), _calls(new), ctx, "results/island_calls.tsv")
+
+
+def test_records_in_needs_evidence_for_every_changed_island(tmp_path):
+    path, ctx = _records_ctx(tmp_path, ["G1|G1.8.CMD"])
+    new = [list(r) for r in OLD_CALLS]
+    new[1][5] = "TIGER"
+    assert not fe.one_condition(f"records_in:{path}:source,example_ref", None, _calls(OLD_CALLS), _calls(new), ctx,
+                                "results/island_calls.tsv")
+
+
+def test_keys_in_record_genomes(tmp_path):
+    head = "genome\tn_islands\ttotal_island_bp\n"
+    old = (head + "G1\t2\t100\nG2\t1\t50\n").encode()
+    ctx = {"run": "methanogens", "islands": set(), "genomes": set(), "changes": {}, "record_genomes": {"G1"}}
+    assert fe.one_condition("keys_in:record_genomes", None, old, (head + "G1\t2\t99\nG2\t1\t50\n").encode(), ctx, "x.tsv")
+    assert not fe.one_condition("keys_in:record_genomes", None, old, (head + "G1\t2\t100\nG2\t1\t49\n").encode(), ctx, "x.tsv")
+
+
+def test_derived_needs_the_second_pass_unchanged_scripts_and_explained_inputs():
+    old_c, new_c = "7234c7c5dee7951f096cd4aa5c70262c473e0341", "4bf6ac48e73087206c463830ecf90b60d9c370cc"
+    if subprocess.run(["git", "cat-file", "-e", f"{new_c}^{{commit}}"], cwd=fe.REPO, capture_output=True).returncode:
+        import pytest
+        pytest.skip("the release commits are not in this checkout's history")
+    fe.RUN_COMMIT_PAIR["methanogens"] = (old_c, new_c)
+    assert fe.script_unchanged("methanogens", "bin/compare_groups.py")        # figure layout only
+    assert not fe.script_unchanged("methanogens", "bin/run_one_genome.sh")    # the hash-seed guard
+    ctx = {"run": "methanogens", "islands": set(), "genomes": set(), "changes": {}}
+    cond = "derived:bin/compare_groups.py"
+    assert not fe.one_condition(cond, None, b"a", b"b", dict(ctx, second_pass=False), "compare/stats/x.tsv")
+    assert fe.one_condition(cond, None, b"a", b"b", dict(ctx, second_pass=True, derived_ok=True), "compare/stats/x.tsv")
+    assert not fe.one_condition(cond, None, b"a", b"b", dict(ctx, second_pass=True, derived_ok=False), "compare/stats/x.tsv")
+    assert not fe.one_condition("derived:bin/run_one_genome.sh", None, b"a", b"b",
+                                dict(ctx, second_pass=True, derived_ok=True), "x.tsv")

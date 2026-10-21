@@ -11,9 +11,14 @@ genome.island.gff that lie on the same sequence and overlap the island. One row 
 run RUN, key KEY|suffix, result ok when
   (1) the old and the new candidates are the same multiset once the reference-derived attributes (gnm, OU, q1, q2) are
       set aside: the same candidates, with the same coordinates and support (score, bitsum, crossover, side, flip, ...);
-      a path inside the genome's own directory (db=, the leave-one-out BLAST database) is compared relative to it;
+      a path inside the genome's own directory (db=, the leave-one-out BLAST database) is compared relative to it,
+      and a ';'-list value (tandem=) and the integrase list ints= as their sorted entries (TIGER wrote such lists
+      in hash order before patch 13);
   (2) in islesFinal.gff and in genome.island.merge.gff the island's reference hit (OU) is that of a candidate of the
       same run, and the old and the new selected candidates are the same once those attributes are set aside;
+result tie when (1) holds but another of those candidates is selected, both selected candidates being among the
+candidates of both runs (a choice among the same candidates; patch 13 only adds lower-priority sort keys or fixes
+an order that was arbitrary, so with the same candidates a different choice is a tie broken by its total order);
 and result fail otherwise, with the detail saying what differs. Standard library only (runs with the cluster
 environment's python3).
 """
@@ -30,7 +35,8 @@ SHOWN = ("bitsum", "side", "flip")
 
 def rows(path, home=None):
     """The island rows of a TIGER GFF: attribute dicts that also hold seqid, start, end and score; the directory
-    home (the genome's own) is written <DIR> in attribute values."""
+    home (the genome's own) is written <DIR> in attribute values; a value continued past ';' (an attribute whose value
+    is a ';'-list) keeps all its entries, sorted."""
     out = []
     if not os.path.isfile(path):
         return out
@@ -38,7 +44,14 @@ def rows(path, home=None):
         for line in fh:
             f = line.rstrip("\n").split("\t")
             if len(f) > 8 and f[2] == "island":
-                kv = dict(x.split("=", 1) for x in f[8].split(";") if "=" in x)
+                kv, key = {}, None
+                for tok in f[8].split(";"):
+                    if "=" in tok:
+                        key, val = tok.split("=", 1)
+                        kv[key] = [val]
+                    elif key is not None:
+                        kv[key].append(tok)
+                kv = {k: ";".join(sorted(v)) if len(v) > 1 else v[0] for k, v in kv.items()}
                 if home:
                     kv = {k: v.replace(home, "<DIR>") for k, v in kv.items()}
                 kv.update(seqid=f[0], start=f[3], end=f[4], score=f[5])
@@ -51,8 +64,9 @@ def suffix(island_id):
 
 
 def support(kv):
-    """A candidate without its reference-derived attributes."""
-    return tuple(sorted((k, v) for k, v in kv.items() if k not in REF_DERIVED))
+    """A candidate without its reference-derived attributes (the integrase list as a set)."""
+    return tuple(sorted((k, ",".join(sorted(v.split(","))) if k == "ints" else v) for k, v in kv.items()
+                        if k not in REF_DERIVED))
 
 
 def overlapping(cands, isl):
@@ -89,7 +103,15 @@ def check_island(sfx, cand, final):
         po, pn = selected(cand["old"], io), selected(cand["new"], inew)
         if not po or not pn:
             return "fail", "%s: no candidate of the %s run has the island's OU" % (f, "old" if not po else "new")
-        if {support(c) for c in po} != {support(c) for c in pn} or len({support(c) for c in po}) != 1:
+        if len({support(c) for c in po}) != 1 or len({support(c) for c in pn}) != 1:
+            return "fail", "%s: the island's reference hit is that of several candidates" % f
+        if support(po[0]) != support(pn[0]):
+            pool = set(so) & set(sn)
+            if support(po[0]) in pool and support(pn[0]) in pool:
+                tie = "%s: another of the same candidates selected (%s -> %s)" % (
+                    f, ",".join("%s=%s" % (k, po[0].get(k)) for k in SHOWN if k in po[0]),
+                    ",".join("%s=%s" % (k, pn[0].get(k)) for k in SHOWN if k in pn[0]))
+                return "tie", tie
             return "fail", "%s: different candidates selected" % f
         picks.append(po[0])
         files.append(f)

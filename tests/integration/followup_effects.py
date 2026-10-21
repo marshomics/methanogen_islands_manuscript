@@ -47,6 +47,10 @@ VOLATILE_KEYS = {b"host", b"sge_job", b"started", b"finished", b"started_at", b"
 FIELD_CAP = 300          # run_pipeline.sh clean_field() keeps the first 300 characters of a logged field
 CAP_KEEP = 200           # of a capped field, the part both runs contain whatever the checkout path's length
 RUN_COMMITS = set()      # the runs' own pipeline commits (old and new), filled by compare()
+RUN_COMMIT_PAIR = {}     # run -> (old pipeline commit, new pipeline commit), from logs/run_info.tsv
+MORTY_CHECKS = os.path.join(REPO, "tests", "integration", "followup_morty_checks.tsv")
+# figure-only edits a derived table's script may carry between the two runs (follow-up figure fixes)
+FIGURE_ONLY = [re.compile(r',\s*layout="constrained"')]
 
 
 def git(*args, text=False):
@@ -149,6 +153,43 @@ def run_commits(ref):
                     f = l.split(b"\t")
                     if len(f) >= 2 and f[0] == b"pipeline_commit" and re.fullmatch(rb"[0-9a-f]{40}", f[1].strip()):
                         out.add(f[1].strip().decode())
+    return out
+
+
+def run_commit_pair(ref, run):
+    """(old, new) pipeline_commit of one run, from its harvests' run metadata (logs/run_info.tsv, info.tsv or
+    environment.tsv)."""
+    got = []
+    for side in ("old", "new"):
+        val = None
+        for name in ("logs/run_info.tsv", "info.tsv", "environment.tsv"):
+            if side == "new":
+                pth = os.path.join(NEW_ROOT[0], run, name)
+                data = open(pth, "rb").read() if os.path.isfile(pth) else b""
+            elif OLD_ROOT[0]:
+                pth = os.path.join(OLD_ROOT[0], run, name)
+                data = open(pth, "rb").read() if os.path.isfile(pth) else b""
+            else:
+                data = git("show", f"{ref}:tests/integration/runs/{run}/{name}").stdout
+            for l in data.split(b"\n"):
+                f = l.split(b"\t")
+                if len(f) >= 2 and f[0] == b"pipeline_commit" and re.fullmatch(rb"[0-9a-f]{40}", f[1].strip()):
+                    val = f[1].strip().decode()
+            if val:
+                break
+        got.append(val)
+    return tuple(got)
+
+
+def uid_tiger_map(o, n):
+    """{island_uid: genome|TIGER island ID} from both runs' results/island_calls.tsv."""
+    out = {}
+    for files in (o, n):
+        data = files.get("results/island_calls.tsv")
+        if data:
+            for r in csv.DictReader(io.StringIO(data.decode("utf-8", "replace")), delimiter="\t"):
+                if r.get("island_uid") and r.get("genome") and r.get("tiger_island_id"):
+                    out[r["island_uid"]] = f"{r['genome']}|{r['tiger_island_id']}"
     return out
 
 
@@ -385,11 +426,11 @@ def one_condition(cond, diff, old, new, ctx, rel):
             return False
         differs = False
         for sfx in A:
-            ga, gb = A[sfx].get("gnm"), B[sfx].get("gnm")
+            ga, gb = A[sfx].get("gnm", ""), B[sfx].get("gnm", "")
             ref_tie = (ga != gb and not {ga, gb} - ev.get(f"{fname}|{gid}|{sfx}|gnm", set())
                        and f"{os.path.dirname(rel)}|{sfx}" in same_cand)
             for k in set(A[sfx]) | set(B[sfx]):
-                x, y = A[sfx].get(k), B[sfx].get(k)
+                x, y = A[sfx].get(k, ""), B[sfx].get(k, "")        # an absent attribute is '' (tools/attr_draws.py)
                 if x != y:
                     differs = True
                     if {x, y} - ev.get(f"{fname}|{gid}|{sfx}|{k}", set()) and not (k in REF_DERIVED and ref_tie):
@@ -455,6 +496,9 @@ def one_condition(cond, diff, old, new, ctx, rel):
             return False
         if what == "genomes":
             return d.get("key_column") in ("genome", "accession") and bool(ctx["genomes"]) and keys <= ctx["genomes"]
+        if what == "record_genomes":
+            rg = ctx.get("record_genomes", set())
+            return d.get("key_column") in ("genome", "accession") and bool(rg) and keys <= rg
         if what == "families":
             fam = ctx["fam_members"]
             return d.get("key_column") == "family_id" and all(fam.get(k, set()) & ctx["islands"] for k in keys)
@@ -468,6 +512,42 @@ def one_condition(cond, diff, old, new, ctx, rel):
                 return False
             mapped.add(ctx["isl_map"][m.group(1)])
         return bool(ctx["islands"]) and mapped <= ctx["islands"]
+    if cond.startswith("records_in:"):
+        # records_in:TSV:COLS[:T1+T2]  rows of a per-island table (column island_uid) that differ after the transforms
+        # differ only in COLS, and only for islands whose TIGER record change tools/island_change_check.py explains
+        # (check island_change, this run, result ok; key genome|TIGER island ID, mapped through island_calls.tsv)
+        _, path, cols, *spec = cond.split(":", 3)
+        if old is None or new is None:
+            return False
+        head, head_new = (tsv_rows(old) or [[]])[0], (tsv_rows(new) or [[]])[0]
+        if head != head_new or "island_uid" not in head:
+            return False
+        a, b = transformed(spec[0], old, new, ctx) if spec else (old, new)
+        hl = "\t".join(head)
+        # the transforms may reorder lines (sort_lines): the header is found by content, not position
+        body = lambda d: [l.split("\t") for l in d.decode("utf-8", "replace").split("\n") if l and l != hl]
+        cols = set(cols.split(","))
+        if not cols <= set(head):
+            return False
+        ca, cb = collections.Counter(map(tuple, body(a))), collections.Counter(map(tuple, body(b)))
+        da, db = ca - cb, cb - ca
+        if not da and not db:
+            return False
+        mask = lambda rows: collections.Counter(tuple("*" if h in cols else v for h, v in zip(head, r)) for r in rows.elements())
+        if mask(da) != mask(db):
+            return False
+        ok = {r["key"] for r in evidence_rows(path) if r["check"] == "island_change" and r["run"] == ctx.get("run")
+              and r["result"] == "ok"}
+        ui = head.index("island_uid")
+        uids = {r[ui] for r in list(da) + list(db)}
+        return all(ctx.get("uid_tiger", {}).get(u) in ok for u in uids)
+    if cond.startswith("derived:"):
+        # derived:S1[+S2]  a table the run computes from other harvested tables with S1 (S2 ...; repository paths): the scripts are
+        # the same in both runs' commits (apart from FIGURE_ONLY edits), and every other file of this run that no
+        # rule explains is itself derived this way (decided in compare()'s second pass, ctx['derived_ok'])
+        if not ctx.get("second_pass"):
+            return False
+        return all(script_unchanged(ctx["run"], s) for s in cond.split(":", 1)[1].split("+")) and ctx["derived_ok"]
     if cond == "calls_changed":
         return bool(ctx["islands"])
     if cond.startswith("calls_in_draws:"):
@@ -484,6 +564,25 @@ def one_condition(cond, diff, old, new, ctx, rel):
                 return False
         return True
     return False
+
+
+def script_unchanged(run, script):
+    """The script (a repository path such as bin/compare_groups.py or run_pipeline.sh) is the same at the run's old
+    and new pipeline commits, apart from comment lines and FIGURE_ONLY edits (a changed line equal to its
+    counterpart once those are removed)."""
+    old_c, new_c = RUN_COMMIT_PAIR.get(run, (None, None))
+    if not old_c or not new_c:
+        return False
+    texts = []
+    for c in (old_c, new_c):
+        r = git("show", f"{c}:{script}", text=True)
+        if r.returncode != 0:
+            return False
+        lines = [l for l in r.stdout.split("\n") if not l.strip().startswith("#")]
+        for pat in FIGURE_ONLY:
+            lines = [pat.sub("", l) for l in lines]
+        texts.append([l.split("  #")[0].rstrip() for l in lines])
+    return texts[0] == texts[1]
 
 
 def evidence_rows(path):
@@ -504,13 +603,15 @@ REF_DERIVED = ("OU", "q1", "q2")
 
 
 def gff_islands(data):
-    """{island suffix: attributes incl. start/end} of a TIGER GFF (see tools/attr_draws.py)."""
+    """{island suffix: attributes incl. start/end and the GFF columns _source/_score/_strand/_phase} of a TIGER GFF (as
+    tools/attr_draws.py reads it)."""
     out = {}
     for l in data.decode("utf-8", "replace").splitlines():
         f = l.split("\t")
         if len(f) > 8 and f[2] == "island":
             kv = dict(x.split("=", 1) for x in f[8].split(";") if "=" in x)
             kv["start"], kv["end"] = f[3], f[4]
+            kv["_source"], kv["_score"], kv["_strand"], kv["_phase"] = f[1], f[5], f[6], f[7]
             iid = kv.get("ID", "")
             out[iid.split(".", 1)[1] if "." in iid else iid] = kv
     return out
@@ -553,6 +654,12 @@ def rule_holds(rule, diff, old=None, new=None, ctx=None, rel=""):
                                    among the old code's draws of that island (evidence rows check=gnm_draws)
        fasta_records:TSV           tools/fasta_record_check.py evidence: the run's island FASTAs hold the same records
                                    as before, apart from those of islands with a changed call
+       records_in:TSV:COLS[:T1+T2] after the transforms, rows of a per-island table differ only in columns COLS and
+                                   only for islands whose TIGER record change tools/island_change_check.py explains
+       keys_in:record_genomes      only rows of genomes with a changed call or an explained record change
+       derived:S1[+S2]             a table computed from other harvested tables by S1 (S2 ...; repository paths), unchanged between
+                                   the runs' commits apart from FIGURE_ONLY edits, when every other unexplained file
+                                   of the run is derived this way too (second pass)
        calls_in_draws:TSV[,TSV]    every changed call's old and new island are among the old-code draws of its
                                    genome in the seed-experiment evidence (tools/seed_experiment.py collect)"""
     ctx = ctx or {"islands": set(), "genomes": set(), "changes": {}}
@@ -671,7 +778,11 @@ def compare(ref, rules):
                "isl_map": id_map(o, n, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
                "isl_old": id_map(o, {}, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
                "isl_new": id_map({}, n, "results/mge/island_seq_map.tsv", "new_id", "island_uid"),
-               "fam_members": members(o, n)}
+               "fam_members": members(o, n), "uid_tiger": uid_tiger_map(o, n)}
+        RUN_COMMIT_PAIR[run] = run_commit_pair(ref, run)
+        ctx["record_genomes"] = ctx["genomes"] | {r["key"].split("|")[0] for r in evidence_rows(MORTY_CHECKS)
+                                                  if r["check"] == "island_change" and r["run"] == run and
+                                                  r["result"] in ("ok", "call")}
         status = {}
         diffs = {}
         no, nn = {}, {}
@@ -689,7 +800,7 @@ def compare(ref, rules):
                 diffs[rel] = table_diff(no[rel], nn[rel]) if rel.endswith(".tsv") else {}
         def status_of(p, _s=status):
             return _s.get(p)
-        for rel in sorted(status):
+        def attribute(rel):
             st, diff = status[rel], diffs.get(rel, {})
             attribution, evidence = "", ""
             if st == "changed" and os.path.basename(rel) in ("MANIFEST.sha256", "files.tsv"):
@@ -709,8 +820,26 @@ def compare(ref, rules):
                 attribution = "none (run metadata only: commit, code location, run root, times, host)"
             else:
                 attribution = "none"
-            rows.append({"run": run, "file": rel, "status": st, "attribution": attribution, "evidence": evidence,
-                         "detail": json.dumps({k: v for k, v in diff.items() if k != "header"}, sort_keys=True) if diff else ""})
+            return {"run": run, "file": rel, "status": st, "attribution": attribution, "evidence": evidence,
+                    "detail": json.dumps({k: v for k, v in diff.items() if k != "header"}, sort_keys=True) if diff else ""}
+        got = {rel: attribute(rel) for rel in sorted(status)}
+        # second pass: a derived table is explained when its scripts are unchanged and every file still unexplained
+        # is such a table (an unexplained input leaves all of them unexplained)
+        left = [rel for rel, r in got.items() if r["attribution"] == "UNATTRIBUTED"]
+        def derived_scripts_ok(rel):
+            for rule in rules:
+                c = rule.get("condition", "")
+                if rule["run"] in (run, "*") and fnmatch.fnmatch(rel, rule["file"]) and "derived:" in c:
+                    spec = next(x.strip() for x in c.split(" & ") if x.strip().startswith("derived:"))
+                    if all(script_unchanged(run, sc) for sc in spec.split(":", 1)[1].split("+")):
+                        return True
+            return False
+        if left:
+            ctx["second_pass"], ctx["derived_ok"] = True, all(derived_scripts_ok(rel) for rel in left)
+            for rel in left:
+                got[rel] = attribute(rel)
+            ctx["second_pass"] = False
+        rows.extend(got[rel] for rel in sorted(got))
     return rows
 
 
