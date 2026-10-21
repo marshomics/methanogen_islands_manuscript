@@ -94,6 +94,27 @@ def step_text(v):
     return "%s(rc %s, %s s)" % ("reused from %s " % m.group(1)[:7] if m.group(1) else "", m.group(2), m.group(3))
 
 
+def rerun_text(tag):
+    """Searches re-run at the validation code (tier_validation.py classify --rerun-steps): their outputs compared
+    file by file with the earlier outputs they replace (validation_<tag>_rerun.tsv)."""
+    p = ev(tag, "rerun")
+    if not os.path.isfile(p):
+        return []
+    by = collections.defaultdict(list)
+    for r in rd(p):
+        by[r["step"]].append(r)
+    parts = []
+    for st in sorted(by):
+        rs = by[st]
+        other = ["%s %s%s" % (r["file"], r["status"].replace("_", " "), " (%s)" % r["detail"] if r["detail"] else "")
+                 for r in rs if r["status"] != "identical"]
+        parts.append("%s (earlier outputs from `%s`): %d of %d files identical%s" % (
+            st, rs[0]["earlier_code"][:7], sum(r["status"] == "identical" for r in rs), len(rs),
+            "; " + "; ".join(other) if other else ""))
+    return ["Searches re-run at this code, compared file by file with the earlier outputs they replace: " +
+            " / ".join(parts) + ".", ""]
+
+
 def selection_text(sets_dir, label):
     import json
     selm = {r["key"]: r["value"] for r in rd(os.path.join(sets_dir, "selection_manifest.tsv"))}
@@ -134,6 +155,8 @@ def scoring_section(tag, sets_tag, title):
              "; ".join("%s %s" % (k[5:], step_text(v))
                        for k, v in sorted(man.items()) if k.startswith("step_") and k != "step_classify_mge")), "",
          "| gate | value | criterion | pass |", "|---|---|---|---|"]
+    i = L.index("| gate | value | criterion | pass |")
+    L[i:i] = rerun_text(tag)
     for g in gates:
         L.append("| %s | %s | %s | %s |" % (g["gate"], num(g["value"]) if g["gate"].startswith("n_") or
                                            g["gate"] == "missing_rows" else g["value"], g["criterion"],

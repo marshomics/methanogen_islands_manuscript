@@ -376,6 +376,58 @@ EVID = os.path.join(REPO, "tests", "tiers", "evidence")
 CAL_FILES = ["manifest", "grid", "families", "paralog", "strata", "loo", "selected"]
 CAL_PINNED = ["bin/archaeal_replication.py", "tools/archrep_calibrate.py", "refs/archaeal_replication/refs.faa",
               "refs/archaeal_replication/families.tsv"]
+# a reproduction of the calibration at later pinned code (tools/calibration_reproduction.py): run stamps and resources
+# may differ, and the digests of pinned files changed between the two commits; the gzip files' bytes carry a time
+# stamp (their decompressed content is compared as raw rows)
+CAL_REPRO_MANIFEST = "archrep_calibration_reproduction_manifest.tsv"
+CAL_REPRO_TABLE = "archrep_calibration_reproduction.tsv"
+CAL_STAMP_KEYS = {"code_commit", "hostname", "sge_job_id", "started_utc", "search_wall_s", "nslots", "cpus",
+                  "sha256_work/records.jsonl.gz", "sha256_work/pairs.jsonl.gz"}
+CAL_RAW = ["records.jsonl.gz", "pairs.jsonl.gz", "meta.json", "host_genes/"]
+
+
+def _calibration_reproduction(man, commit, changed):
+    """Pinned calibration code changed after the calibration of record (`changed`): accepted only with a reproduction
+    at a commit whose pinned code is the current one, on the same inputs and constants, that wrote byte-identical
+    evidence tables and identical raw search records (compared on morty with the record's outputs)."""
+    rp, rt = os.path.join(EVID, CAL_REPRO_MANIFEST), os.path.join(EVID, CAL_REPRO_TABLE)
+    if not (os.path.isfile(rp) and os.path.isfile(rt)):
+        return [f"{rel} changed since the calibration commit {commit[:10]} (no reproduction at the current code)"
+                for rel in changed]
+    errs = []
+    rm = {r["key"]: r["value"] for r in read_tsv(rp)}
+    rc = rm.get("code_commit", "")
+    if not re.fullmatch(r"[0-9a-f]{40}", rc) or not _git_ok("merge-base", "--is-ancestor", rc, "HEAD"):
+        return [f"reproduction code_commit {rc[:10]!r} is not an ancestor of HEAD"]
+    if not _git_ok("merge-base", "--is-ancestor", commit, rc):
+        errs.append(f"reproduction commit {rc[:10]} does not descend from the calibration commit {commit[:10]}")
+    for rel in CAL_PINNED:
+        if not _git_ok("diff", "--quiet", rc, "--", rel):
+            errs.append(f"{rel} changed since the reproduction commit {rc[:10]}")
+        if rm.get(f"sha256_{rel}") != sha256(os.path.join(REPO, rel)):
+            errs.append(f"{rel}: sha256 differs from the reproduction manifest")
+    if not rm.get("sge_job_id") or not re.fullmatch(r"node\d+.*|morty.*", rm.get("hostname", "")) or \
+            not rm.get("nslots", "").isdigit() or int(rm["nslots"]) > 12:
+        errs.append(f"reproduction not an SGE job on morty within 12 slots: {rm.get('hostname')}, "
+                    f"{rm.get('sge_job_id')}, {rm.get('nslots')}")
+    allowed = CAL_STAMP_KEYS | {f"sha256_{rel}" for rel in CAL_PINNED
+                                if not _git_ok("diff", "--quiet", commit, rc, "--", rel)}
+    diff = sorted(k for k in set(man) | set(rm) if man.get(k) != rm.get(k) and k not in allowed)
+    if diff:
+        errs.append(f"reproduction manifest differs from the record in {diff[:8]}")
+    rows = read_tsv(rt)
+    got = {r["file"]: r for r in rows}
+    want = {f"archrep_calibration_{k}.tsv" for k in CAL_FILES if k != "manifest"}
+    miss = sorted((want | set(CAL_RAW)) - set(got))
+    if miss:
+        errs.append(f"reproduction comparison lacks {miss}")
+    bad = [f"{r['file']} {r['status']}" for r in rows if r["status"] != "identical"]
+    if bad:
+        errs.append(f"reproduction differs from the record: {bad[:6]}")
+    for f in sorted(want & set(got)):
+        if got[f]["sha256_record"] != sha256(os.path.join(EVID, f)):
+            errs.append(f"{f}: compared with a record table other than the committed one")
+    return errs
 
 
 def _git_ok(*args):
@@ -385,7 +437,8 @@ def _git_ok(*args):
 
 def part_calibration():
     """A3: calibration evidence made on morty (SGE) by the committed screen code and references, unchanged since its
-    commit; coverage of the specified data sets; the selection rule reproduces the selected row; screen_config.tsv
+    commit or, where pinned code changed later, reproduced byte-identically at the current pinned code on the same
+    inputs (archrep_calibration_reproduction*.tsv); coverage of the specified data sets; the selection rule reproduces the selected row; screen_config.tsv
     equals the selection; the paralog rule credits <= 5% of chromosomal Orc1/Cdc6 and MCM copies."""
     errs = []
     paths = {k: os.path.join(EVID, f"archrep_calibration_{k}.tsv") for k in CAL_FILES}
@@ -398,12 +451,10 @@ def part_calibration():
         return [f"manifest code_commit {commit!r} is not a full commit id"]
     if not _git_ok("merge-base", "--is-ancestor", commit, "HEAD"):
         errs.append(f"code_commit {commit[:10]} is not an ancestor of HEAD")
-    for rel in CAL_PINNED:
-        if not _git_ok("diff", "--quiet", commit, "--", rel):
-            errs.append(f"{rel} changed since the calibration commit {commit[:10]}")
-        want = man.get(f"sha256_{rel}")
-        if want != sha256(os.path.join(REPO, rel)):
-            errs.append(f"{rel}: sha256 differs from the manifest")
+    changed = [rel for rel in CAL_PINNED if not _git_ok("diff", "--quiet", commit, "--", rel) or
+               man.get(f"sha256_{rel}") != sha256(os.path.join(REPO, rel))]
+    if changed:            # e.g. a fix outside the code the calibration executes: a byte-identical reproduction
+        errs += _calibration_reproduction(man, commit, changed)
     if not man.get("sge_job_id") or not re.fullmatch(r"node\d+.*|morty.*", man.get("hostname", "")):
         errs.append(f"not an SGE job on morty: host {man.get('hostname')!r}, job {man.get('sge_job_id')!r}")
     if not man.get("nslots", "").isdigit() or int(man["nslots"]) > 12:
@@ -458,6 +509,11 @@ def part_calibration():
     pre = [r for r in read_tsv(os.path.join(EVID, "archrep_calibration_prespecified_grid.tsv"))]
     if not pre or any(r["feasible"] == "True" for r in pre):
         errs.append("pre-specified grid missing or not entirely infeasible (the revision would be unjustified)")
+    if not errs and changed:
+        rm = {r["key"]: r["value"] for r in read_tsv(os.path.join(EVID, CAL_REPRO_MANIFEST))}
+        print(f"pinned code changed since {commit[:7]} ({', '.join(changed)}): reproduced at {rm['code_commit'][:7]} "
+              f"on {rm['hostname']} (SGE {rm['sge_job_id']}, {rm['nslots']} slots), "
+              f"{len(read_tsv(os.path.join(EVID, CAL_REPRO_TABLE)))} compared files identical")
     if not errs:
         c16 = [x for x in par if x["family"] == "C16" and x["selected"] == "1"][0]
         c08 = [x for x in par if x["family"] == "C08" and x["selected"] == "1"][0]
@@ -476,6 +532,13 @@ FROZEN = ["bin", "refs", "run_pipeline.sh", "hmms/arcog_replication.tsv"]
 
 SEARCH_CODE = ["bin/run_mge_screen.sh", "bin/archaeal_replication.py", "bin/island_replication_arcogs.py", "bin/mi_common",
                "refs/archaeal_replication", "hmms/arcog_replication.tsv"]
+# the code (and conda environment) of each search step: a step kept from an earlier run needs its own code unchanged
+# since; a step not listed here needs all of SEARCH_CODE unchanged
+STEP_CODE = {"mge_screen": ["bin/run_mge_screen.sh", "environment-mge.yml"],
+             "archaeal_replication": ["bin/archaeal_replication.py", "bin/mi_common", "refs/archaeal_replication",
+                                      "environment.yml"],
+             "replication_arcogs_search": ["bin/island_replication_arcogs.py", "bin/mi_common",
+                                           "hmms/arcog_replication.tsv", "environment.yml"]}
 # the validation of record: set A re-scored after the IP2 revision, and the confirmation set B selected afterwards;
 # the pre-revision scoring of set A is kept (validation_prerevision_*) and reported, not gated
 VALIDATION_SETS = [("set A (revision-informed)", "", VSETS), ("set B (confirmation)", "confirm",
@@ -521,8 +584,8 @@ def _validation_common(tag="", vsets=VSETS):
         if m:      # a search step kept from an earlier run: rc 0 there, and the search code unchanged since
             if not m.group(2).startswith("rc=0"):
                 errs.append(f"{k}: {v}")
-            if not _git_ok("diff", "--quiet", m.group(1), commit, "--", *SEARCH_CODE):
-                errs.append(f"{k}: search code changed between {m.group(1)[:10]} and {commit[:10]}")
+            if not _git_ok("diff", "--quiet", m.group(1), commit, "--", *STEP_CODE.get(k[5:], SEARCH_CODE)):
+                errs.append(f"{k}: its search code changed between {m.group(1)[:10]} and {commit[:10]}")
         elif not v.startswith("rc=0"):
             errs.append(f"{k}: {v}")
     res = read_tsv(_evid(tag, "results"))
@@ -727,7 +790,7 @@ def _kv(path):
 def part_runs():
     """N4: in the final runs every island has a category and tier from the vocabulary; the -t A runs record the
     archaeal searches (both steps OK, the screen outputs with the bundle's checksums, every island naming both
-    searches) and the -t B run none (both steps NOT_APPLICABLE, no outputs, every island 'not applicable'); every run
+    searches, every island's proteome found by the screen and by the replication-arCOG analysis) and the -t B run none (both steps NOT_APPLICABLE, no outputs, every island 'not applicable'); every run
     is fresh (check_run's freshness test); legacy columns equal the 4bf6ac4 harvests island by island and every other
     harvested file equals them apart from the new files (tier_effects.py's comparison: nothing UNATTRIBUTED)."""
     caa = _caa()
@@ -771,9 +834,28 @@ def part_runs():
                 "replication arCOGs (pre-classification search)"))]
             if bad:
                 errs.append(f"{run}: {len(bad)} island(s) do not record both archaeal searches, e.g. {bad[0]}")
+            # every genome of a -t A run has a Prokka proteome: an island without one means the per-genome
+            # directory was not found (the proteome-lookup defect fixed in cb6571b)
+            nop = [r["island_uid"] for r in cls if r["archrep_status"] == "no proteome"]
+            if nop:
+                errs.append(f"{run}: {len(nop)} island(s) whose proteome the screen did not find, e.g. {nop[0]}")
+            ri = os.path.join(rd, "results", "replication_arcogs", "replication_arcog_islands.tsv")
+            n_ri = None
+            if steps.get("replication_arcogs", {}).get("status") == "OK":
+                if not os.path.isfile(ri):
+                    errs.append(f"{run}: step replication_arcogs OK but {os.path.relpath(ri, rd)} missing")
+                else:
+                    ri_rows = read_tsv(ri)
+                    n_ri = len(ri_rows)
+                    nop = [r["island_uid"] for r in ri_rows if r["proteome_found"] != "yes"]
+                    if nop:
+                        errs.append(f"{run}: {len(nop)} island(s) without a proteome in the replication-arCOG "
+                                    f"analysis, e.g. {nop[0]}")
             n_s = sum(1 for r in cls if r["archrep_status"] == "searched")
             report.append(f"{run} (-t A): {len(cls)} islands, both archaeal steps OK, {n_s} islands searched by the "
-                          f"screen, bundle checksums recorded")
+                          f"screen, every island's proteome found" +
+                          (f" (screen and replication-arCOG analysis, {n_ri} islands)" if n_ri is not None else "") +
+                          ", bundle checksums recorded")
         else:
             for st in ARCHAEAL_STEPS:
                 if steps.get(st, {}).get("status") != "NOT_APPLICABLE":

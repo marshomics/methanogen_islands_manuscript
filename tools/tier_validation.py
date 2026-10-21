@@ -463,6 +463,93 @@ CODE_DIGESTS = ["bin/run_mge_screen.sh", "bin/archaeal_replication.py", "bin/isl
                "bin/classify_and_analyze_islands.py"]
 
 
+STEP_OUT = {"mge_screen": "mge", "archaeal_replication": "archaeal_replication",
+            "replication_arcogs_search": "replication_arcogs_search"}
+STEP_NEED = {"mge_screen": "mge/mge_screen_manifest.tsv", "archaeal_replication": "archaeal_replication/archrep_manifest.tsv",
+             "replication_arcogs_search": "replication_arcogs_search/replication_arcog_hits.tsv"}
+RERUN_COMPARISON = "rerun_comparison.tsv"
+
+
+def plan_searches(w, names, reuse, rerun):
+    """(steps to run, manifest entries of the kept steps, {re-run step: origin of its earlier outputs}).
+
+    Without `reuse` every search runs. With `reuse` (a commit) the searches of the earlier classify run in `w` are kept
+    when they come from that commit (followed back through earlier reuses); the steps named in `rerun` run again at
+    the current code (their code changed since), the others must exist and come from `reuse`."""
+    rerun = [s for s in rerun if s]
+    if rerun and not reuse:
+        raise SystemExit("--rerun-steps needs --reuse-searches (the searches not named are reused)")
+    unknown = sorted(set(rerun) - set(names))
+    if unknown:
+        raise SystemExit("--rerun-steps: unknown step(s) %s; the searches are %s" % (unknown, list(names)))
+    if not reuse:
+        return list(names), [], {}
+    mf = os.path.join(w, "classify_manifest.tsv")
+    old = dict(mio.read_tsv(mf).values) if os.path.isfile(mf) else {}
+    origin = {}
+    for name in names:                    # follow an earlier reuse back to the run that produced the outputs
+        v = str(old.get("step_" + name, ""))
+        m = re.fullmatch(r"reused from code ([0-9a-f]{40}): (.*)", v)
+        origin[name] = (m.group(1), m.group(2)) if m else (old.get("code_commit", ""), v)
+    keep = [n for n in names if n not in rerun]
+    miss = [STEP_NEED[n] for n in keep if not os.path.isfile(os.path.join(w, STEP_NEED[n]))]
+    bad = {n: origin[n][0] for n in keep if origin[n][0] != reuse}
+    if miss or bad:
+        raise SystemExit("--reuse-searches %s: missing %s; outputs from other code: %s" % (reuse, miss, bad))
+    reused = [("step_%s" % n, "reused from code %s: %s" % origin[n]) for n in keep]
+    return [n for n in names if n in rerun], reused, {n: origin[n] for n in rerun}
+
+
+def set_aside(w, name, origin_commit):
+    """Move the earlier outputs of a re-run step to <dir>.from_<commit7> (kept for the comparison); a directory set
+    aside by an interrupted earlier attempt is kept and the partial outputs are removed."""
+    d = os.path.join(w, STEP_OUT[name])
+    keep = "%s.from_%s" % (d, (origin_commit or "unknown")[:7])
+    if os.path.isdir(keep):
+        shutil.rmtree(d, ignore_errors=True)
+    elif os.path.isdir(d):
+        os.rename(d, keep)
+    return keep
+
+
+def _kv(path):
+    try:
+        df = mio.read_tsv(path)
+    except Exception:  # noqa: BLE001 - not a table
+        return None
+    return dict(zip(df["key"].astype(str), df["value"].astype(str))) if list(df.columns) == ["key", "value"] else None
+
+
+def compare_outputs(step, before, after):
+    """Rows comparing the files of a re-run step with its earlier outputs: identical (sha256), or what differs
+    (the keys of a key/value manifest, else the number of lines only in one of them)."""
+    def files(d):
+        out = {}
+        for root, _dirs, fs in os.walk(d):
+            for f in fs:
+                out[os.path.relpath(os.path.join(root, f), d)] = os.path.join(root, f)
+        return out
+    fb, fa = (files(before) if os.path.isdir(before) else {}), files(after)
+    rows = []
+    for rel in sorted(set(fb) | set(fa)):
+        if rel not in fa or rel not in fb:
+            rows.append({"step": step, "file": rel, "status": "only_before" if rel in fb else "only_after", "detail": ""})
+            continue
+        if sha256(fb[rel]) == sha256(fa[rel]):
+            rows.append({"step": step, "file": rel, "status": "identical", "detail": ""})
+            continue
+        kb, ka = _kv(fb[rel]), _kv(fa[rel])
+        if kb is not None and ka is not None:
+            keys_ = sorted(k for k in set(kb) | set(ka) if kb.get(k) != ka.get(k))
+            detail = "keys " + ",".join(keys_)
+        else:
+            lb = collections.Counter(open(fb[rel], "rb").read().splitlines())
+            la = collections.Counter(open(fa[rel], "rb").read().splitlines())
+            detail = "lines only before %d, only after %d" % (sum((lb - la).values()), sum((la - lb).values()))
+        rows.append({"step": step, "file": rel, "status": "differs", "detail": detail})
+    return rows
+
+
 def cmd_classify(a):
     w, B, t = a.work, os.path.join(REPO, "bin"), str(a.cpus)
     steps = [
@@ -480,29 +567,18 @@ def cmd_classify(a):
                                        "--outdir", os.path.join(w, "replication_arcogs_search"), "--cpus", t,
                                        "--genome-table", os.path.join(w, "genome_table.tsv"), "--domain", "A"]),
     ]
-    log, reused = [], []
-    if a.reuse_searches:
-        # the searches' outputs of an earlier classify run are kept (their code must be unchanged; recorded here and
-        # checked with git where the code has history): only the classifier runs again
-        old = dict(mio.read_tsv(os.path.join(w, "classify_manifest.tsv")).values) \
-            if os.path.isfile(os.path.join(w, "classify_manifest.tsv")) else {}
-        need = [os.path.join(w, "mge", "mge_screen_manifest.tsv"),
-                os.path.join(w, "archaeal_replication", "archrep_manifest.tsv"),
-                os.path.join(w, "replication_arcogs_search", "replication_arcog_hits.tsv")]
-        miss = [x for x in need if not os.path.isfile(x)]
-        origin = {}
-        for name, _cmd in steps:          # follow an earlier reuse back to the run that produced the outputs
-            v = str(old.get("step_" + name, ""))
-            m = re.fullmatch(r"reused from code ([0-9a-f]{40}): (.*)", v)
-            origin[name] = (m.group(1), m.group(2)) if m else (old.get("code_commit", ""), v)
-        bad = {n: o for n, (o, _v) in origin.items() if o != a.reuse_searches}
-        if miss or bad:
-            raise SystemExit("--reuse-searches %s: missing %s; outputs from other code: %s" % (a.reuse_searches, miss,
-                                                                                                bad))
-        for name, (o, v) in origin.items():
-            reused.append(("step_%s" % name, "reused from code %s: %s" % (o, v)))
-            print(f"[classify] {name}: reused from {o[:7]} ({v})", flush=True)
-        steps = []
+    # the searches' outputs of an earlier classify run may be kept (--reuse-searches; their code must be unchanged,
+    # which check_tiers verifies with git per step): only the classifier and the --rerun-steps searches run again
+    log = []
+    run_names, reused, rerun_origin = plan_searches(w, [n for n, _c in steps], a.reuse_searches,
+                                                    a.rerun_steps.split(","))
+    for k, v in reused:
+        print(f"[classify] {k[5:]}: {v}", flush=True)
+    cmp_path = os.path.join(w, RERUN_COMPARISON)
+    if os.path.exists(cmp_path):
+        os.remove(cmp_path)
+    before = {n: set_aside(w, n, o[0]) for n, o in rerun_origin.items()}
+    steps = [(n, c) for n, c in steps if n in run_names]
     for name, cmd in steps:
         t0 = time.time()
         p = subprocess.run(cmd, capture_output=True, text=True)
@@ -511,6 +587,13 @@ def cmd_classify(a):
         print(f"[classify] {name}: rc {p.returncode} ({log[-1][2]} s)", flush=True)
         if p.returncode not in (0,):
             raise SystemExit(f"{name} failed (rc {p.returncode}); see {name}.log")
+    if before:
+        rows = [r for n in sorted(before) for r in compare_outputs(n, before[n], os.path.join(w, STEP_OUT[n]))]
+        for r in rows:
+            r["earlier_code"] = rerun_origin[r["step"]][0]
+        mio.write_tsv_atomic(pd.DataFrame(rows, columns=["step", "file", "status", "detail", "earlier_code"]), cmp_path)
+        print("[classify] re-run outputs vs earlier: %s" % dict(collections.Counter(r["status"] for r in rows)),
+              flush=True)
     M = os.path.join(w, "mge")
     cls = [sys.executable, os.path.join(B, "classify_and_analyze_islands.py"), "--island-calls",
            os.path.join(w, "island_calls.tsv"), "--genomad-dir", M, "--island-genes", os.path.join(w, "island_genes.tsv"),
@@ -603,6 +686,10 @@ def cmd_score(a):
                                        for k, v_, c in gates]), ev("gates"))
     man = dict(mio.read_tsv(os.path.join(w, "classify_manifest.tsv")).values)
     man.update(missing=";".join(missing[:20]), scored_utc=_now())
+    if os.path.isfile(os.path.join(w, RERUN_COMPARISON)):      # searches re-run at this code: their outputs compared
+        shutil.copyfile(os.path.join(w, RERUN_COMPARISON), ev("rerun"))
+    elif os.path.exists(ev("rerun")):
+        os.remove(ev("rerun"))
     mio.write_tsv_atomic(pd.DataFrame(sorted(man.items()), columns=["key", "value"]),
                          ev("manifest"))
     for k, v_, c in gates:
@@ -637,6 +724,10 @@ def main(argv=None):
             p.add_argument("--reuse-searches", default="", metavar="COMMIT",
                            help="keep the MGE screen, archaeal screen and arCOG search outputs of the classify run at "
                                 "COMMIT (its classify_manifest.tsv) and re-run the classifier only")
+            p.add_argument("--rerun-steps", default="", metavar="STEP[,STEP]",
+                           help="with --reuse-searches: run these searches again at the current code (their earlier "
+                                "outputs are moved to <dir>.from_<commit> and compared, rerun_comparison.tsv); "
+                                "steps: " + ", ".join(STEP_OUT))
     a = ap.parse_args(argv)
     return {"select": cmd_select, "build": cmd_build, "classify": cmd_classify, "score": cmd_score}[a.cmd](a)
 
