@@ -575,78 +575,6 @@ fam_00003	G0055_i2__G0055_i2.39.gltX	V345_i1	V345_i1_c1	island_absent	empty	3336
 fam_00003	G0055_i2__G0055_i2.39.gltX	V356_i4	V356_i4_c1	island_absent	empty	665573	665573	False			empty	
 fam_00003	G0055_i2__G0055_i2.39.gltX	V365_i3	V365_i3_c1	island_absent	empty	519962	519962	False			empty	
 fam_00003	G0055_i2__G0055_i2.39.gltX	V416_i1	V416_i1_c1	island_absent	empty	1810243	1810243	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0010_i1	G0010_i1_c1	island_absent	empty	614720	615482	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0023_i2	G0023_i2_c1	island_absent	empty	428791	429549	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0032_i2	G0032_i2_c1	other_insertion	occupied_other	1136597	1139206	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0038_i2	G0038_i2_c1	island_absent	empty	1416955	1417699	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0046_i2	G0046_i2_c1	island_absent	empty	978099	978100	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0055_i1	G0055_i1_c1	island_absent	empty	1475325	1476083	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0055_i2	G0055_i2_c1	island_absent	empty	1549497	1550255	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0075_i4	G0075_i4_c1	island_absent	empty	1852952	1852953	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0078_i1	G0078_i1_c1	other_insertion	occupied_other	1662436	1665045	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0115_i2	G0115_i2_c85	island_absent	empty	8629	8630	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0120_i1	G0120_i1_c1	island_absent	empty	714717	715475	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0120_i2	G0120_i2_c1	island_absent	empty	1441380	1442124	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0162_i2	G0162_i2_c1	island_absent	empty	1425301	1426060	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0174_i2	G0174_i2_c1	rearranged	uninformative			False			ambiguous	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0220_i2	G0220_i2_c1	island_absent	empty	1595223	1595981	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0228_i3	G0228_i3_c1	island_absent	empty	448546	449305	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0262_i1b	G0262_i1b_c1	island_absent	empty	413855	414602	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0305_i3	G0305_i3_c1	other_insertion	occupied_other	67717	74316	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0315_i1	G0315_i1_c2	island_absent	empty	352962	353721	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0315_i2		no_hit	uninformative			False			ambiguous	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0317_i1	G0317_i1_c3	other_insertion	occupied_other	1582482	1584467	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0321_i2	G0321_i2_c1	island_absent	empty	1533698	1533699	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0333_i1	G0333_i1_c1	island_absent	empty	1773541	1773542	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0349_i1	G0349_i1_c1	other_insertion	occupied_other	435542	438151	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0354_i4	G0354_i4_c1	island_absent	empty	1242014	1242015	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0361_i1	G0361_i1_c2	island_absent	empty	184144	184145	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0363_i4	G0363_i4_c1	interrupted_same_size	occupied_same_size	1589833	1646954	False	G0363_i4__G0363_i4.57.HYP	fam_00011	same	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0366_i3	G0366_i3_c1	island_absent	empty	360901	361659	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0370_i3	G0370_i3_c1	island_absent	empty	477409	477410	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0380_i2	G0380_i2_c1	island_absent	empty	424145	424146	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0384_i2	G0384_i2_c1	island_absent	empty	1540083	1540842	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0385_i1	G0385_i1_c1	island_absent	empty	1247229	1247230	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0391_i2	G0391_i2_c10	island_absent	empty	189483	189484	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0393_i1	G0393_i1_c3	interrupted_same_size	occupied_same_size	1623843	1694147	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0400_i4	G0400_i4_c1	island_absent	empty	899388	900146	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0403_i3	G0403_i3_c1	island_absent	empty	402927	403686	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0411_i1	G0411_i1_c1	other_insertion	occupied_other	1594894	1597503	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0415_i1b	G0415_i1b_c1	island_absent	empty	1567684	1568443	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	G0416_i3	G0416_i3_c1	island_absent	empty	453787	453788	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	LL_i39	LL_i39_c1	island_absent	empty	247395	247396	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T002_i2	T002_i2_c1	island_absent	empty	1268745	1269505	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T026_i4	T026_i4_c1	island_absent	empty	1081759	1082518	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T046_i1	T046_i1_c1	island_absent	empty	195069	195814	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T061_i1	T061_i1_c1	island_absent	empty	563524	564283	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T112_i1a	T112_i1a_c1	island_absent	empty	647866	648625	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T150_i1	T150_i1_c1	other_insertion	occupied_other	183647	189496	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T198_i1	T198_i1_c1	other_insertion	occupied_other	1375511	1381541	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T253_i1	T253_i1_c1	island_absent	empty	1761444	1762202	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T262_i2	T262_i2_c1	island_absent	empty	1686632	1686633	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	T270_i1	T270_i1_c1	island_absent	empty	445210	445970	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V013_i1	V013_i1_c1	island_absent	empty	1428255	1429014	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V033_i4	V033_i4_c1	island_absent	empty	167114	167873	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V043_i2	V043_i2_c1	island_absent	empty	97780	98527	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V057_i1	V057_i1_c1	other_insertion	occupied_other	563481	574429	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V073_i4	V073_i4_c1	island_absent	empty	1074131	1074878	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V107_i2	V107_i2_c1	island_absent	empty	801552	802312	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V115_i2	V115_i2_c1	other_insertion	occupied_other	919674	925700	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V137_i1	V137_i1_c1	island_absent	empty	1733276	1734035	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V157_i2	V157_i2_c1	island_absent	empty	787027	787785	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V187_i2	V187_i2_c1	other_insertion	occupied_other	1659617	1661639	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V193_i1	V193_i1_c1	other_insertion	occupied_other	414385	416994	False			unknown	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V209_i2	V209_i2_c1	island_absent	empty	892806	893566	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V221_i4	V221_i4_c2	island_absent	empty	485685	486433	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V229_i1	V229_i1_c1	island_absent	empty	982933	983704	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V269_i2	V269_i2_c1	island_absent	empty	625361	626121	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V279_i1	V279_i1_c1	island_absent	empty	772117	772864	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V287_i2	V287_i2_c1	island_absent	empty	1438264	1439011	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V325_i1	V325_i1_c1	island_absent	empty	1113278	1114038	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V345_i1	V345_i1_c1	island_absent	empty	710827	711586	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V356_i4	V356_i4_c1	island_absent	empty	281357	282117	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V365_i3	V365_i3_c1	island_absent	empty	898067	898814	False			empty	
-fam_00011	G0065_i2__G0065_i2.57.HYP	V416_i1	V416_i1_c1	island_absent	empty	1422253	1423011	False			empty	
 fam_00005	G0065_i2__G0065_i2.53.HYP_DUF11	G0010_i1	G0010_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00005	G0065_i2__G0065_i2.53.HYP_DUF11	G0023_i2	G0023_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00005	G0065_i2__G0065_i2.53.HYP_DUF11	G0032_i2	G0032_i2_c1	island_absent	empty	1534020	1534021	False			empty	
@@ -719,6 +647,78 @@ fam_00005	G0065_i2__G0065_i2.53.HYP_DUF11	V345_i1	V345_i1_c1	one_flank_only(L)	u
 fam_00005	G0065_i2__G0065_i2.53.HYP_DUF11	V356_i4	V356_i4_c2	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00005	G0065_i2__G0065_i2.53.HYP_DUF11	V365_i3	V365_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00005	G0065_i2__G0065_i2.53.HYP_DUF11	V416_i1	V416_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0010_i1	G0010_i1_c1	island_absent	empty	614720	615482	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0023_i2	G0023_i2_c1	island_absent	empty	428791	429549	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0032_i2	G0032_i2_c1	other_insertion	occupied_other	1136597	1139206	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0038_i2	G0038_i2_c1	island_absent	empty	1416955	1417699	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0046_i2	G0046_i2_c1	island_absent	empty	978099	978100	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0055_i1	G0055_i1_c1	island_absent	empty	1475325	1476083	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0055_i2	G0055_i2_c1	island_absent	empty	1549497	1550255	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0075_i4	G0075_i4_c1	island_absent	empty	1852952	1852953	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0078_i1	G0078_i1_c1	other_insertion	occupied_other	1662436	1665045	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0115_i2	G0115_i2_c85	island_absent	empty	8629	8630	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0120_i1	G0120_i1_c1	island_absent	empty	714717	715475	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0120_i2	G0120_i2_c1	island_absent	empty	1441380	1442124	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0162_i2	G0162_i2_c1	island_absent	empty	1425301	1426060	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0174_i2	G0174_i2_c1	rearranged	uninformative			False			ambiguous	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0220_i2	G0220_i2_c1	island_absent	empty	1595223	1595981	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0228_i3	G0228_i3_c1	island_absent	empty	448546	449305	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0262_i1b	G0262_i1b_c1	island_absent	empty	413855	414602	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0305_i3	G0305_i3_c1	other_insertion	occupied_other	67717	74316	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0315_i1	G0315_i1_c2	island_absent	empty	352962	353721	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0315_i2		no_hit	uninformative			False			ambiguous	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0317_i1	G0317_i1_c3	other_insertion	occupied_other	1582482	1584467	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0321_i2	G0321_i2_c1	island_absent	empty	1533698	1533699	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0333_i1	G0333_i1_c1	island_absent	empty	1773541	1773542	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0349_i1	G0349_i1_c1	other_insertion	occupied_other	435542	438151	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0354_i4	G0354_i4_c1	island_absent	empty	1242014	1242015	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0361_i1	G0361_i1_c2	island_absent	empty	184144	184145	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0363_i4	G0363_i4_c1	interrupted_same_size	occupied_same_size	1589833	1646954	False	G0363_i4__G0363_i4.57.HYP	fam_00011	same	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0366_i3	G0366_i3_c1	island_absent	empty	360901	361659	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0370_i3	G0370_i3_c1	island_absent	empty	477409	477410	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0380_i2	G0380_i2_c1	island_absent	empty	424145	424146	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0384_i2	G0384_i2_c1	island_absent	empty	1540083	1540842	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0385_i1	G0385_i1_c1	island_absent	empty	1247229	1247230	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0391_i2	G0391_i2_c10	island_absent	empty	189483	189484	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0393_i1	G0393_i1_c3	interrupted_same_size	occupied_same_size	1623843	1694147	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0400_i4	G0400_i4_c1	island_absent	empty	899388	900146	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0403_i3	G0403_i3_c1	island_absent	empty	402927	403686	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0411_i1	G0411_i1_c1	other_insertion	occupied_other	1594894	1597503	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0415_i1b	G0415_i1b_c1	island_absent	empty	1567684	1568443	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	G0416_i3	G0416_i3_c1	island_absent	empty	453787	453788	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	LL_i39	LL_i39_c1	island_absent	empty	247395	247396	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T002_i2	T002_i2_c1	island_absent	empty	1268745	1269505	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T026_i4	T026_i4_c1	island_absent	empty	1081759	1082518	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T046_i1	T046_i1_c1	island_absent	empty	195069	195814	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T061_i1	T061_i1_c1	island_absent	empty	563524	564283	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T112_i1a	T112_i1a_c1	island_absent	empty	647866	648625	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T150_i1	T150_i1_c1	other_insertion	occupied_other	183647	189496	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T198_i1	T198_i1_c1	other_insertion	occupied_other	1375511	1381541	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T253_i1	T253_i1_c1	island_absent	empty	1761444	1762202	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T262_i2	T262_i2_c1	island_absent	empty	1686632	1686633	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	T270_i1	T270_i1_c1	island_absent	empty	445210	445970	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V013_i1	V013_i1_c1	island_absent	empty	1428255	1429014	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V033_i4	V033_i4_c1	island_absent	empty	167114	167873	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V043_i2	V043_i2_c1	island_absent	empty	97780	98527	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V057_i1	V057_i1_c1	other_insertion	occupied_other	563481	574429	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V073_i4	V073_i4_c1	island_absent	empty	1074131	1074878	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V107_i2	V107_i2_c1	island_absent	empty	801552	802312	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V115_i2	V115_i2_c1	other_insertion	occupied_other	919674	925700	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V137_i1	V137_i1_c1	island_absent	empty	1733276	1734035	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V157_i2	V157_i2_c1	island_absent	empty	787027	787785	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V187_i2	V187_i2_c1	other_insertion	occupied_other	1659617	1661639	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V193_i1	V193_i1_c1	other_insertion	occupied_other	414385	416994	False			unknown	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V209_i2	V209_i2_c1	island_absent	empty	892806	893566	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V221_i4	V221_i4_c2	island_absent	empty	485685	486433	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V229_i1	V229_i1_c1	island_absent	empty	982933	983704	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V269_i2	V269_i2_c1	island_absent	empty	625361	626121	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V279_i1	V279_i1_c1	island_absent	empty	772117	772864	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V287_i2	V287_i2_c1	island_absent	empty	1438264	1439011	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V325_i1	V325_i1_c1	island_absent	empty	1113278	1114038	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V345_i1	V345_i1_c1	island_absent	empty	710827	711586	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V356_i4	V356_i4_c1	island_absent	empty	281357	282117	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V365_i3	V365_i3_c1	island_absent	empty	898067	898814	False			empty	
+fam_00011	G0065_i2__G0065_i2.57.HYP	V416_i1	V416_i1_c1	island_absent	empty	1422253	1423011	False			empty	
 fam_00010	G0065_i2__G0065_i2.10.Arch_ATPase_CMD	G0010_i1		no_hit	uninformative			False			ambiguous	
 fam_00010	G0065_i2__G0065_i2.10.Arch_ATPase_CMD	G0023_i2		no_hit	uninformative			False			ambiguous	
 fam_00010	G0065_i2__G0065_i2.10.Arch_ATPase_CMD	G0032_i2	G0032_i2_c1	island_absent	empty	1419889	1419891	False			empty	
@@ -2591,78 +2591,6 @@ fam_00012	G0361_i1__G0361_i1.52.HYP_DUF11	V345_i1	V345_i1_c1	one_flank_only(L)	u
 fam_00012	G0361_i1__G0361_i1.52.HYP_DUF11	V356_i4	V356_i4_c2	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00012	G0361_i1__G0361_i1.52.HYP_DUF11	V365_i3	V365_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00012	G0361_i1__G0361_i1.52.HYP_DUF11	V416_i1	V416_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0010_i1	G0010_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0023_i2	G0023_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0032_i2	G0032_i2_c1	island_absent	empty	1534020	1534021	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0038_i2	G0038_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0046_i2	G0046_i2_c1	island_absent	empty	1358236	1358237	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0055_i1	G0055_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0055_i2	G0055_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0065_i2	G0065_i2_c1	interrupted_same_size	occupied_same_size	1203824	1256762	False	G0065_i2__G0065_i2.53.HYP_DUF11	fam_00005	same	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0075_i4	G0075_i4_c1	island_absent	empty	197465	197466	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0078_i1	G0078_i1_c1	island_absent	empty	1267622	1267623	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0115_i2	G0115_i2_c89	island_absent	empty	23227	23228	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0120_i1	G0120_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0120_i2	G0120_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0162_i2	G0162_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0174_i2	G0174_i2_c1	island_absent	empty	372139	372140	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0220_i2	G0220_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0228_i3	G0228_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0262_i1b	G0262_i1b_c1	island_absent	empty	775822	775823	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0305_i3	G0305_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0315_i1	G0315_i1_c3	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0315_i2	G0315_i2_c79	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0317_i1	G0317_i1_c3	island_absent	empty	1205881	1205882	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0321_i2	G0321_i2_c1	island_absent	empty	1170638	1170639	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0333_i1	G0333_i1_c1	interrupted_same_size	occupied_same_size	60145	112699	False	G0333_i1__G0333_i1.53.HYP_DUF11	fam_00002	other	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0349_i1	G0349_i1_c1	island_absent	empty	40728	40729	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0354_i4	G0354_i4_c1	island_absent	empty	850659	850660	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0361_i1	G0361_i1_c1	interrupted_same_size	occupied_same_size	205345	256898	False	G0361_i1__G0361_i1.52.HYP_DUF11	fam_00012	other	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0366_i3	G0366_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0370_i3	G0370_i3_c1	island_absent	empty	857546	857547	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0380_i2	G0380_i2_c1	island_absent	empty	42372	42373	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0384_i2	G0384_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0385_i1	G0385_i1_c1	island_absent	empty	1685519	1685521	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0391_i2	G0391_i2_c7	island_absent	empty	71923	71924	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0393_i1		split_by_contig_break	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0400_i4	G0400_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0403_i3	G0403_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0411_i1	G0411_i1_c1	island_absent	empty	1992317	1992318	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0415_i1b	G0415_i1b_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0416_i3	G0416_i3_c3	island_absent	empty	66414	66415	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	LL_i39	LL_i39_c2	island_absent	empty	209580	209581	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T002_i2	T002_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T026_i4	T026_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T046_i1	T046_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T061_i1	T061_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T112_i1a	T112_i1a_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T150_i1	T150_i1_c2	island_absent	empty	1340765	1340766	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T198_i1	T198_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T253_i1	T253_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T262_i2	T262_i2_c1	island_absent	empty	98233	98234	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T270_i1	T270_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V013_i1	V013_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V033_i4	V033_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V043_i2	V043_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V057_i1	V057_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V073_i4	V073_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V107_i2	V107_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V115_i2	V115_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V137_i1	V137_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V157_i2	V157_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V187_i2	V187_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V193_i1	V193_i1_c1	island_absent	empty	811807	811808	False			empty	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V209_i2	V209_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V221_i4	V221_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V229_i1	V229_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V269_i2	V269_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V279_i1	V279_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V287_i2	V287_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V325_i1	V325_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V345_i1	V345_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V356_i4	V356_i4_c2	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V365_i3	V365_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V416_i1	V416_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00011	G0363_i4__G0363_i4.57.HYP	G0010_i1	G0010_i1_c1	island_absent	empty	614720	615482	False			empty	
 fam_00011	G0363_i4__G0363_i4.57.HYP	G0023_i2	G0023_i2_c1	island_absent	empty	428791	429549	False			empty	
 fam_00011	G0363_i4__G0363_i4.57.HYP	G0032_i2	G0032_i2_c1	other_insertion	occupied_other	1136597	1139206	False			unknown	
@@ -2735,6 +2663,78 @@ fam_00011	G0363_i4__G0363_i4.57.HYP	V345_i1	V345_i1_c1	island_absent	empty	71082
 fam_00011	G0363_i4__G0363_i4.57.HYP	V356_i4	V356_i4_c1	island_absent	empty	281357	282117	False			empty	
 fam_00011	G0363_i4__G0363_i4.57.HYP	V365_i3	V365_i3_c1	island_absent	empty	898067	898814	False			empty	
 fam_00011	G0363_i4__G0363_i4.57.HYP	V416_i1	V416_i1_c1	island_absent	empty	1422253	1423011	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0010_i1	G0010_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0023_i2	G0023_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0032_i2	G0032_i2_c1	island_absent	empty	1534020	1534021	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0038_i2	G0038_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0046_i2	G0046_i2_c1	island_absent	empty	1358236	1358237	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0055_i1	G0055_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0055_i2	G0055_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0065_i2	G0065_i2_c1	interrupted_same_size	occupied_same_size	1203824	1256762	False	G0065_i2__G0065_i2.53.HYP_DUF11	fam_00005	same	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0075_i4	G0075_i4_c1	island_absent	empty	197465	197466	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0078_i1	G0078_i1_c1	island_absent	empty	1267622	1267623	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0115_i2	G0115_i2_c89	island_absent	empty	23227	23228	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0120_i1	G0120_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0120_i2	G0120_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0162_i2	G0162_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0174_i2	G0174_i2_c1	island_absent	empty	372139	372140	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0220_i2	G0220_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0228_i3	G0228_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0262_i1b	G0262_i1b_c1	island_absent	empty	775822	775823	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0305_i3	G0305_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0315_i1	G0315_i1_c3	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0315_i2	G0315_i2_c79	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0317_i1	G0317_i1_c3	island_absent	empty	1205881	1205882	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0321_i2	G0321_i2_c1	island_absent	empty	1170638	1170639	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0333_i1	G0333_i1_c1	interrupted_same_size	occupied_same_size	60145	112699	False	G0333_i1__G0333_i1.53.HYP_DUF11	fam_00002	other	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0349_i1	G0349_i1_c1	island_absent	empty	40728	40729	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0354_i4	G0354_i4_c1	island_absent	empty	850659	850660	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0361_i1	G0361_i1_c1	interrupted_same_size	occupied_same_size	205345	256898	False	G0361_i1__G0361_i1.52.HYP_DUF11	fam_00012	other	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0366_i3	G0366_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0370_i3	G0370_i3_c1	island_absent	empty	857546	857547	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0380_i2	G0380_i2_c1	island_absent	empty	42372	42373	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0384_i2	G0384_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0385_i1	G0385_i1_c1	island_absent	empty	1685519	1685521	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0391_i2	G0391_i2_c7	island_absent	empty	71923	71924	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0393_i1		split_by_contig_break	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0400_i4	G0400_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0403_i3	G0403_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0411_i1	G0411_i1_c1	island_absent	empty	1992317	1992318	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0415_i1b	G0415_i1b_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	G0416_i3	G0416_i3_c3	island_absent	empty	66414	66415	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	LL_i39	LL_i39_c2	island_absent	empty	209580	209581	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T002_i2	T002_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T026_i4	T026_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T046_i1	T046_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T061_i1	T061_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T112_i1a	T112_i1a_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T150_i1	T150_i1_c2	island_absent	empty	1340765	1340766	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T198_i1	T198_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T253_i1	T253_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T262_i2	T262_i2_c1	island_absent	empty	98233	98234	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	T270_i1	T270_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V013_i1	V013_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V033_i4	V033_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V043_i2	V043_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V057_i1	V057_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V073_i4	V073_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V107_i2	V107_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V115_i2	V115_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V137_i1	V137_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V157_i2	V157_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V187_i2	V187_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V193_i1	V193_i1_c1	island_absent	empty	811807	811808	False			empty	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V209_i2	V209_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V221_i4	V221_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V229_i1	V229_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V269_i2	V269_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V279_i1	V279_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V287_i2	V287_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V325_i1	V325_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V345_i1	V345_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V356_i4	V356_i4_c2	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V365_i3	V365_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
+fam_00005	G0363_i4__G0363_i4.53.HYP_DUF11	V416_i1	V416_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00010	G0363_i4__G0363_i4.10.Arch_ATPase_CMD	G0010_i1		no_hit	uninformative			False			ambiguous	
 fam_00010	G0363_i4__G0363_i4.10.Arch_ATPase_CMD	G0023_i2		no_hit	uninformative			False			ambiguous	
 fam_00010	G0363_i4__G0363_i4.10.Arch_ATPase_CMD	G0032_i2	G0032_i2_c1	island_absent	empty	1419889	1419891	False			empty	
@@ -5831,26 +5831,26 @@ fam_00002	V287_i2__V287_i2.54.zitB	V345_i1	V345_i1_c1	island_absent	empty	537046
 fam_00002	V287_i2__V287_i2.54.zitB	V356_i4	V356_i4_c1	island_absent	empty	478644	478644	False			empty	
 fam_00002	V287_i2__V287_i2.54.zitB	V365_i3	V365_i3_c1	other_insertion	occupied_other	704513	743881	False	V365_i3__V365_i3.39.zitB	fam_00003	other	
 fam_00002	V287_i2__V287_i2.54.zitB	V416_i1	V416_i1_c1	island_absent	empty	1609777	1609777	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	G0010_i1	G0010_i1_c1	other_insertion	occupied_other	365024	379382	False			unknown	
-fam_00016	V287_i2__V287_i2.9.CMD	G0023_i2	G0023_i2_c1	interrupted_same_size	occupied_same_size	641783	649317	False	G0023_i2__G0023_i2.8.CMD	fam_00006	other	
+fam_00016	V287_i2__V287_i2.9.CMD	G0010_i1	G0010_i1_c1	other_insertion	occupied_other	365023	379380	False			unknown	
+fam_00016	V287_i2__V287_i2.9.CMD	G0023_i2	G0023_i2_c1	interrupted_same_size	occupied_same_size	641785	649318	False	G0023_i2__G0023_i2.8.CMD	fam_00006	other	
 fam_00016	V287_i2__V287_i2.9.CMD	G0032_i2	G0032_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	G0038_i2	G0038_i2_c1	island_absent	empty	1184925	1184926	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0038_i2	G0038_i2_c1	island_absent	empty	1184924	1184924	False			empty	
 fam_00016	V287_i2__V287_i2.9.CMD	G0046_i2	G0046_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	G0055_i1	G0055_i1_c1	other_insertion	occupied_other	1694792	1712302	False	G0055_i1__G0055_i1.18.CMD	fam_00009	other	
-fam_00016	V287_i2__V287_i2.9.CMD	G0055_i2	G0055_i2_c1	island_absent	empty	1772869	1772870	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0055_i1	G0055_i1_c1	other_insertion	occupied_other	1694794	1712303	False	G0055_i1__G0055_i1.18.CMD	fam_00009	other	
+fam_00016	V287_i2__V287_i2.9.CMD	G0055_i2	G0055_i2_c1	island_absent	empty	1772871	1772871	False			empty	
 fam_00016	V287_i2__V287_i2.9.CMD	G0065_i2	G0065_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	G0075_i4	G0075_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	G0078_i1	G0078_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	G0115_i2	G0115_i2_c77	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	G0120_i1	G0120_i1_c1	other_insertion	occupied_other	931480	950923	False	G0120_i1__G0120_i1.19.CMD	fam_00018	other	
-fam_00016	V287_i2__V287_i2.9.CMD	G0120_i2	G0120_i2_c1	island_absent	empty	1672963	1672964	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	G0162_i2	G0162_i2_c1	island_absent	empty	1649524	1649525	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0120_i1	G0120_i1_c1	other_insertion	occupied_other	931482	950924	False	G0120_i1__G0120_i1.19.CMD	fam_00018	other	
+fam_00016	V287_i2__V287_i2.9.CMD	G0120_i2	G0120_i2_c1	island_absent	empty	1672965	1672965	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0162_i2	G0162_i2_c1	island_absent	empty	1649526	1649526	False			empty	
 fam_00016	V287_i2__V287_i2.9.CMD	G0174_i2	G0174_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	G0220_i2	G0220_i2_c1	island_absent	empty	1826363	1826364	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	G0228_i3	G0228_i3_c1	island_absent	empty	717539	717540	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	G0262_i1b	G0262_i1b_c1	other_insertion	occupied_other	649012	666515	False	G0262_i1b__G0262_i1b.18.CMD	fam_00009	other	
-fam_00016	V287_i2__V287_i2.9.CMD	G0305_i3	G0305_i3_c1	island_absent	empty	1660030	1660031	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	G0315_i1	G0315_i1_c2	other_insertion	occupied_other	108955	127702	False	G0315_i1__G0315_i1.19.CMD	fam_00004	other	
+fam_00016	V287_i2__V287_i2.9.CMD	G0220_i2	G0220_i2_c1	island_absent	empty	1826365	1826365	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0228_i3	G0228_i3_c1	island_absent	empty	717541	717541	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0262_i1b	G0262_i1b_c1	other_insertion	occupied_other	649014	666516	False	G0262_i1b__G0262_i1b.18.CMD	fam_00009	other	
+fam_00016	V287_i2__V287_i2.9.CMD	G0305_i3	G0305_i3_c1	island_absent	empty	1660029	1660029	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0315_i1	G0315_i1_c2	other_insertion	occupied_other	108954	127700	False	G0315_i1__G0315_i1.19.CMD	fam_00004	other	
 fam_00016	V287_i2__V287_i2.9.CMD	G0315_i2		split_by_contig_break	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	G0317_i1	G0317_i1_c3	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	G0321_i2	G0321_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
@@ -5859,50 +5859,50 @@ fam_00016	V287_i2__V287_i2.9.CMD	G0349_i1	G0349_i1_c1	one_flank_only(L)	uninform
 fam_00016	V287_i2__V287_i2.9.CMD	G0354_i4	G0354_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	G0361_i1	G0361_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	G0363_i4	G0363_i4_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	G0366_i3	G0366_i3_c1	other_insertion	occupied_other	631688	650417	False	G0366_i3__G0366_i3.19.CMD	fam_00004	other	
+fam_00016	V287_i2__V287_i2.9.CMD	G0366_i3	G0366_i3_c1	other_insertion	occupied_other	631690	650418	False	G0366_i3__G0366_i3.19.CMD	fam_00004	other	
 fam_00016	V287_i2__V287_i2.9.CMD	G0370_i3	G0370_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	G0380_i2	G0380_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	G0384_i2	G0384_i2_c1	island_absent	empty	1803373	1803374	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	G0385_i1	G0385_i1_c1	other_insertion	occupied_other	1551443	1571670	False	G0385_i1__G0385_i1.20.CMD	fam_00004	other	
+fam_00016	V287_i2__V287_i2.9.CMD	G0384_i2	G0384_i2_c1	island_absent	empty	1803375	1803375	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0385_i1	G0385_i1_c1	other_insertion	occupied_other	1551445	1571671	False	G0385_i1__G0385_i1.20.CMD	fam_00004	other	
 fam_00016	V287_i2__V287_i2.9.CMD	G0391_i2	G0391_i2_c9	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	G0393_i1	G0393_i1_c2	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	G0400_i4	G0400_i4_c1	island_absent	empty	1137010	1137011	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	G0403_i3	G0403_i3_c1	island_absent	empty	625838	625839	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0400_i4	G0400_i4_c1	island_absent	empty	1137012	1137012	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0403_i3	G0403_i3_c1	island_absent	empty	625840	625840	False			empty	
 fam_00016	V287_i2__V287_i2.9.CMD	G0411_i1	G0411_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	G0415_i1b	G0415_i1b_c1	island_absent	empty	1830107	1830108	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	G0415_i1b	G0415_i1b_c1	island_absent	empty	1830109	1830109	False			empty	
 fam_00016	V287_i2__V287_i2.9.CMD	G0416_i3	G0416_i3_c1	one_flank_only(L)	uninformative			False			ambiguous	
 fam_00016	V287_i2__V287_i2.9.CMD	LL_i39	LL_i39_c2	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	T002_i2	T002_i2_c1	other_insertion	occupied_other	1480207	1498925	False	T002_i2__T002_i2.19.CMD	fam_00024	other	
-fam_00016	V287_i2__V287_i2.9.CMD	T026_i4	T026_i4_c1	island_absent	empty	1308932	1308933	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	T046_i1	T046_i1_c1	island_absent	empty	412971	412972	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	T061_i1	T061_i1_c1	island_absent	empty	769889	769890	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	T112_i1a	T112_i1a_c1	island_absent	empty	854232	854233	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	T002_i2	T002_i2_c1	other_insertion	occupied_other	1480209	1498926	False	T002_i2__T002_i2.19.CMD	fam_00024	other	
+fam_00016	V287_i2__V287_i2.9.CMD	T026_i4	T026_i4_c1	island_absent	empty	1308934	1308934	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	T046_i1	T046_i1_c1	island_absent	empty	412973	412973	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	T061_i1	T061_i1_c1	island_absent	empty	769891	769891	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	T112_i1a	T112_i1a_c1	island_absent	empty	854234	854234	False			empty	
 fam_00016	V287_i2__V287_i2.9.CMD	T150_i1	T150_i1_c2	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	T198_i1	T198_i1_c1	interrupted_same_size	occupied_same_size	1587664	1598226	False	T198_i1__T198_i1.11.CMD	fam_00015	other	
-fam_00016	V287_i2__V287_i2.9.CMD	T253_i1	T253_i1_c1	other_insertion	occupied_other	165356	184088	False	T253_i1__T253_i1.19.CMD	fam_00004	other	
+fam_00016	V287_i2__V287_i2.9.CMD	T198_i1	T198_i1_c1	interrupted_same_size	occupied_same_size	1587666	1598227	False	T198_i1__T198_i1.11.CMD	fam_00015	other	
+fam_00016	V287_i2__V287_i2.9.CMD	T253_i1	T253_i1_c1	other_insertion	occupied_other	165358	184089	False	T253_i1__T253_i1.19.CMD	fam_00004	other	
 fam_00016	V287_i2__V287_i2.9.CMD	T262_i2	T262_i2_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	T270_i1	T270_i1_c1	other_insertion	occupied_other	682520	684230	False			unknown	
-fam_00016	V287_i2__V287_i2.9.CMD	V013_i1	V013_i1_c1	island_absent	empty	1198326	1198327	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V033_i4	V033_i4_c1	island_absent	empty	1772486	1772487	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V043_i2	V043_i2_c1	island_absent	empty	1703915	1703916	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V057_i1	V057_i1_c1	interrupted_same_size	occupied_same_size	785844	796124	False	V057_i1__V057_i1.10.CMD	fam_00006	other	
-fam_00016	V287_i2__V287_i2.9.CMD	V073_i4	V073_i4_c1	other_insertion	occupied_other	1292879	1311621	False	V073_i4__V073_i4.19.CMD	fam_00004	other	
-fam_00016	V287_i2__V287_i2.9.CMD	V107_i2	V107_i2_c1	interrupted_same_size	occupied_same_size	1027603	1038216	False	V107_i2__V107_i2.11.CMD	fam_00015	other	
-fam_00016	V287_i2__V287_i2.9.CMD	V115_i2	V115_i2_c1	interrupted_same_size	occupied_same_size	691893	700903	False	V115_i2__V115_i2.9.CMD	fam_00016	same	
-fam_00016	V287_i2__V287_i2.9.CMD	V137_i1	V137_i1_c1	island_absent	empty	184928	184929	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V157_i2	V157_i2_c1	interrupted_same_size	occupied_same_size	999820	1007354	False	V157_i2__V157_i2.8.CMD	fam_00006	other	
-fam_00016	V287_i2__V287_i2.9.CMD	V187_i2	V187_i2_c1	island_absent	empty	1437353	1437354	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	T270_i1	T270_i1_c1	other_insertion	occupied_other	682522	684231	False			unknown	
+fam_00016	V287_i2__V287_i2.9.CMD	V013_i1	V013_i1_c1	island_absent	empty	1198325	1198325	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V033_i4	V033_i4_c1	island_absent	empty	1772485	1772485	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V043_i2	V043_i2_c1	island_absent	empty	1703914	1703914	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V057_i1	V057_i1_c1	interrupted_same_size	occupied_same_size	785846	796125	False	V057_i1__V057_i1.10.CMD	fam_00006	other	
+fam_00016	V287_i2__V287_i2.9.CMD	V073_i4	V073_i4_c1	other_insertion	occupied_other	1292881	1311622	False	V073_i4__V073_i4.19.CMD	fam_00004	other	
+fam_00016	V287_i2__V287_i2.9.CMD	V107_i2	V107_i2_c1	interrupted_same_size	occupied_same_size	1027605	1038217	False	V107_i2__V107_i2.11.CMD	fam_00015	other	
+fam_00016	V287_i2__V287_i2.9.CMD	V115_i2	V115_i2_c1	interrupted_same_size	occupied_same_size	691892	700901	False	V115_i2__V115_i2.9.CMD	fam_00016	same	
+fam_00016	V287_i2__V287_i2.9.CMD	V137_i1	V137_i1_c1	island_absent	empty	184930	184930	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V157_i2	V157_i2_c1	interrupted_same_size	occupied_same_size	999822	1007355	False	V157_i2__V157_i2.8.CMD	fam_00006	other	
+fam_00016	V287_i2__V287_i2.9.CMD	V187_i2	V187_i2_c1	island_absent	empty	1437352	1437352	False			empty	
 fam_00016	V287_i2__V287_i2.9.CMD	V193_i1	V193_i1_c1	one_flank_only(L)	uninformative			False			ambiguous	
-fam_00016	V287_i2__V287_i2.9.CMD	V209_i2	V209_i2_c1	island_absent	empty	688289	688290	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V221_i4	V221_i4_c1	other_insertion	occupied_other	48978	70128	False	V221_i4__V221_i4.21.CMD	fam_00028	other	
-fam_00016	V287_i2__V287_i2.9.CMD	V229_i1	V229_i1_c1	interrupted_same_size	occupied_same_size	751803	760930	False	V229_i1__V229_i1.9.CMD	fam_00029	other	
-fam_00016	V287_i2__V287_i2.9.CMD	V269_i2	V269_i2_c1	island_absent	empty	420844	420845	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V279_i1	V279_i1_c1	island_absent	empty	1001321	1001322	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V325_i1	V325_i1_c1	island_absent	empty	871520	871521	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V345_i1	V345_i1_c1	island_absent	empty	932427	932428	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V356_i4	V356_i4_c1	island_absent	empty	43517	43518	False			empty	
-fam_00016	V287_i2__V287_i2.9.CMD	V365_i3	V365_i3_c1	interrupted_same_size	occupied_same_size	1127780	1136839	False			unknown	
-fam_00016	V287_i2__V287_i2.9.CMD	V416_i1	V416_i1_c1	island_absent	empty	1209672	1209673	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V209_i2	V209_i2_c1	island_absent	empty	688288	688288	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V221_i4	V221_i4_c1	other_insertion	occupied_other	48980	70129	False	V221_i4__V221_i4.21.CMD	fam_00028	other	
+fam_00016	V287_i2__V287_i2.9.CMD	V229_i1	V229_i1_c1	interrupted_same_size	occupied_same_size	751802	760928	False	V229_i1__V229_i1.9.CMD	fam_00029	other	
+fam_00016	V287_i2__V287_i2.9.CMD	V269_i2	V269_i2_c1	island_absent	empty	420843	420843	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V279_i1	V279_i1_c1	island_absent	empty	1001323	1001323	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V325_i1	V325_i1_c1	island_absent	empty	871519	871519	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V345_i1	V345_i1_c1	island_absent	empty	932429	932429	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V356_i4	V356_i4_c1	island_absent	empty	43516	43516	False			empty	
+fam_00016	V287_i2__V287_i2.9.CMD	V365_i3	V365_i3_c1	interrupted_same_size	occupied_same_size	1127782	1136840	False			unknown	
+fam_00016	V287_i2__V287_i2.9.CMD	V416_i1	V416_i1_c1	island_absent	empty	1209671	1209671	False			empty	
 fam_00003	V365_i3__V365_i3.39.zitB	G0010_i1	G0010_i1_c1	island_absent	empty	817350	817350	False			empty	
 fam_00003	V365_i3__V365_i3.39.zitB	G0023_i2	G0023_i2_c1	island_absent	empty	251968	251970	False			empty	
 fam_00003	V365_i3__V365_i3.39.zitB	G0032_i2	G0032_i2_c1	island_absent	empty	944350	944350	False			empty	

@@ -1,4 +1,4 @@
 marker	outcome	source_n_islands	source_n_genomes	source_n_species	source_k	source_rate	source_ci_low	source_ci_high	other_n_islands	other_n_genomes	other_n_species	other_k	other_rate	other_ci_low	other_ci_high	unmapped_n_islands	unmapped_n_genomes	difference_source_minus_other	diff_ci_low	diff_ci_high	p_perm_genomes	permutations	note	q_BH
-Rep/Par gene	reppar	0	0	0	0				22	22	2	0	0.0	0.0	0.0	0	0					0	not tested: 0 source-clade and 22 other host genome(s) with reference islands (need >= 3 each)	
-Rep/Par/hallmark	maint	0	0	0	0				22	22	2	0	0.0	0.0	0.0	0	0					0	not tested: 0 source-clade and 22 other host genome(s) with reference islands (need >= 3 each)	
-relaxase (MOB)	mob	0	0	0	0				22	22	2	0	0.0	0.0	0.0	0	0					0	not tested: 0 source-clade and 22 other host genome(s) with reference islands (need >= 3 each)	
+Rep/Par gene	reppar	0	0	0	0				21	21	2	0	0.0	0.0	0.0	0	0					0	not tested: 0 source-clade and 21 other host genome(s) with reference islands (need >= 3 each)	
+Rep/Par/hallmark	maint	0	0	0	0				21	21	2	0	0.0	0.0	0.0	0	0					0	not tested: 0 source-clade and 21 other host genome(s) with reference islands (need >= 3 each)	
+relaxase (MOB)	mob	0	0	0	0				21	21	2	0	0.0	0.0	0.0	0	0					0	not tested: 0 source-clade and 21 other host genome(s) with reference islands (need >= 3 each)	

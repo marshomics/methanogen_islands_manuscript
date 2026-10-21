@@ -218,7 +218,7 @@ V279_i1_CAS_Cluster_10	Cas	CAS_Cluster	V279_i1	1	718393	719677	3	3	no			V279_i1	
 V279_i1_CAS_Class1-Subtype-I-B_5	Cas	CAS_Class1-Subtype-I-B	V279_i1	1	859901	869250	8	8	no			V279_i1		Defense	column	table		not_needed	8	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
 V279_i1_RM_Type_IV_1_4	RM	RM_Type_IV_1	V279_i1	1	1371867	1373651	1	1	no			V279_i1		Defense	column	table		not_needed	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
 V287_i2_RM_Type_IV_1_8	RM	RM_Type_IV_1	V287_i2	1	800492	802276	1	1	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
-V287_i2_SEFIR_3	SEFIR	SEFIR	V287_i2	1	1183976	1186915	1	1	yes	plasmid_score_only	V287_i2.9.CMD	V287_i2	V287_i2__V287_i2.9.CMD	Defense	column	table	V287_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
+V287_i2_SEFIR_3	SEFIR	SEFIR	V287_i2	1	1183976	1186915	1	1	yes	other	V287_i2.9.CMD	V287_i2	V287_i2__V287_i2.9.CMD	Defense	column	table	V287_i2_c1	sequence	1	1	1.0	full	yes	majority	0	0	no	ok	vietnam	eurasian
 V287_i2_Avs_II_1	Avs	Avs_II	V287_i2	1	1240837	1245411	1	1	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	1	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
 V287_i2_RM_Type_II_7	RM	RM_Type_II	V287_i2	1	1247673	1250169	2	2	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	2	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian
 V287_i2_CAS_Class1-Subtype-I-B_9	Cas	CAS_Class1-Subtype-I-B	V287_i2	1	1332572	1338466	6	6	no			V287_i2		Defense	column	table	V287_i2_c1	sequence	6	0	0.0	none	no	majority	0	0	no	ok	vietnam	eurasian

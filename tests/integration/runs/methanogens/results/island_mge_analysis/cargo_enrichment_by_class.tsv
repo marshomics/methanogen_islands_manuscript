@@ -1,16 +1,16 @@
 mge_class	category	unit	n_units_class	n_units_rest	with_class	with_rest	n_islands_class	n_islands_rest	n_families_class	n_families_rest	odds_ratio	or_ci_low	or_ci_high	p	p_method	notes	q_BH
 virus	CAS	island family	13	17	0	1	36	48	13	17						too few units (with < 3 or a side < 2)	
 virus	PAR	island family	13	17	1	0	36	48	13	17						too few units (with < 3 or a side < 2)	
-virus	RM	island family	13	17	2	8	36	48	13	17	0.21570010065822434	0.017950994354557683	1.4759619794035501	0.11935460841008066	Fisher exact on island families		0.2685478689226815
+virus	RM	island family	13	17	2	8	36	48	13	17	0.21570010065822434	0.017950994354557683	1.4759619794035501	0.11935460841008066	Fisher exact on island families		0.358063825230242
 virus	TA	island family	13	17	0	5	36	48	13	17	0.0	0.0	1.2720035560468514	0.05245393176427658	Fisher exact on island families		0.23604269293924462
 virus	transposase	island family	13	17	2	3	36	48	13	17	0.8531070286733863	0.06111421697169779	8.88424336023903	1.0	Fisher exact on island families		1.0
-plasmid_score_only	CAS	island family	4	27	0	1	22	62	4	27						too few units (with < 3 or a side < 2)	
-plasmid_score_only	PAR	island family	4	27	0	1	22	62	4	27						too few units (with < 3 or a side < 2)	
-plasmid_score_only	RM	island family	4	27	3	8	22	62	4	27	6.6414274837721505	0.4556275345084055	393.15088505880925	0.11536627999364374	Fisher exact on island families		0.2685478689226815
-plasmid_score_only	TA	island family	4	27	0	5	22	62	4	27	0.0	0.0	8.86756858358722	1.0	Fisher exact on island families		1.0
-plasmid_score_only	transposase	island family	4	27	1	4	22	62	4	27	1.8700702548379398	0.029272458342608183	31.75141306186365	0.5248689019545527	Fisher exact on island families		0.7873033529318291
-other	CAS	island family	14	17	1	0	26	58	14	17						too few units (with < 3 or a side < 2)	
-other	PAR	island family	14	17	0	1	26	58	14	17						too few units (with < 3 or a side < 2)	
-other	RM	island family	14	17	6	5	26	58	14	17	1.7655489960838286	0.3207198817402268	10.275174527571206	0.4774655682911233	Fisher exact on island families		0.7873033529318291
-other	TA	island family	14	17	5	0	26	58	14	17	inf	1.3377598450048693	inf	0.011782639146376634	Fisher exact on island families		0.1060437523173897
-other	transposase	island family	14	17	2	3	26	58	14	17	0.7840467772699105	0.056545009161322136	8.094612358354604	1.0	Fisher exact on island families		1.0
+plasmid_score_only	CAS	island family	3	27	0	1	21	63	3	27						too few units (with < 3 or a side < 2)	
+plasmid_score_only	PAR	island family	3	27	0	1	21	63	3	27						too few units (with < 3 or a side < 2)	
+plasmid_score_only	RM	island family	3	27	2	8	21	63	3	27	4.480404236129996	0.20607482619846826	294.6003290730068	0.25123152709359603	Fisher exact on island families		0.5652709359605911
+plasmid_score_only	TA	island family	3	27	0	5	21	63	3	27	0.0	0.0	13.447654946691477	1.0	Fisher exact on island families		1.0
+plasmid_score_only	transposase	island family	3	27	1	4	21	63	3	27	2.7464085566991265	0.039061541312906914	65.87359181368022	0.4334975369458127	Fisher exact on island families		0.6632183908045978
+other	CAS	island family	14	16	1	0	27	57	14	16						too few units (with < 3 or a side < 2)	
+other	PAR	island family	14	16	0	1	27	57	14	16						too few units (with < 3 or a side < 2)	
+other	RM	island family	14	16	6	4	27	57	14	16	2.188377544642628	0.37484560755914736	14.341405613691112	0.44214559386973185	Fisher exact on island families		0.6632183908045978
+other	TA	island family	14	16	5	0	27	57	14	16	inf	1.254170673393465	inf	0.0140485312899106	Fisher exact on island families		0.12643678160919541
+other	transposase	island family	14	16	2	3	27	57	14	16	0.7300245898761537	0.05238113159751853	7.577346135993038	1.0	Fisher exact on island families		1.0

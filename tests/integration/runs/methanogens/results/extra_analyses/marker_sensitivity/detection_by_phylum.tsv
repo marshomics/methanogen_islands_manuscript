@@ -1,4 +1,4 @@
 phylum	source_status	marker	n_islands	n_genomes	k	rate	wilson_lo	wilson_hi	ci_note	reference_islands_total	reference_islands_host_unmapped
-Methanobacteriota	other	Rep/Par gene	22	22	0	0.0	0.0	0.14865487460862087	island-level Wilson interval (descriptive; islands of a genome are not independent)	22	0
-Methanobacteriota	other	Rep/Par/hallmark	22	22	0	0.0	0.0	0.14865487460862087	island-level Wilson interval (descriptive; islands of a genome are not independent)	22	0
-Methanobacteriota	other	relaxase (MOB)	22	22	0	0.0	0.0	0.14865487460862087	island-level Wilson interval (descriptive; islands of a genome are not independent)	22	0
+Methanobacteriota	other	Rep/Par gene	21	21	0	0.0	0.0	0.154639018924847	island-level Wilson interval (descriptive; islands of a genome are not independent)	21	0
+Methanobacteriota	other	Rep/Par/hallmark	21	21	0	0.0	0.0	0.154639018924847	island-level Wilson interval (descriptive; islands of a genome are not independent)	21	0
+Methanobacteriota	other	relaxase (MOB)	21	21	0	0.0	0.0	0.154639018924847	island-level Wilson interval (descriptive; islands of a genome are not independent)	21	0

@@ -5,5 +5,5 @@ phage_plasmid	73				not fitted: 0 carriers / 73 non-carriers (need >= 5 each)			
 ICE	73				not fitted: 0 carriers / 73 non-carriers (need >= 5 each)											no
 IME	73				not fitted: 0 carriers / 73 non-carriers (need >= 5 each)											no
 plasmid	73				not fitted: 0 carriers / 73 non-carriers (need >= 5 each)											no
-plasmid_score_only	72	1.0	log(genome_size_bp)	coding_density_z,contig_count_z,species,location	fitted	poisson	0.0	inf	0.0	1.0	0.6616963507761195	87.1733818874392	True	"Q(""plasmid_score_only"") ~ Q(""coding_density_z"") + Q(""contig_count_z"") + C(Q(""species"")) + C(Q(""location""))"		yes
-other	72	1.0	log(genome_size_bp)	coding_density_z,contig_count_z,species,location	fitted	poisson	0.0	inf	0.0	1.0	0.6963157506048495	105.66958224349159	True	"Q(""other"") ~ Q(""coding_density_z"") + Q(""contig_count_z"") + C(Q(""species"")) + C(Q(""location""))"		no
+plasmid_score_only	72	1.0	log(genome_size_bp)	coding_density_z,contig_count_z,species,location	fitted	poisson	0.0	inf	0.0	1.0	0.5622830798536861	81.80341294420437	True	"Q(""plasmid_score_only"") ~ Q(""coding_density_z"") + Q(""contig_count_z"") + C(Q(""species"")) + C(Q(""location""))"		yes
+other	72	1.0	log(genome_size_bp)	coding_density_z,contig_count_z,species,location	fitted	poisson	0.0	inf	0.0	1.0	0.6986781915113782	109.36392402117914	True	"Q(""other"") ~ Q(""coding_density_z"") + Q(""contig_count_z"") + C(Q(""species"")) + C(Q(""location""))"		no

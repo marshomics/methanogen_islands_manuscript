@@ -7,8 +7,8 @@ G0046_i2	G0046_i2.9.DUF11_HYP	G0046_i2__G0046_i2.9.DUF11_HYP	fam_00001	1	restric
 G0055_i1	G0055_i1.39.gltX	G0055_i1__G0055_i1.39.gltX	fam_00003	0		
 G0055_i1	G0055_i1.18.CMD	G0055_i1__G0055_i1.18.CMD	fam_00009	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN
 G0055_i2	G0055_i2.39.gltX	G0055_i2__G0055_i2.39.gltX	fam_00003	0		
-G0065_i2	G0065_i2.57.HYP	G0065_i2__G0065_i2.57.HYP	fam_00011	0		
 G0065_i2	G0065_i2.53.HYP_DUF11	G0065_i2__G0065_i2.53.HYP_DUF11	fam_00005	1	anti_crispr	anti_crispr=defense_islands:acriii1
+G0065_i2	G0065_i2.57.HYP	G0065_i2__G0065_i2.57.HYP	fam_00011	0		
 G0065_i2	G0065_i2.10.Arch_ATPase_CMD	G0065_i2__G0065_i2.10.Arch_ATPase_CMD	fam_00010	0		
 G0065_i2	G0065_i2.10.uxaC_HYP	G0065_i2__G0065_i2.10.uxaC_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
 G0078_i1	G0078_i1.10.Methylase_S	G0078_i1__G0078_i1.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
@@ -35,8 +35,8 @@ G0333_i1	G0333_i1.53.HYP_DUF11	G0333_i1__G0333_i1.53.HYP_DUF11	fam_00002	2	anti_
 G0349_i1	G0349_i1.10.Methylase_S	G0349_i1__G0349_i1.10.Methylase_S	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
 G0354_i4	G0354_i4.10.uxaC_HYP	G0354_i4__G0354_i4.10.uxaC_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:EcoR124_C
 G0361_i1	G0361_i1.52.HYP_DUF11	G0361_i1__G0361_i1.52.HYP_DUF11	fam_00012	1	anti_crispr	anti_crispr=defense_islands:acriii1
-G0363_i4	G0363_i4.53.HYP_DUF11	G0363_i4__G0363_i4.53.HYP_DUF11	fam_00005	1	anti_crispr	anti_crispr=defense_islands:acriii1
 G0363_i4	G0363_i4.57.HYP	G0363_i4__G0363_i4.57.HYP	fam_00011	0		
+G0363_i4	G0363_i4.53.HYP_DUF11	G0363_i4__G0363_i4.53.HYP_DUF11	fam_00005	1	anti_crispr	anti_crispr=defense_islands:acriii1
 G0363_i4	G0363_i4.10.Arch_ATPase_CMD	G0363_i4__G0363_i4.10.Arch_ATPase_CMD	fam_00010	0		
 G0363_i4	G0363_i4.10.uxaC_HYP	G0363_i4__G0363_i4.10.uxaC_HYP	fam_00001	1	restriction_modification	restriction_modification=pfam:Methylase_S
 G0366_i3	G0366_i3.19.CMD	G0366_i3__G0366_i3.19.CMD	fam_00004	1	toxin_antitoxin	toxin_antitoxin=pfam:PIN

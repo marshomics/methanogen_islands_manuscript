@@ -1,3 +1,3 @@
 profile_id	arCOG	subsystem	tier	category	n_islands_carrying	n_copy_groups	unit	n_genomes_carrying	n_families_carrying	n_virus	prev_virus	n_plasmid_score_only	prev_plasmid_score_only	n_other	prev_other
 arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	L	2	1	island family	2	1	2	0.0556	0	0.0	0	0.0
-arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	L	1	1	island family	1	1	0	0.0	0	0.0	1	0.0385
+arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	L	1	1	island family	1	1	0	0.0	0	0.0	1	0.037

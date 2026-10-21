@@ -7,8 +7,8 @@ G0046_i2	G0046_i2.9.DUF11_HYP	G0046_i2__G0046_i2.9.DUF11_HYP	plasmid_score_only	
 G0055_i1	G0055_i1.39.gltX	G0055_i1__G0055_i1.39.gltX	virus	47	47	yes	yes	no	fam_00003
 G0055_i1	G0055_i1.18.CMD	G0055_i1__G0055_i1.18.CMD	other	20	20	yes	yes	no	fam_00009
 G0055_i2	G0055_i2.39.gltX	G0055_i2__G0055_i2.39.gltX	virus	48	48	yes	yes	no	fam_00003
-G0065_i2	G0065_i2.57.HYP	G0065_i2__G0065_i2.57.HYP	virus	71	71	yes	yes	no	fam_00011
 G0065_i2	G0065_i2.53.HYP_DUF11	G0065_i2__G0065_i2.53.HYP_DUF11	virus	67	67	yes	yes	no	fam_00005
+G0065_i2	G0065_i2.57.HYP	G0065_i2__G0065_i2.57.HYP	virus	71	71	yes	yes	no	fam_00011
 G0065_i2	G0065_i2.10.Arch_ATPase_CMD	G0065_i2__G0065_i2.10.Arch_ATPase_CMD	other	9	9	yes	yes	no	fam_00010
 G0065_i2	G0065_i2.10.uxaC_HYP	G0065_i2__G0065_i2.10.uxaC_HYP	plasmid_score_only	7	7	yes	yes	no	fam_00001
 G0078_i1	G0078_i1.10.Methylase_S	G0078_i1__G0078_i1.10.Methylase_S	plasmid_score_only	8	8	yes	yes	no	fam_00001
@@ -35,8 +35,8 @@ G0333_i1	G0333_i1.53.HYP_DUF11	G0333_i1__G0333_i1.53.HYP_DUF11	virus	70	70	yes	y
 G0349_i1	G0349_i1.10.Methylase_S	G0349_i1__G0349_i1.10.Methylase_S	plasmid_score_only	8	8	yes	yes	no	fam_00001
 G0354_i4	G0354_i4.10.uxaC_HYP	G0354_i4__G0354_i4.10.uxaC_HYP	plasmid_score_only	7	7	yes	yes	no	fam_00001
 G0361_i1	G0361_i1.52.HYP_DUF11	G0361_i1__G0361_i1.52.HYP_DUF11	virus	77	77	yes	yes	no	fam_00012
-G0363_i4	G0363_i4.53.HYP_DUF11	G0363_i4__G0363_i4.53.HYP_DUF11	virus	67	67	yes	yes	no	fam_00005
 G0363_i4	G0363_i4.57.HYP	G0363_i4__G0363_i4.57.HYP	virus	71	71	yes	yes	no	fam_00011
+G0363_i4	G0363_i4.53.HYP_DUF11	G0363_i4__G0363_i4.53.HYP_DUF11	virus	67	67	yes	yes	no	fam_00005
 G0363_i4	G0363_i4.10.Arch_ATPase_CMD	G0363_i4__G0363_i4.10.Arch_ATPase_CMD	other	9	9	yes	yes	no	fam_00010
 G0363_i4	G0363_i4.10.uxaC_HYP	G0363_i4__G0363_i4.10.uxaC_HYP	plasmid_score_only	7	7	yes	yes	no	fam_00001
 G0366_i3	G0366_i3.19.CMD	G0366_i3__G0366_i3.19.CMD	other	19	19	yes	yes	no	fam_00004
@@ -80,6 +80,6 @@ V221_i4	V221_i4.21.CMD	V221_i4__V221_i4.21.CMD	other	17	17	yes	yes	no	fam_00028
 V229_i1	V229_i1.9.CMD	V229_i1__V229_i1.9.CMD	other	14	14	yes	yes	no	fam_00029
 V269_i2	V269_i2.40.DUF11	V269_i2__V269_i2.40.DUF11	virus	46	46	yes	yes	no	fam_00007
 V287_i2	V287_i2.54.zitB	V287_i2__V287_i2.54.zitB	virus	76	76	yes	yes	no	fam_00002
-V287_i2	V287_i2.9.CMD	V287_i2__V287_i2.9.CMD	plasmid_score_only	7	7	yes	yes	no	fam_00016
+V287_i2	V287_i2.9.CMD	V287_i2__V287_i2.9.CMD	other	7	7	yes	yes	no	fam_00016
 V365_i3	V365_i3.39.zitB	V365_i3__V365_i3.39.zitB	virus	50	50	yes	yes	no	fam_00003
 V416_i1	V416_i1.52.HYP_DUF11	V416_i1__V416_i1.52.HYP_DUF11	virus	68	68	yes	yes	no	fam_00030

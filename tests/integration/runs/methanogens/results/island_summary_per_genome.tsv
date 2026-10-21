@@ -19,7 +19,7 @@ G0228_i3	G0228_i3	ok	2	1	0	0	1	0	2	0	0	0	2	62436	1875840	1	1.066	3.328	0	0	1	187
 G0262_i1b	G0262_i1b	ok	1	0	0	0	1	0	1	0	0	0	1	17504	1842082	1	0.543	0.95	1	0	1	1842082	intact	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
 G0305_i3	G0305_i3	no_islands	0	0	0	0	0	0	0	0	0	0	0	0	1809418	1	0.0	0.0	1	0	1	1809418	intact	marker	marker outcome ok; 0 QC-passing islands (1 rejected)	0	0	0	0	combined	all_inputs	all	72
 G0315_i1	G0315_i1	ok	3	1	0	0	2	0	3	0	0	0	3	62296	1879934	4	1.596	3.314	0	0	4	1140150	cross	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
-G0315_i2	G0315_i2	ok	2	0	0	0	2	0	1	0	1	0	2	28516	1390234	166	1.439	2.051	0	0	166	11321	cross	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
+G0315_i2	G0315_i2	ok	2	0	0	0	2	0	2	0	0	0	2	28516	1390234	166	1.439	2.051	0	0	166	11321	cross	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
 G0317_i1	G0317_i1	ok	2	1	0	0	1	0	2	0	0	0	2	35300	2011577	6	0.994	1.755	0	0	6	1721266	cross	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
 G0321_i2	G0321_i2	ok	2	1	0	0	1	0	2	0	0	0	2	56122	2029677	1	0.985	2.765	1	0	1	2029677	intact	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
 G0333_i1	G0333_i1	ok	1	1	0	0	0	0	1	0	0	0	1	52555	2113747	1	0.473	2.486	1	0	1	2113747	intact	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
@@ -66,7 +66,7 @@ V221_i4	V221_i4	ok	1	0	0	0	1	0	1	0	0	0	1	21151	1765099	6	0.567	1.198	0	0	6	10782
 V229_i1	V229_i1	ok	1	0	0	0	1	0	1	0	0	0	1	9128	1842562	1	0.543	0.495	0	0	1	1842562	intact	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
 V269_i2	V269_i2	ok	1	1	0	0	0	0	1	0	0	0	1	39704	1857195	1	0.538	2.138	0	0	1	1857195	intact	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
 V279_i1	V279_i1	no_islands	0	0	0	0	0	0	0	0	0	0	0	0	1792013	1	0.0	0.0	0	0	1	1792013	intact	marker	marker outcome no_islands	0	0	0	0	combined	all_inputs	all	72
-V287_i2	V287_i2	ok	2	1	0	0	1	0	2	0	0	0	2	62743	1869632	1	1.07	3.356	0	0	1	1869632	intact	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
+V287_i2	V287_i2	ok	2	1	0	0	1	0	2	0	0	0	2	62742	1869632	1	1.07	3.356	0	0	1	1869632	intact	marker	marker outcome ok	0	0	0	0	combined	all_inputs	all	72
 V325_i1	V325_i1	no_islands	0	0	0	0	0	0	0	0	0	0	0	0	1740737	1	0.0	0.0	0	0	1	1740737	intact	marker	marker outcome no_islands	0	0	0	0	combined	all_inputs	all	72
 V345_i1	V345_i1	no_islands	0	0	0	0	0	0	0	0	0	0	0	0	1765197	1	0.0	0.0	0	0	1	1765197	intact	marker	marker outcome no_islands	0	0	0	0	combined	all_inputs	all	72
 V356_i4	V356_i4	no_islands	0	0	0	0	0	0	0	0	0	0	0	0	1816262	2	0.0	0.0	0	0	2	1605974	cross	marker	marker outcome no_islands	0	0	0	0	combined	all_inputs	all	72

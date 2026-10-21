@@ -1,6 +1,6 @@
 seq_name	length	topology	coordinates	n_genes	genetic_code	virus_score	fdr	n_hallmarks	marker_enrichment	taxonomy
-isl000038	57122	No terminal repeats	NA	70	11	0.9691	NA	2	11.2358	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
-isl000009	57122	No terminal repeats	NA	70	11	0.9691	NA	2	11.2358	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
+isl000037	57122	No terminal repeats	NA	70	11	0.9691	NA	2	11.2358	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
+isl000010	57122	No terminal repeats	NA	70	11	0.9691	NA	2	11.2358	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
 isl000031	46526	No terminal repeats	NA	66	11	0.9524	NA	11	20.9138	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
 isl000024	34070	No terminal repeats	NA	52	11	0.9442	NA	6	36.4023	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
 isl000033	52555	No terminal repeats	NA	69	11	0.9441	NA	6	20.1895	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
@@ -13,8 +13,8 @@ isl000084	51629	No terminal repeats	NA	68	11	0.9370	NA	4	20.8291	Viruses;Duplodn
 isl000083	39369	No terminal repeats	NA	50	11	0.9365	NA	4	37.5700	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
 isl000050	52107	No terminal repeats	NA	67	11	0.9362	NA	7	35.6057	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
 isl000036	51554	No terminal repeats	NA	75	11	0.9334	NA	5	19.5723	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
-isl000010	52939	No terminal repeats	NA	66	11	0.9326	NA	6	25.8412	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
-isl000037	52939	No terminal repeats	NA	66	11	0.9326	NA	6	25.8412	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
+isl000038	52939	No terminal repeats	NA	66	11	0.9326	NA	6	25.8412	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
+isl000009	52939	No terminal repeats	NA	66	11	0.9326	NA	6	25.8412	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
 isl000020	50081	No terminal repeats	NA	61	11	0.9316	NA	7	39.0093	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
 isl000069|provirus_1_35652	35652	Provirus	1-35652	41	11	0.9283	NA	4	31.7415	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;
 isl000021	52858	No terminal repeats	NA	67	11	0.9273	NA	6	18.0776	Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes;;

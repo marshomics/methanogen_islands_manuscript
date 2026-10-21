@@ -66,7 +66,7 @@ V221_i4	ok	0	0	0	0	0	0	1	0	1
 V229_i1	ok	0	0	0	0	0	0	1	0	1
 V269_i2	ok	1	0	0	0	0	0	0	0	1
 V279_i1	no_islands	0	0	0	0	0	0	0	0	0
-V287_i2	ok	1	0	0	0	0	1	0	0	2
+V287_i2	ok	1	0	0	0	0	0	1	0	2
 V325_i1	no_islands	0	0	0	0	0	0	0	0	0
 V345_i1	no_islands	0	0	0	0	0	0	0	0	0
 V356_i4	no_islands	0	0	0	0	0	0	0	0	0

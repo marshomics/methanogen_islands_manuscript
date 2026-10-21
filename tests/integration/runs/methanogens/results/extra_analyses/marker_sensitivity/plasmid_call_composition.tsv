@@ -1,5 +1,5 @@
 mge_class	decision_rule	n_islands	n_genomes	with_reppar	with_rep_par_hallmark	with_relaxase	in_reference_set	median_genomad_plasmid_score	note	class_note
-other	R7 no_mge_module	26	25	0	1	0	0	0.35114999999999996	classifier composition: how calls split by decision rule and marker status; not a marker-sensitivity estimate	
-plasmid_score_only	R6 genomad_plasmid_score_only	22	22	0	0	0	22	0.9067000000000001	classifier composition: how calls split by decision rule and marker status; not a marker-sensitivity estimate	provisional class: geNomad plasmid score without plasmid marker support; reported on its own rows, never merged into plasmid
+other	R7 no_mge_module	27	26	0	1	0	0	0.3644	classifier composition: how calls split by decision rule and marker status; not a marker-sensitivity estimate	
+plasmid_score_only	R6 genomad_plasmid_score_only	21	21	0	0	0	21	0.9068	classifier composition: how calls split by decision rule and marker status; not a marker-sensitivity estimate	provisional class: geNomad plasmid score without plasmid marker support; reported on its own rows, never merged into plasmid
 virus	R1b virion_module	28	28	0	0	0	0	0.03495	classifier composition: how calls split by decision rule and marker status; not a marker-sensitivity estimate	
 virus	R4 viral_signal_no_module	8	8	0	0	0	0	0.04625	classifier composition: how calls split by decision rule and marker status; not a marker-sensitivity estimate	

@@ -10,5 +10,5 @@ rc_resolve	0
 rc_typing	0
 n_islands	2
 outcome	ok
-finished_at	2026-10-19T16:30:04Z
-pipeline_commit	7234c7c5dee7951f096cd4aa5c70262c473e0341
+finished_at	2026-10-20T18:56:45Z
+pipeline_commit	4bf6ac48e73087206c463830ecf90b60d9c370cc
