@@ -196,3 +196,66 @@ def test_config_must_classify_every_family_with_a_known_class(tmp_path):
     no_thr.write_text("".join(ln for ln in lines if "\ttarget_cov\t" not in ln))
     with pytest.raises(ValueError, match="target_cov"):
         ar.load_config(path=str(no_thr))
+
+
+# ================================================================================ calibration logic (tools/)
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import archrep_calibrate as cal  # noqa: E402
+
+
+def test_contig_labels_and_wilson_interval():
+    assert cal.contig_class("Halobacterium sp. BOL4-2 chromosome, complete genome") == "chromosome"
+    assert cal.contig_class("Methanocaldococcus jannaschii DSM 2661, complete genome") == "chromosome"
+    assert cal.contig_class("Halobacterium sp. BOL4-2 plasmid pBOL4-2_105.9, complete sequence") == "plasmid"
+    assert cal.contig_class("Haloferax sp. contig_12, whole genome shotgun sequence") == "unlabelled"
+    lo, hi = cal.wilson(0, 50)
+    assert lo == 0.0 and hi == pytest.approx(0.0713, abs=1e-4)
+
+
+def test_selection_rule_prefers_detection_then_recall_then_background_then_strictness():
+    base = dict(feasible=True, D_macro=0.5, R=0.8, B=0.02, evalue=1e-5, ref_cov=0.5, target_cov=0.3)
+    rows = [dict(base, D_macro=0.60, feasible=False),                 # best detection but infeasible
+            dict(base, D_macro=0.50, R=0.70),
+            dict(base, D_macro=0.495, R=0.90, B=0.03),                # within tolerance, higher recall
+            dict(base, D_macro=0.495, R=0.90, B=0.01, evalue=1e-3),   # same recall, lower background
+            dict(base, D_macro=0.495, R=0.90, B=0.01, evalue=1e-10),  # same again, stricter E-value wins
+            dict(base, D_macro=0.40, R=1.0)]                          # outside the tolerance
+    assert cal.select_row(rows) is rows[4]
+    with pytest.raises(ValueError):
+        cal.select_row([dict(base, feasible=False)])
+
+
+def _hit(ref, ref_len, t_len, bits, pvalue=1e-80, ident=0.5):
+    n = ref_len
+    return {"ref": ref, "bits": bits, "pvalue": pvalue,
+            "domains": [[pvalue, 1, ref_len, 1, t_len, int(ident * n), n]]}
+
+
+def test_calibration_margin_and_plasmid_credit_on_a_constructed_case():
+    refs = ar.load_refs()
+    orc = first(refs, "C16", "ArchPlas")
+    rep = first(refs, "C01")
+    L = 400
+    rec = lambda s, u, t, ref: {"set": s, "unit": u, "target": t, "Z": 3000, "length": L,
+                                "hits": [_hit(ref["id"], ref["length"], L, 300.0)]}
+    records = [rec("H", "h1", "h1_a", orc), rec("H", "h1", "h1_b", orc), rec("H", "h2", "h2_a", orc),
+               rec("M", "m01", "m01_x", rep), rec("P", "ArchPlasT1", "ArchPlasT1_1", orc),
+               rec("P", "ArchPlasT2", "ArchPlasT2_1", rep)]
+    o = f"ref::{orc['id']}"
+    pairs = [[["H", "h1", "h1_a"], {o: (100.0, 0.5), "copy::h1_b": (400.0, 0.8)}],   # closer to the other copy
+             [["H", "h1", "h1_b"], {o: (150.0, 0.5), "copy::h1_a": (120.0, 0.8)}],   # 30 bits closer to the refs
+             [["P", "ArchPlasT1", "ArchPlasT1_1"], {o: (600.0, 0.7), "copy::h1_a": (300.0, 0.6),
+                                                    "copy::h1_b": (310.0, 0.6)}]]
+    plas = {f"ArchPlasT{i}": {"host": "h1" if i == 1 else "h2", "class": "c__Test", "phylum": "p", "order": "o",
+                              "genus": "g", "mge_class": "plasmid", "host_source": "x", "n_proteins": 1}
+            for i in range(1, 6)}
+    meta = {"H_units": ["h1", "h2"], "M_units": [f"m{i:02d}" for i in range(1, 31)], "E_units": [],
+            "plasmids": plas}
+    data = cal.Data(records, pairs, meta)
+    row, d = cal.evaluate(data, (1e-5, 0.5, 0.3), detail=True)
+    assert d["classes"]["C16"] == "paralog_prone" and d["classes"]["C01"] == "plasmid_specific"   # 1/30 = 3.3%
+    assert d["null"][0.0] == [2, 1] and d["null"][20.0] == [2, 1] and d["null"][40.0] == [2, 0]
+    assert row["feasible"] and row["margin_bits"] == 40.0 and row["null_tested"] == 2
+    assert d["det"] == {"ArchPlasT1": 1, "ArchPlasT2": 1, "ArchPlasT3": 0, "ArchPlasT4": 0, "ArchPlasT5": 0}
+    assert row["D_macro"] == 0.4 and row["B"] == round(1 / 32, 4)
+    assert d["states"]["credited extra copy"] == 1

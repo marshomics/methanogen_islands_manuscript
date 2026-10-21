@@ -25,8 +25,8 @@ Family classes (screen_config.tsv)
   * paralog_prone (archaeal chromosomes carry homologs, e.g. Orc1/Cdc6, MCM): an island protein counts only as an
     EXTRA COPY: its genome has >= 1 accepted homolog of the same family outside every island (a host copy), and the
     island protein scores higher (by more than margin_bits) against the family's references than against every host
-    copy, both scored with one profile built from the island protein (comparable bit scores). A sole copy, or a copy
-    closer to a host copy, is reported with its outcome and not credited.
+    copy, both scored with one profile built from the island protein (comparable bit scores; HMMER filters off, as
+    hmmsearch --max). A sole copy, or a copy closer to a host copy, is reported with its outcome and not credited.
 
 Outputs (--outdir; earlier outputs are replaced)
   archrep_hits.tsv        every accepted protein (island and non-island), best reference, scores, coverage, identity
@@ -206,11 +206,12 @@ def search(profiles, seqs, Z, cpus=1):
     return out
 
 
-def best_accepted(hits_for_target, target_len, ref_info, Z, thr):
-    """Best-scoring reference of one target and whether it passes the thresholds -> dict or None (no hit at all)."""
-    if not hits_for_target:
+def best_accepted(hits_for_target, target_len, ref_info, Z, thr, exclude=frozenset()):
+    """Best-scoring reference of one target (references in ``exclude`` ignored, e.g. self references in a
+    leave-one-out calibration) and whether it passes the thresholds -> dict, or None when no reference hit."""
+    ranked = sorted((h for h in hits_for_target if h["ref"] not in exclude), key=lambda h: (-h["bits"], h["ref"]))
+    if not ranked:
         return None
-    ranked = sorted(hits_for_target, key=lambda h: (-h["bits"], h["ref"]))
     best = ranked[0]
     info = ref_info[best["ref"]]
     doms = [d for d in best["domains"] if d[0] * Z <= thr["dom_evalue"]]
@@ -228,23 +229,43 @@ def best_accepted(hits_for_target, target_len, ref_info, Z, thr):
             "accepted": bool(doms) and e <= thr["evalue"] and rcov >= thr["ref_cov"] and tcov >= thr["target_cov"]}
 
 
-def competitive_scores(island_seq, family_refs, host_seqs, cpus=1):
-    """(best bit score against the family's references, best against the host copies), both with ONE profile built
-    from the island protein, so the two scores share a query model."""
+def profile_scores(query_seq, targets, cpus=1):
+    """{target id: (bit score, identity)} of every target that aligns to ONE profile built from ``query_seq``.
+
+    HMMER's acceleration filters are off (as hmmsearch --max) and every alignment is reported, so a score does not
+    depend on filter heuristics; bit scores do not depend on the number of targets. A target without any alignment
+    is absent (treated as -inf). identity = identical aligned columns / aligned columns over all domains."""
     import pyhmmer
     alph = _alphabet()
     builder, bg = pyhmmer.plan7.Builder(alph), pyhmmer.plan7.Background(alph)
-    q = pyhmmer.easel.TextSequence(name=b"island_protein", sequence=island_seq).digitize(alph)
+    q = pyhmmer.easel.TextSequence(name=b"query", sequence=query_seq).digitize(alph)
     hmm, _, _ = builder.build(q, bg)
-    targets = {f"ref::{r['id']}": r["seq"] for r in family_refs}
-    targets.update({f"host::{k}": s for k, s in host_seqs.items()})
     block, _ = _block(targets)
-    best = {"ref": float("-inf"), "host": float("-inf")}
-    for top in pyhmmer.hmmer.hmmsearch([hmm], block, cpus=cpus, Z=max(len(targets), 1), E=1e9, domE=1e9):
+    out = {}
+    if len(block) == 0:
+        return out
+    for top in pyhmmer.hmmer.hmmsearch([hmm], block, cpus=cpus, Z=max(len(targets), 1), E=1e9, domE=1e9,
+                                       F1=1.0, F2=1.0, F3=1.0, bias_filter=False):
         for hit in top:
             name = hit.name.decode() if isinstance(hit.name, bytes) else str(hit.name)
-            kind = name.split("::", 1)[0]
-            best[kind] = max(best[kind], float(hit.score))
+            ident = cols = 0
+            for d in hit.domains:
+                a = d.alignment
+                ident += sum(1 for ch in a.identity_sequence if ch.isalpha())
+                cols += len(a.identity_sequence)
+            out[name] = (float(hit.score), ident / cols if cols else 0.0)
+    return out
+
+
+def competitive_scores(island_seq, family_refs, host_seqs, cpus=1, exclude=frozenset()):
+    """(best bit score against the family's references, best against the host copies), both with ONE profile built
+    from the island protein, so the two scores share a query model; references in ``exclude`` are left out."""
+    targets = {f"ref::{r['id']}": r["seq"] for r in family_refs if r["id"] not in exclude}
+    targets.update({f"host::{k}": s for k, s in host_seqs.items()})
+    best = {"ref": float("-inf"), "host": float("-inf")}
+    for name, (bits, _) in profile_scores(island_seq, targets, cpus=cpus).items():
+        kind = name.split("::", 1)[0]
+        best[kind] = max(best[kind], bits)
     return best["ref"], best["host"]
 
 
