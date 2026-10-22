@@ -142,7 +142,9 @@ Virus misses: 12/120 (10.0%) did not receive provirus or phage_plasmid.
 
 ## Set A, after the IP2 revision
 
-Classifier at code `871521c`, SGE job 6273181 on node527 (12 slots); searches: archaeal_replication reused from e0cf380 (rc 0, 396.9 s); mge_screen reused from e0cf380 (rc 0, 6538.7 s); replication_arcogs_search reused from e0cf380 (rc 0, 148.3 s).
+Classifier at code `9793a8f`, SGE job 6279421 on node529 (8 slots); searches: archaeal_replication (rc 0, 504.0 s); mge_screen reused from e0cf380 (rc 0, 6538.7 s); replication_arcogs_search (rc 0, 159.4 s).
+
+Searches re-run at this code, compared file by file with the earlier outputs they replace: archaeal_replication (earlier outputs from `e0cf380`): 4 of 4 files identical / replication_arcogs_search (earlier outputs from `e0cf380`): 10 of 14 files identical; the SVG renderings of 4 figures differ while their PNG renderings are identical.
 
 | gate | value | criterion | pass |
 |---|---|---|---|
@@ -265,7 +267,9 @@ Virus misses: 12/120 (10.0%) did not receive provirus or phage_plasmid.
 
 ## Set B (confirmation), after the IP2 revision
 
-Classifier at code `871521c`, SGE job 6273181 on node527 (12 slots); searches: archaeal_replication (rc 0, 119.0 s); mge_screen (rc 0, 2790.7 s); replication_arcogs_search (rc 0, 67.7 s).
+Classifier at code `9793a8f`, SGE job 6279421 on node529 (8 slots); searches: archaeal_replication (rc 0, 226.7 s); mge_screen reused from 871521c (rc 0, 2790.7 s); replication_arcogs_search (rc 0, 106.6 s).
+
+Searches re-run at this code, compared file by file with the earlier outputs they replace: archaeal_replication (earlier outputs from `871521c`): 4 of 4 files identical / replication_arcogs_search (earlier outputs from `871521c`): 10 of 14 files identical; the SVG renderings of 4 figures differ while their PNG renderings are identical.
 
 | gate | value | criterion | pass |
 |---|---|---|---|

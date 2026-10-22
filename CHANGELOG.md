@@ -4,8 +4,11 @@
 
 Every classified island now also gets a mechanism-defined MGE category with an ordinal evidence tier, for bacterial
 and archaeal input. Two searches feed it for archaeal input only. The legacy class (`mge_class`, `mge_confidence`,
-`decision_rule`) and every downstream output are unchanged: byte-identical on the June fixture and the three 4bf6ac4
-integration runs. Gate ledgers: `.unlazy/tiers/`.
+`decision_rule`) is unchanged: byte-identical on the June fixture and, island by island, in the three final
+integration runs (pipeline commit 9793a8f). Every other difference of those runs from the 4bf6ac4 runs is attributed in
+`docs/reports/tier_effects.md` (593 files compared, none unattributed): the new columns, steps and files, the harvested
+CONJScan hits, the proteome-lookup fix below, and the row order or floating-point rounding of three external-tool
+outputs (skani, CheckV, geNomad's mmseqs2 search). Gate ledgers: `.unlazy/tiers/`.
 
 ### Categories and tiers (`classify_and_analyze_islands.py`)
 
@@ -38,7 +41,9 @@ integration runs. Gate ledgers: `.unlazy/tiers/`.
 - **Thresholds.** Calibrated by `tools/archrep_calibrate.py` on the 799 plasmids of the database, the chromosomes of
   their 351 host assemblies and 73 methanogens. Evidence is in `tests/tiers/evidence/archrep_calibration_*.tsv`, the
   review in `docs/archaeal_replication_calibration.md`. Selected: E-value <= 1e-5, reference coverage >= 0.3, protein
-  coverage >= 0.5 and domain i-Evalue <= 1e-3.
+  coverage >= 0.5 and domain i-Evalue <= 1e-3. After the proteome-lookup fix changed `bin/archaeal_replication.py`,
+  the calibration was run again at 9793a8f on the same inputs: all 10 compared files (the evidence tables and the raw
+  search records) are identical to the calibration of record (`archrep_calibration_reproduction.tsv`).
 - **Paralog-prone families.** Orc1/Cdc6 (C16), MCM (C08) and the families with chromosomal copies (C01, C03, C04)
   count only as an extra island copy. That copy must be closer to the plasmid references than to every host copy and
   at least 90% identical to its best reference (MCM 60%). With these cutoffs:
@@ -88,6 +93,9 @@ integration runs. Gate ledgers: `.unlazy/tiers/`.
 - **Tier ceiling for archaeal plasmids.** No held-out plasmid reached Tier 1: no archaeal partition gene is recognised,
   so there is no replicon module. Conjugative plasmids are called ICE, with the replicon as a secondary module when
   one is detected.
+- **Refresh at the final code.** After the proteome-lookup fix, the two archaeal searches of both sets were run again
+  at 9793a8f (`tier_validation.py classify --rerun-steps`); the MGE screens, whose code did not change, were kept.
+  Every search table is identical to the earlier one, and the results, summaries and gates are byte-identical.
 
 ### Proteomes of NCBI-named genomes (found by the integration runs)
 
@@ -101,6 +109,11 @@ integration runs. Gate ledgers: `.unlazy/tiers/`.
 - **Fix.** Both scripts look in the per-genome directories that `island_genes.tsv` lists for the accession (column
   `genome`), then in one named by the accession. Tests: `tests/tiers/test_archaeal_replication.py` and
   `tests/defense/test_defense_replication.py` (`test_proteome_*_genome_directory`); both fail on the previous code.
+- **Effect.** In the final runs every island of the `-t A` runs has its proteome found and searched (controls 4,
+  methanogens 84). One H. salinarum NRC-1 island (`GCF_000006805_1_ASM680v1.10.GSPII_E`, 10.0 kb, legacy class
+  `other`) is now `integrated_plasmid` Tier 2 (IP2): the replication-arCOG search finds a phage/plasmid DNA primase
+  (PrimPol, arCOG06914, E = 3e-105) among its genes. The replication-arCOG analysis of the controls changes
+  accordingly. `tools/check_tiers.py --part runs` now fails a `-t A` run with any island whose proteome was not found.
 
 ### Pipeline
 

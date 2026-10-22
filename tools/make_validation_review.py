@@ -106,11 +106,18 @@ def rerun_text(tag):
     parts = []
     for st in sorted(by):
         rs = by[st]
+        st_of = {r["file"]: r["status"] for r in rs}
+        bad = [r for r in rs if r["status"] != "identical"]
+        # SVG renderings of a figure whose PNG rendering is identical: reported as such (matplotlib writes run-specific
+        # element ids and a date into SVG files)
+        svg = [r for r in bad if r["status"] == "differs" and r["file"].endswith(".svg")
+               and st_of.get(r["file"][:-4] + ".png") == "identical"]
         other = ["%s %s%s" % (r["file"], r["status"].replace("_", " "), " (%s)" % r["detail"] if r["detail"] else "")
-                 for r in rs if r["status"] != "identical"]
+                 for r in bad if r not in svg]
+        notes = (["the SVG renderings of %d figures differ while their PNG renderings are identical" % len(svg)]
+                 if svg else []) + other
         parts.append("%s (earlier outputs from `%s`): %d of %d files identical%s" % (
-            st, rs[0]["earlier_code"][:7], sum(r["status"] == "identical" for r in rs), len(rs),
-            "; " + "; ".join(other) if other else ""))
+            st, rs[0]["earlier_code"][:7], len(rs) - len(bad), len(rs), "; " + "; ".join(notes) if notes else ""))
     return ["Searches re-run at this code, compared file by file with the earlier outputs they replace: " +
             " / ".join(parts) + ".", ""]
 

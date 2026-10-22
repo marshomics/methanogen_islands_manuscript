@@ -89,3 +89,7 @@ A plasmid is detected when at least one of its proteins is credited. Methanogen 
 ## Literature leave-one-out
 
 40 of the 42 literature references in families with >= 2 members find a member of their own family at the selected thresholds after removing themselves and references >= 95% identical (`archrep_calibration_loo.tsv`); not recalled: GS03|pHH1, GS35|pGS5.
+
+## Reproduction at later code
+
+Code pinned by this calibration changed after the run (`bin/archaeal_replication.py`). The calibration was run again at commit 9793a8f (morty SGE job 6278411 on node528, 4 slots) on the same inputs and compared with this run (`archrep_calibration_reproduction.tsv`): 10 of 10 files identical - the 6 evidence tables byte for byte, records.jsonl.gz and pairs.jsonl.gz after decompression, meta.json and the plasmid-host gene calls. The thresholds, classes and rates above therefore hold for the code at 9793a8f.

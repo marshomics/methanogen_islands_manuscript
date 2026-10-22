@@ -171,6 +171,30 @@ def _lines(path):
         return fh.read().split("\n")
 
 
+def _strip_columns(src, dst, drop):
+    """Copy a TSV without the named columns. A harvested island_calls.tsv already carries the tier columns its run's
+    classifier wrote; both classifiers of the legacy comparison start from the table without them (the calls table as
+    a pre-tier run left it), so that the old classifier cannot pass the run's tier values through."""
+    with open(src) as fh:
+        lines = fh.read().split("\n")
+    keep = [i for i, c in enumerate(lines[0].split("\t")) if c not in drop]
+    with open(dst, "w") as fh:
+        fh.write("\n".join("\t".join(f[i] for i in keep if i < len(f)) if l else l
+                            for l, f in ((l, l.split("\t")) for l in lines)))
+
+
+def _archaeal_args(run_dir):
+    """The archaeal search outputs of a -t A harvest, as the pipeline passes them to classify_mge."""
+    R = os.path.join(run_dir, "results")
+    args = []
+    if os.path.isfile(os.path.join(R, "archaeal_replication", "archrep_manifest.tsv")):
+        args += ["--archrep-dir", os.path.join(R, "archaeal_replication")]
+    hits = os.path.join(R, "replication_arcogs_search", "replication_arcog_hits.tsv")
+    if os.path.isfile(hits):
+        args += ["--arcog-hits", hits]
+    return args
+
+
 def _prefix_identical(old, new, extra_expected, what):
     """Every line of ``old`` equals the first fields of the same line of ``new``; the extra header fields of
     ``new`` are exactly ``extra_expected``."""
@@ -213,7 +237,8 @@ def _compare_outputs(old_out, new_out, what, caa):
 
 
 def part_legacy():
-    """C3: the a2cf2da classifier and the current one, same inputs -> legacy columns and files byte-identical."""
+    """C3: the a2cf2da classifier and the current one, same inputs -> legacy columns and files byte-identical (the
+    harvested calls table without the tier columns for both; the new classifier with the archaeal searches too)."""
     import shutil
     import subprocess
     import tempfile
@@ -243,9 +268,11 @@ def part_legacy():
         res = {}
         for tag, script in (("old", old_script), ("new", CLASSIFIER)):
             calls = os.path.join(tmp, f"{run}_{tag}_island_calls.tsv")
-            shutil.copyfile(os.path.join(rd, "results", "island_calls.tsv"), calls)
+            _strip_columns(os.path.join(rd, "results", "island_calls.tsv"), calls, CALLS_NEW)
             out = os.path.join(tmp, f"{run}_{tag}")
-            p = _run(script, _harvest_args(rd, calls, out, dom), REPO)
+            # the new classifier also gets the archaeal search outputs (-t A): its legacy columns must not move
+            extra = _archaeal_args(rd) if tag == "new" and dom == "A" else []
+            p = _run(script, _harvest_args(rd, calls, out, dom) + extra, REPO)
             if p.returncode != 0:
                 errs.append(f"{run} {tag} classifier failed rc={p.returncode}: {p.stderr[-400:]}")
             res[tag] = (calls, out)
