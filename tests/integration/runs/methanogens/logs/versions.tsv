@@ -23,9 +23,9 @@ blastn	blastn: 2.16.0+	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_isla
 makeblastdb	makeblastdb: 2.16.0+	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/makeblastdb	refdb
 blastdbcmd	blastdbcmd: 2.16.0+	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/blastdbcmd	calling
 blastdb_aliastool	blastdb_aliastool: 2.16.0+	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/blastdb_aliastool	calling(leave-one-out)
-TIGER/bin/hmmsearch	# HMMER 3.1b2 (February 2015); http://hmmer.org/	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch	calling
-TIGER/bin/aragorn1.1	ARAGORN v1.1 Dean Laslett	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/aragorn1.1	calling
-TIGER/bin/aragorn1.2.40	ARAGORN v1.2.40 Dean Laslett	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/aragorn1.2.40	calling
+TIGER/bin/hmmsearch	# HMMER 3.1b2 (February 2015); http://hmmer.org/	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch	calling
+TIGER/bin/aragorn1.1	ARAGORN v1.1 Dean Laslett	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/aragorn1.1	calling
+TIGER/bin/aragorn1.2.40	ARAGORN v1.2.40 Dean Laslett	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/aragorn1.2.40	calling
 perl:IPC::Run3	0.049	perl -MIPC::Run3	calling
 perl:List::MoreUtils	0.430	perl -MList::MoreUtils	calling
 perl:List::Util	1.70	perl -MList::Util	calling
@@ -55,12 +55,12 @@ minced	Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1
 java	Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/java	--crispr(minced)
 genomad	geNomad, version 1.13.0	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander_mge/bin/genomad	--classify-mge
 checkv	Usage: checkv [OPTIONS] COMMAND [ARGS]...	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander_mge/bin/checkv	--checkv-db
-virsorter	[2026-10-20 17:51 INFO] VirSorter 2.2.4	/tmp/jmarsh/mi_integ_6264409/wrap/virsorter	--virsorter-db
-TIGER	patched	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER	calling
-TIGER_upstream	566651ba6154468da4eff53514c570faca463b2d	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/patches/tiger/UPSTREAM.tsv	calling
-TIGER/bin/resolve3.pl	sha256:9d4258b5bbb31142eab4df500359bde7901af1b358f65b0c99740d8c4acc0a00	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl	calling
-TIGER/bin/typing.pl	sha256:0ba0aa86c729e90344d621c70b168ef4a6d768a5b30d9fd3d67cfe5ddde43b71	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/typing.pl	calling
-TIGER/bin/tiger.pl	sha256:807941c83b9748b02de91bb0f46435fd1f8f38bbe874b03bdc1acebf600b843a	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tiger.pl	calling
-TIGER/bin/islander.pl	sha256:ce15241faec69316b7f1e27858241d7dc164897e4e9c4609334eb05d86a205c1	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/islander.pl	calling
-TIGER_db	ok	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db	calling
-pipeline	4bf6ac48e73087206c463830ecf90b60d9c370cc	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4	all
+virsorter	[2026-10-21 19:19 INFO] VirSorter 2.2.4	/tmp/jmarsh/mi_integ_6276438/wrap/virsorter	--virsorter-db
+TIGER	patched	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER	calling
+TIGER_upstream	566651ba6154468da4eff53514c570faca463b2d	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/patches/tiger/UPSTREAM.tsv	calling
+TIGER/bin/resolve3.pl	sha256:9d4258b5bbb31142eab4df500359bde7901af1b358f65b0c99740d8c4acc0a00	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl	calling
+TIGER/bin/typing.pl	sha256:0ba0aa86c729e90344d621c70b168ef4a6d768a5b30d9fd3d67cfe5ddde43b71	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/typing.pl	calling
+TIGER/bin/tiger.pl	sha256:807941c83b9748b02de91bb0f46435fd1f8f38bbe874b03bdc1acebf600b843a	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tiger.pl	calling
+TIGER/bin/islander.pl	sha256:ce15241faec69316b7f1e27858241d7dc164897e4e9c4609334eb05d86a205c1	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/islander.pl	calling
+TIGER_db	ok	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db	calling
+pipeline	9793a8f1c1cafb7ca8b78937703988565d5a4e15	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f	all

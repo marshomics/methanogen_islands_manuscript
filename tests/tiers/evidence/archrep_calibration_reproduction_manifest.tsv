@@ -1,0 +1,81 @@
+key	value
+code_commit	9793a8f1c1cafb7ca8b78937703988565d5a4e15
+const_DOM_EVALUE	0.001
+const_D_TOLERANCE	0.01
+const_GRID_EVALUE	[0.001, 1e-05, 1e-10, 1e-20]
+const_GRID_REF_COV	[0.3, 0.5, 0.7]
+const_GRID_TARGET_COV	[0.2, 0.3, 0.5]
+const_LOO_IDENTITY	0.95
+const_MARGIN	0.0
+const_MAX_FALSE_CREDIT	0.05
+const_MAX_PREVALENCE	0.05
+const_MIN_CLASS_PLASMIDS	5
+const_N_MIN_NULL	20
+const_TAU_GRID	[0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95]
+const_TOP_HITS	60
+const_Z_DEFAULT	3000
+cpus	4
+db	/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db
+ecoli	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/controls_bact
+hostname	node528
+input_db	/ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db
+input_ecoli	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/controls_bact
+input_meta_tsv_sha256	0232d2a5c3f88d39f8eb5048a61ec7264197294a45976d3fca65f84e365f6354
+input_methanogen_island_genes_sha256	fa70f9edbe3f5862fbdada7d99f2f252baaf192ce3ecff74266c37e6988f82f8
+input_methanogen_run_info	"key	value
+run	methanogens
+pipeline_commit	4bf6ac48e73087206c463830ecf90b60d9c370cc
+tracked_changes	0
+command	bash /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/run_pipeline.sh -o /ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/output_v2 -j 8 -i /ebio/abt3_projects2/methanogen_defense/data/fna_combined -t A --compare /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/nanopore_metadata_cds.txt --allow-missing-metadata --gtdb-meta /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/tests/integration/methanogens_gtdb_format.tsv --defensefinder /ebio/abt3_projects2/methanogen_defense/data/defensefinder/defense_systems_combined.txt --gff-dir /ebio/abt3_projects2/methanogen_defense/data/gff_combined --reblast --cluster-islands --rda --betadiv --crispr --replication-arcogs --extra-analyses --classify-mge --genomad-db /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/genomad/db/genomad_db --checkv-db /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/checkv/db/checkv-db-v1.5 --virsorter-db /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/virsorter/db/db --conjscan-profiles /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles 
+exit_code	0
+outdir	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/output_v2
+started_at	2026-10-20T17:51:31Z
+finished_at	2026-10-20T23:50:24Z
+host	node607
+"
+input_methanogens	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/output_v2
+input_n_host_fna	356
+input_plasmid_faa_sha256	6069fd19d28aa8b55d9f1b60aed5183839a84d39ca499b6fc9f87dab45dd83bc
+methanogens	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/output_v2
+missing_hosts	
+n_E_genomes	4
+n_H_assemblies	248
+n_L	45
+n_L_eligible	42
+n_M_genomes	73
+n_P_plasmids	799
+n_feasible	36
+n_grid_rows	36
+n_pairs	3892
+n_proteins_E	19116
+n_proteins_H	788368
+n_proteins_L	45
+n_proteins_M	127344
+n_proteins_P	157258
+n_records	24109
+nslots	4
+prodigal	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/prodigal
+prodigal_version	Prodigal V2.6.3: February, 2016
+pyhmmer_version	0.12.3
+python	3.12.3
+revision	2026-10-21 r2: identity cutoff added to the paralog rule after the pre-specified rule (commit daa8d3c, morty job c040a65f) was infeasible at every grid point
+search_wall_s	3840.2
+selected_B	0.0436
+selected_D	0.2315
+selected_D_macro	0.2452
+selected_R	0.9524
+selected_evalue	1e-05
+selected_margin_bits	0.0
+selected_null_rate	0.0299
+selected_paralog_identity	C01:0.9;C03:0.9;C04:0.9;C08:0.6;C16:0.9
+selected_ref_cov	0.3
+selected_target_cov	0.5
+sge_job_id	6278411
+sha256_bin/archaeal_replication.py	904d7aa3b4aaad1f6deefc2c799f0f4aa3fcc05612deb77af92cdbe108860cf5
+sha256_refs/archaeal_replication/families.tsv	289d6c0d439a484285fa3e385ffe04164a2d52e9849333322f1c9971d80aa63a
+sha256_refs/archaeal_replication/refs.faa	86879935eb58b9f2f9225dc9c97dd96e09513b39e52b8c66e5e8a40acf1271de
+sha256_tools/archrep_calibrate.py	865efd14112dd6773ff08b36bc5d6490b166be4fb01ef2ac5193862c8ccfbad5
+sha256_work/meta.json	55451bbf55747d8ba1e2458b5a6263818e26beb50e7fd6f06ba854d6f9c02270
+sha256_work/pairs.jsonl.gz	975a91caa72069c35e54ff6d5a4ec1a144ec8096ae3cafcd4b4b234d9a4f1b99
+sha256_work/records.jsonl.gz	9cfaa25195ad5ad916e20928e94e8e47b35a29bf503155df71f0d9514cc28e2e
+started_utc	2026-10-21T23:41:47+00:00

@@ -1,6 +1,6 @@
 key	value
 gid	GCF_000006805.1_ASM680v1
-input	/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/arch/GCF_000006805.1_ASM680v1.fna
+input	/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/arch/GCF_000006805.1_ASM680v1.fna
 tax	A
 nickname	GCF_000006805_1_ASM680v1
 tiger_mode	cross
@@ -10,5 +10,5 @@ rc_resolve	0
 rc_typing	0
 n_islands	2
 outcome	ok
-finished_at	2026-10-20T20:04:33Z
-pipeline_commit	4bf6ac48e73087206c463830ecf90b60d9c370cc
+finished_at	2026-10-21T23:15:00Z
+pipeline_commit	9793a8f1c1cafb7ca8b78937703988565d5a4e15

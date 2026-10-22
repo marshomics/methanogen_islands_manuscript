@@ -8,7 +8,7 @@ rel/logs/genome_check.tsv	701
 rel/logs/genomes.list	370
 rel/logs/help/collect_islands.py.txt	7289
 rel/logs/help/collect_islands.py.txt.rc	2
-rel/logs/steps.tsv	339
+rel/logs/steps.tsv	340
 rel/logs/steps/calling.log	208
 rel/logs/steps/collect.log	1616
 rel/logs/steps/refdb.log	499
@@ -25,7 +25,7 @@ rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.10.GSPII_
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.10.GSPII_E/protein/protein.gff	2120
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.10.GSPII_E/protein/protein.integron.tbl	1247
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.10.GSPII_E/protein/protein.integrons	0
-rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.10.GSPII_E/protein/protein.log	9494
+rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.10.GSPII_E/protein/protein.log	9488
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.10.GSPII_E/protein/protein.pfam.gff	1120
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.10.GSPII_E/protein/protein.phage	191
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.10.GSPII_E/protein/protein.tsv	619
@@ -68,7 +68,7 @@ rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.7.K/prote
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.7.K/protein/protein.gff	1222
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.7.K/protein/protein.integron.tbl	1240
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.7.K/protein/protein.integrons	0
-rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.7.K/protein/protein.log	9471
+rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.7.K/protein/protein.log	9461
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.7.K/protein/protein.pfam.gff	645
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.7.K/protein/protein.phage	126
 rel/per_genome/GCF_000006805.1_ASM680v1/Isles/GCF_000006805_1_ASM680v1.7.K/protein/protein.tsv	379
@@ -371,7 +371,7 @@ rel/per_genome/GCF_000006805.1_ASM680v1/genome.island.nonoverlap.gff	3139
 rel/per_genome/GCF_000006805.1_ASM680v1/genome.island.rejects.gff	11558
 rel/per_genome/GCF_000006805.1_ASM680v1/genome.ndb	32768
 rel/per_genome/GCF_000006805.1_ASM680v1/genome.nhr	353
-rel/per_genome/GCF_000006805.1_ASM680v1/genome.nin	256
+rel/per_genome/GCF_000006805.1_ASM680v1/genome.nin	264
 rel/per_genome/GCF_000006805.1_ASM680v1/genome.njs	607
 rel/per_genome/GCF_000006805.1_ASM680v1/genome.nog	44
 rel/per_genome/GCF_000006805.1_ASM680v1/genome.nos	68
@@ -388,7 +388,7 @@ rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_001869.1/in.islandOverlapped
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_001869.1/in.islander.log	614
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_001869.1/in.ndb	20480
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_001869.1/in.nhr	74
-rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_001869.1/in.nin	96
+rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_001869.1/in.nin	104
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_001869.1/in.njs	404
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_001869.1/in.not	20
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_001869.1/in.nsq	47838
@@ -405,7 +405,7 @@ rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002607.1/in.islandOverlapped
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002607.1/in.islander.log	43457
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002607.1/in.ndb	20480
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002607.1/in.nhr	74
-rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002607.1/in.nin	96
+rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002607.1/in.nin	104
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002607.1/in.njs	407
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002607.1/in.not	20
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002607.1/in.nsq	503561
@@ -423,7 +423,7 @@ rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002608.1/in.islandOverlapped
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002608.1/in.islander.log	614
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002608.1/in.ndb	20480
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002608.1/in.nhr	74
-rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002608.1/in.nin	96
+rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002608.1/in.nin	104
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002608.1/in.njs	405
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002608.1/in.not	20
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/NC_002608.1/in.nsq	91358
@@ -444,7 +444,7 @@ rel/per_genome/GCF_000006805.1_ASM680v1/islander/protein/protein.faa	923661
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/protein/protein.gff	642825
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/protein/protein.integron.tbl	1214
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/protein/protein.integrons	0
-rel/per_genome/GCF_000006805.1_ASM680v1/islander/protein/protein.log	24672
+rel/per_genome/GCF_000006805.1_ASM680v1/islander/protein/protein.log	24666
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/protein/protein.pfam.gff	401243
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/protein/protein.phage	1914
 rel/per_genome/GCF_000006805.1_ASM680v1/islander/protein/protein.tsv	197420
@@ -494,7 +494,7 @@ rel/per_genome/GCF_000006805.1_ASM680v1/protein/protein.faa	923661
 rel/per_genome/GCF_000006805.1_ASM680v1/protein/protein.gff	642825
 rel/per_genome/GCF_000006805.1_ASM680v1/protein/protein.integron.tbl	1205
 rel/per_genome/GCF_000006805.1_ASM680v1/protein/protein.integrons	0
-rel/per_genome/GCF_000006805.1_ASM680v1/protein/protein.log	24672
+rel/per_genome/GCF_000006805.1_ASM680v1/protein/protein.log	24666
 rel/per_genome/GCF_000006805.1_ASM680v1/protein/protein.pfam.gff	401243
 rel/per_genome/GCF_000006805.1_ASM680v1/protein/protein.phage	1914
 rel/per_genome/GCF_000006805.1_ASM680v1/protein/protein.tsv	197420
@@ -545,7 +545,7 @@ rel/per_genome/GCF_000069025.1_ASM6902v1/Isles/GCF_000069025_1_ASM6902v1.10.K/pr
 rel/per_genome/GCF_000069025.1_ASM6902v1/Isles/GCF_000069025_1_ASM6902v1.10.K/protein/protein.gff	1650
 rel/per_genome/GCF_000069025.1_ASM6902v1/Isles/GCF_000069025_1_ASM6902v1.10.K/protein/protein.integron.tbl	1243
 rel/per_genome/GCF_000069025.1_ASM6902v1/Isles/GCF_000069025_1_ASM6902v1.10.K/protein/protein.integrons	0
-rel/per_genome/GCF_000069025.1_ASM6902v1/Isles/GCF_000069025_1_ASM6902v1.10.K/protein/protein.log	9471
+rel/per_genome/GCF_000069025.1_ASM6902v1/Isles/GCF_000069025_1_ASM6902v1.10.K/protein/protein.log	9477
 rel/per_genome/GCF_000069025.1_ASM6902v1/Isles/GCF_000069025_1_ASM6902v1.10.K/protein/protein.pfam.gff	763
 rel/per_genome/GCF_000069025.1_ASM6902v1/Isles/GCF_000069025_1_ASM6902v1.10.K/protein/protein.phage	126
 rel/per_genome/GCF_000069025.1_ASM6902v1/Isles/GCF_000069025_1_ASM6902v1.10.K/protein/protein.tsv	489
@@ -767,7 +767,7 @@ rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010364.1/in.islandOverlappe
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010364.1/in.islander.log	44350
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010364.1/in.ndb	20480
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010364.1/in.nhr	74
-rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010364.1/in.nin	96
+rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010364.1/in.nin	104
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010364.1/in.njs	407
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010364.1/in.not	20
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010364.1/in.nsq	500242
@@ -785,7 +785,7 @@ rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010366.1/in.islandOverlappe
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010366.1/in.islander.log	614
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010366.1/in.ndb	20480
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010366.1/in.nhr	74
-rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010366.1/in.nin	96
+rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010366.1/in.nin	104
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010366.1/in.njs	404
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010366.1/in.not	20
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010366.1/in.nsq	36908
@@ -802,7 +802,7 @@ rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010367.1/in.islandOverlappe
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010367.1/in.islander.log	614
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010367.1/in.ndb	20480
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010367.1/in.nhr	74
-rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010367.1/in.nin	96
+rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010367.1/in.nin	104
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010367.1/in.njs	403
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010367.1/in.not	20
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010367.1/in.nsq	10225
@@ -819,7 +819,7 @@ rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010368.1/in.islandOverlappe
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010368.1/in.islander.log	614
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010368.1/in.ndb	20480
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010368.1/in.nhr	74
-rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010368.1/in.nin	96
+rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010368.1/in.nin	104
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010368.1/in.njs	405
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010368.1/in.not	20
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010368.1/in.nsq	71085
@@ -836,7 +836,7 @@ rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010369.1/in.islandOverlappe
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010369.1/in.islander.log	614
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010369.1/in.ndb	20480
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010369.1/in.nhr	74
-rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010369.1/in.nin	96
+rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010369.1/in.nin	104
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010369.1/in.njs	404
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010369.1/in.not	20
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/NC_010369.1/in.nsq	48742
@@ -857,7 +857,7 @@ rel/per_genome/GCF_000069025.1_ASM6902v1/islander/protein/protein.faa	957883
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/protein/protein.gff	664158
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/protein/protein.integron.tbl	1215
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/protein/protein.integrons	0
-rel/per_genome/GCF_000069025.1_ASM6902v1/islander/protein/protein.log	24638
+rel/per_genome/GCF_000069025.1_ASM6902v1/islander/protein/protein.log	24644
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/protein/protein.pfam.gff	410164
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/protein/protein.phage	1630
 rel/per_genome/GCF_000069025.1_ASM6902v1/islander/protein/protein.tsv	205294
@@ -1217,7 +1217,7 @@ rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038631.1/in.islandOverl
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038631.1/in.islander.log	45350
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038631.1/in.ndb	20480
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038631.1/in.nhr	76
-rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038631.1/in.nin	96
+rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038631.1/in.nin	104
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038631.1/in.njs	407
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038631.1/in.not	20
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038631.1/in.nsq	544654
@@ -1235,7 +1235,7 @@ rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038632.1/in.islandOverl
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038632.1/in.islander.log	614
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038632.1/in.ndb	20480
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038632.1/in.nhr	76
-rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038632.1/in.nin	96
+rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038632.1/in.nin	104
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038632.1/in.njs	404
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038632.1/in.not	20
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038632.1/in.nsq	37103
@@ -1252,7 +1252,7 @@ rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038633.1/in.islandOverl
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038633.1/in.islander.log	614
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038633.1/in.ndb	20480
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038633.1/in.nhr	76
-rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038633.1/in.nin	96
+rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038633.1/in.nin	104
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038633.1/in.njs	404
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038633.1/in.not	20
 rel/per_genome/GCF_004799605.1_ASM479960v1/islander/NZ_CP038633.1/in.nsq	25668
@@ -1323,7 +1323,7 @@ rel/per_genome/GCF_004799605.1_ASM479960v1/protein/protein.faa	881843
 rel/per_genome/GCF_004799605.1_ASM479960v1/protein/protein.gff	623111
 rel/per_genome/GCF_004799605.1_ASM479960v1/protein/protein.integron.tbl	1208
 rel/per_genome/GCF_004799605.1_ASM479960v1/protein/protein.integrons	0
-rel/per_genome/GCF_004799605.1_ASM479960v1/protein/protein.log	23454
+rel/per_genome/GCF_004799605.1_ASM479960v1/protein/protein.log	23462
 rel/per_genome/GCF_004799605.1_ASM479960v1/protein/protein.pfam.gff	387027
 rel/per_genome/GCF_004799605.1_ASM479960v1/protein/protein.phage	1301
 rel/per_genome/GCF_004799605.1_ASM479960v1/protein/protein.tsv	192770

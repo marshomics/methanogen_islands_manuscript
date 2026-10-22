@@ -1,0 +1,2 @@
+accession	island_id	island_uid	mge_class	gene_id	profile_id	arCOG	subsystem	tier	score	evalue	Z	best_domain_ievalue	coverage	n_domains	runner_up_profile	runner_up_score	score_margin	competition	md5
+GCF_000006805.1	GCF_000006805_1_ASM680v1.10.GSPII_E	GCF_000006805.1__GCF_000006805_1_ASM680v1.10.GSPII_E	unclassified	GCF_000006805_1_ASM680v1_00190	arCOG06914	arCOG06914	Phage/plasmid DNA primase (PrimPol)	plasmid/viral	348.87	3.154567406247652e-105	2694	4.5553079663610915e-105	0.954	1	arCOG06276	61.76	287.11	all	8af393cb19909e27f812f4cd85df6ed1

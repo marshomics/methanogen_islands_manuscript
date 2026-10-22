@@ -1,2 +1,2 @@
 arguments	added	exit_status
-run -o /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_4bf6ac4/before/cargo_raw/defensefinder /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_4bf6ac4/before/cargo_raw/island_proteins.faa	-w 4	0
+run -o /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_9793a8f/before/cargo_raw/defensefinder /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_9793a8f/before/cargo_raw/island_proteins.faa	-w 4	0

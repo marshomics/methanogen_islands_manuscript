@@ -1,1 +1,1 @@
-PATH=shim:env OUTBASE=per_genome TAX=A CPU=1 TIGER_DB=refdb_arch/arch LEAVE_ONE_OUT=1 bash /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/bin/run_one_genome.sh GCF_000006805.1_ASM680v1.fna
+PATH=shim:env OUTBASE=per_genome TAX=A CPU=1 TIGER_DB=refdb_arch/arch LEAVE_ONE_OUT=1 bash /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/bin/run_one_genome.sh GCF_000006805.1_ASM680v1.fna

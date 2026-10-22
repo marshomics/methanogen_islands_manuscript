@@ -1,14 +1,14 @@
- 2026-10-20 20:25:48 | [32mINFO    [0m | [32mReceived file /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_4bf6ac4/before/cargo_raw/island_proteins.faa[0m
- 2026-10-20 20:25:48 | [32mINFO    [0m | [32mAwesome, you are using the last version of the defense-finder-models : 3.1.0[0m
- 2026-10-20 20:25:48 | [32mINFO    [0m | [32mRunning DefenseFinder version 3.0.0[0m
- 2026-10-20 20:25:48 | [32mINFO    [0m | [32mUsing the following models:
+ 2026-10-21 23:39:09 | [32mINFO    [0m | [32mReceived file /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_9793a8f/before/cargo_raw/island_proteins.faa[0m
+ 2026-10-21 23:39:09 | [32mINFO    [0m | [32mAwesome, you are using the last version of the defense-finder-models : 3.1.0[0m
+ 2026-10-21 23:39:09 | [32mINFO    [0m | [32mRunning DefenseFinder version 3.0.0[0m
+ 2026-10-21 23:39:09 | [32mINFO    [0m | [32mUsing the following models:
 
-                                    /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_4bf6ac4/home/.macsyfinder/models/CasFinder	3.1.0
-                                /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_4bf6ac4/home/.macsyfinder/models/defense-finder-models	3.1.0
+                                    /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_9793a8f/home/.macsyfinder/models/CasFinder	3.1.0
+                                /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_9793a8f/home/.macsyfinder/models/defense-finder-models	3.1.0
     [0m
- 2026-10-20 20:26:08 | [32mINFO    [0m | [32mPost-treatment of the data[0m
- 2026-10-20 20:26:08 | [32mINFO    [0m | [32mAnalysis results were written to /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_4bf6ac4/before/cargo_raw/defensefinder[0m
- 2026-10-20 20:26:09 | [32mINFO    [0m | [32mAnalysis done. Please cite :
+ 2026-10-21 23:39:35 | [32mINFO    [0m | [32mPost-treatment of the data[0m
+ 2026-10-21 23:39:36 | [32mINFO    [0m | [32mAnalysis results were written to /ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_9793a8f/before/cargo_raw/defensefinder[0m
+ 2026-10-21 23:39:37 | [32mINFO    [0m | [32mAnalysis done. Please cite :
 
 Tesson F., Hervé A. , Mordret E., Touchon M., d’Humières C., Cury J., Bernheim A., 2022, Nature Communication
 Systematic and quantitative view of the antiviral arsenal of prokaryotes
@@ -32,6 +32,6 @@ https://peercommunityjournal.org/articles/10.24072/pcjournal.250/
 
 Using the following models:
 
-/ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_4bf6ac4/home/.macsyfinder/models/CasFinder	3.1.0
-/ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_4bf6ac4/home/.macsyfinder/models/defense-finder-models	3.1.0
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_9793a8f/home/.macsyfinder/models/CasFinder	3.1.0
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_cargo_9793a8f/home/.macsyfinder/models/defense-finder-models	3.1.0
 [0m

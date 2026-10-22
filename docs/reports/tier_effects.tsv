@@ -1,0 +1,594 @@
+run	file	status	rule	attribution
+methanogens	MANIFEST.sha256	derived	derived	digests of the files listed (each compared on its own row)
+methanogens	compare/adaptive_cargo/adaptive_cargo_annotation_qc.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	compare/adaptive_cargo/adaptive_cargo_counts_location.tsv	identical		none
+methanogens	compare/adaptive_cargo/adaptive_cargo_counts_species.tsv	identical		none
+methanogens	compare/adaptive_cargo/adaptive_cargo_enrichment_location.tsv	identical		none
+methanogens	compare/adaptive_cargo/adaptive_cargo_enrichment_species.tsv	identical		none
+methanogens	compare/adaptive_cargo/adaptive_cargo_genes.tsv	identical		none
+methanogens	compare/adaptive_cargo/adaptive_cargo_islands.tsv	identical		none
+methanogens	compare/adaptive_cargo/adaptive_cargo_panel_validation.tsv	identical		none
+methanogens	compare/adaptive_cargo/metadata_join_report.tsv	identical		none
+methanogens	compare/betadiv/betadiv_notes.tsv	identical		none
+methanogens	compare/betadiv/betadiversity_by_group.tsv	identical		none
+methanogens	compare/betadiv/betadiversity_tests.tsv	identical		none
+methanogens	compare/betadiv/endemism_by_site.tsv	identical		none
+methanogens	compare/betadiv/family_cooccurrence.tsv	identical		none
+methanogens	compare/betadiv/family_endemism.tsv	identical		none
+methanogens	compare/betadiv/metadata_join_report.tsv	identical		none
+methanogens	compare/crispr/crispr_genome_status.tsv	identical		none
+methanogens	compare/crispr/crispr_masked_array_hits.tsv	identical		none
+methanogens	compare/crispr/crispr_sensitivity.tsv	identical		none
+methanogens	compare/crispr/crispr_spacer_island_hits.tsv	identical		none
+methanogens	compare/crispr/crispr_targeting_by_island.tsv	identical		none
+methanogens	compare/crispr/crispr_targeting_summary.tsv	identical		none
+methanogens	compare/crispr/metadata_join_report.tsv	identical		none
+methanogens	compare/crispr/minced/genomes.tsv	identical		none
+methanogens	compare/crispr/spacer_index.tsv	identical		none
+methanogens	compare/crispr/spacer_island_blast.tsv	identical		none
+methanogens	compare/metadata_join_report.tsv	identical		none
+methanogens	compare/rda/metadata_join_report.tsv	identical		none
+methanogens	compare/rda/rda_genomes.tsv	identical		none
+methanogens	compare/rda/rda_tests.tsv	identical		none
+methanogens	compare/rda/rda_variance_partition.tsv	identical		none
+methanogens	compare/stats/analysis_universe.tsv	identical		none
+methanogens	compare/stats/family_permanova.tsv	identical		none
+methanogens	compare/stats/family_permdisp.tsv	identical		none
+methanogens	compare/stats/family_sharing_classification.tsv	identical		none
+methanogens	compare/stats/family_sharing_null.tsv	identical		none
+methanogens	compare/stats/group_sizes.tsv	identical		none
+methanogens	compare/stats/load_count_glm.tsv	identical		none
+methanogens	compare/stats/load_descriptive.tsv	identical		none
+methanogens	compare/stats/load_quality_diagnostic.tsv	identical		none
+methanogens	compare/stats/load_tests.tsv	identical		none
+methanogens	compare/stats/mge_class_enrichment_by_location.tsv	identical		none
+methanogens	compare/stats/mge_class_enrichment_by_species.tsv	identical		none
+methanogens	compare/stats/notes.tsv	identical		none
+methanogens	compare/stats/source_enrichment_by_location.tsv	identical		none
+methanogens	compare/stats/source_enrichment_by_species.tsv	identical		none
+methanogens	compare/stats/type_enrichment_by_location.tsv	identical		none
+methanogens	compare/stats/type_enrichment_by_species.tsv	identical		none
+methanogens	logs/failed.list	identical		none
+methanogens	logs/genomes.list	identical		none
+methanogens	logs/run_info.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	logs/steps.tsv	changed	T3	steps archaeal_replication and replication_arcogs_search added (OK for -t A); every other step identical
+methanogens	logs/versions.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0010_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0023_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0032_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0038_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0046_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0055_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0055_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0065_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0075_i4/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0078_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0115_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0120_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0120_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0162_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0174_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0220_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0228_i3/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0262_i1b/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0305_i3/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0315_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0315_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0317_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0321_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0333_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0349_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0354_i4/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0361_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0363_i4/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0366_i3/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0370_i3/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0380_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0384_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0385_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0391_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0393_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0400_i4/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0403_i3/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0411_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0415_i1b/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/G0416_i3/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/LL_i39/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T002_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T026_i4/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T046_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T061_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T112_i1a/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T150_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T198_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T253_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T262_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/T270_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V013_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V033_i4/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V043_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V057_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V073_i4/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V107_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V115_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V137_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V157_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V187_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V193_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V209_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V221_i4/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V229_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V269_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V279_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V287_i2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V325_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V345_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V356_i4/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V365_i3/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	per_genome/V416_i1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/archaeal_replication/archrep_hits.tsv	added	T4	archaeal replication screen (-t A only)
+methanogens	results/archaeal_replication/archrep_host_copies.tsv	added	T4	archaeal replication screen (-t A only)
+methanogens	results/archaeal_replication/archrep_islands.tsv	added	T4	archaeal replication screen (-t A only)
+methanogens	results/archaeal_replication/archrep_manifest.tsv	added	T4	archaeal replication screen (-t A only)
+methanogens	results/defense_islands/antidefense_by_island_class.tsv	identical		none
+methanogens	results/defense_islands/antidefense_island_intersections.tsv	identical		none
+methanogens	results/defense_islands/antidefense_systems_annotated.tsv	identical		none
+methanogens	results/defense_islands/defense_by_group_location.tsv	identical		none
+methanogens	results/defense_islands/defense_by_group_species.tsv	identical		none
+methanogens	results/defense_islands/defense_by_island_class.tsv	identical		none
+methanogens	results/defense_islands/defense_composition_by_location.tsv	identical		none
+methanogens	results/defense_islands/defense_composition_by_species.tsv	identical		none
+methanogens	results/defense_islands/defense_contig_map.tsv	identical		none
+methanogens	results/defense_islands/defense_enrichment.tsv	identical		none
+methanogens	results/defense_islands/defense_island_intersections.tsv	identical		none
+methanogens	results/defense_islands/defense_island_load_by_group.tsv	identical		none
+methanogens	results/defense_islands/defense_island_load_model.tsv	identical		none
+methanogens	results/defense_islands/defense_island_load_tests.tsv	identical		none
+methanogens	results/defense_islands/defense_mapping_qc.tsv	identical		none
+methanogens	results/defense_islands/defense_multisystem_islands.tsv	identical		none
+methanogens	results/defense_islands/defense_per_genome.tsv	identical		none
+methanogens	results/defense_islands/defense_subtype_enrichment.tsv	identical		none
+methanogens	results/defense_islands/defense_system_enrichment.tsv	identical		none
+methanogens	results/defense_islands/defense_systems_annotated.tsv	identical		none
+methanogens	results/defense_islands/metadata_join_report.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/analysis_status.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/count_glm_coefficients.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/count_glm_fits.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/count_glm_lr_tests.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/design_covariates.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/meta_id_matches.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/metadata_join_report.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/metadata_join_report_meta.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/per_genome_traits.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/spearman_correlations.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/trait_screen.tsv	identical		none
+methanogens	results/extra_analyses/genome_ecology/trait_sources.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/analysis_status.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/detection_by_phylum.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/detection_source_vs_divergent.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/genomad_score_by_gene_detection.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/logistic_fit.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/meta_id_matches.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/metadata_join_report.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/metadata_join_report_meta.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/plasmid_call_composition.tsv	identical		none
+methanogens	results/extra_analyses/marker_sensitivity/reference_islands.tsv	identical		none
+methanogens	results/extra_analyses/mge_cooccurrence/analysis_status.tsv	identical		none
+methanogens	results/extra_analyses/mge_cooccurrence/class_prevalence.tsv	identical		none
+methanogens	results/extra_analyses/mge_cooccurrence/cooccurrence_observed_expected.tsv	identical		none
+methanogens	results/extra_analyses/mge_cooccurrence/genome_inputs.tsv	identical		none
+methanogens	results/extra_analyses/mge_cooccurrence/metadata_join_report.tsv	identical		none
+methanogens	results/extra_analyses/mge_cooccurrence/strata.tsv	identical		none
+methanogens	results/families/_skani_edges.tsv	changed	T7	skani: the same pairs (ANI, alignment fractions); temporary file names, pair orientation and order differ
+methanogens	results/families/clustering_info.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/families/family_presence_absence.tsv	identical		none
+methanogens	results/families/family_summary.tsv	identical		none
+methanogens	results/families/island_families.tsv	identical		none
+methanogens	results/families/within_family_ani.tsv	identical		none
+methanogens	results/family_occupancy/family_carriage_by_group.tsv	identical		none
+methanogens	results/family_occupancy/family_genome_occupancy_long.tsv	identical		none
+methanogens	results/family_occupancy/family_occupancy_matrix.tsv	identical		none
+methanogens	results/family_occupancy/family_occupancy_summary.tsv	identical		none
+methanogens	results/family_occupancy/metadata_join_report.tsv	identical		none
+methanogens	results/family_occupancy/site_occupants.tsv	identical		none
+methanogens	results/genomes_without_islesFinal.txt	identical		none
+methanogens	results/island_calls.tsv	changed	T2	mge_category and mge_tier appended (equal to the classification table); legacy columns identical for all 84 islands
+methanogens	results/island_genes.tsv	identical		none
+methanogens	results/island_mge_analysis/analysis_blocks.tsv	identical		none
+methanogens	results/island_mge_analysis/cargo_enrichment_by_class.tsv	identical		none
+methanogens	results/island_mge_analysis/class_vs_tiger_type.tsv	identical		none
+methanogens	results/island_mge_analysis/classification_criteria.md	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/island_mge_analysis/classification_parameters.tsv	identical		none
+methanogens	results/island_mge_analysis/cmp_class_by_group.tsv	identical		none
+methanogens	results/island_mge_analysis/cmp_class_carriage_by_group.tsv	identical		none
+methanogens	results/island_mge_analysis/cmp_load_by_group.tsv	identical		none
+methanogens	results/island_mge_analysis/gene_evidence.tsv	identical		none
+methanogens	results/island_mge_analysis/island_mge_classification.tsv	changed	T1	the 20 tier columns appended; legacy columns identical for all 84 islands
+methanogens	results/island_mge_analysis/metadata_join_report.tsv	identical		none
+methanogens	results/island_mge_analysis/mge_category_summary.tsv	added	T4	category x tier x rule counts (new output)
+methanogens	results/island_mge_analysis/mge_class_summary.tsv	identical		none
+methanogens	results/island_mge_analysis/mge_tier_criteria.md	added	T4	the tier criteria of the run (new output)
+methanogens	results/island_mge_analysis/per_genome_class_counts.tsv	identical		none
+methanogens	results/island_mge_analysis/plasmid_score_only_islands.tsv	identical		none
+methanogens	results/island_presence_absence.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/island_presence_absence_flank_identity.tsv	identical		none
+methanogens	results/island_presence_absence_sensitivity.tsv	identical		none
+methanogens	results/island_reference_status.tsv	identical		none
+methanogens	results/island_summary_per_genome.tsv	identical		none
+methanogens	results/metadata_join_report.tsv	identical		none
+methanogens	results/mge/checkv/complete_genomes.tsv	identical		none
+methanogens	results/mge/checkv/completeness.tsv	changed	T7	CheckV: the same completeness estimates within a relative 1e-12 (floating-point sums)
+methanogens	results/mge/checkv/contamination.tsv	identical		none
+methanogens	results/mge/checkv/quality_summary.tsv	identical		none
+methanogens	results/mge/conjscan/conjscan.domtblout	added	T5	the CONJScan hits named by the screen manifest are now harvested (tools/harvest_run.sh)
+methanogens	results/mge/genomad/island_seqs.renamed_aggregated_classification/island_seqs.renamed_aggregated_classification.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/mge/genomad/island_seqs.renamed_aggregated_classification/island_seqs.renamed_aggregated_classification.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_aggregated_classification/island_seqs.renamed_provirus_aggregated_classification.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_annotate.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_genes.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_taxonomy.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_find_proviruses.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_aragorn.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_genes.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_mmseqs2.tsv	changed	T7	geNomad's provirus integrase search (mmseqs2): the same hits in another order
+methanogens	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_taxonomy.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_features.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_marker_classification.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_marker_classification.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_provirus_features.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_provirus_marker_classification.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_nn_classification/island_seqs.renamed_nn_classification.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/mge/genomad/island_seqs.renamed_nn_classification/island_seqs.renamed_nn_classification.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_nn_classification/island_seqs.renamed_provirus_nn_classification.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_plasmid_genes.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_plasmid_summary.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_summary.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_virus_genes.tsv	identical		none
+methanogens	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_virus_summary.tsv	identical		none
+methanogens	results/mge/island_seq_map.tsv	identical		none
+methanogens	results/mge/mge_screen_manifest.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+methanogens	results/mge/vs2/final-viral-boundary.tsv	identical		none
+methanogens	results/mge/vs2/final-viral-score.tsv	identical		none
+methanogens	results/replication_arcogs/replication_arcog_candidates.tsv	identical		none
+methanogens	results/replication_arcogs/replication_arcog_class_enrichment.tsv	identical		none
+methanogens	results/replication_arcogs/replication_arcog_hits.tsv	identical		none
+methanogens	results/replication_arcogs/replication_arcog_islands.tsv	identical		none
+methanogens	results/replication_arcogs/replication_arcog_missing_hmms.tsv	identical		none
+methanogens	results/replication_arcogs/replication_arcog_presence.tsv	identical		none
+methanogens	results/replication_arcogs_search/replication_arcog_candidates.tsv	added	T4	replication-arCOG search before classification (-t A only)
+methanogens	results/replication_arcogs_search/replication_arcog_class_enrichment.tsv	added	T4	replication-arCOG search before classification (-t A only)
+methanogens	results/replication_arcogs_search/replication_arcog_hits.tsv	added	T4	replication-arCOG search before classification (-t A only)
+methanogens	results/replication_arcogs_search/replication_arcog_islands.tsv	added	T4	replication-arCOG search before classification (-t A only)
+methanogens	results/replication_arcogs_search/replication_arcog_missing_hmms.tsv	added	T4	replication-arCOG search before classification (-t A only)
+methanogens	results/replication_arcogs_search/replication_arcog_presence.tsv	added	T4	replication-arCOG search before classification (-t A only)
+methanogens	results/replicon_summary.tsv	identical		none
+controls_bact	MANIFEST.sha256	derived	derived	digests of the files listed (each compared on its own row)
+controls_bact	compare/betadiv/betadiv_notes.tsv	identical		none
+controls_bact	compare/betadiv/betadiversity_by_group.tsv	identical		none
+controls_bact	compare/betadiv/betadiversity_tests.tsv	identical		none
+controls_bact	compare/betadiv/endemism_by_site.tsv	identical		none
+controls_bact	compare/betadiv/family_cooccurrence.tsv	identical		none
+controls_bact	compare/betadiv/family_endemism.tsv	identical		none
+controls_bact	compare/betadiv/metadata_join_report.tsv	identical		none
+controls_bact	compare/crispr/crispr_genome_status.tsv	identical		none
+controls_bact	compare/crispr/crispr_masked_array_hits.tsv	identical		none
+controls_bact	compare/crispr/crispr_sensitivity.tsv	identical		none
+controls_bact	compare/crispr/crispr_spacer_island_hits.tsv	identical		none
+controls_bact	compare/crispr/crispr_targeting_by_island.tsv	identical		none
+controls_bact	compare/crispr/crispr_targeting_summary.tsv	identical		none
+controls_bact	compare/crispr/metadata_join_report.tsv	identical		none
+controls_bact	compare/crispr/minced/genomes.tsv	identical		none
+controls_bact	compare/crispr/spacer_index.tsv	identical		none
+controls_bact	compare/crispr/spacer_island_blast.tsv	identical		none
+controls_bact	compare/metadata_join_report.tsv	identical		none
+controls_bact	compare/rda/metadata_join_report.tsv	identical		none
+controls_bact	compare/rda/rda_genomes.tsv	identical		none
+controls_bact	compare/stats/analysis_universe.tsv	identical		none
+controls_bact	compare/stats/family_sharing_classification.tsv	identical		none
+controls_bact	compare/stats/group_sizes.tsv	identical		none
+controls_bact	compare/stats/load_descriptive.tsv	identical		none
+controls_bact	compare/stats/notes.tsv	identical		none
+controls_bact	logs/failed.list	identical		none
+controls_bact	logs/genomes.list	identical		none
+controls_bact	logs/run_info.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	logs/steps.tsv	changed	T3	steps archaeal_replication and replication_arcogs_search added (NOT_APPLICABLE for -t B); every other step identical
+controls_bact	logs/versions.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	per_genome/GCF_000005845.2_ASM584v2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	per_genome/GCF_000007445.1_ASM744v1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	per_genome/GCF_000008865.2_ASM886v2/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	per_genome/GCF_000013305.1_ASM1330v1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/cargo_raw/island_proteins_map.tsv	identical		none
+controls_bact	results/cargo_raw/tools_run.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/curated_cargo.tsv	identical		none
+controls_bact	results/defense_islands/antidefense_by_island_class.tsv	identical		none
+controls_bact	results/defense_islands/antidefense_island_intersections.tsv	identical		none
+controls_bact	results/defense_islands/antidefense_systems_annotated.tsv	identical		none
+controls_bact	results/defense_islands/defense_by_group_location.tsv	identical		none
+controls_bact	results/defense_islands/defense_by_group_species.tsv	identical		none
+controls_bact	results/defense_islands/defense_by_island_class.tsv	identical		none
+controls_bact	results/defense_islands/defense_composition_by_location.tsv	identical		none
+controls_bact	results/defense_islands/defense_composition_by_species.tsv	identical		none
+controls_bact	results/defense_islands/defense_contig_map.tsv	identical		none
+controls_bact	results/defense_islands/defense_enrichment.tsv	identical		none
+controls_bact	results/defense_islands/defense_island_intersections.tsv	identical		none
+controls_bact	results/defense_islands/defense_island_load_by_group.tsv	identical		none
+controls_bact	results/defense_islands/defense_island_load_tests.tsv	identical		none
+controls_bact	results/defense_islands/defense_mapping_qc.tsv	identical		none
+controls_bact	results/defense_islands/defense_multisystem_islands.tsv	identical		none
+controls_bact	results/defense_islands/defense_per_genome.tsv	identical		none
+controls_bact	results/defense_islands/defense_subtype_enrichment.tsv	identical		none
+controls_bact	results/defense_islands/defense_system_enrichment.tsv	identical		none
+controls_bact	results/defense_islands/defense_systems_annotated.tsv	identical		none
+controls_bact	results/defense_islands/metadata_join_report.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/analysis_status.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/count_glm_coefficients.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/count_glm_fits.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/count_glm_lr_tests.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/design_covariates.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/meta_id_matches.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/metadata_join_report.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/metadata_join_report_meta.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/per_genome_traits.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/spearman_correlations.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/trait_screen.tsv	identical		none
+controls_bact	results/extra_analyses/genome_ecology/trait_sources.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/analysis_status.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/detection_by_phylum.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/detection_source_vs_divergent.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/genomad_score_by_gene_detection.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/logistic_fit.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/meta_id_matches.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/metadata_join_report.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/metadata_join_report_meta.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/plasmid_call_composition.tsv	identical		none
+controls_bact	results/extra_analyses/marker_sensitivity/reference_islands.tsv	identical		none
+controls_bact	results/extra_analyses/mge_cooccurrence/analysis_status.tsv	identical		none
+controls_bact	results/extra_analyses/mge_cooccurrence/class_prevalence.tsv	identical		none
+controls_bact	results/extra_analyses/mge_cooccurrence/cooccurrence_observed_expected.tsv	identical		none
+controls_bact	results/extra_analyses/mge_cooccurrence/genome_inputs.tsv	identical		none
+controls_bact	results/extra_analyses/mge_cooccurrence/metadata_join_report.tsv	identical		none
+controls_bact	results/extra_analyses/mge_cooccurrence/strata.tsv	identical		none
+controls_bact	results/families/_skani_edges.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/families/clustering_info.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/families/family_presence_absence.tsv	identical		none
+controls_bact	results/families/family_summary.tsv	identical		none
+controls_bact	results/families/island_families.tsv	identical		none
+controls_bact	results/families/within_family_ani.tsv	identical		none
+controls_bact	results/family_occupancy/family_carriage_by_group.tsv	identical		none
+controls_bact	results/family_occupancy/family_genome_occupancy_long.tsv	identical		none
+controls_bact	results/family_occupancy/family_occupancy_matrix.tsv	identical		none
+controls_bact	results/family_occupancy/family_occupancy_summary.tsv	identical		none
+controls_bact	results/family_occupancy/metadata_join_report.tsv	identical		none
+controls_bact	results/family_occupancy/site_occupants.tsv	identical		none
+controls_bact	results/genomes_without_islesFinal.txt	identical		none
+controls_bact	results/island_calls.tsv	changed	T2	mge_category and mge_tier appended (equal to the classification table); legacy columns identical for all 35 islands
+controls_bact	results/island_genes.tsv	identical		none
+controls_bact	results/island_mge_analysis/analysis_blocks.tsv	identical		none
+controls_bact	results/island_mge_analysis/cargo_enrichment_by_class.tsv	identical		none
+controls_bact	results/island_mge_analysis/class_vs_tiger_type.tsv	identical		none
+controls_bact	results/island_mge_analysis/classification_criteria.md	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/island_mge_analysis/classification_parameters.tsv	identical		none
+controls_bact	results/island_mge_analysis/gene_evidence.tsv	identical		none
+controls_bact	results/island_mge_analysis/ice_cargo_enrichment.tsv	identical		none
+controls_bact	results/island_mge_analysis/ice_islands_summary.tsv	identical		none
+controls_bact	results/island_mge_analysis/island_mge_classification.tsv	changed	T1	the 20 tier columns appended; legacy columns identical for all 35 islands
+controls_bact	results/island_mge_analysis/metadata_join_report.tsv	identical		none
+controls_bact	results/island_mge_analysis/mge_category_summary.tsv	added	T4	category x tier x rule counts (new output)
+controls_bact	results/island_mge_analysis/mge_class_summary.tsv	identical		none
+controls_bact	results/island_mge_analysis/mge_tier_criteria.md	added	T4	the tier criteria of the run (new output)
+controls_bact	results/island_mge_analysis/per_genome_class_counts.tsv	identical		none
+controls_bact	results/island_mge_analysis/plasmid_cargo_enrichment.tsv	identical		none
+controls_bact	results/island_mge_analysis/plasmid_islands_summary.tsv	identical		none
+controls_bact	results/island_mge_analysis/plasmid_score_only_islands.tsv	identical		none
+controls_bact	results/island_presence_absence.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/island_presence_absence_flank_identity.tsv	identical		none
+controls_bact	results/island_presence_absence_sensitivity.tsv	identical		none
+controls_bact	results/island_reference_status.tsv	identical		none
+controls_bact	results/island_summary_per_genome.tsv	identical		none
+controls_bact	results/metadata_join_report.tsv	identical		none
+controls_bact	results/mge/checkv/complete_genomes.tsv	identical		none
+controls_bact	results/mge/checkv/completeness.tsv	changed	T7	CheckV: the same completeness estimates within a relative 1e-12 (floating-point sums)
+controls_bact	results/mge/checkv/contamination.tsv	identical		none
+controls_bact	results/mge/checkv/quality_summary.tsv	identical		none
+controls_bact	results/mge/conjscan/conjscan.domtblout	added	T5	the CONJScan hits named by the screen manifest are now harvested (tools/harvest_run.sh)
+controls_bact	results/mge/genomad/island_seqs.renamed_aggregated_classification/island_seqs.renamed_aggregated_classification.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/mge/genomad/island_seqs.renamed_aggregated_classification/island_seqs.renamed_aggregated_classification.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_annotate.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_genes.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_taxonomy.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_find_proviruses.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_aragorn.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_genes.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_mmseqs2.tsv	changed	T7	geNomad's provirus integrase search (mmseqs2): the same hits in another order
+controls_bact	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_taxonomy.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_features.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_marker_classification.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_marker_classification.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_nn_classification/island_seqs.renamed_nn_classification.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/mge/genomad/island_seqs.renamed_nn_classification/island_seqs.renamed_nn_classification.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_plasmid_genes.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_plasmid_summary.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_summary.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_virus_genes.tsv	identical		none
+controls_bact	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_virus_summary.tsv	identical		none
+controls_bact	results/mge/island_seq_map.tsv	identical		none
+controls_bact	results/mge/mge_screen_manifest.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_bact	results/mge/vs2/final-viral-boundary.tsv	identical		none
+controls_bact	results/mge/vs2/final-viral-score.tsv	identical		none
+controls_bact	results/replicon_summary.tsv	identical		none
+controls_arch	MANIFEST.sha256	derived	derived	digests of the files listed (each compared on its own row)
+controls_arch	compare/adaptive_cargo/adaptive_cargo_annotation_qc.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	compare/adaptive_cargo/adaptive_cargo_counts_location.tsv	identical		none
+controls_arch	compare/adaptive_cargo/adaptive_cargo_counts_species.tsv	identical		none
+controls_arch	compare/adaptive_cargo/adaptive_cargo_enrichment_location.tsv	identical		none
+controls_arch	compare/adaptive_cargo/adaptive_cargo_enrichment_species.tsv	identical		none
+controls_arch	compare/adaptive_cargo/adaptive_cargo_genes.tsv	identical		none
+controls_arch	compare/adaptive_cargo/adaptive_cargo_islands.tsv	identical		none
+controls_arch	compare/adaptive_cargo/adaptive_cargo_panel_validation.tsv	identical		none
+controls_arch	compare/adaptive_cargo/metadata_join_report.tsv	identical		none
+controls_arch	compare/betadiv/betadiv_notes.tsv	identical		none
+controls_arch	compare/betadiv/betadiversity_by_group.tsv	identical		none
+controls_arch	compare/betadiv/betadiversity_tests.tsv	identical		none
+controls_arch	compare/betadiv/endemism_by_site.tsv	identical		none
+controls_arch	compare/betadiv/family_cooccurrence.tsv	identical		none
+controls_arch	compare/betadiv/family_endemism.tsv	identical		none
+controls_arch	compare/betadiv/metadata_join_report.tsv	identical		none
+controls_arch	compare/crispr/crispr_genome_status.tsv	identical		none
+controls_arch	compare/crispr/crispr_masked_array_hits.tsv	identical		none
+controls_arch	compare/crispr/crispr_sensitivity.tsv	identical		none
+controls_arch	compare/crispr/crispr_spacer_island_hits.tsv	identical		none
+controls_arch	compare/crispr/crispr_targeting_by_island.tsv	identical		none
+controls_arch	compare/crispr/crispr_targeting_summary.tsv	identical		none
+controls_arch	compare/crispr/metadata_join_report.tsv	identical		none
+controls_arch	compare/crispr/minced/genomes.tsv	identical		none
+controls_arch	compare/crispr/spacer_index.tsv	identical		none
+controls_arch	compare/crispr/spacer_island_blast.tsv	identical		none
+controls_arch	compare/metadata_join_report.tsv	identical		none
+controls_arch	compare/rda/metadata_join_report.tsv	identical		none
+controls_arch	compare/rda/rda_genomes.tsv	identical		none
+controls_arch	compare/stats/analysis_universe.tsv	identical		none
+controls_arch	compare/stats/family_sharing_classification.tsv	identical		none
+controls_arch	compare/stats/group_sizes.tsv	identical		none
+controls_arch	compare/stats/load_descriptive.tsv	identical		none
+controls_arch	compare/stats/notes.tsv	identical		none
+controls_arch	logs/failed.list	identical		none
+controls_arch	logs/genomes.list	identical		none
+controls_arch	logs/run_info.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	logs/steps.tsv	changed	T3	steps archaeal_replication and replication_arcogs_search added (OK for -t A); every other step identical
+controls_arch	logs/versions.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	per_genome/GCF_000006805.1_ASM680v1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	per_genome/GCF_000069025.1_ASM6902v1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	per_genome/GCF_004799605.1_ASM479960v1/status.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/archaeal_replication/archrep_hits.tsv	added	T4	archaeal replication screen (-t A only)
+controls_arch	results/archaeal_replication/archrep_host_copies.tsv	added	T4	archaeal replication screen (-t A only)
+controls_arch	results/archaeal_replication/archrep_islands.tsv	added	T4	archaeal replication screen (-t A only)
+controls_arch	results/archaeal_replication/archrep_manifest.tsv	added	T4	archaeal replication screen (-t A only)
+controls_arch	results/cargo_raw/island_proteins_map.tsv	identical		none
+controls_arch	results/cargo_raw/tools_run.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/curated_cargo.tsv	identical		none
+controls_arch	results/defense_islands/antidefense_by_island_class.tsv	identical		none
+controls_arch	results/defense_islands/antidefense_island_intersections.tsv	identical		none
+controls_arch	results/defense_islands/antidefense_systems_annotated.tsv	identical		none
+controls_arch	results/defense_islands/defense_by_group_location.tsv	identical		none
+controls_arch	results/defense_islands/defense_by_group_species.tsv	identical		none
+controls_arch	results/defense_islands/defense_by_island_class.tsv	identical		none
+controls_arch	results/defense_islands/defense_composition_by_location.tsv	identical		none
+controls_arch	results/defense_islands/defense_composition_by_species.tsv	identical		none
+controls_arch	results/defense_islands/defense_contig_map.tsv	identical		none
+controls_arch	results/defense_islands/defense_enrichment.tsv	identical		none
+controls_arch	results/defense_islands/defense_island_intersections.tsv	identical		none
+controls_arch	results/defense_islands/defense_island_load_by_group.tsv	identical		none
+controls_arch	results/defense_islands/defense_island_load_tests.tsv	identical		none
+controls_arch	results/defense_islands/defense_mapping_qc.tsv	identical		none
+controls_arch	results/defense_islands/defense_multisystem_islands.tsv	identical		none
+controls_arch	results/defense_islands/defense_per_genome.tsv	identical		none
+controls_arch	results/defense_islands/defense_subtype_enrichment.tsv	identical		none
+controls_arch	results/defense_islands/defense_system_enrichment.tsv	identical		none
+controls_arch	results/defense_islands/defense_systems_annotated.tsv	identical		none
+controls_arch	results/defense_islands/metadata_join_report.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/analysis_status.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/count_glm_coefficients.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/count_glm_fits.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/count_glm_lr_tests.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/design_covariates.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/meta_id_matches.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/metadata_join_report.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/metadata_join_report_meta.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/per_genome_traits.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/spearman_correlations.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/trait_screen.tsv	identical		none
+controls_arch	results/extra_analyses/genome_ecology/trait_sources.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/analysis_status.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/detection_by_phylum.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/detection_source_vs_divergent.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/genomad_score_by_gene_detection.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/logistic_fit.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/meta_id_matches.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/metadata_join_report.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/metadata_join_report_meta.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/plasmid_call_composition.tsv	identical		none
+controls_arch	results/extra_analyses/marker_sensitivity/reference_islands.tsv	identical		none
+controls_arch	results/extra_analyses/mge_cooccurrence/analysis_status.tsv	identical		none
+controls_arch	results/extra_analyses/mge_cooccurrence/class_prevalence.tsv	identical		none
+controls_arch	results/extra_analyses/mge_cooccurrence/genome_inputs.tsv	identical		none
+controls_arch	results/extra_analyses/mge_cooccurrence/metadata_join_report.tsv	identical		none
+controls_arch	results/extra_analyses/mge_cooccurrence/strata.tsv	identical		none
+controls_arch	results/families/_skani_edges.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/families/clustering_info.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/families/family_presence_absence.tsv	identical		none
+controls_arch	results/families/family_summary.tsv	identical		none
+controls_arch	results/families/island_families.tsv	identical		none
+controls_arch	results/families/within_family_ani.tsv	identical		none
+controls_arch	results/family_occupancy/family_carriage_by_group.tsv	identical		none
+controls_arch	results/family_occupancy/family_genome_occupancy_long.tsv	identical		none
+controls_arch	results/family_occupancy/family_occupancy_matrix.tsv	identical		none
+controls_arch	results/family_occupancy/family_occupancy_summary.tsv	identical		none
+controls_arch	results/family_occupancy/metadata_join_report.tsv	identical		none
+controls_arch	results/family_occupancy/site_occupants.tsv	identical		none
+controls_arch	results/genomes_without_islesFinal.txt	identical		none
+controls_arch	results/island_calls.tsv	changed	T2	mge_category and mge_tier appended (equal to the classification table); legacy columns identical for all 4 islands
+controls_arch	results/island_genes.tsv	identical		none
+controls_arch	results/island_mge_analysis/analysis_blocks.tsv	identical		none
+controls_arch	results/island_mge_analysis/cargo_enrichment_by_class.tsv	identical		none
+controls_arch	results/island_mge_analysis/class_vs_tiger_type.tsv	identical		none
+controls_arch	results/island_mge_analysis/classification_criteria.md	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/island_mge_analysis/classification_parameters.tsv	identical		none
+controls_arch	results/island_mge_analysis/gene_evidence.tsv	identical		none
+controls_arch	results/island_mge_analysis/island_mge_classification.tsv	changed	T1	the 20 tier columns appended; legacy columns identical for all 4 islands
+controls_arch	results/island_mge_analysis/metadata_join_report.tsv	identical		none
+controls_arch	results/island_mge_analysis/mge_category_summary.tsv	added	T4	category x tier x rule counts (new output)
+controls_arch	results/island_mge_analysis/mge_class_summary.tsv	identical		none
+controls_arch	results/island_mge_analysis/mge_tier_criteria.md	added	T4	the tier criteria of the run (new output)
+controls_arch	results/island_mge_analysis/per_genome_class_counts.tsv	identical		none
+controls_arch	results/island_mge_analysis/plasmid_score_only_islands.tsv	identical		none
+controls_arch	results/island_presence_absence.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/island_presence_absence_flank_identity.tsv	identical		none
+controls_arch	results/island_presence_absence_sensitivity.tsv	identical		none
+controls_arch	results/island_reference_status.tsv	identical		none
+controls_arch	results/island_summary_per_genome.tsv	identical		none
+controls_arch	results/metadata_join_report.tsv	identical		none
+controls_arch	results/mge/checkv/complete_genomes.tsv	identical		none
+controls_arch	results/mge/checkv/completeness.tsv	identical		none
+controls_arch	results/mge/checkv/contamination.tsv	identical		none
+controls_arch	results/mge/checkv/quality_summary.tsv	identical		none
+controls_arch	results/mge/conjscan/conjscan.domtblout	added	T5	the CONJScan hits named by the screen manifest are now harvested (tools/harvest_run.sh)
+controls_arch	results/mge/genomad/island_seqs.renamed_aggregated_classification/island_seqs.renamed_aggregated_classification.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/mge/genomad/island_seqs.renamed_aggregated_classification/island_seqs.renamed_aggregated_classification.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_annotate.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_genes.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_taxonomy.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_find_proviruses.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_aragorn.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_genes.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_mmseqs2.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_find_proviruses/island_seqs.renamed_provirus_taxonomy.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_features.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_marker_classification.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/mge/genomad/island_seqs.renamed_marker_classification/island_seqs.renamed_marker_classification.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_nn_classification/island_seqs.renamed_nn_classification.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/mge/genomad/island_seqs.renamed_nn_classification/island_seqs.renamed_nn_classification.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_plasmid_genes.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_plasmid_summary.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_summary.json	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_virus_genes.tsv	identical		none
+controls_arch	results/mge/genomad/island_seqs.renamed_summary/island_seqs.renamed_virus_summary.tsv	identical		none
+controls_arch	results/mge/island_seq_map.tsv	identical		none
+controls_arch	results/mge/mge_screen_manifest.tsv	metadata		none (run metadata only: commit, code location, run root, times, host)
+controls_arch	results/mge/vs2/final-viral-boundary.tsv	identical		none
+controls_arch	results/mge/vs2/final-viral-score.tsv	identical		none
+controls_arch	results/replication_arcogs/replication_arcog_candidates.tsv	changed	T6	the proteome-lookup fix (cb6571b): the old run found no proteome for these genomes (input file names differ from their accessions) and searched none of their islands
+controls_arch	results/replication_arcogs/replication_arcog_class_enrichment.tsv	changed	T6	the proteome-lookup fix (cb6571b): the old run found no proteome for these genomes (input file names differ from their accessions) and searched none of their islands
+controls_arch	results/replication_arcogs/replication_arcog_hits.tsv	changed	T6	the proteome-lookup fix (cb6571b): the old run found no proteome for these genomes (input file names differ from their accessions) and searched none of their islands
+controls_arch	results/replication_arcogs/replication_arcog_islands.tsv	changed	T6	the proteome-lookup fix (cb6571b): the old run found no proteome for these genomes (input file names differ from their accessions) and searched none of their islands
+controls_arch	results/replication_arcogs/replication_arcog_missing_hmms.tsv	identical		none
+controls_arch	results/replication_arcogs/replication_arcog_presence.tsv	changed	T6	the proteome-lookup fix (cb6571b): the old run found no proteome for these genomes (input file names differ from their accessions) and searched none of their islands
+controls_arch	results/replication_arcogs_search/replication_arcog_candidates.tsv	added	T4	replication-arCOG search before classification (-t A only)
+controls_arch	results/replication_arcogs_search/replication_arcog_class_enrichment.tsv	added	T4	replication-arCOG search before classification (-t A only)
+controls_arch	results/replication_arcogs_search/replication_arcog_hits.tsv	added	T4	replication-arCOG search before classification (-t A only)
+controls_arch	results/replication_arcogs_search/replication_arcog_islands.tsv	added	T4	replication-arCOG search before classification (-t A only)
+controls_arch	results/replication_arcogs_search/replication_arcog_missing_hmms.tsv	added	T4	replication-arCOG search before classification (-t A only)
+controls_arch	results/replication_arcogs_search/replication_arcog_presence.tsv	added	T4	replication-arCOG search before classification (-t A only)
+controls_arch	results/replicon_summary.tsv	identical		none

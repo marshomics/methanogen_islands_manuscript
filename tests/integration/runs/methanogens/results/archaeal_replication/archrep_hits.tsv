@@ -1,0 +1,277 @@
+accession	gene_id	island_uid	length_aa	ref_id	cluster	family	protein_type	family_class	bitscore	evalue	Z	ref_cov	target_cov	identity	n_domains	runner_up_ref	runner_up_cluster	runner_up_bitscore	outcome	credited	ref_bits_competitive	host_bits_competitive	n_host_copies
+G0023_i2	G0023_i2_00796		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.053305127234239e-102	1758	0.773	0.872	0.362	1				not on an island				1
+G0023_i2	G0023_i2_00998		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.27	2.5549699632223854e-60	1758	0.989	0.954	0.326	1				not on an island				3
+G0023_i2	G0023_i2_01203		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.55891917537295e-62	1758	0.822	0.935	0.357	1				not on an island				3
+G0023_i2	G0023_i2_01293		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.00839436229462e-23	1758	0.656	0.721	0.275	1				not on an island				3
+G0032_i2	G0032_i2_00029		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.5805008572387046e-62	1836	0.84	0.956	0.354	1				not on an island				4
+G0032_i2	G0032_i2_00105		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	25.6	4.935320333860924e-07	1836	0.49	0.598	0.23	1				not on an island				4
+G0032_i2	G0032_i2_00125		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.78287188572786e-23	1836	0.656	0.721	0.275	1				not on an island				4
+G0032_i2	G0032_i2_01467		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.6918012230538547e-102	1836	0.773	0.872	0.362	1				not on an island				1
+G0032_i2	G0032_i2_01658		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.3854891886935836e-60	1836	0.989	0.954	0.329	1				not on an island				4
+G0038_i2	G0038_i2_00397		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.716357300786692e-23	1793	0.656	0.721	0.275	1				not on an island				3
+G0038_i2	G0038_i2_00488		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.729318590127247e-62	1793	0.822	0.935	0.357	1				not on an island				3
+G0038_i2	G0038_i2_00695		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.41	2.3662753313544664e-60	1793	0.989	0.954	0.326	1				not on an island				3
+G0038_i2	G0038_i2_00864		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.094184353316832e-102	1793	0.773	0.872	0.362	1				not on an island				1
+G0038_i2	G0038_i2_00970	G0038_i2__G0038_i2.56.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	203.57	3.988274118617453e-61	1793	0.555	0.765	0.297	1				plasmid-specific family	1			0
+G0046_i2	G0046_i2_01329		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.91	5.437849278382279e-102	1809	0.773	0.872	0.362	1				not on an island				1
+G0046_i2	G0046_i2_01500		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.06	6.144405223375941e-60	1809	0.989	0.954	0.329	1				not on an island				4
+G0046_i2	G0046_i2_01717		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.4837287858087235e-62	1809	0.84	0.956	0.354	1				not on an island				4
+G0046_i2	G0046_i2_01794		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	26.51	2.58827746772296e-07	1809	0.49	0.598	0.23	1				not on an island				4
+G0046_i2	G0046_i2_01814		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.37	6.292271446838752e-23	1809	0.656	0.721	0.275	1				not on an island				4
+G0055_i1	G0055_i1_00033		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.067320861891128e-102	1770	0.773	0.872	0.362	1				not on an island				1
+G0055_i1	G0055_i1_00208		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.2637885969431606e-60	1770	0.989	0.954	0.329	1				not on an island				3
+G0055_i1	G0055_i1_00414		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.617341831860137e-62	1770	0.822	0.935	0.357	1				not on an island				3
+G0055_i1	G0055_i1_00515		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.04	7.744977656516592e-23	1770	0.656	0.721	0.275	1				not on an island				3
+G0055_i2	G0055_i2_00119		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.069656817667276e-102	1772	0.773	0.872	0.362	1				not on an island				1
+G0055_i2	G0055_i2_00301		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.41	2.3385610078974425e-60	1772	0.989	0.954	0.326	1				not on an island				3
+G0055_i2	G0055_i2_00515		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.627078941274669e-62	1772	0.822	0.935	0.357	1				not on an island				3
+G0055_i2	G0055_i2_00612		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.649406099829347e-23	1772	0.656	0.721	0.275	1				not on an island				3
+G0065_i2	G0065_i2_00530		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	9.294727709133569e-23	1943	0.656	0.721	0.275	1				not on an island				4
+G0065_i2	G0065_i2_00550		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	25.6	5.22294521170576e-07	1943	0.49	0.598	0.23	1				not on an island				4
+G0065_i2	G0065_i2_00625		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.964004992164925e-62	1943	0.84	0.956	0.354	1				not on an island				4
+G0065_i2	G0065_i2_00847		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.5827916631980567e-60	1943	0.989	0.954	0.329	1				not on an island				4
+G0065_i2	G0065_i2_01014		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.91	5.8406529286328185e-102	1943	0.773	0.872	0.362	1				not on an island				1
+G0065_i2	G0065_i2_01124	G0065_i2__G0065_i2.53.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	203.3	5.217957453235031e-61	1943	0.555	0.765	0.297	1				plasmid-specific family	1			0
+G0078_i1	G0078_i1_00578		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.763737088591198e-23	1832	0.656	0.721	0.275	1				not on an island				4
+G0078_i1	G0078_i1_00598		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	25.6	4.924568001978875e-07	1832	0.49	0.598	0.23	1				not on an island				4
+G0078_i1	G0078_i1_00674		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.566164254063893e-62	1832	0.84	0.956	0.354	1				not on an island				4
+G0078_i1	G0078_i1_00894		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.378113395254164e-60	1832	0.989	0.954	0.329	1				not on an island				4
+G0078_i1	G0078_i1_01084		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.68593673237182e-102	1832	0.773	0.872	0.362	1				not on an island				1
+G0115_i2	G0115_i2_00464		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	28.6	6.036080380691571e-08	1823	0.49	0.598	0.234	1				not on an island				4
+G0115_i2	G0115_i2_00484		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.720683795033708e-23	1823	0.656	0.721	0.275	1				not on an island				4
+G0115_i2	G0115_i2_00754		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.672741628337242e-102	1823	0.773	0.872	0.362	1				not on an island				1
+G0115_i2	G0115_i2_01353		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.8	1.836068794306415e-60	1823	0.989	0.954	0.329	1				not on an island				4
+G0115_i2	G0115_i2_01778		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.533906896920566e-62	1823	0.84	0.956	0.354	1				not on an island				4
+G0120_i1	G0120_i1_01131		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	1.945851161531423e-102	1666	0.773	0.872	0.362	1				not on an island				1
+G0120_i1	G0120_i1_01316		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.41	2.1986696609238936e-60	1666	0.989	0.954	0.326	1				not on an island				3
+G0120_i1	G0120_i1_01521		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.111012142304513e-62	1666	0.822	0.935	0.357	1				not on an island				3
+G0120_i1	G0120_i1_01611		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.311461942616078e-23	1666	0.656	0.721	0.275	1				not on an island				3
+G0120_i2	G0120_i2_00022		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0906804196526096e-102	1790	0.773	0.872	0.362	1				not on an island				1
+G0120_i2	G0120_i2_00191		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.41	2.3623161422891773e-60	1790	0.989	0.954	0.326	1				not on an island				3
+G0120_i2	G0120_i2_00397		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.71471292600545e-62	1790	0.822	0.935	0.357	1				not on an island				3
+G0120_i2	G0120_i2_00488		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.706792843507071e-23	1790	0.656	0.721	0.275	1				not on an island				3
+G0120_i2	G0120_i2_01719	G0120_i2__G0120_i2.56.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	203.57	3.981601044241629e-61	1790	0.555	0.765	0.297	1				plasmid-specific family	1			0
+G0174_i2	G0174_i2_00461		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	337.92	1.1269575131411226e-101	1879	0.773	0.872	0.36	1				not on an island				1
+G0174_i2	G0174_i2_00633		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.464778968167344e-60	1879	0.989	0.954	0.329	1				not on an island				4
+G0174_i2	G0174_i2_00851		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.734619341367934e-62	1879	0.84	0.956	0.354	1				not on an island				4
+G0174_i2	G0174_i2_00931		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	28.6	6.221500293647538e-08	1879	0.49	0.598	0.234	1				not on an island				4
+G0174_i2	G0174_i2_00951		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.988570954946976e-23	1879	0.656	0.721	0.275	1				not on an island				4
+G0220_i2	G0220_i2_00165		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.076664684995721e-102	1778	0.773	0.872	0.362	1				not on an island				1
+G0220_i2	G0220_i2_00346		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.48	2.2422673188060144e-60	1778	0.989	0.954	0.326	1				not on an island				3
+G0220_i2	G0220_i2_00552		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.656290269518263e-62	1778	0.822	0.935	0.357	1				not on an island				3
+G0220_i2	G0220_i2_00640		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.668535014388587e-23	1778	0.656	0.721	0.275	1				not on an island				3
+G0228_i3	G0228_i3_00846	G0228_i3__G0228_i3.53.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	203.95	3.051883729941578e-61	1788	0.555	0.765	0.297	1				plasmid-specific family	1			0
+G0228_i3	G0228_i3_00952		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0883444638764618e-102	1788	0.773	0.872	0.362	1				not on an island				1
+G0228_i3	G0228_i3_01118		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.48	2.2548784960771392e-60	1788	0.989	0.954	0.326	1				not on an island				3
+G0228_i3	G0228_i3_01323		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.02	8.308582670961671e-62	1788	0.822	0.935	0.357	1				not on an island				3
+G0228_i3	G0228_i3_01413		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.70041653865399e-23	1788	0.656	0.721	0.275	1				not on an island				3
+G0262_i1b	G0262_i1b_00831		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.025273657920461e-102	1734	0.773	0.872	0.362	1				not on an island				1
+G0262_i1b	G0262_i1b_01009		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.41	2.2884112797371138e-60	1734	0.989	0.954	0.326	1				not on an island				3
+G0262_i1b	G0262_i1b_01216		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.442073862398575e-62	1734	0.822	0.935	0.357	1				not on an island				3
+G0262_i1b	G0262_i1b_01308		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.528256307620817e-23	1734	0.656	0.721	0.275	1				not on an island				3
+G0315_i1	G0315_i1_00613		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.1000242427572022e-102	1798	0.773	0.872	0.362	1				not on an island				1
+G0315_i1	G0315_i1_00895		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.3034491977843677e-60	1798	0.989	0.954	0.326	1				not on an island				3
+G0315_i1	G0315_i1_01099		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.753661363663575e-62	1798	0.822	0.935	0.357	1				not on an island				3
+G0315_i1	G0315_i1_01191		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.0995978745197535e-23	1798	0.656	0.721	0.275	1				not on an island				3
+G0315_i2	G0315_i2_00075		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	3.4474927621100487e-23	1512	0.656	0.721	0.275	1				not on an island				4
+G0315_i2	G0315_i2_00165		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	1.7659825667680146e-102	1512	0.773	0.872	0.362	1				not on an island				1
+G0315_i2	G0315_i2_00551		151	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	49.31	3.7542105770378263e-14	1512	0.39	0.927	0.314	1				not on an island				4
+G0315_i2	G0315_i2_00552		232	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	138.01	3.8933154967267043e-41	1512	0.604	0.935	0.33	1				not on an island				4
+G0315_i2	G0315_i2_01438		229	ArchPlas000390_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	150.74	4.783500514313544e-45	1512	0.514	0.913	0.388	1				not on an island				4
+G0317_i1	G0317_i1_00584		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.773304487159529e-23	1834	0.656	0.721	0.275	1				not on an island				4
+G0317_i1	G0317_i1_00604		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	28.6	6.072502149307922e-08	1834	0.49	0.598	0.234	1				not on an island				4
+G0317_i1	G0317_i1_00677		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.573332555651299e-62	1834	0.84	0.956	0.354	1				not on an island				4
+G0317_i1	G0317_i1_00896		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.8	1.847147651540299e-60	1834	0.989	0.954	0.329	1				not on an island				4
+G0317_i1	G0317_i1_01055		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.91	5.512999213130514e-102	1834	0.773	0.872	0.362	1				not on an island				1
+G0321_i2	G0321_i2_00120	G0321_i2__G0321_i2.47.DUF1724	660	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	187.66	2.712270506988955e-56	1900	0.611	0.839	0.275	1				plasmid-specific family	1			0
+G0321_i2	G0321_i2_00507		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	9.089028639914452e-23	1900	0.656	0.721	0.275	1				not on an island				4
+G0321_i2	G0321_i2_00531		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	28.6	6.291032761006025e-08	1900	0.49	0.598	0.234	1				not on an island				4
+G0321_i2	G0321_i2_00606		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.809886508035696e-62	1900	0.84	0.956	0.354	1				not on an island				4
+G0321_i2	G0321_i2_00827		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.5035018837242964e-60	1900	0.989	0.954	0.329	1				not on an island				4
+G0321_i2	G0321_i2_01022		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.7856330739664073e-102	1900	0.773	0.872	0.362	1				not on an island				1
+G0333_i1	G0333_i1_00122	G0333_i1__G0333_i1.53.HYP_DUF11	667	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	204.11	2.9530311040887763e-61	1931	0.555	0.765	0.298	1				plasmid-specific family	1			0
+G0333_i1	G0333_i1_00228		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.91	5.804580959953666e-102	1931	0.773	0.872	0.362	1				not on an island				1
+G0333_i1	G0333_i1_00425		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.8	1.9448430289663672e-60	1931	0.989	0.954	0.329	1				not on an island				4
+G0333_i1	G0333_i1_00645		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.920995182640489e-62	1931	0.84	0.956	0.354	1				not on an island				4
+G0333_i1	G0333_i1_00721		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	28.6	6.39367592710665e-08	1931	0.49	0.598	0.234	1				not on an island				4
+G0333_i1	G0333_i1_00741		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	9.237323317723583e-23	1931	0.656	0.721	0.275	1				not on an island				4
+G0349_i1	G0349_i1_01287		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.758953389307033e-23	1831	0.656	0.721	0.275	1				not on an island				4
+G0349_i1	G0349_i1_01307		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	25.6	4.921879919008362e-07	1831	0.49	0.598	0.23	1				not on an island				4
+G0349_i1	G0349_i1_01383		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.562580103270189e-62	1831	0.84	0.956	0.354	1				not on an island				4
+G0349_i1	G0349_i1_01603		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.3762694468943087e-60	1831	0.989	0.954	0.329	1				not on an island				4
+G0349_i1	G0349_i1_01793		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.6844706097013114e-102	1831	0.773	0.872	0.362	1				not on an island				1
+G0354_i4	G0354_i4_00186		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.701548997897047e-23	1819	0.656	0.721	0.275	1				not on an island				4
+G0354_i4	G0354_i4_00207		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	25.6	4.889622923362213e-07	1819	0.49	0.598	0.23	1				not on an island				4
+G0354_i4	G0354_i4_00282		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.519570293745754e-62	1819	0.84	0.956	0.354	1				not on an island				4
+G0354_i4	G0354_i4_00503		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.8	1.832040118948639e-60	1819	0.989	0.954	0.329	1				not on an island				4
+G0354_i4	G0354_i4_00691		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.6668771376552077e-102	1819	0.773	0.872	0.362	1				not on an island				1
+G0361_i1	G0361_i1_00265	G0361_i1__G0361_i1.52.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	203.57	4.2040368567690945e-61	1890	0.555	0.765	0.297	1				plasmid-specific family	1			0
+G0361_i1	G0361_i1_00375		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.770971847261321e-102	1890	0.773	0.872	0.362	1				not on an island				1
+G0361_i1	G0361_i1_00544		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.8	1.903549106549163e-60	1890	0.989	0.954	0.329	1				not on an island				4
+G0361_i1	G0361_i1_00762		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.774045000098667e-62	1890	0.84	0.956	0.354	1				not on an island				4
+G0361_i1	G0361_i1_00837		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	28.6	6.257922062263888e-08	1890	0.49	0.598	0.234	1				not on an island				4
+G0361_i1	G0361_i1_00857		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	9.041191647072797e-23	1890	0.656	0.721	0.275	1				not on an island				4
+G0363_i4	G0363_i4_00067		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.91	5.843658926022748e-102	1944	0.773	0.872	0.362	1				not on an island				1
+G0363_i4	G0363_i4_00235		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.584635611557912e-60	1944	0.989	0.954	0.329	1				not on an island				4
+G0363_i4	G0363_i4_00457		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.967589142958629e-62	1944	0.84	0.956	0.354	1				not on an island				4
+G0363_i4	G0363_i4_00532		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	25.6	5.225633294676273e-07	1944	0.49	0.598	0.23	1				not on an island				4
+G0363_i4	G0363_i4_00552		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	9.299511408417735e-23	1944	0.656	0.721	0.275	1				not on an island				4
+G0363_i4	G0363_i4_01914	G0363_i4__G0363_i4.53.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	203.3	5.2206429691656714e-61	1944	0.555	0.765	0.297	1				plasmid-specific family	1			0
+G0366_i3	G0366_i3_00804		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.020601746368165e-102	1730	0.773	0.872	0.362	1				not on an island				1
+G0366_i3	G0366_i3_00966		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.48	2.1817336679046147e-60	1730	0.989	0.954	0.326	1				not on an island				3
+G0366_i3	G0366_i3_01168		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.422599643569513e-62	1730	0.822	0.935	0.357	1				not on an island				3
+G0366_i3	G0366_i3_01257		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.515503697914655e-23	1730	0.656	0.721	0.275	1				not on an island				3
+G0370_i3	G0370_i3_00844		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.91	5.43484328099235e-102	1808	0.773	0.872	0.362	1				not on an island				1
+G0370_i3	G0370_i3_01015		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.06	6.141008647796407e-60	1808	0.989	0.954	0.329	1				not on an island				4
+G0370_i3	G0370_i3_01232		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.48014463501502e-62	1808	0.84	0.956	0.354	1				not on an island				4
+G0370_i3	G0370_i3_01309		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	26.51	2.5868466896866294e-07	1808	0.49	0.598	0.23	1				not on an island				4
+G0370_i3	G0370_i3_01329		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.37	6.288793132053325e-23	1808	0.656	0.721	0.275	1				not on an island				4
+G0380_i2	G0380_i2_01288		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.37	6.271401558126186e-23	1803	0.656	0.721	0.275	1				not on an island				4
+G0380_i2	G0380_i2_01308		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	26.51	2.579692799504974e-07	1803	0.49	0.598	0.23	1				not on an island				4
+G0380_i2	G0380_i2_01385		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.462223881046506e-62	1803	0.84	0.956	0.354	1				not on an island				4
+G0380_i2	G0380_i2_01602		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.06	6.12402576989874e-60	1803	0.989	0.954	0.329	1				not on an island				4
+G0380_i2	G0380_i2_01773		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.91	5.419813294042703e-102	1803	0.773	0.872	0.362	1				not on an island				1
+G0384_i2	G0384_i2_00082	G0384_i2__G0384_i2.53.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	203.95	3.0928486122226728e-61	1812	0.555	0.765	0.297	1				plasmid-specific family	1			0
+G0384_i2	G0384_i2_00189		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.1163759331902396e-102	1812	0.773	0.872	0.362	1				not on an island				1
+G0384_i2	G0384_i2_00352		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.48	2.2851453215278392e-60	1812	0.989	0.954	0.326	1				not on an island				3
+G0384_i2	G0384_i2_00561		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.821821129565293e-62	1812	0.822	0.935	0.357	1				not on an island				3
+G0384_i2	G0384_i2_00649		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.776932196890957e-23	1812	0.656	0.721	0.275	1				not on an island				3
+G0385_i1	G0385_i1_00104		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.645015571525359e-62	1854	0.84	0.956	0.354	1				not on an island				4
+G0385_i1	G0385_i1_00179		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	28.6	6.138723546792195e-08	1854	0.49	0.598	0.234	1				not on an island				4
+G0385_i1	G0385_i1_00199		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.86897847284284e-23	1854	0.656	0.721	0.275	1				not on an island				4
+G0385_i1	G0385_i1_01573		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.91	5.573119160929102e-102	1854	0.773	0.872	0.362	1				not on an island				1
+G0385_i1	G0385_i1_01747		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.4186802591709714e-60	1854	0.989	0.954	0.329	1				not on an island				4
+G0391_i2	G0391_i2_00312		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.464778968167344e-60	1879	0.989	0.954	0.329	1				not on an island				4
+G0391_i2	G0391_i2_00515		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.754844497885726e-102	1879	0.773	0.872	0.362	1				not on an island				1
+G0391_i2	G0391_i2_00717		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.734619341367934e-62	1879	0.84	0.956	0.354	1				not on an island				4
+G0391_i2	G0391_i2_00795		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	26.51	2.6884319302661373e-07	1879	0.49	0.598	0.23	1				not on an island				4
+G0391_i2	G0391_i2_00815		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.988570954946976e-23	1879	0.656	0.721	0.275	1				not on an island				4
+G0393_i1	G0393_i1_00375	G0393_i1__G0393_i1.42.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	203.57	4.446491892424031e-61	1999	0.555	0.765	0.297	1				plasmid-specific family	1			0
+G0393_i1	G0393_i1_00484		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.930779218346762e-102	1999	0.773	0.872	0.362	1				not on an island				1
+G0393_i1	G0393_i1_00653		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.686052771349931e-60	1999	0.989	0.954	0.329	1				not on an island				4
+G0393_i1	G0393_i1_00868		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	7.164717436612293e-62	1999	0.84	0.956	0.354	1				not on an island				4
+G0393_i1	G0393_i1_00942		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	28.6	6.618828678553182e-08	1999	0.49	0.598	0.234	1				not on an island				4
+G0393_i1	G0393_i1_00962		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	9.562614869046837e-23	1999	0.656	0.721	0.275	1				not on an island				4
+G0400_i4	G0400_i4_01306		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.09652030909298e-102	1795	0.773	0.872	0.362	1				not on an island				1
+G0400_i4	G0400_i4_01480		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.41	2.3689147907313259e-60	1795	0.989	0.954	0.326	1				not on an island				3
+G0400_i4	G0400_i4_01703		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.739055699541777e-62	1795	0.822	0.935	0.357	1				not on an island				3
+G0400_i4	G0400_i4_01792		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.722733605639772e-23	1795	0.656	0.721	0.275	1				not on an island				3
+G0411_i1	G0411_i1_00033		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.6918012230538547e-102	1836	0.773	0.872	0.362	1				not on an island				1
+G0411_i1	G0411_i1_00224		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.3854891886935836e-60	1836	0.989	0.954	0.329	1				not on an island				4
+G0411_i1	G0411_i1_00444		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.5805008572387046e-62	1836	0.84	0.956	0.354	1				not on an island				4
+G0411_i1	G0411_i1_00520		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	25.6	4.935320333860924e-07	1836	0.49	0.598	0.23	1				not on an island				4
+G0411_i1	G0411_i1_00540		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.78287188572786e-23	1836	0.656	0.721	0.275	1				not on an island				4
+G0415_i1b	G0415_i1b_00120	G0415_i1b__G0415_i1b.53.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	203.95	3.0672455607969884e-61	1797	0.555	0.765	0.297	1				plasmid-specific family	1			0
+G0415_i1b	G0415_i1b_00229		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0988562648691283e-102	1797	0.773	0.872	0.362	1				not on an island				1
+G0415_i1b	G0415_i1b_00390		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.48	2.2662285556211517e-60	1797	0.989	0.954	0.326	1				not on an island				3
+G0415_i1b	G0415_i1b_00595		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.74879280895631e-62	1797	0.822	0.935	0.357	1				not on an island				3
+G0415_i1b	G0415_i1b_00686		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.729109910492853e-23	1797	0.656	0.721	0.275	1				not on an island				3
+G0416_i3	G0416_i3_01150		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.744602291454536e-23	1828	0.656	0.721	0.275	1				not on an island				4
+G0416_i3	G0416_i3_01170		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	28.6	6.05263573006264e-08	1828	0.49	0.598	0.234	1				not on an island				4
+G0416_i3	G0416_i3_01248		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.551827650889081e-62	1828	0.84	0.956	0.354	1				not on an island				4
+G0416_i3	G0416_i3_01586		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.91	5.494963228790938e-102	1828	0.773	0.872	0.362	1				not on an island				1
+G0416_i3	G0416_i3_01712		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.370737601814744e-60	1828	0.989	0.954	0.329	1				not on an island				4
+LL_i39	LL_i39_00713		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.658080401632156e-102	1813	0.773	0.872	0.362	1				not on an island				1
+LL_i39	LL_i39_00893		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.8	1.8259971059119752e-60	1813	0.989	0.954	0.329	1				not on an island				4
+LL_i39	LL_i39_01105		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.498065388983535e-62	1813	0.84	0.956	0.354	1				not on an island				4
+LL_i39	LL_i39_01183		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	26.75	2.1839649322948693e-07	1813	0.49	0.598	0.23	1				not on an island				4
+LL_i39	LL_i39_01202		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.672846802192054e-23	1813	0.656	0.721	0.275	1				not on an island				4
+T002_i2	T002_i2_00076		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.1907108610741207e-60	1710	0.989	0.954	0.326	1				not on an island				3
+T002_i2	T002_i2_00274		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.325228549424201e-62	1710	0.822	0.935	0.357	1				not on an island				3
+T002_i2	T002_i2_00365		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	3.89895014762446e-23	1710	0.656	0.721	0.275	1				not on an island				3
+T002_i2	T002_i2_01632		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.7	1.4846270013653382e-102	1710	0.773	0.872	0.362	1				not on an island				1
+T061_i1	T061_i1_00962		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	1.9925702770543866e-102	1706	0.773	0.872	0.362	1				not on an island				1
+T061_i1	T061_i1_01128		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.185586391223655e-60	1706	0.989	0.954	0.326	1				not on an island				3
+T061_i1	T061_i1_01336		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.305754330595137e-62	1706	0.822	0.935	0.357	1				not on an island				3
+T061_i1	T061_i1_01431		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	3.889829796401946e-23	1706	0.656	0.721	0.275	1				not on an island				3
+T112_i1a	T112_i1a_01042		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	1.9914022991663127e-102	1705	0.773	0.872	0.362	1				not on an island				1
+T112_i1a	T112_i1a_01208		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.1843052737610383e-60	1705	0.989	0.954	0.326	1				not on an island				3
+T112_i1a	T112_i1a_01415		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.300885775887872e-62	1705	0.822	0.935	0.357	1				not on an island				3
+T112_i1a	T112_i1a_01510		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	3.8875497085963183e-23	1705	0.656	0.721	0.275	1				not on an island				3
+T198_i1	T198_i1_00044		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	1.9727146529571275e-102	1689	0.773	0.872	0.362	1				not on an island				1
+T198_i1	T198_i1_00216		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	199.65	7.673353992366657e-60	1689	0.989	0.954	0.326	1				not on an island				3
+T198_i1	T198_i1_00422		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.222988900571623e-62	1689	0.822	0.935	0.357	1				not on an island				3
+T198_i1	T198_i1_00512		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	3.8510683037062646e-23	1689	0.656	0.721	0.275	1				not on an island				3
+T253_i1	T253_i1_00393		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.25	2.07694669332111e-102	1749	0.773	0.872	0.362	1				not on an island				1
+T253_i1	T253_i1_00550		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	199.15	1.1253222454707394e-59	1749	0.989	0.954	0.323	1				not on an island				3
+T253_i1	T253_i1_00753		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.515102183007559e-62	1749	0.822	0.935	0.357	1				not on an island				3
+T253_i1	T253_i1_00845		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.57607859401892e-23	1749	0.656	0.721	0.275	1				not on an island				3
+T262_i2	T262_i2_00205		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	338.14	9.499076690187903e-102	1849	0.773	0.872	0.362	1				not on an island				1
+T262_i2	T262_i2_00374		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.409460517371697e-60	1849	0.989	0.954	0.329	1				not on an island				4
+T262_i2	T262_i2_00619		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.627094817556843e-62	1849	0.84	0.956	0.354	1				not on an island				4
+T262_i2	T262_i2_00696		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	25.6	4.970265412477587e-07	1849	0.49	0.598	0.23	1				not on an island				4
+T262_i2	T262_i2_00716		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.845059976422012e-23	1849	0.656	0.721	0.275	1				not on an island				4
+T270_i1	T270_i1_00847		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0439613041296466e-102	1750	0.773	0.872	0.362	1				not on an island				1
+T270_i1	T270_i1_01007		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.9	1.6396973314279203e-60	1750	0.989	0.954	0.329	1				not on an island				3
+T270_i1	T270_i1_01202		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.519970737714826e-62	1750	0.822	0.935	0.357	1				not on an island				3
+T270_i1	T270_i1_01292		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	3.9901536598495933e-23	1750	0.656	0.721	0.275	1				not on an island				3
+V033_i4	V033_i4_01000		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.067676645240957e-23	1784	0.656	0.721	0.275	1				not on an island				3
+V033_i4	V033_i4_01091		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.685501597761856e-62	1784	0.822	0.935	0.357	1				not on an island				3
+V033_i4	V033_i4_01301		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.2855135533077374e-60	1784	0.989	0.954	0.326	1				not on an island				3
+V033_i4	V033_i4_01463		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.72	1.5231128680234194e-102	1784	0.773	0.872	0.363	1				not on an island				1
+V033_i4	V033_i4_01504		561	GS12|pTIK4	C05	pT26-2-type RepA	Rep	plasmid_specific	32.92	1.4267148065115966e-09	1784	0.336	0.61	0.23	1				not on an island				1
+V033_i4	V033_i4_01577	V033_i4__V033_i4.53.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	205.62	9.492611502538872e-62	1784	0.555	0.765	0.302	1				plasmid-specific family	1			1
+V043_i2	V043_i2_00208	V043_i2__V043_i2.48.DZR_SAP	671	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	160.41	4.3559226277243256e-48	1768	0.648	0.878	0.259	1				plasmid-specific family	1			0
+V043_i2	V043_i2_00979		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.0311952403509033e-23	1768	0.656	0.721	0.275	1				not on an island				3
+V043_i2	V043_i2_01070		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.607604722445607e-62	1768	0.822	0.935	0.357	1				not on an island				3
+V043_i2	V043_i2_01285		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.2650156739058745e-60	1768	0.989	0.954	0.326	1				not on an island				3
+V043_i2	V043_i2_01442		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.06498490611498e-102	1768	0.773	0.872	0.362	1				not on an island				1
+V057_i1	V057_i1_01014		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.1011922206452766e-102	1799	0.773	0.872	0.362	1				not on an island				1
+V057_i1	V057_i1_01195		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.3047303152469843e-60	1799	0.989	0.954	0.326	1				not on an island				3
+V057_i1	V057_i1_01399		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.75852991837084e-62	1799	0.822	0.935	0.357	1				not on an island				3
+V057_i1	V057_i1_01491		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.735486215345933e-23	1799	0.656	0.721	0.275	1				not on an island				3
+V073_i4	V073_i4_00125		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.198646127035294e-62	1684	0.822	0.935	0.357	1				not on an island				3
+V073_i4	V073_i4_00219		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	3.839667864678123e-23	1684	0.656	0.721	0.275	1				not on an island				3
+V073_i4	V073_i4_01440		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	1.966874763516757e-102	1684	0.773	0.872	0.362	1				not on an island				1
+V073_i4	V073_i4_01619		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.157401807046093e-60	1684	0.989	0.954	0.326	1				not on an island				3
+V107_i2	V107_i2_01248		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0719927734434244e-102	1774	0.773	0.872	0.362	1				not on an island				1
+V107_i2	V107_i2_01402		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	199.62	8.191798716472561e-60	1774	0.989	0.954	0.323	1				not on an island				3
+V107_i2	V107_i2_01607		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.6368160506892e-62	1774	0.822	0.935	0.357	1				not on an island				3
+V107_i2	V107_i2_01697		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.0448757671846737e-23	1774	0.656	0.721	0.275	1				not on an island				3
+V115_i2	V115_i2_00005		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.6	1.0565332932724796e-22	1772	0.656	0.721	0.275	1				not on an island				3
+V115_i2	V115_i2_00096		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.627078941274669e-62	1772	0.822	0.935	0.357	1				not on an island				3
+V115_i2	V115_i2_00296		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.2701401437563403e-60	1772	0.989	0.954	0.326	1				not on an island				3
+V115_i2	V115_i2_00474		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.069656817667276e-102	1772	0.773	0.872	0.362	1				not on an island				1
+V157_i2	V157_i2_01187		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.054473105122313e-102	1759	0.773	0.872	0.362	1				not on an island				1
+V157_i2	V157_i2_01389		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.27	2.556423302223081e-60	1759	0.989	0.954	0.326	1				not on an island				3
+V157_i2	V157_i2_01594		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.563787730080215e-62	1759	0.822	0.935	0.357	1				not on an island				3
+V157_i2	V157_i2_01684		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.0106744501002483e-23	1759	0.656	0.721	0.275	1				not on an island				3
+V187_i2	V187_i2_00713		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.0585562940184435e-23	1780	0.656	0.721	0.275	1				not on an island				3
+V187_i2	V187_i2_00810		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.666027378932794e-62	1780	0.822	0.935	0.357	1				not on an island				3
+V187_i2	V187_i2_01009		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.2803890834572716e-60	1780	0.989	0.954	0.326	1				not on an island				3
+V187_i2	V187_i2_01181		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0790006407718688e-102	1780	0.773	0.872	0.362	1				not on an island				1
+V187_i2	V187_i2_01227		565	GS12|pTIK4	C05	pT26-2-type RepA	Rep	plasmid_specific	34.08	6.344091804834729e-10	1780	0.333	0.6	0.235	1				not on an island				1
+V193_i1	V193_i1_00794		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	339.94	2.68593673237182e-102	1832	0.773	0.872	0.362	1				not on an island				1
+V193_i1	V193_i1_00985		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	200.93	3.378113395254164e-60	1832	0.989	0.954	0.329	1				not on an island				4
+V193_i1	V193_i1_01205		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	206.4	6.566164254063893e-62	1832	0.84	0.956	0.354	1				not on an island				4
+V193_i1	V193_i1_01281		386	ArchPlas000138_19	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	25.6	4.924568001978875e-07	1832	0.49	0.598	0.23	1				not on an island				4
+V193_i1	V193_i1_01301		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	77.91	8.763737088591198e-23	1832	0.656	0.721	0.275	1				not on an island				4
+V209_i2	V209_i2_00063		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.568656284787482e-62	1760	0.822	0.935	0.357	1				not on an island				3
+V209_i2	V209_i2_00263		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.254766734204943e-60	1760	0.989	0.954	0.326	1				not on an island				3
+V209_i2	V209_i2_00439		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0556410830103874e-102	1760	0.773	0.872	0.362	1				not on an island				1
+V209_i2	V209_i2_01742		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.012954537905877e-23	1760	0.656	0.721	0.275	1				not on an island				3
+V221_i4	V221_i4_00266		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0030820780470536e-102	1715	0.773	0.872	0.362	1				not on an island				1
+V221_i4	V221_i4_00432		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.1971164483872028e-60	1715	0.989	0.954	0.326	1				not on an island				3
+V221_i4	V221_i4_00632		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.349571322960529e-62	1715	0.822	0.935	0.357	1				not on an island				3
+V221_i4	V221_i4_00723		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	3.910350586652601e-23	1715	0.656	0.721	0.275	1				not on an island				3
+V229_i1	V229_i1_00030		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.623900880417025e-23	1764	0.656	0.721	0.275	1				not on an island				3
+V229_i1	V229_i1_00124		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.588130503616545e-62	1764	0.822	0.935	0.357	1				not on an island				3
+V229_i1	V229_i1_00336		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.2598912040554087e-60	1764	0.989	0.954	0.326	1				not on an island				3
+V229_i1	V229_i1_00517		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0603129945626835e-102	1764	0.773	0.872	0.362	1				not on an island				1
+V269_i2	V269_i2_00019		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.2534856167423263e-60	1759	0.989	0.954	0.326	1				not on an island				3
+V269_i2	V269_i2_00195		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.054473105122313e-102	1759	0.773	0.872	0.362	1				not on an island				1
+V269_i2	V269_i2_01497		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.0106744501002483e-23	1759	0.656	0.721	0.275	1				not on an island				3
+V269_i2	V269_i2_01591		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.563787730080215e-62	1759	0.822	0.935	0.357	1				not on an island				3
+V287_i2	V287_i2_00487		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.0631164696297003e-23	1782	0.656	0.721	0.275	1				not on an island				3
+V287_i2	V287_i2_00581		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.675764488347326e-62	1782	0.822	0.935	0.357	1				not on an island				3
+V287_i2	V287_i2_00778		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.2829513183825045e-60	1782	0.989	0.954	0.326	1				not on an island				3
+V287_i2	V287_i2_00936		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.081336596548017e-102	1782	0.773	0.872	0.362	1				not on an island				1
+V365_i3	V365_i3_00014		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.49	5.505939240635034e-23	1727	0.656	0.721	0.275	1				not on an island				3
+V365_i3	V365_i3_01306		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.0170978127039427e-102	1727	0.773	0.872	0.362	1				not on an island				1
+V365_i3	V365_i3_01460		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.41	2.2791731719181057e-60	1727	0.989	0.954	0.326	1				not on an island				3
+V365_i3	V365_i3_01663		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.407993979447716e-62	1727	0.822	0.935	0.357	1				not on an island				3
+V416_i1	V416_i1_00464		315	ArchPlas000489_150	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	78.97	4.113278401353524e-23	1804	0.656	0.721	0.275	1				not on an island				3
+V416_i1	V416_i1_00556		383	ArchPlas000184_302	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	205.96	8.782872691907169e-62	1804	0.822	0.935	0.357	1				not on an island				3
+V416_i1	V416_i1_00767		372	ArchPlas000658_57	C16	pFZ1-type Orc1/Cdc6	Orc1/Cdc6	paralog_prone	201.45	2.3111359025600664e-60	1804	0.989	0.954	0.326	1				not on an island				3
+V416_i1	V416_i1_00934		666	GS10|pTAU4	C08	pTAU4-type MCM	MCM helicase	paralog_prone	340.27	2.107032110085647e-102	1804	0.773	0.872	0.362	1				not on an island				1
+V416_i1	V416_i1_01040	V416_i1__V416_i1.52.HYP_DUF11	668	GS11|pORA1	C05	pT26-2-type RepA	Rep	plasmid_specific	207.5	2.5997240510778597e-62	1804	0.555	0.765	0.3	1				plasmid-specific family	1			0

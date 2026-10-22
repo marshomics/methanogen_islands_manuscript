@@ -13,7 +13,7 @@ per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.10.GSPII_E/protein/protein.faa	
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.10.GSPII_E/protein/protein.gff	2120
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.10.GSPII_E/protein/protein.integron.tbl	1270
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.10.GSPII_E/protein/protein.integrons	0
-per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.10.GSPII_E/protein/protein.log	9494
+per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.10.GSPII_E/protein/protein.log	9478
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.10.GSPII_E/protein/protein.pfam.gff	1120
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.10.GSPII_E/protein/protein.phage	191
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.10.GSPII_E/protein/protein.tsv	619
@@ -56,7 +56,7 @@ per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.7.K/protein/protein.faa	1955
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.7.K/protein/protein.gff	1187
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.7.K/protein/protein.integron.tbl	1263
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.7.K/protein/protein.integrons	0
-per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.7.K/protein/protein.log	9477
+per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.7.K/protein/protein.log	9461
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.7.K/protein/protein.pfam.gff	610
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.7.K/protein/protein.phage	121
 per_genome/GCF_000006805.1_ASM680v1/Isles/NoNick.7.K/protein/protein.tsv	379
@@ -203,7 +203,7 @@ per_genome/GCF_000006805.1_ASM680v1/NC_002607.1.914653.island/q2R.fa	3098
 per_genome/GCF_000006805.1_ASM680v1/NC_002607.1.914653.island/uninterrupteds.txt	210
 per_genome/GCF_000006805.1_ASM680v1/NC_002607.1/in.domains.gff	222096
 per_genome/GCF_000006805.1_ASM680v1/NC_002607.1/in.fa	2014253
-per_genome/GCF_000006805.1_ASM680v1/NC_002607.1/in.gff	428847
+per_genome/GCF_000006805.1_ASM680v1/NC_002607.1/in.gff	428850
 per_genome/GCF_000006805.1_ASM680v1/NC_002607.1/in.stats	168
 per_genome/GCF_000006805.1_ASM680v1/NC_002607.1/in.trna.fa	4366
 per_genome/GCF_000006805.1_ASM680v1/NC_002608.1.340778.island/fates.txt	1170
@@ -244,7 +244,7 @@ per_genome/GCF_000006805.1_ASM680v1/NC_002608.1.8202.island/q2R.fa	21628
 per_genome/GCF_000006805.1_ASM680v1/NC_002608.1.8202.island/uninterrupteds.txt	209
 per_genome/GCF_000006805.1_ASM680v1/NC_002608.1/in.domains.gff	28061
 per_genome/GCF_000006805.1_ASM680v1/NC_002608.1/in.fa	365439
-per_genome/GCF_000006805.1_ASM680v1/NC_002608.1/in.gff	60665
+per_genome/GCF_000006805.1_ASM680v1/NC_002608.1/in.gff	60662
 per_genome/GCF_000006805.1_ASM680v1/NC_002608.1/in.stats	163
 per_genome/GCF_000006805.1_ASM680v1/NC_002608.1/in.trna.fa	0
 per_genome/GCF_000006805.1_ASM680v1/db.sids	138
@@ -257,8 +257,8 @@ per_genome/GCF_000006805.1_ASM680v1/genome.dnaRA	348
 per_genome/GCF_000006805.1_ASM680v1/genome.fa	2603366
 per_genome/GCF_000006805.1_ASM680v1/genome.gff	522780
 per_genome/GCF_000006805.1_ASM680v1/genome.island.gff	4096
-per_genome/GCF_000006805.1_ASM680v1/genome.island.merge.gff	3009
-per_genome/GCF_000006805.1_ASM680v1/genome.island.nonoverlap.gff	3009
+per_genome/GCF_000006805.1_ASM680v1/genome.island.merge.gff	3013
+per_genome/GCF_000006805.1_ASM680v1/genome.island.nonoverlap.gff	3013
 per_genome/GCF_000006805.1_ASM680v1/genome.island.rejects.gff	1185
 per_genome/GCF_000006805.1_ASM680v1/genome.ndb	32768
 per_genome/GCF_000006805.1_ASM680v1/genome.nhr	353
@@ -285,7 +285,7 @@ per_genome/GCF_000006805.1_ASM680v1/protein/protein.faa	875169
 per_genome/GCF_000006805.1_ASM680v1/protein/protein.gff	545481
 per_genome/GCF_000006805.1_ASM680v1/protein/protein.integron.tbl	1246
 per_genome/GCF_000006805.1_ASM680v1/protein/protein.integrons	0
-per_genome/GCF_000006805.1_ASM680v1/protein/protein.log	24648
+per_genome/GCF_000006805.1_ASM680v1/protein/protein.log	24654
 per_genome/GCF_000006805.1_ASM680v1/protein/protein.pfam.gff	352751
 per_genome/GCF_000006805.1_ASM680v1/protein/protein.phage	1698
 per_genome/GCF_000006805.1_ASM680v1/protein/protein.tsv	148748
@@ -295,7 +295,7 @@ per_genome/GCF_000006805.1_ASM680v1/query.sids	36
 per_genome/GCF_000006805.1_ASM680v1/resolve3.gff	2287
 per_genome/GCF_000006805.1_ASM680v1/run.log	83158
 per_genome/GCF_000006805.1_ASM680v1/tater.log	871
-per_genome/GCF_000006805.1_ASM680v1/test.fa	6821
+per_genome/GCF_000006805.1_ASM680v1/test.fa	10094
 per_genome/GCF_000006805.1_ASM680v1/trna/anal/TFalseGpi	0
 per_genome/GCF_000006805.1_ASM680v1/trna/anal/TFalseSelfoverlap	0
 per_genome/GCF_000006805.1_ASM680v1/trna/anal/TFalseTm	0

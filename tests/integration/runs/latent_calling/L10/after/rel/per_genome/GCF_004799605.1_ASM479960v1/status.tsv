@@ -1,6 +1,6 @@
 key	value
 gid	GCF_004799605.1_ASM479960v1
-input	/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/arch/GCF_004799605.1_ASM479960v1.fna
+input	/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/arch/GCF_004799605.1_ASM479960v1.fna
 tax	A
 nickname	GCF_004799605_1_ASM479960v1
 tiger_mode	cross
@@ -10,5 +10,5 @@ rc_resolve	0
 rc_typing	0
 n_islands	3
 outcome	ok
-finished_at	2026-10-20T20:24:35Z
-pipeline_commit	4bf6ac48e73087206c463830ecf90b60d9c370cc
+finished_at	2026-10-21T23:36:51Z
+pipeline_commit	9793a8f1c1cafb7ca8b78937703988565d5a4e15

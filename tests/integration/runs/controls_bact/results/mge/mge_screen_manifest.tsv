@@ -1,5 +1,5 @@
 key	value
-input_fasta	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/controls_bact/results/island_sequences.fna
+input_fasta	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/island_sequences.fna
 input_sha256	5f096a3f7ca2ce6922c8ed7b9345352ee5214e789643eed3046c5b0b0d88a6f5
 n_sequences	35
 renamed_fasta	island_seqs.renamed.fna
@@ -17,7 +17,7 @@ checkv_version	CheckV, version 1.1.1
 vs2_status	OK
 vs2_rc	0
 vs2_reason	
-vs2_version	[2026-10-20 18:48 INFO] VirSorter 2.2.4
+vs2_version	[2026-10-21 21:41 INFO] VirSorter 2.2.4
 conjscan_status	OK
 conjscan_rc	0
 conjscan_reason	
@@ -28,5 +28,5 @@ legacy_island_ids	0
 conjscan_profiles	/ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles
 conjscan_n_profiles	125
 conjscan_hits	conjscan/conjscan.domtblout
-finished_at	2026-10-20T19:07:29Z
-pipeline_commit	4bf6ac48e73087206c463830ecf90b60d9c370cc
+finished_at	2026-10-21T22:02:36Z
+pipeline_commit	9793a8f1c1cafb7ca8b78937703988565d5a4e15

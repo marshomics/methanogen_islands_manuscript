@@ -2,7 +2,7 @@
     "module": "nn_classification",
     "input": "island_seqs.renamed.fna",
     "input_md5": "5f9df0b965725f60f555d14dd33826d3",
-    "start_time": "2026-10-20T18:46:28.569969+00:00",
+    "start_time": "2026-10-21T21:38:49.281209+00:00",
     "parameters": {
         "single_window": false
     }

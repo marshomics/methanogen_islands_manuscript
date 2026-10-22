@@ -1,3 +1,3 @@
 genomes: 1 | batch size: 1 | batches: 1
 leave-one-out: True | per-genome DB: False
-run all: bash /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/CC-26/before/jobs/submit_all.sh
+run all: bash /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/CC-26/before/jobs/submit_all.sh

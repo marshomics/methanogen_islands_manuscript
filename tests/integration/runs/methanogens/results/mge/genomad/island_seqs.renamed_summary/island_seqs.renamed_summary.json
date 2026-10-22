@@ -2,7 +2,7 @@
     "module": "summary",
     "input": "island_seqs.renamed.fna",
     "input_md5": "aa0d1e54e0ba9da4ce48e7ce20bbb014",
-    "start_time": "2026-10-20T23:12:40.671663+00:00",
+    "start_time": "2026-10-22T01:16:05.749004+00:00",
     "parameters": {
         "min_score": 0.7,
         "max_fdr": 0.1,

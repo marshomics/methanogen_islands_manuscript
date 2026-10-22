@@ -1,0 +1,2 @@
+profile_id	arCOG	subsystem	tier	mge_class	n_carry_in_class	n_class	prevalence	unit	carrier_groups_in_class	carrier_groups_other	noncarrier_units_in_class	noncarrier_units_other	mixed_carrier_groups	min_attainable_p	odds_ratio	ci_low	ci_high	p	test	status	note	q_BH
+arCOG06914	arCOG06914	Phage/plasmid DNA primase (PrimPol)	plasmid/viral	unclassified	1	4	0.25	island family	1	0	2	0	0						not_tested	not_testable	1 copy group(s) of carriers < --min-carriers 5	

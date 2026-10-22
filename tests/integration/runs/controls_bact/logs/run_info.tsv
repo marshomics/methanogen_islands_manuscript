@@ -1,10 +1,10 @@
 key	value
 run	controls_bact
-pipeline_commit	4bf6ac48e73087206c463830ecf90b60d9c370cc
+pipeline_commit	9793a8f1c1cafb7ca8b78937703988565d5a4e15
 tracked_changes	0
-command	bash /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/run_pipeline.sh -o /ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/controls_bact -j 4 -i /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/74229608-29b5-42d6-ae04-e4ff08d5ae9b/genomes_bact -t B --compare /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/tests/integration/controls_metadata.tsv --gtdb-meta /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/tests/integration/controls_bact_gtdb_r207.tsv --defensefinder /ebio/abt3_scratch/jmarsh/software/science/integration/control_inputs/defense_systems_combined.tsv --gff-dir /ebio/abt3_scratch/jmarsh/software/science/integration/control_inputs/gff --defensefinder-models /ebio/abt3_scratch/jmarsh/software/science/integration/df_models --annotate-cargo --reblast --cluster-islands --rda --betadiv --crispr --replication-arcogs --extra-analyses --classify-mge --genomad-db /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/genomad/db/genomad_db --checkv-db /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/checkv/db/checkv-db-v1.5 --virsorter-db /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/virsorter/db/db --conjscan-profiles /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles 
+command	bash /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/run_pipeline.sh -o /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact -j 4 -i /ebio/abt3_scratch/jmarsh/software/science/.claude-science/jobs/74229608-29b5-42d6-ae04-e4ff08d5ae9b/genomes_bact -t B --compare /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/tests/integration/controls_metadata.tsv --gtdb-meta /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/tests/integration/controls_bact_gtdb_r207.tsv --defensefinder /ebio/abt3_scratch/jmarsh/software/science/integration/control_inputs/defense_systems_combined.tsv --gff-dir /ebio/abt3_scratch/jmarsh/software/science/integration/control_inputs/gff --defensefinder-models /ebio/abt3_scratch/jmarsh/software/science/integration/df_models --annotate-cargo --reblast --cluster-islands --rda --betadiv --crispr --replication-arcogs --extra-analyses --classify-mge --genomad-db /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/genomad/db/genomad_db --checkv-db /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/checkv/db/checkv-db-v1.5 --virsorter-db /ebio/abt3_scratch/jmarsh/archaea_plasmids/db/final_db/virsorter/db/db --conjscan-profiles /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles 
 exit_code	0
-outdir	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/controls_bact
-started_at	2026-10-20T16:55:31Z
-finished_at	2026-10-20T19:08:53Z
-host	node518
+outdir	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact
+started_at	2026-10-21T19:18:45Z
+finished_at	2026-10-21T22:04:26Z
+host	node602

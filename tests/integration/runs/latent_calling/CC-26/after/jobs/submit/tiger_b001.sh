@@ -3,7 +3,7 @@
 #$ -pe parallel 1
 #$ -l h_rt=48:0:0
 #$ -l h_vmem=8G
-#$ -o /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/CC-26/after/jobs/stdout/mi_lc26_b001.out
+#$ -o /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/CC-26/after/jobs/stdout/mi_lc26_b001.out
 #$ -j y
 #$ -cwd
 #$ -V
@@ -12,13 +12,13 @@
 set -uo pipefail
 export PATH="/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin:/usr/bin:/bin"
 export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-4}"  # thread pools vs h_vmem (CC-26)
-export OUTBASE=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/CC-26/after/per_genome TAX=A CPU=1 LEAVE_ONE_OUT=1 TIGER_MODE=auto
-export RESOLVE_LOGIC=lenient TIGER_BIN=/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin TIGER_DB=/ebio/abt3_scratch/jmarsh/software/meth_islands/output/refdb/all_genomes GENOME_TO_DB=''
-export ASSEMBLY_INFO='' MI_PIPELINE_COMMIT=4bf6ac48e73087206c463830ecf90b60d9c370cc
-RUNNER=/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/bin/run_one_genome.sh
-LIST=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/CC-26/after/jobs/batches/batch_001.list
-LEDGER=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/CC-26/after/jobs/failed/batch_001.exit_codes.tsv
-FAILED=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/CC-26/after/jobs/failed/batch_001.list
+export OUTBASE=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/CC-26/after/per_genome TAX=A CPU=1 LEAVE_ONE_OUT=1 TIGER_MODE=auto
+export RESOLVE_LOGIC=lenient TIGER_BIN=/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin TIGER_DB=/ebio/abt3_scratch/jmarsh/software/meth_islands/output/refdb/all_genomes GENOME_TO_DB=''
+export ASSEMBLY_INFO='' MI_PIPELINE_COMMIT=9793a8f1c1cafb7ca8b78937703988565d5a4e15
+RUNNER=/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/bin/run_one_genome.sh
+LIST=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/CC-26/after/jobs/batches/batch_001.list
+LEDGER=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/CC-26/after/jobs/failed/batch_001.exit_codes.tsv
+FAILED=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/CC-26/after/jobs/failed/batch_001.list
 mkdir -p "$OUTBASE" "$(dirname "$LEDGER")"
 : > "$LEDGER"
 tr '\n' '\0' < "$LIST" | xargs -0 -n 1 -P 1 bash -c \

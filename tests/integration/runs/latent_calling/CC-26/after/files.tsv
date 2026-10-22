@@ -21,7 +21,7 @@ per_genome/V107_i2/Isles/V107_i2.11.CMD/protein/protein.faa	3532
 per_genome/V107_i2/Isles/V107_i2.11.CMD/protein/protein.gff	2408
 per_genome/V107_i2/Isles/V107_i2.11.CMD/protein/protein.integron.tbl	1207
 per_genome/V107_i2/Isles/V107_i2.11.CMD/protein/protein.integrons	0
-per_genome/V107_i2/Isles/V107_i2.11.CMD/protein/protein.log	9488
+per_genome/V107_i2/Isles/V107_i2.11.CMD/protein/protein.log	9472
 per_genome/V107_i2/Isles/V107_i2.11.CMD/protein/protein.pfam.gff	1054
 per_genome/V107_i2/Isles/V107_i2.11.CMD/protein/protein.phage	125
 per_genome/V107_i2/Isles/V107_i2.11.CMD/protein/protein.tsv	715
@@ -64,7 +64,7 @@ per_genome/V107_i2/Isles/V107_i2.39.zitB/protein/protein.faa	13464
 per_genome/V107_i2/Isles/V107_i2.39.zitB/protein/protein.gff	8403
 per_genome/V107_i2/Isles/V107_i2.39.zitB/protein/protein.integron.tbl	1208
 per_genome/V107_i2/Isles/V107_i2.39.zitB/protein/protein.integrons	0
-per_genome/V107_i2/Isles/V107_i2.39.zitB/protein/protein.log	9462
+per_genome/V107_i2/Isles/V107_i2.39.zitB/protein/protein.log	9488
 per_genome/V107_i2/Isles/V107_i2.39.zitB/protein/protein.pfam.gff	3677
 per_genome/V107_i2/Isles/V107_i2.39.zitB/protein/protein.phage	125
 per_genome/V107_i2/Isles/V107_i2.39.zitB/protein/protein.tsv	2314
@@ -181,7 +181,7 @@ per_genome/V107_i2/islander/V107_i2_c1/in.islandOverlapped.gff	0
 per_genome/V107_i2/islander/V107_i2_c1/in.islander.log	21612
 per_genome/V107_i2/islander/V107_i2_c1/in.ndb	20480
 per_genome/V107_i2/islander/V107_i2_c1/in.nhr	73
-per_genome/V107_i2/islander/V107_i2_c1/in.nin	96
+per_genome/V107_i2/islander/V107_i2_c1/in.nin	104
 per_genome/V107_i2/islander/V107_i2_c1/in.njs	407
 per_genome/V107_i2/islander/V107_i2_c1/in.not	20
 per_genome/V107_i2/islander/V107_i2_c1/in.nsq	458120
@@ -202,7 +202,7 @@ per_genome/V107_i2/islander/protein/protein.faa	635522
 per_genome/V107_i2/islander/protein/protein.gff	381472
 per_genome/V107_i2/islander/protein/protein.integron.tbl	1195
 per_genome/V107_i2/islander/protein/protein.integrons	0
-per_genome/V107_i2/islander/protein/protein.log	21229
+per_genome/V107_i2/islander/protein/protein.log	21235
 per_genome/V107_i2/islander/protein/protein.pfam.gff	255477
 per_genome/V107_i2/islander/protein/protein.phage	510
 per_genome/V107_i2/islander/protein/protein.tsv	106510

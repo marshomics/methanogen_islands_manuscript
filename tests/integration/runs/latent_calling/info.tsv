@@ -1,5 +1,5 @@
 key	value
-pipeline_commit	4bf6ac48e73087206c463830ecf90b60d9c370cc
+pipeline_commit	9793a8f1c1cafb7ca8b78937703988565d5a4e15
 tracked_changes	0
 baseline_commit	ff6896083f8d3c8c87743e119aa4513664061481
 original_tree	/ebio/abt3_scratch/jmarsh/software/meth_islands
@@ -14,9 +14,9 @@ genome_CC08	GCF_000006805.1_ASM680v1
 genome_CC26	V107_i2
 db_CC08	makeblastdb -dbtype nucl -parse_seqids of the 3 H. salinarum genomes (refdb_arch)
 db_CC26	/ebio/abt3_scratch/jmarsh/software/meth_islands/output/refdb/all_genomes
-host	node522
-sge_job	6265701
+host	node609
+sge_job	6277924
 slots	2
-started	2026-10-20T19:09:33Z
+started	2026-10-21T22:05:52Z
 slots_used	2 (L10 -j 2)
-finished	2026-10-20T20:24:36Z
+finished	2026-10-21T23:36:55Z

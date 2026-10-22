@@ -1,0 +1,64 @@
+key	value
+refs_faa_sha256	86879935eb58b9f2f9225dc9c97dd96e09513b39e52b8c66e5e8a40acf1271de
+families_tsv_sha256	289d6c0d439a484285fa3e385ffe04164a2d52e9849333322f1c9971d80aa63a
+screen_config_sha256	67db43fc6a7690be7890be9060191783e18edcb930cd17ad1c893d4964b3f90c
+n_references	386
+n_genomes_searched	59
+genomes_without_proteome	
+n_accepted_proteins	276
+n_islands	84
+n_islands_credited	14
+pyhmmer_version	0.12.3
+pipeline_commit	9793a8f1c1cafb7ca8b78937703988565d5a4e15
+threshold_evalue	1e-05
+threshold_dom_evalue	0.001
+threshold_ref_cov	0.3
+threshold_target_cov	0.5
+threshold_margin_bits	0.0
+paralog_identity_C01	0.9
+paralog_identity_C03	0.9
+paralog_identity_C04	0.9
+paralog_identity_C08	0.6
+paralog_identity_C16	0.9
+class_C01	paralog_prone
+class_C02	plasmid_specific
+class_C03	paralog_prone
+class_C04	paralog_prone
+class_C05	plasmid_specific
+class_C06	plasmid_specific
+class_C07	plasmid_specific
+class_C08	paralog_prone
+class_C09	plasmid_specific
+class_C10	plasmid_specific
+class_C11	plasmid_specific
+class_C12	plasmid_specific
+class_C13	plasmid_specific
+class_C14	plasmid_specific
+class_C15	plasmid_specific
+class_C16	paralog_prone
+basis_family:C01	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C02	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C03	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C04	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C05	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C06	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C07	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C08	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C09	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C10	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C11	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C12	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C13	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C14	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C15	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_family:C16	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_paralog_identity:C01	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_paralog_identity:C03	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_paralog_identity:C04	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_paralog_identity:C08	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_paralog_identity:C16	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_threshold:dom_evalue	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_threshold:evalue	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_threshold:margin_bits	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_threshold:ref_cov	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)
+basis_threshold:target_cov	calibration e2ae1a3 (morty SGE 6271393; tests/tiers/evidence/archrep_calibration_*.tsv)

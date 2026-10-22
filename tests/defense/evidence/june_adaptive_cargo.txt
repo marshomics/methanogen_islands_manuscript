@@ -1,10 +1,10 @@
-pipeline_commit: 7fb5de9afb8284bf380db3b3b0d217ffab2f9c17
-generated_utc: 2026-10-19 09:22:24
-run_dir: /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_7fb5de9
+pipeline_commit: 9793a8f1c1cafb7ca8b78937703988565d5a4e15
+generated_utc: 2026-10-22 01:18:11
+run_dir: /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_9793a8f
 environment: python 3.12.3, pandas 2.3.3, numpy 2.5.4, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.9.1, pyhmmer 0.12.3
 == steps (rc, seconds, command)
-convert	rc=0	1s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python tests/defense/defense_june_inputs.py /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_7fb5de9/in --island-fasta /ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/island_sequences.fna
-adaptive_cargo	rc=0	15s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python bin/adaptive_cargo.py --genes /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_7fb5de9/in/island_genes.tsv --island-calls /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_7fb5de9/in/island_calls.tsv --genome-table /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_7fb5de9/in/genome_table.tsv --metadata /ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/nanopore_metadata_cds.txt --allow-missing-metadata --domain A --curated-cargo /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_7fb5de9/cargo/curated_cargo.tsv --defense-islands-dir /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_7fb5de9/defense_islands --outdir /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_7fb5de9/adaptive_cargo
+convert	rc=0	7s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python tests/defense/defense_june_inputs.py /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_9793a8f/in --island-fasta /ebio/abt3_scratch/jmarsh/software/meth_islands/output/results/island_sequences.fna
+adaptive_cargo	rc=0	24s	/ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python bin/adaptive_cargo.py --genes /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_9793a8f/in/island_genes.tsv --island-calls /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_9793a8f/in/island_calls.tsv --genome-table /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_9793a8f/in/genome_table.tsv --metadata /ebio/abt3_scratch/jmarsh/software/science/integration/repo_def_9793a8f/nanopore_metadata_cds.txt --allow-missing-metadata --domain A --curated-cargo /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_9793a8f/cargo/curated_cargo.tsv --defense-islands-dir /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_9793a8f/defense_islands --outdir /ebio/abt3_scratch/jmarsh/software/science/integration/defense_evidence_9793a8f/adaptive_cargo
 == tagged genes per category: baseline (substring panel on product) -> fixed
 cobalamin_corrinoid	6	->	4
 crispr_cas	0	->	2
@@ -41,7 +41,7 @@ island_universe_source	island_calls
 islands_without_genes	0
 islands_with_any_category	52
 islands_with_curated_evidence	33
-panel	/ebio/abt3_scratch/jmarsh/software/meth_islands_fixed/hmms/adaptive_cargo_panel.tsv
+panel	/ebio/abt3_scratch/jmarsh/software/science/integration/repo_def_9793a8f/hmms/adaptive_cargo_panel.tsv
 domain	A
 islands_with_restriction_modification	31
 islands_with_crispr_cas	2

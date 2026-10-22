@@ -1,0 +1,13 @@
+accession	cluster	family	family_class	n_on_islands	n_outside_islands
+GCF_000006805.1	C03	pHH1-type RepH	paralog_prone	0	5
+GCF_000006805.1	C04	pTN2-type SF1 helicase	paralog_prone	0	1
+GCF_000006805.1	C08	pTAU4-type MCM	paralog_prone	0	1
+GCF_000006805.1	C16	pFZ1-type Orc1/Cdc6	paralog_prone	0	15
+GCF_000069025.1	C03	pHH1-type RepH	paralog_prone	0	5
+GCF_000069025.1	C04	pTN2-type SF1 helicase	paralog_prone	0	1
+GCF_000069025.1	C08	pTAU4-type MCM	paralog_prone	0	1
+GCF_000069025.1	C16	pFZ1-type Orc1/Cdc6	paralog_prone	0	15
+GCF_004799605.1	C03	pHH1-type RepH	paralog_prone	0	2
+GCF_004799605.1	C04	pTN2-type SF1 helicase	paralog_prone	0	1
+GCF_004799605.1	C08	pTAU4-type MCM	paralog_prone	0	1
+GCF_004799605.1	C16	pFZ1-type Orc1/Cdc6	paralog_prone	0	15

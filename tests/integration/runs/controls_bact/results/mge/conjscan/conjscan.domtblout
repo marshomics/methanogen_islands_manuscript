@@ -1,0 +1,1628 @@
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd411.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd411.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:31 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd419_1.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd419_1.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:31 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd419a.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd419a.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:31 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd419b.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd419b.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:31 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd424.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_cd424.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:31 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1346.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1346.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:31 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1347.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1347.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:31 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1350.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1350.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:31 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1354.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1354.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1365.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1365.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1369.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_gbs1369.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgB.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgB.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgC.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgC.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgF.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgF.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgHa.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgHa.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgHb.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgHb.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgIa.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgIa.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgIb.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgIb.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgIc.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgIc.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgK.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgK.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgL.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_prgL.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsC.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsC.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsD.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsD.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsF.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsF.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsG.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsG.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsJ.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsJ.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsL.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FATA_trsL.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf13.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf13.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf14.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf14.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf15.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf15.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf17a.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf17a.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf17b.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf17b.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf19.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf19.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf23.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/FA_orf23.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traE.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traE.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traF.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traF.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traH.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traH.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traI.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traI.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traJ.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traJ.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traK.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traK.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traL.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traL.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:32 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traM.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traM.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traN.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traN.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traO.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traO.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traP.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traP.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traQ.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_B_traQ.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7204.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7204.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7205.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7205.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7207.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7207.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7208.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7208.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7209.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7209.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7210.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7210.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7211.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7211.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7212.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_C_alr7212.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traB.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traB.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traE.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traE.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traF.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traF.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traG.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traG.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traH.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traH.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traK.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traK.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traL.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traL.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traN.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traN.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traU.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traU.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traV.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traV.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traW.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_traW.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_trbC.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_F_trbC.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc10.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc10.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc11.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc11.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc12.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc12.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc13.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc13.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc14.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc14.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc15.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc15.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:33 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc17.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc17.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc18.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc18.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+isl000035_43         -            118 G_tfc19              -            509   4.7e-45  150.7  11.6   1   1   3.1e-48     5e-45  150.6  11.6   362   480     1   114     1   118 0.98 # 45472 # 45828 # -1 # ID=35_43;partial=00;start_type=ATG;rbs_motif=GGA/GAG/AGG;rbs_spacer=5-10bp;genetic_code=11;gc_cont=0.538
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc19.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc19.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc2.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc2.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc22.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc22.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc23.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc23.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc24.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc24.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc3.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc3.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc5.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc5.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc7.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc7.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc8.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc8.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc9.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_G_tfc9.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traE.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traE.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traI.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traI.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traK.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traK.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traL.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traL.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traM.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traM.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traN.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traN.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traO.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traO.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traP.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traP.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traQ.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traQ.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traR.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traR.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traT.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traT.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traU.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traU.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traV.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traV.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traW.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traW.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traY.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_traY.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_trbA.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_trbA.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:34 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_trbB.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_I_trbB.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBB.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBB.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBC.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBC.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBF.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBF.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBH.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBH.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBM.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBM.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBP1.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBP1.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBP2.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBP2.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBP3.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBP3.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+isl000013_20         -            500 MOBQ                 -            217   1.1e-63  211.5   0.6   1   1   1.3e-66   1.1e-63  211.5   0.6     1   215     1   201     1   205 0.97 # 14147 # 15649 # -1 # ID=13_20;partial=00;start_type=ATG;rbs_motif=GGA/GAG/AGG;rbs_spacer=11-12bp;genetic_code=11;gc_cont=0.433
+isl000032_20         -            500 MOBQ                 -            217   1.1e-63  211.5   0.6   1   1   1.3e-66   1.1e-63  211.5   0.6     1   215     1   201     1   205 0.97 # 14151 # 15653 # -1 # ID=32_20;partial=00;start_type=ATG;rbs_motif=GGA/GAG/AGG;rbs_spacer=11-12bp;genetic_code=11;gc_cont=0.434
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBQ.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBQ.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBT.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBT.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBV.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_MOBV.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB1.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB1.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB10.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB10.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB11.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB11.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB2.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB2.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB3.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB3.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB5.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB5.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB6.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB6.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB8.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB8.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB9.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_T_virB9.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_t4cp1.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_t4cp1.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_t4cp2.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_t4cp2.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_tcpA.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_tcpA.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_virb4.hmm
+# Target file:     /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa
+# Option settings: hmmsearch -o /dev/null --domtblout /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/conjscan/one.domtblout --cut_ga --cpu 4 /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles/T4SS_virb4.hmm /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact/results/mge/genomad/island_seqs.renamed_annotate/island_seqs.renamed_proteins.faa 
+# Current dir:     /ebio/abt3_scratch/jmarsh/software/science/integration/wave_9793a8f
+# Date:            Wed Oct 21 22:02:35 2026
+# [ok]

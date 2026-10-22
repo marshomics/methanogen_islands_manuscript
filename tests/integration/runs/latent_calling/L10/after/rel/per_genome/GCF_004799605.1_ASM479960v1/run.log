@@ -1,31 +1,31 @@
-=== GCF_004799605.1_ASM479960v1  start Tue Oct 20 20:03:58 MET 2026  input=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/arch/GCF_004799605.1_ASM479960v1.fna  tax=A  tiger_mode=cross (3 contigs (draft assembly))  resolve=lenient ===
-reference DB: /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/refdb/all_genomes (combined; manifest /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/refdb/refdb_genomes.tsv; query member: yes)
-Created nucleotide BLAST (alias) database /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db with 8 sequences
+=== GCF_004799605.1_ASM479960v1  start Wed Oct 21 23:14:33 MET 2026  input=/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/arch/GCF_004799605.1_ASM479960v1.fna  tax=A  tiger_mode=cross (3 contigs (draft assembly))  resolve=lenient ===
+reference DB: /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/refdb/all_genomes (combined; manifest /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/refdb/refdb_genomes.tsv; query member: yes)
+Created nucleotide BLAST (alias) database /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db with 8 sequences
 leave-one-out: removed 3 of 11 reference sequences; 8 remain
 --- islander --- (in islander/) islander.pl -verbose -tax A -cpu 1 -nickname GCF_004799605_1_ASM479960v1 -circle L genome.fa
-Called "/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/islander.pl -verbose -tax A -cpu 1 -nickname GCF_004799605_1_ASM479960v1 -circle L genome.fa" on Tue Oct 20 20:03:59 2026
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tater.pl -tax A -gencode 11 -nickname GCF_004799605_1_ASM479960v1 -verbose  genome.fa > tater.log 2>&1
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tater.pl -tax A -gencode 11 -nickname GCF_004799605_1_ASM479960v1 -verbose  genome.fa > tater.log 2>&1' succeeded
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/dnaStats.pl -circle L   -verbose genome
-/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db
+Called "/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/islander.pl -verbose -tax A -cpu 1 -nickname GCF_004799605_1_ASM479960v1 -circle L genome.fa" on Wed Oct 21 23:14:34 2026
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tater.pl -tax A -gencode 11 -nickname GCF_004799605_1_ASM479960v1 -verbose  genome.fa > tater.log 2>&1
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tater.pl -tax A -gencode 11 -nickname GCF_004799605_1_ASM479960v1 -verbose  genome.fa > tater.log 2>&1' succeeded
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/dnaStats.pl -circle L   -verbose genome
+/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db
 Reading file genome.fa
 Reading taxonomy file
 Taxonomy B not resolveable; using default, Bacteria
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/relAbun.pl genome.fa > genome.dnaRA
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/relAbun.pl genome.fa > genome.dnaRA
 Reading file genome.dnaRA
-Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/housekeep_enrich.txt
-Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/foreign_enrich.txt
+Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/housekeep_enrich.txt
+Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/foreign_enrich.txt
 Reading file genome.gff
 Reading file protein/protein.domains.gff
 Reading file trna/ttm.fa
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/dnaStats.pl -circle L   -verbose genome' succeeded
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/dnaStats.pl -circle L   -verbose genome' succeeded
 Reading file genome.stats
 Changing to NZ_CP038631.1 directory
 Running command: makeblastdb -in in.fa -out in -dbtype nucl > /dev/null
 Command 'makeblastdb -in in.fa -out in -dbtype nucl > /dev/null' succeeded
 Running command: blastn -query in.trna.fa -db in -outfmt 6 -dust no -task  blastn > in.trnablast
 Command 'blastn -query in.trna.fa -db in -outfmt 6 -dust no -task  blastn > in.trnablast' succeeded
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log
 isleLseq: CAACGGTTATACCGACCACCCTGCTATGTGCACGTGTGGGCGCGTAGCTCAGCGGACAGAGCACTTGGTTCCGGACCAAGATGTCAGGGGTTCAAATCCCTTCGCGCCCGTGTTCTGCGTTCCATCGCGGCTCCTCCACCAGCTTCGGTGGTCCGCGCCCGGTGGTGTGTCACTCCCTGCTGGAGCGGTTGCTGTCCACCG
 isleRseq: TGGTATACCGAGCGGCCGACTGATCATCGGTCCGCTGTGACGACCCTCTGGAGTTCCGAGGCGCACCGGAGATATCAGTCGATCGGGGGTTCAAATCCCTCCGGCCCCATTCTGCAAAAAAGTACTTCGGAAGCTCTTGCCGGCTTCCGTTTACTTCACGTAAATCCACCAGCGTCGGCTCCGCGGGGTGGTCCGCGTGAG
 isleLseq: AGAAGTCTGAAGTACAGCCACCGGCTCAACCAGTATGCGGGCTCGTAGATCAGCGGTAGATCGCTTCCTTCGCAAGGAAGAGGCCCTGGGTTCAAATCCCAGCGAGTCCATCCTTCTCCCATCCCATCGCCCACCAGCGCCGCCATTGTTCGGCACTGGGTCGCACACGCCGCCCGCAGTCCACAGCCGAGTGGCCCAGGG
@@ -82,56 +82,56 @@ isleLseq: AAGGCTCATACGTGAGAGTGCTGTCGTCTCTTGGTAATGCGAACTCGGCTGTGGGACGCCGCCAGCGCCG
 isleRseq: ATGGACGCTCCTCAACCCGGAGCGTCACGCCCAACACCCTACAAAGCGGCCGCTAAGTGTTTGAAAATGCGGGAAACGGGGTAAGTGTGTAGTGGGCCGgCGCGAATTCGAATCGCGGTTACGGCCACCCGAAGGCCGAAGGATACCAAGCTACCCCACCGGCCCGCACGTGAGAGAATGGCCGTTGTGGATTTAACGGTT
 isleLseq: ATCGATCCGTTCAATCGTCTCATCGGTGGCGTTGTGGAGCAGGTGGAGCTTCGCTTGCCTTGTTTTGCCACCGATTGAGGGAAGTTTCAGACTCTCTCCCggGAAGATTCCGTCAAGCTAACCAGGAATTGGACGCCGTCTGGCGATATGGCATCGCTCAGACGGCTTGCTTGGATGTGTCGAAACCTTGCCAAACAGCAC
 isleRseq: TGTGACTGGCCGCCGTCCGGCGGTTTTCGCGTTCGGAATGTGGAGCGGTAGCGTGGGCGACCCCGGGGTAGGGGTGTCGTGTACGCCAGAAGTAGTCCCGggAAGATTCGAACTTCCGTCGAAGCCCCCAGAAGGCTTCAGGATTGGCCACTACCCTACGGGACTGCGTGGCTGCACCAGACAAAACGGGTGTGGTGGTTA
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log' succeeded
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log' succeeded
 Changing to NZ_CP038632.1 directory
 Running command: makeblastdb -in in.fa -out in -dbtype nucl > /dev/null
 Command 'makeblastdb -in in.fa -out in -dbtype nucl > /dev/null' succeeded
 Running command: blastn -query in.trna.fa -db in -outfmt 6 -dust no -task  blastn > in.trnablast
 Warning: [blastn] Query is Empty!
 Command 'blastn -query in.trna.fa -db in -outfmt 6 -dust no -task  blastn > in.trnablast' succeeded
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log' succeeded
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log' succeeded
 Changing to NZ_CP038633.1 directory
 Running command: makeblastdb -in in.fa -out in -dbtype nucl > /dev/null
 Command 'makeblastdb -in in.fa -out in -dbtype nucl > /dev/null' succeeded
 Running command: blastn -query in.trna.fa -db in -outfmt 6 -dust no -task  blastn > in.trnablast
 Warning: [blastn] Query is Empty!
 Command 'blastn -query in.trna.fa -db in -outfmt 6 -dust no -task  blastn > in.trnablast' succeeded
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log' succeeded
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/island_finder.pl in genome -nickname GCF_004799605_1_ASM479960v1 -verbose -criterion score > in.islander.log' succeeded
 Islander contig NZ_CP038631.1: 747 candidate(s) from tRNA fragment hits, 1 island(s) written
 Islander contig NZ_CP038632.1: 0 candidate(s) from tRNA fragment hits, 0 island(s) written
 Islander contig NZ_CP038633.1: 0 candidate(s) from tRNA fragment hits, 0 island(s) written
---- tiger --- tiger.pl -verbose -tax A -cpu 1 -nickname GCF_004799605_1_ASM479960v1 -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -fasta genome.fa -cross cross
-Called "/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tiger.pl -verbose -tax A -cpu 1 -nickname GCF_004799605_1_ASM479960v1 -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -fasta genome.fa -cross cross" on Tue Oct 20 20:12:50 2026
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tater.pl -tax A -gencode 11 -circle L -nickname GCF_004799605_1_ASM479960v1 -verbose  genome
-Called on 2026-10-20/20:12:50. perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tater.pl -tax A -gencode 11 -circle L -nickname GCF_004799605_1_ASM479960v1 -verbose genome
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tfind.pl A .. > tfind.log 2>&1
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tfind.pl A .. > tfind.log 2>&1' succeeded
+--- tiger --- tiger.pl -verbose -tax A -cpu 1 -nickname GCF_004799605_1_ASM479960v1 -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -fasta genome.fa -cross cross
+Called "/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tiger.pl -verbose -tax A -cpu 1 -nickname GCF_004799605_1_ASM479960v1 -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -fasta genome.fa -cross cross" on Wed Oct 21 23:24:27 2026
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tater.pl -tax A -gencode 11 -circle L -nickname GCF_004799605_1_ASM479960v1 -verbose  genome
+Called on 2026-10-21/23:24:28. perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tater.pl -tax A -gencode 11 -circle L -nickname GCF_004799605_1_ASM479960v1 -verbose genome
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tfind.pl A .. > tfind.log 2>&1
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tfind.pl A .. > tfind.log 2>&1' succeeded
 Running command: prokka --rfam --prefix protein --locustag genome --gcode 11 --kingdom Archaea --cpus 1 --notrna --outdir ./ --force --quiet --locustag GCF_004799605_1_ASM479960v1 ../temp.fa
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g
 [tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
 [tbl2asn-forever] Correcting dates in .//protein.gbf
 [tbl2asn-forever] Correcting dates in .//protein.sqn
-[tbl2asn-forever] Dates changed from 01-JAN-2019 to 20-OCT-2026
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 21-OCT-2026
 Command 'prokka --rfam --prefix protein --locustag genome --gcode 11 --kingdom Archaea --cpus 1 --notrna --outdir ./ --force --quiet --locustag GCF_004799605_1_ASM479960v1 ../temp.fa' succeeded
-Running command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1' succeeded
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/integrase_domain_pfams.txt -cpu 1   --verbose
-Skipping command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm protein.faa > /dev/null
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/dom_to_gff.pl -gffin protein.gff -dom protein.domtbl -protgff protein.pfam.gff -domgff protein.domains.gff
+Running command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1' succeeded
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/integrase_domain_pfams.txt -cpu 1   --verbose
+Skipping command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm protein.faa > /dev/null
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/dom_to_gff.pl -gffin protein.gff -dom protein.domtbl -protgff protein.pfam.gff -domgff protein.domains.gff
 2515 gffs
 8 tyrosine recombinase family members
 8 integrases after removal of 0 xers
-Running command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --acc --tblout protein.integron.tbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/intI_Cterm.hmm protein.faa > /dev/null
+Running command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --acc --tblout protein.integron.tbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/intI_Cterm.hmm protein.faa > /dev/null
 24 reference Int-associated domains
 7 phage integrases after removal of 0 integrons and 1 with better non-int Pfam calls
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/integrase_domain_pfams.txt -cpu 1   --verbose' succeeded
-Running command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1' succeeded
-Running command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1' succeeded
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/integrase_domain_pfams.txt -cpu 1   --verbose' succeeded
+Running command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1' succeeded
+Running command: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1' succeeded
 112: GCF_004799605_1_ASM479960v1_00233
 112: GCF_004799605_1_ASM479960v1_00234
 112: GCF_004799605_1_ASM479960v1_00259
@@ -175,295 +175,295 @@ Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6a
 112: GCF_004799605_1_ASM479960v1_02515
 112: GCF_004799605_1_ASM479960v1_02516
 2571 gff lines
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tater.pl -tax A -gencode 11 -circle L -nickname GCF_004799605_1_ASM479960v1 -verbose  genome' succeeded
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/dnaStats.pl -circle L   -verbose genome
-/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tater.pl -tax A -gencode 11 -circle L -nickname GCF_004799605_1_ASM479960v1 -verbose  genome' succeeded
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/dnaStats.pl -circle L   -verbose genome
+/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db
 Reading file genome.fa
 Reading taxonomy file
 Taxonomy B not resolveable; using default, Bacteria
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/relAbun.pl genome.fa > genome.dnaRA
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/relAbun.pl genome.fa > genome.dnaRA
 Reading file genome.dnaRA
-Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/housekeep_enrich.txt
-Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/foreign_enrich.txt
+Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/housekeep_enrich.txt
+Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/foreign_enrich.txt
 Reading file genome.gff
 Reading file protein/protein.domains.gff
 Reading file trna/ttm.fa
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/dnaStats.pl -circle L   -verbose genome' succeeded
-Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.stats
-Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.gff
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/dnaStats.pl -circle L   -verbose genome' succeeded
+Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.stats
+Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.gff
 49 mobs
-Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/../db/housekeep_enrich.txt
-Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/../db/foreign_enrich.txt
+Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/../db/housekeep_enrich.txt
+Reading file /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/../db/foreign_enrich.txt
 Island mode initiated
 Island test for Y-Int.1
-Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 847009 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
-Running command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
-Command 'makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null' succeeded
+Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 847009 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
+Running command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
+Command 'makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null' succeeded
 command 'blastdbcmd -db genome -dbtype nucl -entry all -outfmt '%a %l'' yielded 3 entry lengths
 Running command: echo '>q1L query:NZ_CP038631.1:832010-847059,plus' > q1L.fa
 Command 'echo '>q1L query:NZ_CP038631.1:832010-847059,plus' > q1L.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 832010-847059 -strand plus -outfmt %s >> q1L.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 832010-847059 -strand plus -outfmt %s >> q1L.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
 Running command: echo '>q1R query:NZ_CP038631.1:846959-862008,minus' > q1R.fa
 Command 'echo '>q1R query:NZ_CP038631.1:846959-862008,minus' > q1R.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 846959-862008 -strand minus -outfmt %s >> q1R.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 846959-862008 -strand minus -outfmt %s >> q1R.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
-Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
-Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
+Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
+Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
 Running command: blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast
 Command 'blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast' succeeded
-Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
-Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
+Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
+Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
 Running command: blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast
 Command 'blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast' succeeded
 Island test for Y-Int.2
-Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 968343 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
-Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
+Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 968343 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
+Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
 command 'blastdbcmd -db genome -dbtype nucl -entry all -outfmt '%a %l'' yielded 3 entry lengths
 Running command: echo '>q1L query:NZ_CP038631.1:953344-968393,plus' > q1L.fa
 Command 'echo '>q1L query:NZ_CP038631.1:953344-968393,plus' > q1L.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 953344-968393 -strand plus -outfmt %s >> q1L.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 953344-968393 -strand plus -outfmt %s >> q1L.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
 Running command: echo '>q1R query:NZ_CP038631.1:968293-983342,minus' > q1R.fa
 Command 'echo '>q1R query:NZ_CP038631.1:968293-983342,minus' > q1R.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 968293-983342 -strand minus -outfmt %s >> q1R.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 968293-983342 -strand minus -outfmt %s >> q1R.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
-Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
-Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
+Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
+Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
 Running command: blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast
 Command 'blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast' succeeded
-Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
-Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
+Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
+Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
 Running command: blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast
 Warning: [blastn] Query is Empty!
 Command 'blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast' succeeded
 Island test for Y-Int.3
-Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 1044095 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
-Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
+Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 1044095 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
+Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
 command 'blastdbcmd -db genome -dbtype nucl -entry all -outfmt '%a %l'' yielded 3 entry lengths
 Running command: echo '>q1L query:NZ_CP038631.1:1029096-1044145,plus' > q1L.fa
 Command 'echo '>q1L query:NZ_CP038631.1:1029096-1044145,plus' > q1L.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1029096-1044145 -strand plus -outfmt %s >> q1L.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1029096-1044145 -strand plus -outfmt %s >> q1L.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
 Running command: echo '>q1R query:NZ_CP038631.1:1044045-1059094,minus' > q1R.fa
 Command 'echo '>q1R query:NZ_CP038631.1:1044045-1059094,minus' > q1R.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1044045-1059094 -strand minus -outfmt %s >> q1R.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1044045-1059094 -strand minus -outfmt %s >> q1R.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
-Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
-Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
+Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
+Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
 Running command: blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast
 Command 'blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast' succeeded
-Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
-Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
+Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
+Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
 Running command: blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast
 Command 'blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast' succeeded
 Island test for Y-Int.4
-Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 1628709 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
-Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
+Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 1628709 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
+Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
 command 'blastdbcmd -db genome -dbtype nucl -entry all -outfmt '%a %l'' yielded 3 entry lengths
 Running command: echo '>q1L query:NZ_CP038631.1:1613710-1628759,plus' > q1L.fa
 Command 'echo '>q1L query:NZ_CP038631.1:1613710-1628759,plus' > q1L.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1613710-1628759 -strand plus -outfmt %s >> q1L.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1613710-1628759 -strand plus -outfmt %s >> q1L.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
 Running command: echo '>q1R query:NZ_CP038631.1:1628659-1643708,minus' > q1R.fa
 Command 'echo '>q1R query:NZ_CP038631.1:1628659-1643708,minus' > q1R.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1628659-1643708 -strand minus -outfmt %s >> q1R.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1628659-1643708 -strand minus -outfmt %s >> q1R.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
-Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
-Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
+Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
+Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
 Running command: blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast
 Command 'blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast' succeeded
-Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
-Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
+Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
+Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
 Running command: blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast
 Command 'blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast' succeeded
 Island test for Y-Int.5
-Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 1737873 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
-Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
+Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 1737873 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
+Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
 command 'blastdbcmd -db genome -dbtype nucl -entry all -outfmt '%a %l'' yielded 3 entry lengths
 Running command: echo '>q1L query:NZ_CP038631.1:1722874-1737923,plus' > q1L.fa
 Command 'echo '>q1L query:NZ_CP038631.1:1722874-1737923,plus' > q1L.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1722874-1737923 -strand plus -outfmt %s >> q1L.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1722874-1737923 -strand plus -outfmt %s >> q1L.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
 Running command: echo '>q1R query:NZ_CP038631.1:1737823-1752872,minus' > q1R.fa
 Command 'echo '>q1R query:NZ_CP038631.1:1737823-1752872,minus' > q1R.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1737823-1752872 -strand minus -outfmt %s >> q1R.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 1737823-1752872 -strand minus -outfmt %s >> q1R.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
-Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
-Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
+Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
+Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
 Running command: blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast
 Command 'blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast' succeeded
-Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
-Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
+Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
+Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
 Running command: blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast
 Command 'blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast' succeeded
 Island test for Y-Int.6
-Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038633.1 26563 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
-Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
+Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038633.1 26563 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
+Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
 command 'blastdbcmd -db genome -dbtype nucl -entry all -outfmt '%a %l'' yielded 3 entry lengths
 Running command: echo '>q1L query:NZ_CP038633.1:11564-26613,plus' > q1L.fa
 Command 'echo '>q1L query:NZ_CP038633.1:11564-26613,plus' > q1L.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038633.1 -range 11564-26613 -strand plus -outfmt %s >> q1L.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038633.1 -range 11564-26613 -strand plus -outfmt %s >> q1L.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
 Running command: echo '>q1R query:NZ_CP038633.1:26513-41562,minus' > q1R.fa
 Command 'echo '>q1R query:NZ_CP038633.1:26513-41562,minus' > q1R.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038633.1 -range 26513-41562 -strand minus -outfmt %s >> q1R.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038633.1 -range 26513-41562 -strand minus -outfmt %s >> q1R.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
-Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
-Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
+Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
+Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
 Running command: blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast
 Command 'blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast' succeeded
-Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
-Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
+Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
+Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
 Running command: blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast
 Command 'blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2R.blast' succeeded
 Island test for Y-Int.7
-Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038633.1 46745 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
-Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
+Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038633.1 46745 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 2000 200000 250 15000 3000 island cross
+Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
 command 'blastdbcmd -db genome -dbtype nucl -entry all -outfmt '%a %l'' yielded 3 entry lengths
 Running command: echo '>q1L query:NZ_CP038633.1:31746-46795,plus' > q1L.fa
 Command 'echo '>q1L query:NZ_CP038633.1:31746-46795,plus' > q1L.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038633.1 -range 31746-46795 -strand plus -outfmt %s >> q1L.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038633.1 -range 31746-46795 -strand plus -outfmt %s >> q1L.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
 Running command: echo '>q1R query:NZ_CP038633.1:46695-61744,minus' > q1R.fa
 Command 'echo '>q1R query:NZ_CP038633.1:46695-61744,minus' > q1R.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038633.1 -range 46695-61744 -strand minus -outfmt %s >> q1R.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038633.1 -range 46695-61744 -strand minus -outfmt %s >> q1R.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
-Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
-Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 3 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
+Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
+Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
 Running command: blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast
 Command 'blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 253' | sort -k1,1 -k12,12nr > q2L.blast' succeeded
 7 calls after island mode
 IS test for Tnp_4.5
-Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 843140 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 500 15000 30 3000 3000 IS cross
-Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
+Running: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tigercore.pl /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa NZ_CP038631.1 843140 /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db 500 15000 30 3000 3000 IS cross
+Skipping command: makeblastdb -dbtype nucl -in /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -out genome -parse_seqids > /dev/null
 command 'blastdbcmd -db genome -dbtype nucl -entry all -outfmt '%a %l'' yielded 3 entry lengths
 Running command: echo '>q1L query:NZ_CP038631.1:840141-843190,plus' > q1L.fa
 Command 'echo '>q1L query:NZ_CP038631.1:840141-843190,plus' > q1L.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 840141-843190 -strand plus -outfmt %s >> q1L.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 840141-843190 -strand plus -outfmt %s >> q1L.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 16 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 16 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 16 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1L.fa -max_target_seqs 1000000 -qcov_hsp_perc 16 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1L.blast' succeeded
 Running command: echo '>q1R query:NZ_CP038631.1:843090-846139,minus' > q1R.fa
 Command 'echo '>q1R query:NZ_CP038631.1:843090-846139,minus' > q1R.fa' succeeded
 Running command: blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 843090-846139 -strand minus -outfmt %s >> q1R.fa
 Command 'blastdbcmd -db ../genome -dbtype nucl -entry NZ_CP038631.1 -range 843090-846139 -strand minus -outfmt %s >> q1R.fa' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 16 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 16 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
-Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
-Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 16 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -query q1R.fa -max_target_seqs 1000000 -qcov_hsp_perc 16 -outfmt 6 | sort -k 2,2 -k8,8nr -k 7,7n > q1R.blast' succeeded
+Running command: cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa
+Command 'cat q2L.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2L.fa' succeeded
 Running command: blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 33' | sort -k1,1 -k12,12nr > q2L.blast
 Warning: [blastn] Query is Empty!
 Command 'blastn -db ../genome -query q2L.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 33' | sort -k1,1 -k12,12nr > q2L.blast' succeeded
-Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
-Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
+Running command: cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa
+Command 'cat q2R.batch | blastdbcmd -db /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/loo_db -dbtype nucl -entry_batch - | sed ':a;N;/^>/M!s/\n//;ta;P;D' |awk '!/^>/{next}{getline seq}length(seq)==3000 {print $0 "\n" seq}' > q2R.fa' succeeded
 Running command: blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 33' | sort -k1,1 -k12,12nr > q2R.blast
 Warning: [blastn] Query is Empty!
 Command 'blastn -db ../genome -query q2R.fa -outfmt 6  | awk '$4 >= 500' | awk '$7 < 33' | sort -k1,1 -k12,12nr > q2R.blast' succeeded
 7 calls after ISartifact mode
 Writing genome.ISartifact.gff
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/merge.pl genome.ISartifact.gff ISartifact genome GCF_004799605_1_ASM479960v1
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/merge.pl genome.ISartifact.gff ISartifact genome GCF_004799605_1_ASM479960v1' succeeded
-Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/../db/is -query /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -outfmt '6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen' > genome.IS.blast
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 843773 -R 894243 >  test.fa
-Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/../db/is -query /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -outfmt '6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen' > genome.IS.blast' succeeded
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/merge.pl genome.ISartifact.gff ISartifact genome GCF_004799605_1_ASM479960v1
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/merge.pl genome.ISartifact.gff ISartifact genome GCF_004799605_1_ASM479960v1' succeeded
+Running command: blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/../db/is -query /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -outfmt '6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen' > genome.IS.blast
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 843773 -R 894243 >  test.fa
+Command 'blastn -db /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/../db/is -query /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -outfmt '6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen' > genome.IS.blast' succeeded
 Writing genome.island.gff
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/relAbun.pl test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1043015 -R 1046259 >  test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/relAbun.pl test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1043015 -R 1046259 >  test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/relAbun.pl test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1621877 -R 1629439 >  test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/relAbun.pl test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1621877 -R 1629439 >  test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/relAbun.pl test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1734195 -R 1739034 >  test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/relAbun.pl test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1734195 -R 1739034 >  test.fa
-perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/relAbun.pl test.fa
-Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/merge.pl genome.island.gff island genome GCF_004799605_1_ASM479960v1
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/merge.pl genome.island.gff island genome GCF_004799605_1_ASM479960v1' succeeded
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/relAbun.pl test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1043015 -R 1046259 >  test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/relAbun.pl test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1043015 -R 1046259 >  test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/relAbun.pl test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1621877 -R 1629439 >  test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/relAbun.pl test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1621877 -R 1629439 >  test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/relAbun.pl test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1734195 -R 1739034 >  test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/relAbun.pl test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -i /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/genome.fa -e NZ_CP038631.1 -L 1734195 -R 1739034 >  test.fa
+perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/relAbun.pl test.fa
+Running command: perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/merge.pl genome.island.gff island genome GCF_004799605_1_ASM479960v1
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/merge.pl genome.island.gff island genome GCF_004799605_1_ASM479960v1' succeeded
 Finished!
 calls: Islander 1, TIGER 3
 --- resolve3 --- resolve3.pl mixed lenient genome genome.island.merge.gff islander/islander.gff
-Called '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl mixed lenient genome genome.island.merge.gff islander/islander.gff' on Tue Oct 20 20:22:13 2026
+Called '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl mixed lenient genome genome.island.merge.gff islander/islander.gff' on Wed Oct 21 23:34:35 2026
 Can't open prevScores.gff
-Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 1.
-Ala: A at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 2.
-Cys: C at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 3.
-Lys: K at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 4.
-Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 5.
-Ala: A at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 6.
-Ala: A at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 7.
-Asp: D at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 8.
-Phe: F at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 9.
-Val: V at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 10.
-Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 11.
-Asn: N at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 12.
-Ile2: J at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 13.
-Tyr: Y at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 14.
-Ser: S at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 15.
-Gln: Q at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 16.
-iMet: B at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 17.
-Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 18.
-Ala: A at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 19.
-Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 20.
-Gly: G at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 21.
-Lys: K at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 22.
-Trp: W at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 23.
-Thr: T at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 24.
-Ser: S at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 25.
-Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 26.
-Thr: T at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 27.
-Ser: S at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 28.
-Glu: E at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 29.
-Glu: E at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 30.
-Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 31.
-Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 32.
-Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 33.
-Val: V at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 34.
-Met: M at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 35.
-Val: V at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 36.
-Gly: G at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 37.
-Gly: G at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 38.
-Pro: P at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 39.
-Ile: I at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 40.
-Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 41.
-Pro: P at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 42.
-Gly: G at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 43.
-Thr: T at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 44.
-Ser: S at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 45.
-His: H at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 46.
-Pro: P at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 47.
-Gln: Q at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/resolve3.pl line 115, <IN> line 48.
+Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 1.
+Ala: A at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 2.
+Cys: C at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 3.
+Lys: K at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 4.
+Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 5.
+Ala: A at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 6.
+Ala: A at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 7.
+Asp: D at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 8.
+Phe: F at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 9.
+Val: V at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 10.
+Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 11.
+Asn: N at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 12.
+Ile2: J at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 13.
+Tyr: Y at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 14.
+Ser: S at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 15.
+Gln: Q at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 16.
+iMet: B at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 17.
+Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 18.
+Ala: A at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 19.
+Arg: R at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 20.
+Gly: G at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 21.
+Lys: K at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 22.
+Trp: W at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 23.
+Thr: T at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 24.
+Ser: S at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 25.
+Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 26.
+Thr: T at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 27.
+Ser: S at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 28.
+Glu: E at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 29.
+Glu: E at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 30.
+Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 31.
+Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 32.
+Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 33.
+Val: V at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 34.
+Met: M at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 35.
+Val: V at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 36.
+Gly: G at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 37.
+Gly: G at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 38.
+Pro: P at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 39.
+Ile: I at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 40.
+Leu: L at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 41.
+Pro: P at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 42.
+Gly: G at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 43.
+Thr: T at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 44.
+Ser: S at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 45.
+His: H at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 46.
+Pro: P at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 47.
+Gln: Q at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/resolve3.pl line 115, <IN> line 48.
 Islander input islander/islander.gff
 2 ends
 FreshTandem
@@ -488,94 +488,94 @@ Wrote NZ_CP038631.1/1629449-1621889
 Wrote NZ_CP038631.1/1734195-1739034
 Resolve Succeeded!
 --- typing --- typing.pl resolve3.gff
-/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -h -i genome.fa -e NZ_CP038631.1 -L 1043015 -R 1046259 -d R -n GCF_004799605_1_ASM479960v1.3.namA
-/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -h -i genome.fa -e NZ_CP038631.1 -L 1621889 -R 1629449 -d R -n GCF_004799605_1_ASM479960v1.8.G
-/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/collectSeq.pl -h -i genome.fa -e NZ_CP038631.1 -L 1734195 -R 1739034 -d F -n GCF_004799605_1_ASM479960v1.5.Acetyltransf_1
-Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/ice.pl line 45.
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tfind.pl B .. > tfind.log 2>&1' succeeded
+/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -h -i genome.fa -e NZ_CP038631.1 -L 1043015 -R 1046259 -d R -n GCF_004799605_1_ASM479960v1.3.namA
+/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -h -i genome.fa -e NZ_CP038631.1 -L 1621889 -R 1629449 -d R -n GCF_004799605_1_ASM479960v1.8.G
+/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/collectSeq.pl -h -i genome.fa -e NZ_CP038631.1 -L 1734195 -R 1739034 -d F -n GCF_004799605_1_ASM479960v1.5.Acetyltransf_1
+Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/ice.pl line 45.
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tfind.pl B .. > tfind.log 2>&1' succeeded
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g
 [tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
 [tbl2asn-forever] Correcting dates in .//protein.gbf
 [tbl2asn-forever] Correcting dates in .//protein.sqn
-[tbl2asn-forever] Dates changed from 01-JAN-2019 to 20-OCT-2026
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 21-OCT-2026
 Command 'prokka --rfam --prefix protein --locustag genome --gcode 11 --kingdom Bacteria --cpus 1 --notrna --outdir ./ --force --quiet  ../temp.fa' succeeded
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1' succeeded
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1' succeeded
 4 gffs
 1 tyrosine recombinase family members
 1 integrases after removal of 0 xers
 24 reference Int-associated domains
 1 phage integrases after removal of 0 integrons and 0 with better non-int Pfam calls
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/integrase_domain_pfams.txt -cpu 1   ' succeeded
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1' succeeded
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1' succeeded
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/integrase_domain_pfams.txt -cpu 1   ' succeeded
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1' succeeded
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1' succeeded
 4 gff lines
 4 gffs
 1 tyrosine recombinase family members
 1 integrases after removal of 0 xers
 24 reference Int-associated domains
 1 phage integrases after removal of 0 integrons and 0 with better non-int Pfam calls
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/integrase_domain_pfams.txt -cpu 1 -extraDoms /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.3.namA/protein/GCF_004799605_1_ASM479960v1.3.namA_ICE.domtbl  ' succeeded
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/integrase_domain_pfams.txt -cpu 1 -extraDoms /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.3.namA/protein/GCF_004799605_1_ASM479960v1.3.namA_ICE.domtbl  ' succeeded
 4 gff lines
-Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/phage.pl line 37.
-Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/phage.pl line 38.
-/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.3.namA/genome.fa
-Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/ice.pl line 45.
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tfind.pl B .. > tfind.log 2>&1' succeeded
+Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/phage.pl line 37.
+Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/phage.pl line 38.
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.3.namA/genome.fa
+Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/ice.pl line 45.
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tfind.pl B .. > tfind.log 2>&1' succeeded
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g
 [tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
 [tbl2asn-forever] Correcting dates in .//protein.gbf
 [tbl2asn-forever] Correcting dates in .//protein.sqn
-[tbl2asn-forever] Dates changed from 01-JAN-2019 to 20-OCT-2026
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 21-OCT-2026
 Command 'prokka --rfam --prefix protein --locustag genome --gcode 11 --kingdom Bacteria --cpus 1 --notrna --outdir ./ --force --quiet  ../temp.fa' succeeded
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1' succeeded
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1' succeeded
 6 gffs
 1 tyrosine recombinase family members
 1 integrases after removal of 0 xers
 24 reference Int-associated domains
 1 phage integrases after removal of 0 integrons and 0 with better non-int Pfam calls
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/integrase_domain_pfams.txt -cpu 1   ' succeeded
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1' succeeded
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1' succeeded
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/integrase_domain_pfams.txt -cpu 1   ' succeeded
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1' succeeded
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1' succeeded
 6 gff lines
 6 gffs
 1 tyrosine recombinase family members
 1 integrases after removal of 0 xers
 24 reference Int-associated domains
 1 phage integrases after removal of 0 integrons and 0 with better non-int Pfam calls
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/integrase_domain_pfams.txt -cpu 1 -extraDoms /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.5.Acetyltransf_1/protein/GCF_004799605_1_ASM479960v1.5.Acetyltransf_1_ICE.domtbl  ' succeeded
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/integrase_domain_pfams.txt -cpu 1 -extraDoms /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.5.Acetyltransf_1/protein/GCF_004799605_1_ASM479960v1.5.Acetyltransf_1_ICE.domtbl  ' succeeded
 6 gff lines
-Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/phage.pl line 37.
-Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/phage.pl line 38.
-/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.5.Acetyltransf_1/genome.fa
-Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/ice.pl line 45.
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/tfind.pl B .. > tfind.log 2>&1' succeeded
+Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/phage.pl line 37.
+Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/phage.pl line 38.
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.5.Acetyltransf_1/genome.fa
+Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/ice.pl line 45.
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/tfind.pl B .. > tfind.log 2>&1' succeeded
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g
 [tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
 [tbl2asn-forever] Correcting dates in .//protein.gbf
 [tbl2asn-forever] Correcting dates in .//protein.sqn
-[tbl2asn-forever] Dates changed from 01-JAN-2019 to 20-OCT-2026
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 21-OCT-2026
 Command 'prokka --rfam --prefix protein --locustag genome --gcode 11 --kingdom Bacteria --cpus 1 --notrna --outdir ./ --force --quiet  ../temp.fa' succeeded
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1' succeeded
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtblout protein.domtbl --cpu 0 --cut_tc /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm protein.faa > /dev/null 2>&1' succeeded
 10 gffs
 1 tyrosine recombinase family members
 1 integrases after removal of 0 xers
 24 reference Int-associated domains
 1 phage integrases after removal of 0 integrons and 0 with better non-int Pfam calls
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/integrase_domain_pfams.txt -cpu 1   ' succeeded
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1' succeeded
-Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1' succeeded
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/integrase_domain_pfams.txt -cpu 1   ' succeeded
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --tblout tnp.tbl --noali --cut_tc --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/TnpPred_HMM_Profiles.hmm protein.faa > /dev/null 2>&1' succeeded
+Command '/ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/hmmsearch --domtbl is607.domtbl --noali --cut_ga --cpu 0 /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/is607.hmm protein.faa > /dev/null 2>&1' succeeded
 10 gff lines
 10 gffs
 1 tyrosine recombinase family members
 1 integrases after removal of 0 xers
 24 reference Int-associated domains
 1 phage integrases after removal of 0 integrons and 0 with better non-int Pfam calls
-Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/db/integrase_domain_pfams.txt -cpu 1 -extraDoms /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.8.G/protein/GCF_004799605_1_ASM479960v1.8.G_ICE.domtbl  ' succeeded
+Command 'perl /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/integrase_finder.pl -faa protein.faa -gff protein.gff -integron /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/intI_Cterm.hmm -pfam /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/Pfam-A.hmm -xer /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/xers.prf -intDoms /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/db/integrase_domain_pfams.txt -cpu 1 -extraDoms /ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.8.G/protein/GCF_004799605_1_ASM479960v1.8.G_ICE.domtbl  ' succeeded
 10 gff lines
-Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/phage.pl line 37.
-Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_4bf6ac4/TIGER/bin/phage.pl line 38.
-/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.8.G/genome.fa
-=== GCF_004799605.1_ASM479960v1  done Tue Oct 20 20:24:35 MET 2026  (rc islander=0 tiger=0 resolve=0 typing=0) outcome=ok ===
+Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/phage.pl line 37.
+Smartmatch is experimental at /ebio/abt3_scratch/jmarsh/software/science/integration/repo_final_9793a8f/TIGER/bin/phage.pl line 38.
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/L10/after/rel/per_genome/GCF_004799605.1_ASM479960v1/Isles/GCF_004799605_1_ASM479960v1.8.G/genome.fa
+=== GCF_004799605.1_ASM479960v1  done Wed Oct 21 23:36:51 MET 2026  (rc islander=0 tiger=0 resolve=0 typing=0) outcome=ok ===

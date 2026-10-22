@@ -1,0 +1,8 @@
+mge_category	mge_tier	mge_tier_rule	n
+ICE	3	ICE3	1
+integrated_plasmid	1	IP1	2
+integrated_plasmid	2	IP2	2
+provirus	1	PV1	7
+provirus	2	PV2	1
+provirus	3	PV3	11
+unclassified		U	11

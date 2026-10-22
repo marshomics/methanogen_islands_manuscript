@@ -1,0 +1,85 @@
+island_uid	accession	status	n_island_genes	n_proteins_searched	n_credited	credited_families	credited_genes	paralog_genes
+G0023_i2__G0023_i2.8.CMD	G0023_i2	searched	11	11	0			
+G0032_i2__G0032_i2.10.Methylase_S	G0032_i2	searched	8	8	0			
+G0038_i2__G0038_i2.56.HYP_DUF11	G0038_i2	searched	69	69	1	C05	G0038_i2_00970=C05|Rep|GS11|pORA1|E=4e-61|refcov=0.555	
+G0038_i2__G0038_i2.8.Methylase_S	G0038_i2	searched	6	6	0			
+G0046_i2__G0046_i2.9.DUF11_HYP	G0046_i2	searched	7	7	0			
+G0055_i1__G0055_i1.18.CMD	G0055_i1	searched	20	20	0			
+G0055_i1__G0055_i1.39.gltX	G0055_i1	searched	47	47	0			
+G0055_i2__G0055_i2.39.gltX	G0055_i2	searched	48	48	0			
+G0065_i2__G0065_i2.10.Arch_ATPase_CMD	G0065_i2	searched	9	9	0			
+G0065_i2__G0065_i2.10.uxaC_HYP	G0065_i2	searched	7	7	0			
+G0065_i2__G0065_i2.53.HYP_DUF11	G0065_i2	searched	67	67	1	C05	G0065_i2_01124=C05|Rep|GS11|pORA1|E=5.2e-61|refcov=0.555	
+G0065_i2__G0065_i2.57.HYP	G0065_i2	searched	71	71	0			
+G0078_i1__G0078_i1.10.Methylase_S	G0078_i1	searched	8	8	0			
+G0115_i2__G0115_i2.10.Methylase_S	G0115_i2	searched	7	7	0			
+G0115_i2__G0115_i2.9.gltX	G0115_i2	searched	9	9	0			
+G0120_i1__G0120_i1.19.CMD	G0120_i1	searched	18	18	0			
+G0120_i2__G0120_i2.56.HYP_DUF11	G0120_i2	searched	69	69	1	C05	G0120_i2_01719=C05|Rep|GS11|pORA1|E=4e-61|refcov=0.555	
+G0120_i2__G0120_i2.8.Methylase_S	G0120_i2	searched	6	6	0			
+G0174_i2__G0174_i2.37.gltX	G0174_i2	searched	46	46	0			
+G0220_i2__G0220_i2.50.gltX	G0220_i2	searched	62	62	0			
+G0228_i3__G0228_i3.10.Methylase_S	G0228_i3	searched	7	7	0			
+G0228_i3__G0228_i3.53.HYP_DUF11	G0228_i3	searched	67	67	1	C05	G0228_i3_00846=C05|Rep|GS11|pORA1|E=3.1e-61|refcov=0.555	
+G0262_i1b__G0262_i1b.18.CMD	G0262_i1b	searched	18	18	0			
+G0315_i1__G0315_i1.19.CMD	G0315_i1	searched	22	22	0			
+G0315_i1__G0315_i1.34.DUF11	G0315_i1	searched	48	48	0			
+G0315_i1__G0315_i1.9.DUF11_HYP	G0315_i1	searched	8	8	0			
+G0315_i2__G0315_i2.13.CMD	G0315_i2	searched	17	17	0			
+G0315_i2__G0315_i2.15.HYP	G0315_i2	searched	28	28	0			
+G0317_i1__G0317_i1.10.DUF11_HYP	G0317_i1	searched	7	7	0			
+G0317_i1__G0317_i1.26.zitB	G0317_i1	searched	35	35	0			
+G0321_i2__G0321_i2.10.DUF11_HYP	G0321_i2	searched	8	8	0			
+G0321_i2__G0321_i2.47.DUF1724	G0321_i2	searched	65	65	1	C05	G0321_i2_00120=C05|Rep|GS11|pORA1|E=2.7e-56|refcov=0.611	
+G0333_i1__G0333_i1.53.HYP_DUF11	G0333_i1	searched	70	70	1	C05	G0333_i1_00122=C05|Rep|GS11|pORA1|E=3e-61|refcov=0.555	
+G0349_i1__G0349_i1.10.Methylase_S	G0349_i1	searched	8	8	0			
+G0354_i4__G0354_i4.10.uxaC_HYP	G0354_i4	searched	7	7	0			
+G0361_i1__G0361_i1.52.HYP_DUF11	G0361_i1	searched	77	77	1	C05	G0361_i1_00265=C05|Rep|GS11|pORA1|E=4.2e-61|refcov=0.555	
+G0363_i4__G0363_i4.10.Arch_ATPase_CMD	G0363_i4	searched	9	9	0			
+G0363_i4__G0363_i4.10.uxaC_HYP	G0363_i4	searched	7	7	0			
+G0363_i4__G0363_i4.53.HYP_DUF11	G0363_i4	searched	67	67	1	C05	G0363_i4_01914=C05|Rep|GS11|pORA1|E=5.2e-61|refcov=0.555	
+G0363_i4__G0363_i4.57.HYP	G0363_i4	searched	71	71	0			
+G0366_i3__G0366_i3.19.CMD	G0366_i3	searched	19	19	0			
+G0370_i3__G0370_i3.9.DUF11_HYP	G0370_i3	searched	7	7	0			
+G0380_i2__G0380_i2.9.DUF11_HYP	G0380_i2	searched	7	7	0			
+G0384_i2__G0384_i2.53.HYP_DUF11	G0384_i2	searched	69	69	1	C05	G0384_i2_00082=C05|Rep|GS11|pORA1|E=3.1e-61|refcov=0.555	
+G0385_i1__G0385_i1.20.CMD	G0385_i1	searched	19	19	0			
+G0385_i1__G0385_i1.6.Methylase_S	G0385_i1	searched	5	5	0			
+G0391_i2__G0391_i2.10.Methylase_S	G0391_i2	searched	7	7	0			
+G0391_i2__G0391_i2.27.gltX	G0391_i2	searched	41	41	0			
+G0393_i1__G0393_i1.42.HYP_DUF11	G0393_i1	searched	56	56	1	C05	G0393_i1_00375=C05|Rep|GS11|pORA1|E=4.4e-61|refcov=0.555	
+G0400_i4__G0400_i4.52.gltX	G0400_i4	searched	67	67	0			
+G0411_i1__G0411_i1.10.Methylase_S	G0411_i1	searched	8	8	0			
+G0415_i1b__G0415_i1b.53.HYP_DUF11	G0415_i1b	searched	70	70	1	C05	G0415_i1b_00120=C05|Rep|GS11|pORA1|E=3.1e-61|refcov=0.555	
+G0416_i3__G0416_i3.10.Methylase_S	G0416_i3	searched	7	7	0			
+G0416_i3__G0416_i3.28.gltX	G0416_i3	searched	38	38	0			
+LL_i39__LL_i39.10.Arch_ATPase_CMD	LL_i39	searched	10	10	0			
+T002_i2__T002_i2.19.CMD	T002_i2	searched	21	21	0			
+T061_i1__T061_i1.28.trm5b_dphB	T061_i1	searched	18	18	0			
+T112_i1a__T112_i1a.28.trm5b_dphB	T112_i1a	searched	18	18	0			
+T198_i1__T198_i1.11.CMD	T198_i1	searched	10	10	0			
+T253_i1__T253_i1.12.DUF11_HYP	T253_i1	searched	8	8	0			
+T253_i1__T253_i1.19.CMD	T253_i1	searched	20	20	0			
+T262_i2__T262_i2.171.Chlam_PMP_DUF772	T262_i2	searched	167	167	0			
+T270_i1__T270_i1.39.zitB	T270_i1	searched	54	54	0			
+V033_i4__V033_i4.53.HYP_DUF11	V033_i4	searched	66	66	1	C05	V033_i4_01577=C05|Rep|GS11|pORA1|E=9.5e-62|refcov=0.555	
+V043_i2__V043_i2.48.DZR_SAP	V043_i2	searched	45	45	1	C05	V043_i2_00208=C05|Rep|GS11|pORA1|E=4.4e-48|refcov=0.648	
+V057_i1__V057_i1.10.CMD	V057_i1	searched	15	15	0			
+V057_i1__V057_i1.51.zitB	V057_i1	searched	69	69	0			
+V073_i4__V073_i4.19.CMD	V073_i4	searched	19	19	0			
+V107_i2__V107_i2.11.CMD	V107_i2	searched	12	12	0			
+V107_i2__V107_i2.39.zitB	V107_i2	searched	48	48	0			
+V115_i2__V115_i2.55.zitB	V115_i2	searched	68	68	0			
+V115_i2__V115_i2.79.UPF0020	V115_i2	searched	80	80	0			
+V115_i2__V115_i2.9.CMD	V115_i2	searched	7	7	0			
+V157_i2__V157_i2.8.CMD	V157_i2	searched	11	11	0			
+V187_i2__V187_i2.38.gltX	V187_i2	searched	49	49	0			
+V193_i1__V193_i1.10.Methylase_S	V193_i1	searched	8	8	0			
+V209_i2__V209_i2.40.DUF11	V209_i2	searched	46	46	0			
+V221_i4__V221_i4.21.CMD	V221_i4	searched	17	17	0			
+V229_i1__V229_i1.9.CMD	V229_i1	searched	14	14	0			
+V269_i2__V269_i2.40.DUF11	V269_i2	searched	46	46	0			
+V287_i2__V287_i2.54.zitB	V287_i2	searched	76	76	0			
+V287_i2__V287_i2.9.CMD	V287_i2	searched	7	7	0			
+V365_i3__V365_i3.39.zitB	V365_i3	searched	50	50	0			
+V416_i1__V416_i1.52.HYP_DUF11	V416_i1	searched	68	68	1	C05	V416_i1_01040=C05|Rep|GS11|pORA1|E=2.6e-62|refcov=0.555	

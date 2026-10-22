@@ -2,7 +2,7 @@
     "module": "annotate",
     "input": "island_seqs.renamed.fna",
     "input_md5": "5f9df0b965725f60f555d14dd33826d3",
-    "start_time": "2026-10-20T18:41:32.938136+00:00",
+    "start_time": "2026-10-21T21:33:25.695443+00:00",
     "parameters": {
         "use_minimal_db": false,
         "sensitivity": 4.2,

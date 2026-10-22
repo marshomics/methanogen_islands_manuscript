@@ -1,9 +1,9 @@
 ==> 3 genome assemblies found
 ==> building one combined reference DB from all input genomes
 ==> running TIGER2 + Islander on 3 genomes (2 parallel, leave-one-out)
-/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/base_tree/bin/run_one_genome.sh: line 84: rel/per_genome/GCF_000006805.1_ASM680v1/run.log: No such file or directory
-/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/base_tree/bin/run_one_genome.sh: line 84: rel/per_genome/GCF_000069025.1_ASM6902v1/run.log: No such file or directory
-/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_4bf6ac4/base_tree/bin/run_one_genome.sh: line 84: rel/per_genome/GCF_004799605.1_ASM479960v1/run.log: No such file or directory
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/base_tree/bin/run_one_genome.sh: line 84: rel/per_genome/GCF_000069025.1_ASM6902v1/run.log: No such file or directory
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/base_tree/bin/run_one_genome.sh: line 84: rel/per_genome/GCF_000006805.1_ASM680v1/run.log: No such file or directory
+/ebio/abt3_scratch/jmarsh/software/science/integration/latent_calling_9793a8f/base_tree/bin/run_one_genome.sh: line 84: rel/per_genome/GCF_004799605.1_ASM479960v1/run.log: No such file or directory
 ==> aggregating islands (collect_islands.py)
 
 === island collection summary ===

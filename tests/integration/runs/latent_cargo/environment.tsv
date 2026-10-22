@@ -1,11 +1,11 @@
 key	value
-source_run	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/controls_bact
+source_run	/ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/controls_bact
 island_fasta_sha256	5f096a3f7ca2ce6922c8ed7b9345352ee5214e789643eed3046c5b0b0d88a6f5
-pipeline_commit	4bf6ac48e73087206c463830ecf90b60d9c370cc
+pipeline_commit	9793a8f1c1cafb7ca8b78937703988565d5a4e15
 baseline_commit	ff6896083f8d3c8c87743e119aa4513664061481
 defense_finder	Using DefenseFinder version 3.0.0
 models	CasFinder->/ebio/abt3/jmarsh/.macsyfinder/models/CASFinder defense-finder-models->/ebio/abt3/jmarsh/.macsyfinder/models/defense-finder-models 
-host	node527
+host	node528
 before_shim	defense-finder shim first on the before side's PATH: adds -w 4 to a run call without a worker count; calls in before_defense_finder_calls.tsv
 model_version_check_after	2026-10-18___3.1.0
 model_version_check_before	2026-10-18___3.1.0

@@ -1,0 +1,4 @@
+accession	island_id	island_uid	mge_class	gene_id	profile_id	arCOG	subsystem	tier	score	evalue	Z	best_domain_ievalue	coverage	n_domains	runner_up_profile	runner_up_score	score_margin	competition	md5
+V115_i2	V115_i2.79.UPF0020	V115_i2__V115_i2.79.UPF0020	unclassified	V115_i2_00552	arCOG04281	arCOG04281	Primase bacterial-type (DnaG)	associated	557.92	1.6069548616339624e-168	1772	1.820516956372069e-168	0.988	1	arCOG01486	18.04	539.88	all	06b174eac28551915426a3c2d10db07b
+G0065_i2	G0065_i2.57.HYP	G0065_i2__G0065_i2.57.HYP	unclassified	G0065_i2_01565	arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	91.11	6.99081276536064e-27	1943	8.448134392341347e-27	0.98	1	arCOG07224	15.35	75.77	all	1fcc9db7d0b160a9e8189f92d9c8e0c7
+G0363_i4	G0363_i4.57.HYP	G0363_i4__G0363_i4.57.HYP	unclassified	G0363_i4_01473	arCOG00488	arCOG00488	Sliding clamp (PCNA)	core	91.11	6.994410713258407e-27	1944	8.452482377103232e-27	0.98	1	arCOG07224	15.35	75.77	all	1fcc9db7d0b160a9e8189f92d9c8e0c7

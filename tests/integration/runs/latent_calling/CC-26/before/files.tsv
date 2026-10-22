@@ -62,7 +62,7 @@ per_genome/V107_i2/V107_i2_c1/in.islandOverlapped.gff	0
 per_genome/V107_i2/V107_i2_c1/in.islander.log	21654
 per_genome/V107_i2/V107_i2_c1/in.ndb	20480
 per_genome/V107_i2/V107_i2_c1/in.nhr	73
-per_genome/V107_i2/V107_i2_c1/in.nin	96
+per_genome/V107_i2/V107_i2_c1/in.nin	104
 per_genome/V107_i2/V107_i2_c1/in.njs	407
 per_genome/V107_i2/V107_i2_c1/in.not	20
 per_genome/V107_i2/V107_i2_c1/in.nsq	458120
@@ -80,7 +80,7 @@ per_genome/V107_i2/genome.ISartifact.rejects.gff	0
 per_genome/V107_i2/genome.dnaRA	169
 per_genome/V107_i2/genome.fa	1863028
 per_genome/V107_i2/genome.gff	377347
-per_genome/V107_i2/genome.island.gff	9447
+per_genome/V107_i2/genome.island.gff	9439
 per_genome/V107_i2/genome.island.merge.gff	4446
 per_genome/V107_i2/genome.island.nonoverlap.gff	2983
 per_genome/V107_i2/genome.island.rejects.gff	0

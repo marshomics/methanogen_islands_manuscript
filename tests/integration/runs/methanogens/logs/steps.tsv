@@ -1,21 +1,23 @@
 step	status	rc	reason	seconds
-preflight	OK	0	73 genomes; versions in logs/versions.tsv	65
-refdb	OK	0	built /ebio/abt3_scratch/jmarsh/software/science/integration/runs_4bf6ac4/output_v2/refdb/all_genomes: 73 genomes, 382 sequences	8
-calling	OK	0	62 with islands, 11 without islands, 0 failed (logs/failed.list)	18868
-collect	OK	0		13
-reblast	OK	0		16
-cluster	OK	0		4
-family_occupancy	OK	0		33
-mge_screen	OK	0		2215
+preflight	OK	0	73 genomes; versions in logs/versions.tsv	77
+refdb	OK	0	built /ebio/abt3_scratch/jmarsh/software/science/integration/runs_9793a8f/output_v2/refdb/all_genomes: 73 genomes, 382 sequences	9
+calling	OK	0	62 with islands, 11 without islands, 0 failed (logs/failed.list)	20894
+collect	OK	0		24
+reblast	OK	0		52
+cluster	OK	0		3
+family_occupancy	OK	0		38
+mge_screen	OK	0		2661
+archaeal_replication	OK	0		144
+replication_arcogs_search	OK	0		38
 classify_mge	OK	0		22
-defense	OK	0		61
-replication_arcogs	OK	0		35
-compare	OK	0		30
-adaptive_cargo	OK	0		25
-rda	OK	0		5
-betadiv	OK	0		8
-crispr	OK	0		67
-marker_sensitivity	NOT_APPLICABLE	3	marker sensitivity: source-vs-other contrast not testable: 0 source-clade and 21 other host genome(s) with reference islands (need >= 3 each); divergence model not testable: no --tree (patristic distance to the source clades needs a tree containing them)	31
-genome_ecology	OK	0		8
-mge_cooccurrence	OK	0		6
-plots	OK	0		12
+defense	OK	0		64
+replication_arcogs	OK	0		44
+compare	OK	0		32
+adaptive_cargo	OK	0		28
+rda	OK	0		6
+betadiv	OK	0		10
+crispr	OK	0		70
+marker_sensitivity	NOT_APPLICABLE	3	marker sensitivity: source-vs-other contrast not testable: 0 source-clade and 21 other host genome(s) with reference islands (need >= 3 each); divergence model not testable: no --tree (patristic distance to the source clades needs a tree containing them)	43
+genome_ecology	OK	0		9
+mge_cooccurrence	OK	0		5
+plots	OK	0		13

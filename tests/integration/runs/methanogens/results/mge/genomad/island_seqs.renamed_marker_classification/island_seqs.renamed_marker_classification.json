@@ -2,6 +2,6 @@
     "module": "marker_classification",
     "input": "island_seqs.renamed.fna",
     "input_md5": "aa0d1e54e0ba9da4ce48e7ce20bbb014",
-    "start_time": "2026-10-20T23:11:54.992928+00:00",
+    "start_time": "2026-10-22T01:14:52.993119+00:00",
     "parameters": {}
 }
