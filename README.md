@@ -897,8 +897,10 @@ crenarchaeal plasmids far better than methanogen plasmids, so a methanogen islan
 evidence is not evidence against a plasmid origin. The categories were validated on decoy windows of the methanogen
 chromosomes, held-out archaeal plasmids and archaeal virus genomes
 ([`docs/tier_validation.md`](docs/tier_validation.md)): at most 1 of 200 decoys reaches Tier 2 (none Tier 1). Novel
-archaeal plasmids get a plasmid category in 18-24% (at most Tier 2: no archaeal partition gene is recognised), and
-archaeal viruses get provirus in 90-100% (mostly Tier 3, viral signal only).
+archaeal plasmids get the integrated_plasmid category in 18-24% (17/71 and 3/17), at most Tier 2 because no
+archaeal partition gene is recognised; conjugative ones are called ICE (Tier 2), and one mobilisable plasmid is IME
+Tier 1. Archaeal viruses get provirus or phage_plasmid in 90-100% (108/120, 105 of them provirus, and 16/16),
+mostly Tier 3 (viral signal only).
 
 ## Why a wrapper
 

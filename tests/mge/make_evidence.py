@@ -194,12 +194,23 @@ def morty(args):
     b = leg.assign(island_uid=leg["accession"] + "__" + leg["island_id"]).set_index("island_uid")[
         ["mge_class", "mge_confidence", "decision_rule"]].sort_index()
     same = a.equals(b)
-    ref = None
-    if args.reference:
-        r = tsv(args.reference).set_index("island_uid")[["mge_class", "mge_confidence", "decision_rule"]]
-        j = a.join(r, rsuffix="_fixture")
-        diff = j[(j["mge_class"] != j["mge_class_fixture"]) | (j["mge_confidence"] != j["mge_confidence_fixture"])]
-        ref = (len(j), diff.reset_index())
+    if args.reference:      # a classification table made elsewhere: named with the commit it records
+        rt = tsv(args.reference)
+        made = sorted(set(rt["pipeline_commit"])) if "pipeline_commit" in rt.columns else ["unknown commit"]
+        ref_what = "by the classifier of %s (%s)" % (", ".join(c[:7] for c in made), os.path.relpath(args.reference, REPO))
+    else:                   # the June fixture classified here, by this commit's classifier (as `june` does)
+        from conftest import build_june_workspace, run_classifier
+        tmp = tempfile.mkdtemp(prefix="mge_morty_reference_")
+        ws = build_june_workspace(os.path.join(tmp, "ws"))
+        run_classifier(ws, os.path.join(tmp, "out"), ["--genome-table", ws["genome_table"], "--metadata",
+                                                      ws["metadata"], "--allow-missing-metadata", "--permutations",
+                                                      "999"])
+        rt = tsv(os.path.join(tmp, "out", "island_mge_classification.tsv"))
+        ref_what = "at this commit (classified here by this commit's classifier)"
+    r = rt.set_index("island_uid")[["mge_class", "mge_confidence", "decision_rule"]]
+    j = a.join(r, rsuffix="_fixture")
+    diff = j[(j["mge_class"] != j["mge_class_fixture"]) | (j["mge_confidence"] != j["mge_confidence_fixture"])]
+    ref = (len(j), diff.reset_index())
     L = ["# Leaf 'mge': end-to-end run with the real tools on morty", "",
          "pipeline_commit: %s" % commit, "generated: %s (UTC)" % datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"),
          "", "Job script: tests/mge/evidence/morty_job/run_e2e.sh (inputs prepared by prep_inputs.py). June island "
@@ -211,11 +222,10 @@ def morty(args):
          "Classes: %s" % ", ".join("%s/%s=%d" % (k[0], k[1], n) for k, n in
                                     cls.groupby(["mge_class", "mge_confidence"]).size().items()), "",
          "Per-class FASTA (sequences/):", "", "```", rd("sequences_listing.txt"), "```", ""]
-    if ref is not None:
-        L += ["Compared with the classification of the June fixture outputs (geNomad 1.12.0) at this commit: %d "
-              "islands, %d with a different class or confidence." % (ref[0], len(ref[1])), ""]
-        if len(ref[1]):
-            L += [md_table(ref[1]), ""]
+    L += ["Compared with the classification of the June fixture outputs (geNomad 1.12.0) %s: %d islands, %d with "
+          "a different class or confidence." % (ref_what, ref[0], len(ref[1])), ""]
+    if len(ref[1]):
+        L += [md_table(ref[1]), ""]
     L += ["## 3. Legacy entry point (classify_islands.py) on the same outputs", "",
           "Identical class, confidence and rule for all islands: %s" % same, "", "```", rd("legacy.log", 12), "```", "",
           "## 4. Failed re-run (changed input, geNomad database missing)", "", "```", rd("screen_stale.log", 12), "```", "",
@@ -234,7 +244,8 @@ def main():
     j.add_argument("--base", default="7e09a8fce30f3c93fe83c0a128ad20897509ed32")
     mo = sub.add_parser("morty")
     mo.add_argument("--job-out", required=True)
-    mo.add_argument("--reference", help="island_mge_classification.tsv from the June fixture run at the same commit")
+    mo.add_argument("--reference", help="a June fixture classification table made elsewhere (named in the evidence with "
+                    "the commit it records); default: classify the June fixture here, at this commit")
     a = ap.parse_args()
     june(a) if a.cmd == "june" else morty(a)
 
