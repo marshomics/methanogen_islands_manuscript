@@ -1,4 +1,4 @@
-pipeline_commit: 7fb5de9afb8284bf380db3b3b0d217ffab2f9c17
+pipeline_commit: d36e747bcba916ff6c2786ef021b0528a87befb7
 baseline_commit: 7e09a8fce30f3c93fe83c0a128ad20897509ed32
 working_tree_changes_in_bin_hmms_tests: no
 finding	test	baseline	fixed	baseline failure (first assertion line)
