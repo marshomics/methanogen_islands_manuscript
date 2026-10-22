@@ -1,15 +1,15 @@
 # Leaf 'mge': end-to-end run with the real tools on morty
 
-pipeline_commit: 0e7fb13d92278fb1b1e33510c2606d6e732411fe
-generated: 2026-10-18 21:04 (UTC)
+pipeline_commit: f7c543ecebc09022561385fb68c2bf12b05ca65a
+generated: 2026-10-22 06:13 (UTC)
 
 Job script: tests/mge/evidence/morty_job/run_e2e.sh (inputs prepared by prep_inputs.py). June island sequences (76, read with --legacy-island-ids: '|' -> '_' by the safe_island_id rule), geNomad 1.13.0 + DB 1.9, CheckV 1.1.1 + DB 1.5, CONJScan 2.1 profiles (hmmsearch --cut_ga); VirSorter2 skipped (--skip-vs2: not initialised in that environment).
 
 ## Run info
 
 ```
-workdir /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214
-source_commit 0e7fb13d92278fb1b1e33510c2606d6e732411fe
+workdir /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744
+source_commit f7c543ecebc09022561385fb68c2bf12b05ca65a
 76
 28
 conjscan hit lines: 0
@@ -23,13 +23,13 @@ done
   running geNomad end-to-end (geNomad, version 1.13.0)
   running CheckV end_to_end
   running hmmsearch with 125 CONJscan profiles (gathering thresholds, one search per profile)
-  MGE screen: genomad=OK checkv=OK vs2=SKIPPED conjscan=OK (manifest /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/mge_screen_manifest.tsv)
-screen_rc=0 seconds=685
+  MGE screen: genomad=OK checkv=OK vs2=SKIPPED conjscan=OK (manifest /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/mge_screen_manifest.tsv)
+screen_rc=0 seconds=481
 ```
 
 | key | value |
 |---|---|
-| input_fasta | /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/island_sequences.fna |
+| input_fasta | /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/island_sequences.fna |
 | input_sha256 | 01f41a5eddbe7d8e5f4609ce6f7b98d3616419432812c317461a136b87734c98 |
 | n_sequences | 76 |
 | renamed_fasta | island_seqs.renamed.fna |
@@ -58,7 +58,7 @@ screen_rc=0 seconds=685
 | conjscan_profiles | /ebio/abt3/jmarsh/.macsyfinder/models/CONJScan/profiles |
 | conjscan_n_profiles | 125 |
 | conjscan_hits | conjscan/conjscan.domtblout |
-| finished_at | 2026-10-18T21:03:40Z |
+| finished_at | 2026-10-22T02:45:46Z |
 | pipeline_commit | unknown |
 
 ## 2. Classifier on the fresh outputs
@@ -92,7 +92,7 @@ classified 76 islands: virus=29, other=24, plasmid_score_only=23
   fig: fig_cmp_load_by_location
   table: plasmid_score_only_islands (23 islands; excluded from the plasmid block)
 analysis blocks: OK=19, SKIPPED=4
-done. classification + figures + summaries in /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/cls
+done. classification + figures + summaries in /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/cls
 classify_rc=0
 ```
 
@@ -101,9 +101,9 @@ Classes: other/provisional=24, plasmid_score_only/provisional=23, virus/provisio
 Per-class FASTA (sequences/):
 
 ```
-/ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/cls/sequences/islands_other.fna:24
-/ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/cls/sequences/islands_plasmid_score_only.fna:23
-/ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/cls/sequences/islands_virus.fna:29
+/ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/cls/sequences/islands_other.fna:24
+/ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/cls/sequences/islands_plasmid_score_only.fna:23
+/ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/cls/sequences/islands_virus.fna:29
 ```
 
 Compared with the classification of the June fixture outputs (geNomad 1.12.0) at this commit: 76 islands, 0 with a different class or confidence.
@@ -127,16 +127,16 @@ legacy_rc=0
 ## 4. Failed re-run (changed input, geNomad database missing)
 
 ```
-  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/checkv
-  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/conjscan
-  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/genomad.log
-  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/checkv.log
-  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/conjscan.log
-  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/island_seqs.renamed.fna
-  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/island_seq_map.tsv
-  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/mge_screen_manifest.tsv
+  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/checkv
+  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/conjscan
+  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/genomad.log
+  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/checkv.log
+  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/conjscan.log
+  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/island_seqs.renamed.fna
+  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/island_seq_map.tsv
+  removed previous output /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/mge_screen_manifest.tsv
   renamed 75 island sequences
-  MGE screen: genomad=FAILED checkv=SKIPPED vs2=SKIPPED conjscan=SKIPPED (manifest /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge/mge_screen_manifest.tsv)
+  MGE screen: genomad=FAILED checkv=SKIPPED vs2=SKIPPED conjscan=SKIPPED (manifest /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge/mge_screen_manifest.tsv)
 ERROR: genomad failed: geNomad database not found (set GENOMAD_DB or --genomad-db; 'genomad download-database')
 screen_stale_rc=1
 ```
@@ -154,6 +154,6 @@ Classifier on that directory:
 ```
   --legacy-island-ids: 28 island_id value(s) in island_calls.tsv rewritten with the safe_island_id rule
   --legacy-island-ids: 1115 island_id value(s) in island_genes.tsv rewritten with the safe_island_id rule
-ERROR: no geNomad *_aggregated_classification.tsv under /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261018_225214/mge: the geNomad run is missing or incomplete (re-run run_mge_screen.sh)
+ERROR: no geNomad *_aggregated_classification.tsv under /ebio/abt3_scratch/jmarsh/software/science/leaf_mge/e2e_20261022_023744/mge: the geNomad run is missing or incomplete (re-run run_mge_screen.sh)
 classify_stale_rc=1
 ```
