@@ -18,7 +18,12 @@ from calling_helpers import REPO, export, git
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIX = os.path.join(HERE, "fixtures", "tie")
-SEEDS = [str(s) for s in range(1, 9)]
+SEEDS = [str(s) for s in range(1, 17)]   # the patched merge.pl: one output under each of these hash seeds
+# The unpatched merge.pl chooses between the tied calls in its per-process hash order, which a fixed PERL_HASH_SEED
+# (PERL_PERTURB_KEYS=2) does not pin down completely: on morty on 2026-10-22 the same seeds gave a 4/4 split of the
+# two V287_i2 outputs on the login node and 5/3 on node527, and 8 runs of V115_i2 once all gave the same output (the
+# chance of that is about 2^-7 for an even split). Its runs are therefore sampled until both alternatives have appeared.
+MAX_OLD_RUNS = 64
 
 
 def release1_merge_pl(dest):
@@ -44,9 +49,11 @@ def run_merge(script, gid, seed, wd):
 
 @pytest.mark.parametrize("gid", ["V115_i2", "V287_i2"])
 def test_merge_ties_do_not_depend_on_perl_hash_order(tmp_path, gid):
-    """Follow-up (patch 13): merge.pl's output on a real candidate file with a support tie is byte-identical under 8
+    """Follow-up (patch 13): merge.pl's output on a real candidate file with a support tie is byte-identical under 16
     hash seeds; the tie goes to the call with the higher bit-score sum (the right-side query, crossover 7) and the
-    output is one that the unpatched merge.pl also produces, so the patch picks an existing alternative."""
+    output is one that the unpatched merge.pl also produces, so the patch picks an existing alternative. The unpatched
+    merge.pl is run (at most MAX_OLD_RUNS times, one seed each) until it has given more than one output and the
+    patched output among them."""
     script = export(os.path.join("TIGER", "bin", "merge.pl"), str(tmp_path / "code"))
     outs = {s: run_merge(script, gid, s, str(tmp_path / f"new_{s}")) for s in SEEDS}
     assert len(set(outs.values())) == 1, f"{len(set(outs.values()))} distinct outputs across {len(SEEDS)} seeds"
@@ -56,8 +63,13 @@ def test_merge_ties_do_not_depend_on_perl_hash_order(tmp_path, gid):
     attrs = dict(kv.split("=", 1) for kv in rows[0][8].split(";") if "=" in kv)
     assert (rows[0][5], attrs["side"], attrs["crossover"]) == ("27", "R90", "7"), (rows[0][5], attrs)
     old = release1_merge_pl(str(tmp_path / "old" / "merge.pl"))
-    olds = {run_merge(old, gid, s, str(tmp_path / f"old_{s}")) for s in SEEDS}
-    assert len(olds) > 1, "the fixture no longer exercises a hash-order tie in the unpatched merge.pl"
+    olds = set()
+    for i in range(MAX_OLD_RUNS):
+        olds.add(run_merge(old, gid, str(i + 1), str(tmp_path / f"old_{i + 1}")))
+        if len(olds) > 1 and outs[SEEDS[0]] in olds:
+            break
+    assert len(olds) > 1, ("the fixture no longer exercises a hash-order tie in the unpatched merge.pl (%d runs)"
+                           % MAX_OLD_RUNS)
     assert outs[SEEDS[0]] in olds
 
 
