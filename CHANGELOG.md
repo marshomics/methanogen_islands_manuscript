@@ -90,9 +90,10 @@ outputs (skani, CheckV, geNomad's mmseqs2 search). Gate ledgers: `.unlazy/tiers/
   every scoring.
 - **Positives.** Held-out plasmids got a plasmid category in 17/71 (set A) and 3/17 (set B). Archaeal viruses got
   provirus or phage_plasmid in 108/120 and 16/16, almost all on viral signal only (Tier 3).
-- **Tier ceiling for archaeal plasmids.** No held-out plasmid reached Tier 1: no archaeal partition gene is recognised,
-  so there is no replicon module. Conjugative plasmids are called ICE, with the replicon as a secondary module when
-  one is detected.
+- **Tier ceiling for archaeal plasmids.** No held-out plasmid reached integrated_plasmid Tier 1: no archaeal partition
+  gene is recognised, so there is no replicon module. Conjugative plasmids are called ICE, with the replicon as a
+  secondary module when one is detected. One set B plasmid (ArchPlas000307, Halobacteria) is IME Tier 1 (IME1: a
+  CONJScan MOB relaxase without an MPF module).
 - **Refresh at the final code.** After the proteome-lookup fix, the two archaeal searches of both sets were run again
   at 9793a8f (`tier_validation.py classify --rerun-steps`); the MGE screens, whose code did not change, were kept.
   Every search table is identical to the earlier one, and the results, summaries and gates are byte-identical.

@@ -122,6 +122,17 @@ def rerun_text(tag):
             " / ".join(parts) + ".", ""]
 
 
+def rule_texts():
+    """{rule: criterion} from docs/mge_tier_criteria.md (generated from the classifier's rule table, gate C4)."""
+    out = {}
+    with open(os.path.join(REPO, "docs", "mge_tier_criteria.md")) as fh:
+        for line in fh:
+            f = [x.strip() for x in line.strip().strip("|").split("|")]
+            if len(f) == 4 and f[2].isdigit():
+                out[f[0]] = f[3]
+    return out
+
+
 def selection_text(sets_dir, label):
     import json
     selm = {r["key"]: r["value"] for r in rd(os.path.join(sets_dir, "selection_manifest.tsv"))}
@@ -328,14 +339,26 @@ def review():
                  "mostly do not recognise." % (
                      name, len(pl), _rate(rows, "plasmid", EXPECTED["plasmid"])[0], len(ice), len(ice_sec), len(pv),
                      len(pv_viral), len(none_), len(no_rep), len(above), len(conf_)))
-    pos = [r for rows in (post, conf) for r in rows if r["set"] == "plasmid"]
+    named = [(name, r) for name, rows in (("set A", post), ("set B", conf)) for r in rows if r["set"] == "plasmid"]
+    pos = [r for _n, r in named]
     if pos:
-        L.append("- No held-out plasmid reached Tier 1 (IP1 needs a replicon module: a Rep gene plus a Par gene or "
-                 "another non-conjugative hallmark). Of the %d held-out plasmids of both sets, %d had a Rep gene, %d a "
-                 "Par gene and %d a replicon module: archaeal partition systems are not recognised by the current "
-                 "panels, so archaeal integrated plasmids reach Tier 2 at best." % (
-                     len(pos), sum(has(r, "rep_gene") for r in pos), sum(has(r, "par_gene") for r in pos),
-                     sum(has(r, "replicon_module") for r in pos)))
+        ip1 = [r for r in pos if r["mge_category"] == "integrated_plasmid" and r["mge_tier"] == "1"]
+        n_rm = sum(has(r, "replicon_module") for r in pos)
+        L.append("- %s held-out plasmid%s reached integrated_plasmid Tier 1 (IP1 needs a replicon module: a Rep gene "
+                 "plus a Par gene or another non-conjugative hallmark). Of the %d held-out plasmids of both sets, %d had "
+                 "a Rep gene, %d a Par gene and %d a replicon module%s" % (
+                     len(ip1) or "No", "" if len(ip1) == 1 else "s", len(pos), sum(has(r, "rep_gene") for r in pos),
+                     sum(has(r, "par_gene") for r in pos), n_rm,
+                     ": archaeal partition systems are not recognised by the current panels, so archaeal integrated "
+                     "plasmids reach Tier 2 at best." if n_rm == 0 else "."))
+        other = [(n, r) for n, r in named if r["mge_tier"] == "1" and r["mge_category"] != "integrated_plasmid"]
+        if other:
+            rules = rule_texts()
+            L.append("- Tier 1 in another category: " + "; ".join(
+                "%s (%s, %s), %s Tier 1 by %s (%s)" % (r["element"], n, r["stratum"], r["mge_category"],
+                                                      r["mge_tier_rule"], rules.get(r["mge_tier_rule"], "see "
+                                                                                    "docs/mge_tier_criteria.md").rstrip("."))
+                for n, r in other) + ".")
     for name, rows in (("set A", post), ("set B", conf)):
         if not rows:
             continue
