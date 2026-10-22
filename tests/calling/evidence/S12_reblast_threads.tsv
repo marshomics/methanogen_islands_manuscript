@@ -1,10 +1,10 @@
 key	value
 scenario	S12_reblast_threads
-pipeline_commit	1e35ace7815f7ea9a39301de3ba0cb6761695fcd
+pipeline_commit	c23b91991c9f354566c3d1d25b6bf869a635edf6
 result	PASS
 reblast_rc	0
 jobs	3
-seconds	1
+seconds	2
 reblast_status	OK
 reblast_threads	1 (default)
 note	run A1: -j 3 --reblast

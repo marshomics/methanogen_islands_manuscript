@@ -1,10 +1,10 @@
-pipeline_commit	1e35ace7815f7ea9a39301de3ba0cb6761695fcd
-host	node704
+pipeline_commit	c23b91991c9f354566c3d1d25b6bf869a635edf6
+host	node603
 command	MI_ON_MORTY=1 python3 -m pytest -o addopts= -v -p no:cacheprovider -ra tests/calling tests/common
 thread_caps	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=4
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0 -- /ebio/abt3_scratch/jmarsh/software/science/env/tiger_islander/bin/python3
-rootdir: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_scen_1e35ace
+rootdir: /ebio/abt3_scratch/jmarsh/software/science/integration/repo_scen_c23b919
 configfile: pytest.ini
 collecting ... collected 226 items
 
@@ -235,6 +235,6 @@ tests/common/test_unvalidated_guard.py::test_helper_help_is_available[island_def
 tests/common/test_unvalidated_guard.py::test_flag_is_consumed_and_the_helper_runs_with_a_warning PASSED [ 99%]
 tests/common/test_unvalidated_guard.py::test_guard_unit PASSED           [100%]
 
-======================= 226 passed in 453.44s (0:07:33) ========================
+======================= 226 passed in 561.21s (0:09:21) ========================
 pytest_summary	present
 exit_status	0

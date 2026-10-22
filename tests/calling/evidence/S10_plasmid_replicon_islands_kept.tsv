@@ -1,6 +1,6 @@
 key	value
 scenario	S10_plasmid_replicon_islands_kept
-pipeline_commit	1e35ace7815f7ea9a39301de3ba0cb6761695fcd
+pipeline_commit	c23b91991c9f354566c3d1d25b6bf869a635edf6
 result	PASS
 plm_island_kept	yes
 replicon_type_recorded	yes
