@@ -1,8 +1,8 @@
 # Leaf 'mge': June 2026 run re-classified, must-fix tests on baseline and fix
 
-pipeline_commit: 1530ea6d9017f4b71d273402dc5968c4123c2fe0
+pipeline_commit: 7e93286fc3218af2a5202c967efa62fb4dabd493
 baseline_commit: 7e09a8fce30f3c93fe83c0a128ad20897509ed32
-generated: 2026-10-21 14:57 (UTC)
+generated: 2026-10-22 11:21 (UTC)
 environment: python 3.12.15; pandas 2.3.3; numpy 2.5.4; scipy 1.18.1; statsmodels 0.15.0
 
 Inputs: tests/fixtures/june/output (76 islands, 73 genomes), read through --legacy-island-ids (28/76 June island ids contain '|'; collect_islands.py's safe_island_id rule gives e.g. NoNick.56.HYP_DUF11); genome table derived from the June island_summary_per_genome.tsv as in tests/mge/conftest.py; metadata nanopore_metadata_cds.txt with --allow-missing-metadata (G0315_i2 has no metadata).
