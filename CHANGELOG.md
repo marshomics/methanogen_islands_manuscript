@@ -115,6 +115,14 @@ outputs (skani, CheckV, geNomad's mmseqs2 search). Gate ledgers: `.unlazy/tiers/
   (PrimPol, arCOG06914, E = 3e-105) among its genes. The replication-arCOG analysis of the controls changes
   accordingly. `tools/check_tiers.py --part runs` now fails a `-t A` run with any island whose proteome was not found.
 
+### Tests
+
+- `tests/calling/test_calling_determinism.py` (merge-tie test). Its precondition, that the unpatched TIGER
+  `merge.pl` resolves the V115_i2 and V287_i2 support ties in more than one way, ran 8 hash seeds. A fixed
+  `PERL_HASH_SEED` does not pin the unpatched script's choice, and on morty all 8 runs once agreed (about 1 in 128
+  for an even split). The test now samples up to 64 runs until both outcomes appear. The patched `merge.pl`, whose
+  determinism is the point of the test, is checked under 16 seeds instead of 8.
+
 ### Pipeline
 
 - `run_pipeline.sh` runs `archaeal_replication` and `replication_arcogs_search` before `classify_mge` and records
