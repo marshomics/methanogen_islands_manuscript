@@ -276,7 +276,7 @@ def make_repo_copy(tmp):
     tested against the contract, not against other leaves' code). Returns the copy's root."""
     root = os.path.join(tmp, "repo")
     os.makedirs(os.path.join(root, "bin"), exist_ok=True)
-    for rel in ("run_pipeline.sh", "setup.sh", "patches", "bin/run_one_genome.sh", "bin/build_tiger_dbs.py",
+    for rel in ("run_pipeline.sh", "setup.sh", "patches", "bin/run_one_genome.sh", "bin/build_tiger_dbs.py", "bin/dedup_island_ids.py",
                 "cluster", "environment.yml", "refs"):
         export(rel, root)
     export("bin/mi_common", root, baseline=False)    # foundation module (unchanged since BASE)
