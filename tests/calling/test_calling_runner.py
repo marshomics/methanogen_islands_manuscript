@@ -394,3 +394,29 @@ def test_thread_pools_are_capped_for_sge_memory_limits(rig):
     want = dict(THREAD_CAPS, OPENBLAS_NUM_THREADS="3", JAVA_TOOL_OPTIONS="-Xmx2g")
     seen = env_seen(log)
     assert seen and all(d == want for _, d in seen), seen
+
+
+def test_duplicated_resolve3_ids_are_made_unique_before_typing(rig):
+    """Patch 16: resolve3.pl rebuilds island IDs from TIGER's short name, so two non-overlapping TIGER calls named
+    TIGER_1 and TIGER_1.2 both reach typing.pl as TIGER_1 (GCA_003151535.1, GTDB r232 archaea run at 979de01) and
+    typing.pl cannot match their phage/ICE results. The runner gives the repeated ID TIGER's own ID before typing and
+    keeps resolve3.pl's output as resolve3.raw.gff."""
+    g = rig.genome("G0023_i2.fna")
+    r = rig.run(g, STUB_TIGER_ROWS=2, STUB_ISLANDER_ROWS=0, STUB_TIGER_SUFFIX_IDS=1, STUB_RESOLVE_STRIP_SUFFIX=1)
+    assert r.returncode == 0, r.stderr
+    wd = rig.wd("G0023_i2")
+    ids = lambda f: [l.split("\t")[8].split(";")[0] for l in open(os.path.join(wd, f)) if l.count("\t") >= 8]
+    assert ids("resolve3.raw.gff") == ["ID=TIGER_1", "ID=TIGER_1"]
+    assert ids("resolve3.gff") == ids("islesFinal.gff") == ["ID=TIGER_1", "ID=TIGER_1.2"]
+    st = rig.status("G0023_i2")
+    assert st["outcome"] == "ok" and st["n_islands"] == "2"
+
+
+def test_genomes_without_duplicated_ids_get_no_rename_files(rig):
+    """Patch 16 acts only on repeated IDs: an ordinary genome has no resolve3.raw.gff or resolve3_renamed.tsv."""
+    g = rig.genome("G0023_i2.fna")
+    r = rig.run(g, STUB_TIGER_ROWS=2, STUB_ISLANDER_ROWS=1)
+    assert r.returncode == 0, r.stderr
+    wd = rig.wd("G0023_i2")
+    assert not os.path.exists(os.path.join(wd, "resolve3.raw.gff"))
+    assert not os.path.exists(os.path.join(wd, "resolve3_renamed.tsv"))

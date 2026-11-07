@@ -39,10 +39,16 @@ sub rows_for {             # rows_for(VAR, default, gid): VAR = "gidA:2,gidB:0" 
 }
 sub write_rows {
   my ($file, $source, $contig, $n) = @_;
+  # STUB_TIGER_SUFFIX_IDS=1 (TIGER rows only): IDs TIGER_1, TIGER_1.2, TIGER_1.3, ... with coord attributes, the way
+  # TIGER names non-overlapping calls of one target (patch 16 tests); otherwise TIGER_1, TIGER_2, ...
+  my $suffix = $ENV{STUB_TIGER_SUFFIX_IDS} && $source eq "TIGER";
   open my $fh, ">", $file or die "stub: cannot write $file: $!\n";
   for my $i (1 .. $n) {
-    print $fh join("\t", $contig, $source, "island", 10000 * $i, 10000 * $i + 8000, ".", "+", ".",
-                   "ID=${source}_$i;len=8001;"), "\n";
+    my ($l, $r) = (10000 * $i, 10000 * $i + 8000);
+    my $id = $suffix ? ($i == 1 ? "${source}_1" : "${source}_1.$i") : "${source}_$i";
+    my $coord = $suffix ? "coord=$contig/$l-$r;" : "";
+    print $fh join("\t", $contig, $source, "island", $l, $r, ".", "+", ".",
+                   "ID=$id;${coord}len=8001;"), "\n";
   }
   close $fh;
 }

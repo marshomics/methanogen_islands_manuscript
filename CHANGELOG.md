@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-11-07 — Patch 16 (runner): repeated island IDs after resolve3.pl
+
+- **Problem.** resolve3.pl rebuilds each island ID from TIGER's short name (`brief`), so two non-overlapping TIGER
+  calls that TIGER named `N.20.T` and `N.20.T.2` (here a single-contig and a cross-contig island at the same target
+  gene) both left resolve3.pl as `N.20.T`. typing.pl gave them one Isles/ name (gff2fa.pl writes only the first
+  sequence of a cross-contig name), renamed the second `N.20.T.2`, found no phage/ICE result for it and stopped the
+  genome (patch 10); before patch 10 the two islands would have shared one result. Found in the GTDB r232 archaea run
+  at 979de01: GCA_003151535.1, 1 of the first 1,139 genomes (13 had `.N`-suffixed TIGER calls; in the other 12,
+  resolve3.pl kept only one call of each name).
+- **Change.** bin/run_one_genome.sh runs the new bin/dedup_island_ids.py between resolve3.pl and typing.pl. Only when an
+  ID occurs more than once, every occurrence but one is renamed: to the ID of its TIGER call (same `coord`) when that
+  call is unique and its ID unused, else to `ID.K` with the smallest unused K >= 2; the occurrence whose TIGER call
+  carries the ID keeps it. resolve3.raw.gff keeps resolve3.pl's output and resolve3_renamed.tsv lists the renames. A
+  genome without repeated IDs runs exactly as before; TIGER's code, its manifest and `params.tsv` are unchanged, so
+  finished genomes are reused by a restart.
+- **Tests.** tests/calling/test_calling_dedup.py (the GCA_003151535.1 rows, untouched input without repeats, suffix
+  fallback, keeper choice, malformed input) and two runner tests (stub options `STUB_TIGER_SUFFIX_IDS`,
+  `STUB_RESOLVE_STRIP_SUFFIX`).
+
 ## 2026-11-07 — TIGER patch 15: island names whose target gene starts with "x"
 
 - **Problem.** phage.pl and ice.pl name each island after its Isles/ directory and strip the cross-contig suffix
