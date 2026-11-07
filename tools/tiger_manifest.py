@@ -12,6 +12,7 @@ state setup.sh recognises (setup.sh reads the columns by position, so new column
     patches         the patches that change the file
     release1_blob   upstream + patches 01..release1_last_patch (the tracked tree of the release before the
                     follow-up patches, 7e7c0d2)
+    release2_blob   upstream + patches 01..release2_last_patch (the tracked tree of 7b9737f, before patch 15)
 States are rebuilt by reverse-applying the series (patch -R -p1 -F 0) to a copy of the working tree, the way
 tests/calling/test_calling_tiger.py does; the rebuilt upstream blobs must equal the recorded upstream column, which
 cannot be regenerated without the upstream clone and is kept as it is.
@@ -27,7 +28,7 @@ import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDIR = os.path.join(REPO, "patches", "tiger")
-COLS = ["path", "upstream_blob", "baseline_blob", "patched_blob", "patches", "release1_blob"]
+COLS = ["path", "upstream_blob", "baseline_blob", "patched_blob", "patches", "release1_blob", "release2_blob"]
 
 
 def blob(path):
@@ -82,6 +83,7 @@ def regenerate():
     old = read_rows(os.path.join(PDIR, "MANIFEST.tsv"))
     paths = [r["path"] for r in old]
     base_last, rel_last = int(upstream_value("baseline_last_patch")), int(upstream_value("release1_last_patch"))
+    rel2_last = int(upstream_value("release2_last_patch"))
     tmp = tempfile.mkdtemp(prefix="tiger_manifest_", dir=os.path.join(REPO, "..") if os.access(
         os.path.join(REPO, ".."), os.W_OK) else None)
     try:
@@ -96,12 +98,16 @@ def regenerate():
         for patch in reversed(names):
             n = int(patch[:2])
             reverse(tree, patch)
+            if n == rel2_last + 1:
+                state["release2_blob"] = {p: blob(os.path.join(tree, p)) for p in paths}
             if n == rel_last + 1:
                 state["release1_blob"] = {p: blob(os.path.join(tree, p)) for p in paths}
             if n == base_last + 1:
                 state["baseline_blob"] = {p: blob(os.path.join(tree, p)) for p in paths}
         if "release1_blob" not in state:  # no patch after release1_last_patch: release1 is the patched state
             state["release1_blob"] = dict(state["patched_blob"])
+        if "release2_blob" not in state:  # no patch after release2_last_patch: release2 is the patched state
+            state["release2_blob"] = dict(state["patched_blob"])
         upstream = {p: blob(os.path.join(tree, p)) for p in paths}
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -117,7 +123,7 @@ def regenerate():
     for r in old:
         p = r["path"]
         rows.append([p, r["upstream_blob"], state["baseline_blob"][p], state["patched_blob"][p],
-                     ",".join(by_path[p]) or "-", state["release1_blob"][p]])
+                     ",".join(by_path[p]) or "-", state["release1_blob"][p], state["release2_blob"][p]])
     return "\t".join(COLS) + "\n" + "".join("\t".join(r) + "\n" for r in rows)
 
 

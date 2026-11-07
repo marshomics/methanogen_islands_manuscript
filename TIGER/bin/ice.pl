@@ -10,7 +10,7 @@ die "Usage: perl $0 FastaFile\n" unless @ARGV >= 1;
 my $dir = File::Spec->rel2abs($0); $dir =~ s/\/[^\/]+$//;
 my $file = $ARGV[0]; 
 $file = File::Spec->rel2abs($file);
-die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
+die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x$//; $nick =~ s/\.fa//;  # meth_islands patch 15: strip only the trailing cross-contig '.x'
 
 mkdir 'protein';
 # meth_islands patch 14: db/ICE.hmm holds protein profiles (RepSAv2, the replication protein of actinobacterial ICEs),

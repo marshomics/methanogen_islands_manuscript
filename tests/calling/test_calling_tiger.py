@@ -76,7 +76,8 @@ def test_patch_series_reproduces_tracked_tree(tmp_path):
     whole series gives every upstream blob (resolve3.pl absent), patch 01 restores resolve3.pl as blob 5f7824e of
     80eaf84 and patches 01-04 give the baseline tree (resolve3.pl restored BEFORE the dash and modern-Perl
     rewrites, so a first install is covered), patches 01-12 the tracked tree of the release before the follow-up
-    patches (release1, 7e7c0d2); re-applying everything gives the tracked tree."""
+    patches (release1, 7e7c0d2), patches 01-14 the tracked tree of 7b9737f (release2, before patch 15);
+    re-applying everything gives the tracked tree."""
     up = {l.split("\t")[0]: l.rstrip("\n").split("\t")[1] for l in open(os.path.join(PDIR, "UPSTREAM.tsv"))}
     assert up["commit"] == UPSTREAM_COMMIT and up["resolve3_blob"] == RESOLVE3_BLOB
     names = [os.path.basename(p) for p in patches()]
@@ -90,12 +91,14 @@ def test_patch_series_reproduces_tracked_tree(tmp_path):
     for p in patches()[1:4]:
         apply(tree, p)
     assert tree_matches(tree, "baseline_blob") == []
-    rel1 = int(up["release1_last_patch"])
-    assert rel1 == 12 and max(int(os.path.basename(p)[:2]) for p in patches()) > rel1
+    rel1, rel2 = int(up["release1_last_patch"]), int(up["release2_last_patch"])
+    assert rel1 == 12 and rel2 == 14 and max(int(os.path.basename(p)[:2]) for p in patches()) > rel2
     for p in patches()[4:]:
         apply(tree, p)
         if int(os.path.basename(p)[:2]) == rel1:
             assert tree_matches(tree, "release1_blob") == []
+        if int(os.path.basename(p)[:2]) == rel2:
+            assert tree_matches(tree, "release2_blob") == []
     assert tree_matches(tree, "patched_blob") == []
     # the tracked tree is the patched state
     assert tree_matches(os.path.join(REPO, "TIGER"), "patched_blob") == []
@@ -112,11 +115,12 @@ def setup_script(tmp):
 
 def test_setup_patches_pristine_and_baseline_trees(tmp_path):
     """CC-03, CC-04: setup.sh --patch-tiger brings a pristine upstream tree, a baseline (pre-fix setup.sh) tree and
-    a release1 tree (patches 01-12, the release before the follow-up patches) to the identical patched state, is
+    a release1 tree (patches 01-12, the release before the follow-up patches) and a release2 tree (patches 01-14,
+    7b9737f) to the identical patched state, is
     idempotent, and refuses an unrecognised tree without touching it."""
     setup = setup_script(tmp_path)
     env = dict(os.environ)
-    for name, down_to in (("pristine", 1), ("baseline", 5), ("release1", 13)):
+    for name, down_to in (("pristine", 1), ("baseline", 5), ("release1", 13), ("release2", 15)):
         tree = reconstruct(tmp_path / name, down_to)
         r = run(["bash", setup, "--tiger-state", tree], env)
         assert r.stdout.strip().splitlines()[-1] == name, r.stdout + r.stderr
@@ -373,6 +377,29 @@ def isles(path):
         out[attrs["ID"]] = attrs
     return out
 
+
+def test_phage_and_ice_strip_only_the_trailing_cross_suffix(tmp_path):
+    """Patch 15: phage.pl and ice.pl name an island after its Isles/ directory minus a trailing '.x' (an island that
+    gff2fa.pl writes as cross-contig or origin-spanning). Upstream's unanchored s/\\.x// removed the first '.x'
+    anywhere, so an island whose target gene starts with 'x' ('N.182.xad.x', 'N.7.xerC') was reported as 'N.182ad.x'
+    or 'N.7erC' and typing.pl found no result for it (archaea_mge run, 2026-11-07: GCA_000337455.1, GCA_001261915.1)."""
+    tater = ("my $f = $ARGV[-1]; (my $n = $f) =~ s/.*\\///; $n =~ s/\\.fa$//;\n"
+             "open my $g, '>', \"$n.gff\" or die; close $g; mkdir 'protein';\n"
+             "open my $p, '>', 'protein/protein.faa' or die; close $p;\n")
+    b = script_bin(tmp_path, ["phage.pl", "ice.pl"], {"tater.pl": tater})
+    for f in ("PhageStructure.txt", "OtherPhage.txt", "ICEhmm.txt"):
+        open(os.path.join(os.path.dirname(b), "db", f), "w").close()
+    cases = (("N.182.xad.x", "N.182.xad"), ("N.2.xseAExonuc_VII_S.x", "N.2.xseAExonuc_VII_S"), ("N.5.ppaC.x", "N.5.ppaC"),
+             ("N.7.xerC", "N.7.xerC"), ("N.9.K", "N.9.K"))
+    for d, want in cases:
+        work = tmp_path / "Isles" / d
+        work.mkdir(parents=True)
+        write_fasta(str(work / "genome.fa"), [("c1", seq(3000))])
+        for script, out in (("phage.pl", "phage.txt"), ("ice.pl", "ICE.txt")):
+            r = run(["perl", os.path.join(b, script), "genome.fa"], dict(os.environ), cwd=str(work))
+            assert r.returncode == 0, "%s %s: %s%s" % (script, d, r.stdout, r.stderr)
+            names = [l.split("\t")[0] for l in open(str(work / out)).read().splitlines() if not l.startswith("#")]
+            assert names == [want], (script, d, names)
 
 def test_typing_stops_when_phage_or_ice_search_fails(tmp_path):
     """CC-37: when the per-island phage/ICE job fails, typing.pl exits non-zero; upstream ran it unchecked

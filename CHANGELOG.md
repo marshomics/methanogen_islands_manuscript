@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-11-07 — TIGER patch 15: island names whose target gene starts with "x"
+
+- **Problem.** phage.pl and ice.pl name each island after its Isles/ directory and strip the cross-contig suffix
+  with the unanchored `s/\.x//`, which removes the first `.x` anywhere in the name. An island whose target gene
+  starts with `x` (`xad`, `xseA`, `xerC`, ...) was reported as `N.182ad.x` instead of `N.182.xad` (single-contig
+  `N.7.xerC` as `N.7erC`), so typing.pl (patch 10) found no phage/ICE result and the genome failed; upstream typed
+  such an island without its phage and ICE results. Found in the GTDB r232 archaea run: GCA_000337455.1 and
+  GCA_001261915.1, 2 of the first 1,373 genomes called at 7b9737f.
+- **Change.** Patch 15 anchors the substitution (`s/\.x$//`), as makejobs.pl already does. Island names without an
+  inner `.x` are unchanged. setup.sh recognises the 7b9737f tree as `release2` (upstream + patches 01-14) and applies
+  patch 15; `tools/tiger_manifest.py` writes the `release2_blob` column.
+- **Tests.** `test_phage_and_ice_strip_only_the_trailing_cross_suffix` (fails on 7b9737f, passes now); the patch-series
+  and setup tests cover the `release2` state.
+
 ## 2026-10-21 — MGE categories with evidence tiers; archaeal replication screen
 
 Every classified island now also gets a mechanism-defined MGE category with an ordinal evidence tier, for bacterial

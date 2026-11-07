@@ -1,0 +1,38 @@
+meth_islands TIGER patch 15-anchored-cross-suffix.patch
+Findings: archaea_mge run (GTDB r232 archaea, 2026-11-07): typing.pl stopped with 'no phage.txt result for island
+GCA_000337455_1.182.xad' and '... for island GCA_001261915_1.2.xseAExonuc_VII_S' in 2 of the first 1,373 genomes.
+
+phage.pl and ice.pl take the island name from the island directory (Isles/<name>/, or Isles/<name>.x/ for an island
+that gff2fa.pl writes as a cross-contig or origin-spanning island) and remove the '.x' suffix with the unanchored
+substitution s/\.x//, which deletes the first '.x' anywhere in the name. When the island's target gene name starts
+with 'x' (xad, xseA, xerC, xylB, ...), the substitution removes the '.x' of '.<target>' instead: phage.txt and ICE.txt
+report 'N.182ad.x' for island 'N.182.xad' (and 'N.7erC' for a single-contig island 'N.7.xerC'), typing.pl
+(patch 10) finds no result for the island and the genome fails; upstream typed such an island without its phage and
+ICE results. makejobs.pl already anchors the same substitution (s/\.x$//). phage.pl and ice.pl now remove only a
+trailing '.x'. Island names without an inner '.x' are unchanged, so no other call changes.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/ice.pl
++++ b/bin/ice.pl
+@@ -10,7 +10,7 @@
+ my $dir = File::Spec->rel2abs($0); $dir =~ s/\/[^\/]+$//;
+ my $file = $ARGV[0]; 
+ $file = File::Spec->rel2abs($file);
+-die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
++die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x$//; $nick =~ s/\.fa//;  # meth_islands patch 15: strip only the trailing cross-contig '.x'
+ 
+ mkdir 'protein';
+ # meth_islands patch 14: db/ICE.hmm holds protein profiles (RepSAv2, the replication protein of actinobacterial ICEs),
+--- a/bin/phage.pl
++++ b/bin/phage.pl
+@@ -11,7 +11,7 @@
+ my $file = $ARGV[0];
+ $file = File::Spec->rel2abs($file);
+ warn "$file\n";
+-die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
++die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x$//; $nick =~ s/\.fa//;  # meth_islands patch 15: strip only the trailing cross-contig '.x'
+ 
+ unless (-f "$nick.gff") {system("perl $dir/tater.pl $file") == 0 or die "ERROR: phage.pl: tater.pl failed on $file (status $?)\n"}  # meth_islands patch 10 (CC-37)
+ die "ERROR: phage.pl: $nick.gff missing after annotating $file\n" unless -f "$nick.gff";

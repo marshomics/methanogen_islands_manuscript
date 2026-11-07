@@ -71,8 +71,8 @@ Sub-commands (none of them installs anything):
 | Command | Effect |
 |---------|--------|
 | `bash setup.sh --check` | verify an existing installation (run it inside the activated environment): the TIGER tree must be `patched`, `TIGER/db/` must match `DB_MANIFEST.tsv` and `Pfam-A.hmm` must be HMMER3; then the calling tools (and every tool prokka declares compulsory), prokka's BioPerl modules, the Perl modules TIGER loads, the Python packages pandas, numpy, scipy, statsmodels and matplotlib, the TIGER-bundled `hmmsearch` and ARAGORN binaries, and `perl -c` of the 24 TIGER scripts the pipeline runs. Prints `SETUP_CHECK_OK` |
-| `bash setup.sh --tiger-state DIR` | print the state of the TIGER tree in `DIR`: `patched`, `release1` (upstream + patches 01-12, the tree of the 2026-10-19 release), `baseline` (upstream + patches 01-04, the tree the previous `setup.sh` produced), `pristine` (upstream as cloned), `unknown (...)` or `absent` |
-| `bash setup.sh --patch-tiger DIR` | bring a `pristine`, `baseline` or `release1` tree in `DIR` to `patched`; any other state is refused |
+| `bash setup.sh --tiger-state DIR` | print the state of the TIGER tree in `DIR`: `patched`, `release2` (upstream + patches 01-14, the tree of 7b9737f), `release1` (upstream + patches 01-12, the tree of the 2026-10-19 release), `baseline` (upstream + patches 01-04, the tree the previous `setup.sh` produced), `pristine` (upstream as cloned), `unknown (...)` or `absent` |
+| `bash setup.sh --patch-tiger DIR` | bring a `pristine`, `baseline`, `release1` or `release2` tree in `DIR` to `patched`; any other state is refused |
 | `bash setup.sh --db-state DIR` | print `ok` when `DIR/db` holds every upstream `db/` file (sizes per `DB_MANIFEST.tsv`) and an HMMER3 `Pfam-A.hmm`, otherwise the problems |
 | `bash setup.sh -h` | usage |
 
@@ -924,6 +924,7 @@ idempotently; the preflight of every run checks the result):
 | 12 | `islander.pl` takes `-circle C\|L\|FILE` and passes it on |
 | 13 | TIGER's output does not depend on Perl's hash order: every script the pipeline runs visits hash keys in sorted order, and every sort of hash keys ends with the key itself (before, ties between equally supported calls, the reference reported for a call and transposase serial numbers changed from run to run) |
 | 14 | `ice.pl` searches `db/ICE.hmm` (RepSAv2) against the island's translated genes instead of its nucleotide sequence (E <= 1e-5) |
+| 15 | `phage.pl` and `ice.pl` strip only a trailing `.x` (cross-contig suffix) from the island name: the unanchored `s/\.x//` broke islands whose target gene starts with `x` (`xad`, `xseA`, `xerC`), which then had no phage/ICE result and failed the genome |
 
 `setup.sh` also disables prokka's BioPerl version check (it aborts on three-part version strings), and the
 environment adds `bedtools` (required by `tfind.pl` but undocumented upstream).

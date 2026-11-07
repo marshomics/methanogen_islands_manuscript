@@ -11,7 +11,7 @@ my $dir = File::Spec->rel2abs($0); $dir =~ s/\/([^\/]+)$//;
 my $file = $ARGV[0];
 $file = File::Spec->rel2abs($file);
 warn "$file\n";
-die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x//; $nick =~ s/\.fa//;
+die unless $file =~ /([^\/]+)\/([^\/]+)$/; ($name, $nick) = ($1, $2); $name =~ s/\.x$//; $nick =~ s/\.fa//;  # meth_islands patch 15: strip only the trailing cross-contig '.x'
 
 unless (-f "$nick.gff") {system("perl $dir/tater.pl $file") == 0 or die "ERROR: phage.pl: tater.pl failed on $file (status $?)\n"}  # meth_islands patch 10 (CC-37)
 die "ERROR: phage.pl: $nick.gff missing after annotating $file\n" unless -f "$nick.gff";
