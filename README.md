@@ -340,6 +340,8 @@ comparison of the two logics on the June 2026 intermediates is in
 `resolve3.pl` rebuilds island IDs from TIGER's short name, so two retained calls that TIGER named `X` and `X.2` can
 both come out as `X`. Before typing, the runner renames such repeated IDs only (`bin/dedup_island_ids.py`, patch 16):
 to the ID of the TIGER call with the same coordinates, else to `X.K`; `resolve3.raw.gff` keeps the original.
+Rows that `resolve3.pl` writes without a sequence name cannot be extracted or typed; the runner removes them first
+and lists them in `resolve3_dropped.tsv` (`bin/drop_unplaced_islands.py`, patch 17).
 
 ### Reference database
 
@@ -462,7 +464,8 @@ output/
 │   ├── islander/                  #   Islander's own working directory (islander.gff)
 │   ├── genome.island.merge.gff    #   TIGER's raw calls
 │   ├── resolve3.gff               #   merged calls before typing
-│   ├── resolve3.raw.gff           #   resolve3.pl's output, only when it repeated an island ID (patch 16)
+│   ├── resolve3.raw.gff           #   resolve3.pl's output, only when a pre-typing step changed it (patches 16-17)
+│   ├── resolve3_dropped.tsv       #   island rows without a sequence name, removed before typing (patch 17)
 │   ├── resolve3_renamed.tsv       #   the repeated IDs renamed before typing (patch 16)
 │   ├── islesFinal.gff             #   final merged + typed island calls
 │   ├── genome.gff, genome.stats   #   TIGER's annotation and per-replicon stats
@@ -950,6 +953,7 @@ depend on them, and the hash-seed experiment shows it (`tests/calling/evidence/h
 | `run_pipeline.sh` | end-to-end driver (preflight, steps, run records) |
 | `bin/run_one_genome.sh` | Islander + TIGER + resolve3 + typing for one genome (leave-one-out, done marker); `--check` validates inputs |
 | `bin/dedup_island_ids.py` | renames repeated island IDs of `resolve3.gff` before typing (patch 16) |
+| `bin/drop_unplaced_islands.py` | removes `resolve3.gff` rows without a sequence name before typing (patch 17) |
 | `bin/build_tiger_dbs.py` | per-taxon reference DBs from GTDB metadata (optional) |
 | `bin/collect_islands.py` | aggregate islesFinal.gff → island table, genome table, cargo, replicon stats, FASTA |
 | `bin/island_reblast.py` | island presence/absence across reference genomes (optional) |

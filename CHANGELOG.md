@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-08 — Patch 17 (runner): island rows without a sequence name after resolve3.pl
+
+- **Problem.** resolve3.pl can write an island without a sequence name (empty first column, `coord=/R-L`): here an
+  `Inferred` island of 1,750 bp cut from a tandem array. gff2fa.pl cannot extract it (`collectSeq.pl -e ''`), so
+  typing.pl found no phage/ICE result and stopped the genome (patch 10), which also lost the genome's other, typable
+  island. Found in the GTDB r232 archaea run at 979de01: GCA_030607735.1, 1 of the first 11,200 genomes.
+- **Change.** bin/run_one_genome.sh runs the new bin/drop_unplaced_islands.py before bin/dedup_island_ids.py. Only when
+  such rows exist, they are removed before typing and listed in resolve3_dropped.tsv; resolve3.raw.gff keeps
+  resolve3.pl's output (dedup_island_ids.py no longer overwrites it). A genome without such rows runs exactly as
+  before; TIGER's code, its manifest and `params.tsv` are unchanged, so finished genomes are reused by a restart.
+- **Tests.** tests/calling/test_calling_dropped.py (the GCA_030607735.1 rows, untouched input, both pre-typing steps
+  acting) and a runner test (stub option `STUB_RESOLVE_UNPLACED`).
+
 ## 2026-11-07 — Patch 16 (runner): repeated island IDs after resolve3.pl
 
 - **Problem.** resolve3.pl rebuilds each island ID from TIGER's short name (`brief`), so two non-overlapping TIGER

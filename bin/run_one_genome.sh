@@ -522,6 +522,10 @@ perl "$TIGER_BIN/resolve3.pl" mixed "$RESOLVE_LOGIC" genome "$tiger_calls" islan
 rc_resolve=$?
 [ "$rc_resolve" -eq 0 ] || fail "resolve3.pl exited $rc_resolve"
 [ -f resolve3.gff ] || fail "resolve3.pl exited 0 but wrote no resolve3.gff"
+# meth_islands patch 17: resolve3.pl can write an island without a sequence name (GCA_030607735.1); it cannot be
+# extracted or typed, so such rows (only) are removed before typing and listed in resolve3_dropped.tsv.
+python3 "$HERE/drop_unplaced_islands.py" resolve3.gff >> "$log" 2>&1 \
+  || fail "drop_unplaced_islands.py failed on resolve3.gff"
 # meth_islands patch 16: resolve3.pl rebuilds island IDs from TIGER's short name, so two non-overlapping calls that
 # TIGER named X and X.2 both leave it as X and typing.pl cannot match their phage/ICE results (GCA_003151535.1).
 # Only repeated IDs are renamed (to the ID of the TIGER call with the same coord, else X.K); resolve3.raw.gff keeps

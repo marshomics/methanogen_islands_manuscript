@@ -420,3 +420,19 @@ def test_genomes_without_duplicated_ids_get_no_rename_files(rig):
     wd = rig.wd("G0023_i2")
     assert not os.path.exists(os.path.join(wd, "resolve3.raw.gff"))
     assert not os.path.exists(os.path.join(wd, "resolve3_renamed.tsv"))
+
+
+def test_islands_without_sequence_name_are_dropped_before_typing(rig):
+    """Patch 17: resolve3.pl wrote GCA_030607735.1's inferred island without a sequence name (GTDB r232 archaea run at
+    979de01); it cannot be extracted or typed, so the runner removes it before typing (resolve3_dropped.tsv) and the
+    genome's other islands are typed."""
+    g = rig.genome("G0023_i2.fna")
+    r = rig.run(g, STUB_TIGER_ROWS=1, STUB_ISLANDER_ROWS=0, STUB_RESOLVE_UNPLACED=1)
+    assert r.returncode == 0, r.stderr
+    wd = rig.wd("G0023_i2")
+    rows = lambda f: [l.split("\t") for l in open(os.path.join(wd, f)) if l.count("\t") >= 8]
+    assert [x[0] for x in rows("resolve3.raw.gff")] == ["c1", ""]
+    assert [x[0] for x in rows("resolve3.gff")] == [x[0] for x in rows("islesFinal.gff")] == ["c1"]
+    assert open(os.path.join(wd, "resolve3_dropped.tsv")).read().splitlines()[1].split("\t")[6] == "no sequence name"
+    st = rig.status("G0023_i2")
+    assert st["outcome"] == "ok" and st["n_islands"] == "1"

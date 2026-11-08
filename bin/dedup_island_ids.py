@@ -11,7 +11,8 @@ Only when an ID occurs more than once in RESOLVE3_GFF, every occurrence but one 
 whose TIGER call (same coord attribute) carries the ID itself keeps it, else the first one. Each other occurrence
 takes the ID of its TIGER call when exactly one TIGER call has its coord and that ID is not yet used in
 RESOLVE3_GFF, else ID.K with the smallest K >= 2 that neither file uses. Only the ID attribute changes; the
-original file is kept as resolve3.raw.gff beside it and every rename is listed in resolve3_renamed.tsv. A file
+original file is kept as resolve3.raw.gff beside it (unless an earlier step already kept it) and every rename is
+listed in resolve3_renamed.tsv. A file
 without duplicated IDs is not touched and no other file is written.
 
 Exit status: 0 done (renamed or nothing to do); 1 unreadable or malformed input; 2 usage error."""
@@ -101,7 +102,8 @@ def main(argv):
         return 0
     d = os.path.dirname(os.path.abspath(res))
     raw, tsv = os.path.join(d, "resolve3.raw.gff"), os.path.join(d, "resolve3_renamed.tsv")
-    shutil.copyfile(res, raw)
+    if not os.path.exists(raw):   # an earlier pre-typing step (patch 17) may have kept it already
+        shutil.copyfile(res, raw)
     new_of = {i: new for i, _, new, _, _ in renames}
     out = []
     for i, (line, f) in enumerate(rows):

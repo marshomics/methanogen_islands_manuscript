@@ -277,6 +277,7 @@ def make_repo_copy(tmp):
     root = os.path.join(tmp, "repo")
     os.makedirs(os.path.join(root, "bin"), exist_ok=True)
     for rel in ("run_pipeline.sh", "setup.sh", "patches", "bin/run_one_genome.sh", "bin/build_tiger_dbs.py", "bin/dedup_island_ids.py",
+                "bin/drop_unplaced_islands.py",
                 "cluster", "environment.yml", "refs"):
         export(rel, root)
     export("bin/mi_common", root, baseline=False)    # foundation module (unchanged since BASE)
