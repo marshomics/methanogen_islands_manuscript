@@ -775,7 +775,9 @@ profile. E-values use the genome's proteome size as search space and coverage is
 domains. Carriers are collapsed to copy groups (island families, else identical proteins) and a profile is
 tested against an MGE class only with at least 5 copy groups (Fisher, conditional-MLE odds ratio, BH);
 plasmid/viral-tier profiles are not tested against `plasmid`, `phage_plasmid` or `plasmid_score_only`, whose
-calls can rest on replication genes (flagged `circular`). Output `results/replication_arcogs/`. The panel is
+calls can rest on replication genes (flagged `circular`). Output `results/replication_arcogs/`. Figure 3 draws at most
+150 islands (those with the most replication subsystems; the title says so); all islands are in
+replication_arcog_islands.tsv. The panel is
 archaeal: with `-t B`, `M` or `G` the step is NOT_APPLICABLE.
 
 ### Extra analyses

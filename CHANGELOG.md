@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-11-09 — Patch 18 (MGE stage): replication-arCOG figures at full scale
+
+- **Problem.** bin/island_replication_arcogs.py draws figure 3 (`repl_03_island_carriage`) with one 0.4-inch row per
+  island carrying a replication protein. In the GTDB r232 archaea run (11,425 islands, ~3,480 with hits) this needed a
+  417,600-px PNG; matplotlib refused it (`Image size ... must be less than 2^16`), the pre-classification search exited
+  1 after writing all its tables, and the driver classified every island without the replication-arCOG evidence
+  (`replication-arCOG search not run`). `--no-plots` covers only plot_islands.py.
+- **Change.** Figure 3 draws at most 150 islands, those with the most distinct replication subsystems (ties: MGE class
+  order, then island_uid), and its title says so ("top N of M"); all islands stay in replication_arcog_islands.tsv. Any
+  figure whose PNG would exceed 60,000 px per side is saved at a lower resolution instead of failing. Tables, statistics
+  and classification inputs are unchanged; TIGER's code, its manifest and `params.tsv` are unchanged.
+- **Tests.** tests/defense/test_replication_figures.py (a 4,000-island figure, the island selection, an unchanged small
+  figure, the PNG resolution guard); all but the small-figure test fail at 1f62679.
+
 ## 2026-11-08 — Patch 17 (runner): island rows without a sequence name after resolve3.pl
 
 - **Problem.** resolve3.pl can write an island without a sequence name (empty first column, `coord=/R-L`): here an

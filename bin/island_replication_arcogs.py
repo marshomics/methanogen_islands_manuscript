@@ -390,8 +390,16 @@ def set_style():
         "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 300, "savefig.bbox": "tight"})
 
 
+MAX_ISLAND_ROWS = 150   # patch 18: figure 3 draws at most this many islands (all of them: replication_arcog_islands.tsv)
+MAX_PNG_PX = 60000      # patch 18: PNG size limit, below matplotlib's 2**16 pixels per side
+
+
 def save(fig, outdir, name):
-    fig.savefig(os.path.join(outdir, name + ".png"), dpi=300, bbox_inches="tight")
+    w, h = fig.get_size_inches(); dpi = 300
+    if max(w, h) * dpi > MAX_PNG_PX:   # patch 18: a lower PNG resolution instead of a failed step
+        dpi = max(int(MAX_PNG_PX // max(w, h)), 1)
+        note(f"  fig: {name} PNG at {dpi} dpi (a {w:.0f} x {h:.0f} in figure exceeds {MAX_PNG_PX} px at 300 dpi)")
+    fig.savefig(os.path.join(outdir, name + ".png"), dpi=dpi, bbox_inches="tight")
     fig.savefig(os.path.join(outdir, name + ".svg"), bbox_inches="tight")
     plt.close(fig)
     note(f"  fig: {name}")
@@ -454,14 +462,27 @@ def fig_enrichment_bubble(enr, classes, label, outdir):
     save(fig, outdir, "repl_02_enrichment_bubble")
 
 
+def carriage_islands(h, cls):
+    """Islands drawn in figure 3, in display order (MGE class order, then island_uid): all of them when there are at
+    most MAX_ISLAND_ROWS, else the MAX_ISLAND_ROWS with the most distinct replication subsystems (ties: class order,
+    then island_uid). Patch 18: one 0.4-inch row per island made the full GTDB archaeal run's figure 417,600 px tall."""
+    corder = lambda u: CLASS_ORDER.index(cls.get(u, "unclassified")) if cls.get(u, "unclassified") in CLASS_ORDER else 9
+    nsub = h.groupby("island_uid")["subsystem"].nunique()
+    keep = list(nsub.index)
+    if len(keep) > MAX_ISLAND_ROWS:
+        keep = sorted(keep, key=lambda u: (-nsub[u], corder(u), u))[:MAX_ISLAND_ROWS]
+    return sorted(keep, key=lambda u: (corder(u), u))
+
+
 def fig_island_carriage(hits_df, cls, meta, outdir):
     if hits_df is None or hits_df.empty:
         return
     h = hits_df.copy()
     h["subsystem"] = h["profile_id"].map(lambda a: meta.get(a, {}).get("subsystem", a))
+    n_all = h["island_uid"].nunique()
+    isls = carriage_islands(h, cls)
+    h = h[h["island_uid"].isin(set(isls))]
     subs = sorted(set(h["subsystem"]))
-    isls = sorted(set(h["island_uid"]), key=lambda u: (CLASS_ORDER.index(cls.get(u, "unclassified"))
-                                                        if cls.get(u, "unclassified") in CLASS_ORDER else 9, u))
     S, I = {s: i for i, s in enumerate(subs)}, {x: i for i, x in enumerate(isls)}
     fig, ax = plt.subplots(figsize=(0.5 * len(subs) + 4.5, 0.4 * len(isls) + 2))
     for u, i in I.items():
@@ -479,7 +500,11 @@ def fig_island_carriage(hits_df, cls, meta, outdir):
     ax.legend(handles=[plt.Line2D([0], [0], marker="o", ls="", color=CLASS_COL.get(c, GREY), label=c)
                        for c in sorted(present, key=lambda c: (CLASS_ORDER.index(c) if c in CLASS_ORDER else 99, c))],
               title="island class", fontsize=7, title_fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False)
-    ax.set_title("Which islands carry replication proteins (island_uid; strip and dot colour = MGE class)")
+    title = "Which islands carry replication proteins (island_uid; strip and dot colour = MGE class)"
+    if len(isls) < n_all:
+        title += (f"\ntop {len(isls)} of {n_all} islands by number of replication subsystems; "
+                  "all islands in replication_arcog_islands.tsv")
+    ax.set_title(title)
     save(fig, outdir, "repl_03_island_carriage")
 
 
