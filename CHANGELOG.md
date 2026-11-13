@@ -42,10 +42,10 @@
   differ only in the end of the second piece; median 13 bp, 68 by more than 1 kb, largest 188,765 bp; 550 of the 583
   now carry exactly the coordinates of a TIGER call, 7 did before; 140 change from `Inferred` to `TIGER`; 106 change
   their ID, which contains the length), 13 islands are new, 3 are no longer reported and 36 keep their coordinates
-  with other attributes changed. Of the run's 11,425 final islands (island_calls.tsv), 464 in 455 genomes are among
-  the 583 (194 change by at most 10 bp, 109 by 11-100 bp, 100 by 101-1,000 bp, 61 by more than 1 kb) and 2 are among
-  the 3 no longer reported; typing and the MGE classification of the affected genomes were not rerun for the whole
-  run. With the patched resolve3.pl no genome has a row without a sequence name or a repeated ID. Tables:
+  with other attributes changed. Of the run's 11,425 final islands (island_calls.tsv), 464 in 433 genomes are among
+  the 583 (194 change by at most 10 bp, 109 by 11-100 bp, 100 by 101-1,000 bp, 61 by more than 1 kb), 2 are among
+  the 3 no longer reported and 28 among the 36 with other attributes changed: 494 final islands in 455 genomes in
+  all. Typing and the MGE classification of the affected genomes were not rerun for the whole run. With the patched resolve3.pl no genome has a row without a sequence name or a repeated ID. Tables:
   tests/calling/evidence/patch20_resolve3_genomes.tsv, patch20_resolve3_islands.tsv,
   patch20_resolve3_coord_changes.tsv and patch20_final_islands_affected.tsv.
   Full reruns of 22 genomes with the patched pipeline (1-slot SGE jobs on 8 nodes): GCA_963809035.1 now finishes
