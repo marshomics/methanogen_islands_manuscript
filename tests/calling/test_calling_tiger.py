@@ -76,8 +76,9 @@ def test_patch_series_reproduces_tracked_tree(tmp_path):
     whole series gives every upstream blob (resolve3.pl absent), patch 01 restores resolve3.pl as blob 5f7824e of
     80eaf84 and patches 01-04 give the baseline tree (resolve3.pl restored BEFORE the dash and modern-Perl
     rewrites, so a first install is covered), patches 01-12 the tracked tree of the release before the follow-up
-    patches (release1, 7e7c0d2), patches 01-14 the tracked tree of 7b9737f (release2, before patch 15);
-    re-applying everything gives the tracked tree."""
+    patches (release1, 7e7c0d2), patches 01-14 the tracked tree of 7b9737f (release2, before patch 15), patches
+    01-15 the tracked tree of the GTDB r232 archaea run (release3, 979de01 to 3bb3b5e, before patches 19-21; the
+    numbers 16-18 are pipeline patches outside TIGER); re-applying everything gives the tracked tree."""
     up = {l.split("\t")[0]: l.rstrip("\n").split("\t")[1] for l in open(os.path.join(PDIR, "UPSTREAM.tsv"))}
     assert up["commit"] == UPSTREAM_COMMIT and up["resolve3_blob"] == RESOLVE3_BLOB
     names = [os.path.basename(p) for p in patches()]
@@ -91,14 +92,17 @@ def test_patch_series_reproduces_tracked_tree(tmp_path):
     for p in patches()[1:4]:
         apply(tree, p)
     assert tree_matches(tree, "baseline_blob") == []
-    rel1, rel2 = int(up["release1_last_patch"]), int(up["release2_last_patch"])
-    assert rel1 == 12 and rel2 == 14 and max(int(os.path.basename(p)[:2]) for p in patches()) > rel2
+    rel1, rel2, rel3 = (int(up["release%d_last_patch" % i]) for i in (1, 2, 3))
+    assert (rel1, rel2, rel3) == (12, 14, 15) and max(int(os.path.basename(p)[:2]) for p in patches()) > rel3
+    assert [int(n[:2]) for n in names] == list(range(1, 16)) + [19, 20, 21]
     for p in patches()[4:]:
         apply(tree, p)
         if int(os.path.basename(p)[:2]) == rel1:
             assert tree_matches(tree, "release1_blob") == []
         if int(os.path.basename(p)[:2]) == rel2:
             assert tree_matches(tree, "release2_blob") == []
+        if int(os.path.basename(p)[:2]) == rel3:
+            assert tree_matches(tree, "release3_blob") == []
     assert tree_matches(tree, "patched_blob") == []
     # the tracked tree is the patched state
     assert tree_matches(os.path.join(REPO, "TIGER"), "patched_blob") == []
@@ -115,12 +119,12 @@ def setup_script(tmp):
 
 def test_setup_patches_pristine_and_baseline_trees(tmp_path):
     """CC-03, CC-04: setup.sh --patch-tiger brings a pristine upstream tree, a baseline (pre-fix setup.sh) tree and
-    a release1 tree (patches 01-12, the release before the follow-up patches) and a release2 tree (patches 01-14,
-    7b9737f) to the identical patched state, is
+    a release1 tree (patches 01-12, the release before the follow-up patches), a release2 tree (patches 01-14,
+    7b9737f) and a release3 tree (patches 01-15, the GTDB r232 archaea run) to the identical patched state, is
     idempotent, and refuses an unrecognised tree without touching it."""
     setup = setup_script(tmp_path)
     env = dict(os.environ)
-    for name, down_to in (("pristine", 1), ("baseline", 5), ("release1", 13), ("release2", 15)):
+    for name, down_to in (("pristine", 1), ("baseline", 5), ("release1", 13), ("release2", 15), ("release3", 16)):
         tree = reconstruct(tmp_path / name, down_to)
         r = run(["bash", setup, "--tiger-state", tree], env)
         assert r.stdout.strip().splitlines()[-1] == name, r.stdout + r.stderr
@@ -434,6 +438,102 @@ def test_typing_size_rule_sums_coordinate_segments(tmp_path):
     assert got["NoNick.6.R"]["typeok"] != "Reject"
     assert got["NoNick.8.K"]["typeok"] != "Reject"
     assert got["NoNick.4.T"]["typeok"] == "Reject"
+
+
+# ----------------------------------------------------------------------------- patches 19-21 (GTDB r232 archaea run)
+FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
+
+
+def test_island_finder_scores_spans_without_pfam_annotated_genes(tmp_path):
+    """Patch 19: island_finder.pl's Foreign() divided the foreign and housekeeping enrichment sums by the number of
+    Pfam-annotated genes in the span it scores. TandemTile() also scores the spans between the ends of tandem
+    candidates of one tRNA gene, and its 'no integrase' test (not $ints2, applied to a hash reference) never skips
+    one; a span whose genes all lack a Pfam call then gave 'Illegal division by zero' and islander.pl failed for
+    the whole genome (GCA_963809035.1 in the GTDB r232 archaea run: a 2.6-kb span with two hypothetical genes).
+    Such a span is now scored with sums of 0, as resolve3.pl's own Foreign() always did. Here four fragments of one
+    tRNA gene end four tandem candidates; the third segment holds two hypothetical genes and no integrase."""
+    b = script_bin(tmp_path, ["island_finder.pl", "collectSeq.pl", "relAbun.pl"], {})
+    db = os.path.join(str(tmp_path), "T", "db")
+    for f in ("integrase_domain_pfams.txt", "housekeep_enrich.txt", "foreign_enrich.txt"):
+        open(os.path.join(db, f), "w").close()
+    work = tmp_path / "c1"
+    work.mkdir()
+    dna = seq(20000, 3)
+    write_fasta(str(work / "in.fa"), [("c1", dna)])
+    (work / "in.stats").write_text("\t".join(["c1", "20000", "Lin", "Scf", "5", "3", "0.4", "0.1", "0.1"] + ["1.0"] * 11))
+    trna = ("ID=trna.1;aa=Arg;ac=CCG;a_site=37;j_site=66;seq=%s;cca=tcc;product=tRNA-Arg(CCG);questionable=;" % dna[1000:1076])
+    integrase = "ID=g_%05d;product=integrase;annot=Y-Int.1;pfam1=Phage_integrase;score1=140.2;"
+    hypothetical = "ID=g_%05d;product=hypothetical protein;"
+    gff = [("c1", "tRNAscan-SE2.0", "tRNA", "1001", "1076", "80.0", "+", ".", trna),
+           ("c1", "Prodigal", "CDS", "2000", "3000", ".", "+", "0", integrase % 1),      # segment 1: 1066..5027
+           ("c1", "Prodigal", "CDS", "6000", "7000", ".", "+", "0", integrase % 2),      # segment 2: 5027..9027
+           ("c1", "Prodigal", "CDS", "9500", "10000", ".", "+", "0", hypothetical % 3),  # segment 3: 9027..12027
+           ("c1", "Prodigal", "CDS", "10500", "11500", ".", "+", "0", hypothetical % 4),
+           ("c1", "Prodigal", "CDS", "13000", "14000", ".", "+", "0", integrase % 5)]    # segment 4: 12027..16027
+    (work / "in.gff").write_text("".join("\t".join(r) + "\n" for r in gff))
+    (work / "in.domains.gff").write_text("".join(
+        "c1\tpfamA\tCDS\t%d\t%d\t140.2\t+\t.\tID=g_%05d_dom1;pfam=Phage_integrase;\n" % (l + 30, l + 900, i)
+        for i, l in ((1, 2000), (2, 6000), (5, 13000))))
+    # blast hits of the tRNA gene: itself, then its 3' part (37 nt) at the far ends of four tandem candidates
+    hits = ["trna.1\tc1\t100.000\t76\t0\t0\t1\t76\t1001\t1076\t1e-30\t140"]
+    hits += ["trna.1\tc1\t100.000\t37\t0\t0\t40\t76\t%d\t%d\t1e-10\t60.0" % (h, h + 36) for h in (5001, 9001, 12001, 16001)]
+    (work / "in.trnablast").write_text("\n".join(hits) + "\n")
+    r = run(["perl", os.path.join(b, "island_finder.pl"), "in", "genome", "-nickname", "TEST", "-verbose", "-criterion",
+             "score"], dict(os.environ, PERL_HASH_SEED="0", PERL_PERTURB_KEYS="0"), cwd=str(work))
+    assert "4 got 9. Accepted after initial interval check" in r.stdout, r.stdout[-1500:] + r.stderr[-1500:]
+    assert "division by zero" not in r.stdout + r.stderr, (r.stdout + r.stderr)[-600:]
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    rows = [l.rstrip("\n").split("\t") for l in open(str(work / "in.island.gff")) if l.count("\t") >= 8]
+    # the three segments with an integrase gene are reported; the third one is scored like every other span (it is
+    # reported too, as upstream reports such a span when one of its genes has a Pfam call -- not asserted here)
+    assert {("c1", "1066", "5026"), ("c1", "5027", "9026"), ("c1", "12027", "16026")} <= {(x[0], x[3], x[4]) for x in rows}, rows
+
+
+def resolve3_fixture(tmp, name):
+    """Run resolve3.pl on a copy of tests/calling/fixtures/<name> (cut from the GTDB r232 archaea run, see its
+    README.txt); returns (process, [(sequence, source, start, end, ID, coord) per island row]). The TIGER db/ tables
+    are not part of the repository, so scores are not compared."""
+    b = script_bin(tmp, ["resolve3.pl", "collectSeq.pl", "relAbun.pl"], {})
+    work = os.path.join(str(tmp), "work")
+    shutil.copytree(os.path.join(FIXTURES, name), work)
+    r = run(["perl", os.path.join(b, "resolve3.pl"), "mixed", "lenient", "genome", "genome.island.merge.gff",
+             "islander/islander.gff"], dict(os.environ, PERL_HASH_SEED="0", PERL_PERTURB_KEYS="0"), cwd=work)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    attr = lambda x, k: (re.search(r"(?:^|;)%s=([^;]*)" % k, x[8]) or [None, ""])[1]
+    rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(work, "resolve3.gff")) if l.count("\t") >= 8]
+    return r, [(x[0], x[1], x[3], x[4], attr(x, "ID"), attr(x, "coord")) for x in rows]
+
+
+def test_resolve3_orders_cross_contig_pieces_by_their_own_coordinates(tmp_path):
+    """Patch 20: resolve3.pl's Tiger() ordered the two coordinates of each piece of a cross-contig TIGER call with
+    'sort {$a <=> $b} ($2, $3)', a numeric sort applied to the regex capture variables themselves. Perl compared the
+    number it had cached for $3 while reading the previous piece, so the second piece could keep left > right; its
+    TIGER call then matched no island span. In GCA_030607735.1 the best-supported call (6.dtdA|argF, two pieces,
+    the second on the minus strand of a shorter contig) was lost and an 'Inferred' island without a sequence name
+    was written instead (the row the runner's patch 17 step removes). Both calls are now reported as TIGER wrote
+    them."""
+    r, rows = resolve3_fixture(tmp_path, "resolve3_piece_order")
+    assert rows == [
+        ("JAUWJK010000007.1", "TIGER", "30355", "34832", "GCA_030607735_1.6.dtdA|argF",
+         "JAUWJK010000007.1/30355-34832+JAUWJK010000069.1/8283-6534"),
+        ("JAUWJK010000103.1", "TIGER", "4019", "5558", "GCA_030607735_1.3.HYP",
+         "JAUWJK010000103.1/4019-5558+JAUWJK010000087.1/6674-4959")], rows
+    text = open(os.path.join(str(tmp_path), "T", "bin", "resolve3.pl")).read()
+    assert not re.search(r"sort\s*\{\s*\$a\s*<=>\s*\$b\s*\}\s*\(?\s*\$\d", text)   # no numeric sort of capture variables
+
+
+def test_resolve3_gives_every_island_its_own_id(tmp_path):
+    """Patch 21: resolve3.pl rebuilds the ID of a cross-contig island from its summed length after its uniqueness
+    bookkeeping, so that island could take the ID of another one (GCA_022865455.1: TIGER's 6.HYP on one contig and
+    6.HYP.2 across two contigs both left as 6.HYP; typing.pl then cannot tell their phage/ICE results apart).
+    resolve3.pl now renames the repeats itself, with the rule of the runner's patch 16 step (the island that TIGER
+    gave this ID keeps it; the others take their own TIGER ID, else ID.K), and logs each rename."""
+    r, rows = resolve3_fixture(tmp_path, "resolve3_repeated_ids")
+    assert rows == [
+        ("JALHSY010000072.1", "TIGER", "786", "6804", "GCA_022865455_1.6.HYP", "JALHSY010000072.1/6804-786"),
+        ("JALHSY010000032.1", "TIGER", "5380", "6680", "GCA_022865455_1.6.HYP.2",
+         "JALHSY010000032.1/5380-6680+JALHSY010000051.1/16277-11426")], rows
+    assert "Renamed repeated island ID GCA_022865455_1.6.HYP to GCA_022865455_1.6.HYP.2" in r.stdout + r.stderr
 
 
 def test_setup_compile_checks_every_script_the_pipeline_runs():

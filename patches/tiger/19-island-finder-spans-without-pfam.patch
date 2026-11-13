@@ -1,0 +1,37 @@
+meth_islands TIGER patch 19-island-finder-spans-without-pfam.patch
+Findings: archaea_mge run (GTDB r232 archaea, 2026-11): islander.pl failed for GCA_963809035.1 with 'Illegal division
+by zero at island_finder.pl line 374' -- the one genome of 21,233 that never finished.
+
+island_finder.pl's Foreign() divides the hypothetical-gene count of a span by its number of genes and the foreign and
+housekeeping enrichment sums by its number of Pfam-annotated genes. A candidate island always holds an integrase gene,
+but TandemTile() also scores the spans between the ends of tandem candidates of one tRNA gene, and its test for a span
+without an integrase ('not $ints2', applied to a hash reference) never skips one. In GCA_963809035.1 such a span
+(2.6 kb, two genes, neither with a Pfam call) made the divisor 0, Perl stopped island_finder.pl, and islander.pl
+(patch 05) failed the genome. Foreign() now leaves a sum at 0 when there is nothing to average, the convention
+resolve3.pl's own Foreign() already follows; the span is then scored and handled like any other tandem span. Spans
+with at least one Pfam-annotated gene are computed exactly as before, so no result of a genome that finished changes.
+The 'not $ints2' test itself is left as upstream wrote it: changing it would change which tandem spans Islander
+reports in every genome.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/island_finder.pl
++++ b/bin/island_finder.pl
+@@ -370,9 +370,13 @@
+    $hskp += $hskpEnrich{$$prot{call}} if $hskpEnrich{$$prot{call}};
+   }
+  }
+- $hypoth /= $cds;  $hypoth -= $stats{hypoth};
+- $forn   /= $pfam; $forn   -= $stats{forn};
+- $hskp   /= $pfam; $hskp   -= $stats{hskp};
++ # meth_islands patch 19: a span without a Pfam-annotated gene has no enrichment sum to average, and one without
++ # any gene no hypothetical fraction; upstream divided by zero here and Islander stopped for the whole genome.
++ # TandemTile scores such spans: its "not $ints2" test is applied to a hash reference and never skips a span
++ # between tandem candidates that holds no integrase gene. The sums stay 0, as in resolve3.pl's Foreign().
++ $hypoth /= $cds if $cds;   $hypoth -= $stats{hypoth};
++ $forn   /= $pfam if $pfam; $forn   -= $stats{forn};
++ $hskp   /= $pfam if $pfam; $hskp   -= $stats{hskp};
+  return $hypoth, $forn, $hskp;
+ }
+ 

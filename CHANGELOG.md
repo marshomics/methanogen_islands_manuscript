@@ -1,5 +1,54 @@
 # Changelog
 
+## 2026-11-13 — TIGER patches 19-21: Islander division by zero; resolve3.pl piece order and island IDs
+
+- **Problem (19).** island_finder.pl's `Foreign()` divides by the number of Pfam-annotated genes of the span it
+  scores. `TandemTile()` also scores spans between the ends of tandem candidates of one tRNA gene (its test for a span
+  without an integrase, `not $ints2`, is applied to a hash reference and never skips one); a span whose genes all lack
+  a Pfam call stopped island_finder.pl with `Illegal division by zero`, and islander.pl failed the genome:
+  GCA_963809035.1, the one genome of 21,233 that never finished in the GTDB r232 archaea run.
+- **Problem (20).** resolve3.pl's `Tiger()` ordered the two coordinates of each piece of a TIGER call with
+  `sort {$a <=> $b} ($2, $3)`, applied to the regex captures themselves; Perl compared a number it had cached for `$3`
+  at the previous piece. The second piece of a cross-contig call could keep start > end and then matched no span.
+  This was the cause of the islands without a sequence name (patch 17: 4 genomes), and it was much wider: in 575 of
+  the run's 21,232 genomes resolve3.pl's output differs once the order is right.
+- **Problem (21).** resolve3.pl rebuilds the ID of a cross-contig island after its uniqueness bookkeeping, which is
+  how two islands got one ID (patch 16: 10 genomes).
+- **Change.** Patch 19: a sum with nothing to average stays 0, as in resolve3.pl's own `Foreign()`; spans with a
+  Pfam-annotated gene are computed as before. Patch 20: `Tiger()` sorts copies of the captures. Patch 21: `Write()`
+  renames repeated IDs before printing, with the rule of bin/dedup_island_ids.py, and logs each rename. The runner's
+  patch 16 and 17 steps stay as checks. setup.sh recognises the tree of 979de01 to 3bb3b5e as `release3` (upstream +
+  patches 01-15) and applies 19-21; `tools/tiger_manifest.py` writes the `release3_blob` column and accepts gaps in
+  the patch numbers (16-18 are pipeline patches outside TIGER).
+- **Effect on finished runs.** The TIGER manifest changes, so `params.tsv` changes and a restart recomputes every
+  genome. Measured on the GTDB r232 archaea run without touching it (`tools/resolve3_effect/`: the run's own
+  resolve3.pl and the patched one on copies of each genome's inputs; the run's resolve3.pl reproduced the delivered
+  output in all 21,232 genomes): 20,657 genomes are byte-identical; in 575, 583 islands get other coordinates (544
+  differ only in the end of the second piece; median 13 bp, 68 by more than 1 kb, largest 188,765 bp; 550 of the 583
+  now carry exactly the coordinates of a TIGER call, 7 did before; 140 change from `Inferred` to `TIGER`; 106 change
+  their ID, which contains the length), 13 islands are new, 3 are no longer reported and 36 keep their coordinates
+  with other attributes changed. Of the run's 11,425 final islands (island_calls.tsv), 464 in 455 genomes are among
+  the 583 (194 change by at most 10 bp, 109 by 11-100 bp, 100 by 101-1,000 bp, 61 by more than 1 kb) and 2 are among
+  the 3 no longer reported; typing and the MGE classification of the affected genomes were not rerun for the whole
+  run. With the patched resolve3.pl no genome has a row without a sequence name or a repeated ID. Tables:
+  tests/calling/evidence/patch20_resolve3_genomes.tsv, patch20_resolve3_islands.tsv,
+  patch20_resolve3_coord_changes.tsv and patch20_final_islands_affected.tsv.
+  Full reruns of 22 genomes with the patched pipeline (1-slot SGE jobs on 8 nodes): GCA_963809035.1 now finishes
+  (4 islands); the 10 genomes of patch 16, the 4 of patch 17 and 7 controls finish without a resolve3.raw.gff,
+  resolve3_dropped.tsv or resolve3_renamed.tsv; islesFinal.gff equals the delivered file in 17 of these 21 (apart from
+  the absolute path in the `db=` attribute) and differs as the comparison predicts in GCA_028329965.1,
+  GCA_030607735.1 and GCA_964464395.1 (one more TIGER island each) and GCA_045808185.1.
+- **Not changed.** tiger.pl sorts captures the same way in six places but applies no numeric operator to them first;
+  200,000 randomised replays gave no wrong order. `TandemTile()`'s `not $ints2` test is left as upstream wrote it
+  (changing it would change which tandem spans Islander reports in every genome). resolve3.pl gives another result
+  when it is run a second time in a directory that still holds the `prevScores.gff` of the first run (625 of 21,232
+  genomes with the patched script; the unpatched script did the same in 40 of 40 sampled genomes); the runner always
+  starts a genome in an empty directory, so the pipeline is not affected.
+- **Tests.** `test_island_finder_scores_spans_without_pfam_annotated_genes` (synthetic tandem array),
+  `test_resolve3_orders_cross_contig_pieces_by_their_own_coordinates` and `test_resolve3_gives_every_island_its_own_id`
+  (fixtures cut from GCA_030607735.1 and GCA_022865455.1 with tests/calling/fixtures/make_resolve3_fixture.py); all
+  three fail on 3bb3b5e. The patch-series and setup tests cover the `release3` state.
+
 ## 2026-11-09 — Patch 18 (MGE stage): replication-arCOG figures at full scale
 
 - **Problem.** bin/island_replication_arcogs.py draws figure 3 (`repl_03_island_carriage`) with one 0.4-inch row per

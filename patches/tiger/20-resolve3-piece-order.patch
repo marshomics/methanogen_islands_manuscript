@@ -1,0 +1,39 @@
+meth_islands TIGER patch 20-resolve3-piece-order.patch
+Findings: archaea_mge run (GTDB r232 archaea, 2026-11): resolve3.pl wrote an 'Inferred' island without a sequence
+name for GCA_030607735.1 and three other genomes (the rows the runner's patch 17 step removes); looking for the cause
+showed that 575 of the run's 21,232 genomes with a resolve3 result were affected.
+
+resolve3.pl's Tiger() reads each piece 'contig/start-end' of a TIGER call's coord attribute with a regex and orders
+its two coordinates with 'sort {$a <=> $b} ($2, $3)'. The sort is applied to the capture variables themselves, and
+Perl compares the number it cached for $3 when the previous piece ran its '$3 > $2' test instead of the current text
+of $3 (reproduced on Perl 5.32.1 with a minimal script). The first piece of a call is ordered correctly; the second
+piece of a cross-contig call can keep start > end (L > R), typically when the first piece runs to the end of its
+contig and the second starts at the end of a shorter contig and runs down. Such a piece matches none of the spans
+resolve3.pl builds, so the call's support went to a span 'Inferred' from other evidence or was lost: the island was
+written with an end that TIGER had not called (583 islands in the run, 544 of them differing only in the end of the
+second piece; median 13 bp, 68 islands by more than 1 kb), labelled Inferred instead of TIGER (140), without a
+sequence name (4), or not at all. Tiger() now sorts copies of the two captures. With the patch, 550 of those 583
+islands carry exactly the coordinates of a TIGER call (7 did before).
+
+tiger.pl sorts captures the same way in six places; it applies no numeric operator to them beforehand, 200,000
+randomised replays of its statements gave no wrong order, and it is left unchanged.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/resolve3.pl
++++ b/bin/resolve3.pl
+@@ -1044,7 +1044,12 @@
+   for (0..$#contig) {
+    #warn "$contig[$_]";
+    die unless $contig[$_] =~ /([^\/]+)\/(\d+)-(\d+)/;
+-   $f[0] = $1; ($f[3], $f[4]) = sort {$a <=> $b} ($2, $3); $f[6] = ($3 > $2) ? "+" : "-";
++   # meth_islands patch 20: sort copies of the captures. Perl's numeric sort, applied to $2 and $3 themselves, compared
++   # the number it had cached for $3 at the previous piece's '$3 > $2' test with this piece's start, so the second
++   # piece of a cross-contig island could keep start > end (L > R). Its TIGER call then matched no span: the piece was
++   # written as an 'Inferred' island, with a shifted end or without a sequence name, or its island was lost.
++   my ($pieceS, $pieceE) = ($2, $3);
++   $f[0] = $1; ($f[3], $f[4]) = sort {$a <=> $b} ($pieceS, $pieceE); $f[6] = ($pieceE > $pieceS) ? "+" : "-";
+    my %flag; for (@{$rrna{$f[0]}}) {last if $$_[0] > $f[4]; next if $$_[1] < $f[3]; $flag{$$_[2]} ++}
+    print "Rejecting $f[0]:$f[3]-$f[4], rRNA operon\n", next MAIN if $flag{'23S'} and $flag{'16S'};
+    my %l = (dna => $f[0], source => 'TIGER', L => $f[3], R => $f[4], supp => $f[5], orient => $f[6], line => $line, f8 => $f[8], rRNA => '', trnaSide => '');

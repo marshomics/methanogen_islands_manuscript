@@ -18,6 +18,7 @@ my $dir = File::Spec->rel2abs($0); $dir =~ s/([^\/]+)$//;
 my ($nick, %isl, %ends, $endorder, %tandems, %seen, %tandemtypes, %ct, %rejects, %splits, %dnas, %draws, %segCts, %trnas, %uniqIsles, %contexts, $org, %gnm, %tandCur, %serials, %rrna);
 my (@dnaRA, %hskpEnrich, %fornEnrich, %stats, $in, %prevScores, %oldprevs, @order, %intList);
 my (%is607, %supconfl, %skipInt, %litProv);
+my (%tigerIds, %tigerIdsByCoord);  # meth_islands patch 21: the IDs TIGER gave its calls, all and per coord
 my %aalookup = qw/Ala A Arg R Asn N Asp D Cys C Glu E Gln Q Gly G His H Ile I Ile2 J Leu L Lys K Met M Phe F Pro P Ser S Thr T Trp W Tyr Y Val V Pyl O SeC U SeC(p) U tmRNA Z iMet B fMet B Sup X Undet ?/;
 
 #LoadContexts();
@@ -446,8 +447,10 @@ sub Write {
    $$span{written} ++;
   }
  }
+ my @rows = sort {$lines{$b}{supp} <=> $lines{$a}{supp} || $a cmp $b} keys %lines;
+ UniqueIds(\%lines, @rows);  # meth_islands patch 21
  open OUT, ">resolve3.gff";
- for (sort {$lines{$b}{supp} <=> $lines{$a}{supp} || $a cmp $b} keys %lines) { print OUT "$lines{$_}{line}\n"; warn "Wrote $_\n"; }
+ for (@rows) { print OUT "$lines{$_}{line}\n"; warn "Wrote $_\n"; }
  close OUT;
  open OUT, ">prevScores.gff";
  for my $dna (sort keys %prevScores) {
@@ -1017,6 +1020,7 @@ sub FreshTandem {  # Separated from Islander because endL,endR may change during
 sub Tiger {
  warn "TIGER input $_[0]\n" if $verbose;
  MAIN: for (@{ReadFile($_[0])}) {
+  NoteTigerId($_);  # meth_islands patch 21
   # SHRK01000017.1  TIGER   island  1       23989   148     -       .       ID=Blo220.60.L;brief=60.L;coord=SHRK01000017.1/23989-1+SHRK01000018.1/1-36385;compose=cross;len=60372;context=L;flanks=nudF<>pdtaR;flip=1;bitsum=30981;gnm=Blo292/CP026999.1;crossover=34;int=Y-Int.2:36068-34704;mid=35386;side=R3849;end0=SHRK01000017.1,-1,23972..24005;end1=SHRK01000018.1,-1,36368..36403;OL=23972-24005;OR=36368-36401;OU=841539-841572;mobQ1=;mobQ2=;IS=;ISoverlap=;transposon=;ISidentical=;q1=99.971:1-14018(SHRK01000018.1:50385-36368)>855554-841539;q2=99.856:218-3000>SHRK01000017.1:23972-26754;q1identity=99.971;q2identity=99.856;isleLseq=CTTTGGCACGCCCTCGTATCCCAATTGGTAGAGGAAGCAGCCTCAAAATCtgcgcagtgtgggttcgagtcccaccgagggcacCCAAAAGTCCGGGTCATACGGCATCACGATGGCGCGGGGCGAATTGTTCG;unintSeq=CTTTGGCACGCCCTCGTATCCCAATTGGTAGAGGAAGCAGCCTCAAAATCtgcgcagtgtgggttcgagtcccaccgagggcacTTTAGTTAGGAGTTCGCTGAAATTATTGTGAACCCCATTGTTGGGTAATT;isleRseq=TGAGTCAGAAGCGATTCCTGACAAGGAATTGCCCTCAGCTCGGCAGGGTAtgcgaaggtggtgggttcgagtcccaccgagggcACTTTAGTTAGGAGTTCGCTGAAATTATTGTGAACCCCATTGTTGGGTAA;mean=25095.1397849462;SD=5715.70233239129;deltaint=1;foreign=2.13980503894524;housekeep=2.4576843064147;hypoth=0.578389830508475;delta_GC=0.05835;dinuc=0.076675;islrScore=3.33601552941834e-06;compScore=1.86220330389706e-06;project=genome;division=;phylum=;order=;class=;family=;genus=;species=;org=;taxid=gencode=11;replicon=Scf;qlen=15000;refannot=;ints=Y-Int.2;reject=;positive=true;status=nonoverlap;
   # meth_islands patch 07 (CC-34): upstream skipped every island on a replicon typed 'Plm' here
   chomp;
@@ -1044,7 +1048,12 @@ sub Tiger {
   for (0..$#contig) {
    #warn "$contig[$_]";
    die unless $contig[$_] =~ /([^\/]+)\/(\d+)-(\d+)/;
-   $f[0] = $1; ($f[3], $f[4]) = sort {$a <=> $b} ($2, $3); $f[6] = ($3 > $2) ? "+" : "-";
+   # meth_islands patch 20: sort copies of the captures. Perl's numeric sort, applied to $2 and $3 themselves, compared
+   # the number it had cached for $3 at the previous piece's '$3 > $2' test with this piece's start, so the second
+   # piece of a cross-contig island could keep start > end (L > R). Its TIGER call then matched no span: the piece was
+   # written as an 'Inferred' island, with a shifted end or without a sequence name, or its island was lost.
+   my ($pieceS, $pieceE) = ($2, $3);
+   $f[0] = $1; ($f[3], $f[4]) = sort {$a <=> $b} ($pieceS, $pieceE); $f[6] = ($pieceE > $pieceS) ? "+" : "-";
    my %flag; for (@{$rrna{$f[0]}}) {last if $$_[0] > $f[4]; next if $$_[1] < $f[3]; $flag{$$_[2]} ++}
    print "Rejecting $f[0]:$f[3]-$f[4], rRNA operon\n", next MAIN if $flag{'23S'} and $flag{'16S'};
    my %l = (dna => $f[0], source => 'TIGER', L => $f[3], R => $f[4], supp => $f[5], orient => $f[6], line => $line, f8 => $f[8], rRNA => '', trnaSide => '');
@@ -1083,6 +1092,45 @@ sub Tiger {
   }
   next if $f[8] =~ /compose=simple/;
   $isl{$other[0]}{$other[1]}{other} = \%{$isl{$other[2]}{$other[3]}}; $isl{$other[2]}{$other[3]}{other} = \%{$isl{$other[0]}{$other[1]}};
+ }
+}
+
+sub NoteTigerId {  # meth_islands patch 21: record the ID and coord of every TIGER call (for UniqueIds)
+ my @f = split "\t", $_[0];
+ return unless @f >= 9;
+ return unless $f[8] =~ /(?:^|;)ID=([^;]+)/;
+ my $id = $1; $tigerIds{$id} = 1;
+ push @{$tigerIdsByCoord{$1}}, $id if $f[8] =~ /(?:^|;)coord=([^;]+)/;
+}
+
+sub UniqueIds {  # meth_islands patch 21
+ # Write() rebuilds the ID of a cross-contig or circle-junction island from its summed length after the IDs were
+ # made unique, so such an island could leave with the ID of another island (N.20.T twice, where TIGER had N.20.T
+ # and N.20.T.2); typing.pl then finds no phage/ICE result for the second one. Only repeated IDs change: the row
+ # whose TIGER call (same coord) has the ID itself keeps it, else the first row; every other row takes the ID of
+ # its TIGER call when exactly one call has its coord and that ID is free, else ID.K with the smallest free K >= 2.
+ my ($lines, @rows) = @_;  # rows: coord keys of %$lines in output order
+ my (%n, %first, %id, %taken);
+ for my $i (0..$#rows) {
+  die "ERROR: resolve3.pl: island row without an ID: $$lines{$rows[$i]}{line}\n" unless $$lines{$rows[$i]}{line} =~ /\tID=([^;]+);/;
+  $id{$i} = $1; $n{$1} ++; $first{$1} = $i unless defined $first{$1}; $taken{$1} = 1;
+ }
+ for my $old (grep {$n{$_} > 1} sort {$first{$a} <=> $first{$b} || $a cmp $b} keys %n) {
+  my @group = grep {$id{$_} eq $old} 0..$#rows;
+  my %tig;
+  for my $i (@group) {my $c = $tigerIdsByCoord{$rows[$i]}; $tig{$i} = ($c and @{$c} == 1) ? $$c[0] : ''}
+  my ($keeper) = grep {$tig{$_} eq $old} @group; $keeper = $group[0] unless defined $keeper;
+  for my $i (@group) {
+   next if $i == $keeper;
+   my $new = $tig{$i};
+   if ($new eq '' or $new eq $old or $taken{$new}) {
+    my $k = 2; $k ++ while $taken{"$old.$k"} or $tigerIds{"$old.$k"};
+    $new = "$old.$k";
+   }
+   $taken{$new} = 1;
+   $$lines{$rows[$i]}{line} =~ s/\tID=\Q$old\E;/\tID=$new;/ or die "ERROR: resolve3.pl: cannot rename island ID $old\n";
+   warn "Renamed repeated island ID $old to $new ($rows[$i])\n";
+  }
  }
 }
 

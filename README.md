@@ -71,8 +71,8 @@ Sub-commands (none of them installs anything):
 | Command | Effect |
 |---------|--------|
 | `bash setup.sh --check` | verify an existing installation (run it inside the activated environment): the TIGER tree must be `patched`, `TIGER/db/` must match `DB_MANIFEST.tsv` and `Pfam-A.hmm` must be HMMER3; then the calling tools (and every tool prokka declares compulsory), prokka's BioPerl modules, the Perl modules TIGER loads, the Python packages pandas, numpy, scipy, statsmodels and matplotlib, the TIGER-bundled `hmmsearch` and ARAGORN binaries, and `perl -c` of the 24 TIGER scripts the pipeline runs. Prints `SETUP_CHECK_OK` |
-| `bash setup.sh --tiger-state DIR` | print the state of the TIGER tree in `DIR`: `patched`, `release2` (upstream + patches 01-14, the tree of 7b9737f), `release1` (upstream + patches 01-12, the tree of the 2026-10-19 release), `baseline` (upstream + patches 01-04, the tree the previous `setup.sh` produced), `pristine` (upstream as cloned), `unknown (...)` or `absent` |
-| `bash setup.sh --patch-tiger DIR` | bring a `pristine`, `baseline`, `release1` or `release2` tree in `DIR` to `patched`; any other state is refused |
+| `bash setup.sh --tiger-state DIR` | print the state of the TIGER tree in `DIR`: `patched`, `release3` (upstream + patches 01-15, the tree of the GTDB r232 archaea run, 979de01 to 3bb3b5e), `release2` (upstream + patches 01-14, the tree of 7b9737f), `release1` (upstream + patches 01-12, the tree of the 2026-10-19 release), `baseline` (upstream + patches 01-04, the tree the previous `setup.sh` produced), `pristine` (upstream as cloned), `unknown (...)` or `absent` |
+| `bash setup.sh --patch-tiger DIR` | bring a `pristine`, `baseline`, `release1`, `release2` or `release3` tree in `DIR` to `patched`; any other state is refused |
 | `bash setup.sh --db-state DIR` | print `ok` when `DIR/db` holds every upstream `db/` file (sizes per `DB_MANIFEST.tsv`) and an HMMER3 `Pfam-A.hmm`, otherwise the problems |
 | `bash setup.sh -h` | usage |
 
@@ -337,11 +337,14 @@ and only Y-/S-integrases and transposases. In both cases `typing.pl` then reject
 comparison of the two logics on the June 2026 intermediates is in
 [tests/calling/evidence/CC35_resolve_logic.tsv](tests/calling/evidence/CC35_resolve_logic.tsv).
 
-`resolve3.pl` rebuilds island IDs from TIGER's short name, so two retained calls that TIGER named `X` and `X.2` can
-both come out as `X`. Before typing, the runner renames such repeated IDs only (`bin/dedup_island_ids.py`, patch 16):
-to the ID of the TIGER call with the same coordinates, else to `X.K`; `resolve3.raw.gff` keeps the original.
-Rows that `resolve3.pl` writes without a sequence name cannot be extracted or typed; the runner removes them first
-and lists them in `resolve3_dropped.tsv` (`bin/drop_unplaced_islands.py`, patch 17).
+Upstream `resolve3.pl` could write two islands under one ID (it rebuilds the ID of a cross-contig island from
+TIGER's short name, so calls that TIGER named `X` and `X.2` both came out as `X`) and an island without a sequence
+name (the second piece of a cross-contig call read with its ends swapped). Both are fixed in `resolve3.pl` itself
+(patches 21 and 20). The runner still checks every `resolve3.gff` before typing: `bin/dedup_island_ids.py`
+(patch 16) renames repeated IDs only, to the ID of the TIGER call with the same coordinates, else to `X.K`, and
+keeps the original as `resolve3.raw.gff`; `bin/drop_unplaced_islands.py` (patch 17) removes rows without a
+sequence name and lists them in `resolve3_dropped.tsv`. With the patched `resolve3.pl` neither step has anything
+to change in the 21,232 genomes of the GTDB r232 archaea run.
 
 ### Reference database
 
@@ -936,6 +939,12 @@ idempotently; the preflight of every run checks the result):
 | 13 | TIGER's output does not depend on Perl's hash order: every script the pipeline runs visits hash keys in sorted order, and every sort of hash keys ends with the key itself (before, ties between equally supported calls, the reference reported for a call and transposase serial numbers changed from run to run) |
 | 14 | `ice.pl` searches `db/ICE.hmm` (RepSAv2) against the island's translated genes instead of its nucleotide sequence (E <= 1e-5) |
 | 15 | `phage.pl` and `ice.pl` strip only a trailing `.x` (cross-contig suffix) from the island name: the unanchored `s/\.x//` broke islands whose target gene starts with `x` (`xad`, `xseA`, `xerC`), which then had no phage/ICE result and failed the genome |
+| 19 | `island_finder.pl` scores a span without a Pfam-annotated gene (or without any gene) instead of stopping with `Illegal division by zero`; `TandemTile` scores such spans between tandem candidates, and one failed a whole genome |
+| 20 | `resolve3.pl` orders the two coordinates of every piece of a cross-contig TIGER call correctly: a numeric sort applied to the regex captures themselves could leave the second piece with start > end, so the call matched no span and its island was written with another end, as `Inferred`, without a sequence name, or not at all |
+| 21 | `resolve3.pl` writes every island under its own ID: the ID of a cross-contig island is rebuilt after the uniqueness bookkeeping and could repeat another island's; repeats are renamed with the rule of `bin/dedup_island_ids.py` |
+
+Patch numbers are shared with the pipeline's own patches: 16, 17 and 18 change the runner and the MGE stage
+(see [CHANGELOG.md](CHANGELOG.md)), not TIGER, so the TIGER series runs 01-15, 19-21.
 
 `setup.sh` also disables prokka's BioPerl version check (it aborts on three-part version strings), and the
 environment adds `bedtools` (required by `tfind.pl` but undocumented upstream).

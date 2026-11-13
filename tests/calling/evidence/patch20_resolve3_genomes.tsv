@@ -1,0 +1,576 @@
+gid	n_delivered_final	n_new	changes
+GCA_000979675.1	3	3	identical=2; same_coord_changed:attributes_only=1
+GCA_026891975.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_027081555.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_028345575.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_036815945.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038898195.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_964306225.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_000746205.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_003862495.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_005435015.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_021832495.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_022567895.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_023698535.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_027367035.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_027381655.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_027387255.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_038871355.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_045808405.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_052326655.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_900314695.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_964305305.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_964307465.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_964642865.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_000746685.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_000979895.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_002252985.1	5	5	coord_changed:Inferred->TIGER=1; identical=4
+GCA_003165375.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_003697815.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_021832805.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027330465.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027374115.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_029982285.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_035412425.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038820595.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038879975.1	3	3	identical=2; same_coord_changed:attributes_only=1
+GCA_043195295.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_902800615.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_964305845.1	4	4	coord_changed:TIGER->TIGER=1; identical=2; same_coord_changed:attributes_only=1
+GCA_964307015.1	1	2	coord_changed:TIGER->TIGER=1; only_new:Inferred=1
+GCA_000746745.1	7	7	coord_changed:TIGER->TIGER=1; identical=6
+GCA_016201435.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_017874695.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_022572565.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_027309585.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027317585.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_027376955.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_030619765.1	12	12	coord_changed:TIGER->TIGER=1; identical=11
+GCA_038868475.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_039679395.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_050749285.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_963765895.1	5	5	coord_changed:Inferred->Inferred=1; identical=3; same_coord_changed:supp+other_attributes=1
+GCA_964305325.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_964307485.1	5	5	coord_changed:Inferred->TIGER=1; identical=4
+GCA_001587655.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_002839705.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_003156255.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_015520765.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_021817225.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_022572765.1	11	11	coord_changed:TIGER->TIGER=2; identical=9
+GCA_022848825.1	5	5	coord_changed:Inferred->TIGER=2; identical=3
+GCA_027363735.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_027378755.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_028329625.1	10	10	coord_changed:TIGER->TIGER=2; identical=8
+GCA_028617175.1	4	3	coord_changed:TIGER->TIGER=2; identical=1; only_delivered:TIGER=1
+GCA_030452275.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_033272005.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_040261155.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_046533495.1	2	3	coord_changed:TIGER->TIGER=1; identical=1; only_new:TIGER=1
+GCA_046706605.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_048355295.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_049675625.1	5	5	coord_changed:Inferred->TIGER=1; identical=4
+GCA_050749325.1	3	3	coord_changed:TIGER->TIGER=2; identical=1
+GCA_900114835.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_902765105.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_963813075.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_964307035.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_000336915.1	4	4	coord_changed:Inferred->TIGER=1; identical=3
+GCA_000337715.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_001481295.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_003157115.1	2	2	coord_changed:Inferred->TIGER=1; coord_changed:TIGER->TIGER=1
+GCA_023379345.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_027317625.1	4	4	coord_changed:TIGER->TIGER=2; identical=2
+GCA_027372055.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_027377915.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_027379815.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027460525.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_028329665.1	10	10	identical=9; same_coord_changed:attributes_only=1
+GCA_028658645.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_038875555.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_038877335.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_050108155.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_902784295.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_964534145.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_000336935.1	4	4	coord_changed:Inferred->Inferred=1; identical=3
+GCA_001587695.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_001940805.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_003157235.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_022573895.1	10	10	coord_changed:TIGER->TIGER=1; identical=9
+GCA_022848865.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_027376135.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_038735695.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_038848695.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_038890595.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_903858775.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_964528045.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_000337755.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_001543015.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_002503785.1	2	1	coord_changed:TIGER->TIGER=1; only_delivered:TIGER=1
+GCA_019058135.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_023379405.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_026552975.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027368085.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027380695.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_030752535.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038881035.1	1	1	same_coord_changed:attributes_only=1
+GCA_038893795.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_043826455.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_050010995.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_902784715.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_938091495.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_964305385.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_000755245.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_002497105.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_018656295.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_019058165.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_023238205.1	9	8	identical=8; only_delivered:TIGER=1
+GCA_027314245.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027338105.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027369045.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_028274865.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_033272125.1	2	2	identical=1; same_coord_changed:attributes_only=1
+GCA_036397675.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_045808545.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_902767825.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_964304865.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_000337795.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_001482285.1	7	7	coord_changed:TIGER->TIGER=1; identical=5; same_coord_changed:attributes_only=1
+GCA_005435175.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_008124605.1	3	3	identical=2; same_coord_changed:attributes_only=1
+GCA_014523625.1	4	4	coord_changed:Inferred->TIGER=1; identical=3
+GCA_022833285.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_023268295.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027332925.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_027448265.1	2	3	identical=2; only_new:TIGER=1
+GCA_028329925.1	10	10	coord_changed:TIGER->TIGER=2; identical=8
+GCA_031624535.1	4	5	coord_changed:TIGER->TIGER=1; identical=3; only_new:Islander=1
+GCA_033273165.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038879175.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038883195.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_041501305.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_045808565.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_049677745.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_903917215.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_959597175.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_964306565.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_964307555.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_000337015.1	5	5	identical=4; same_coord_changed:attributes_only=1
+GCA_003133625.1	6	6	coord_changed:Inferred->TIGER=1; coord_changed:TIGER->TIGER=1; identical=4
+GCA_026586675.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_027376205.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_028329965.1	6	7	identical=6; only_new:TIGER=1
+GCA_038874675.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_040297605.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_048363755.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_049288215.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_049522695.1	8	8	coord_changed:Inferred->TIGER=1; identical=7
+GCA_900102305.1	5	5	coord_changed:TIGER->TIGER=2; identical=3
+GCA_963782455.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_963800365.1	1	1	same_coord_changed:attributes_only=1
+GCA_965368275.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_002497625.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_009741975.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_015660865.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_021296145.1	8	8	coord_changed:TIGER->TIGER=1; identical=7
+GCA_024494595.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_028066025.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_028211355.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_035363215.1	2	2	identical=1; same_coord_changed:attributes_only=1
+GCA_037389425.1	1	1	same_coord_changed:supp+other_attributes=1
+GCA_049303315.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_050748485.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_900111485.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_964624975.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_012513715.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_013761055.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_017883485.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_025041235.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_027378035.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_028329985.1	10	10	coord_changed:TIGER->TIGER=1; identical=9
+GCA_033273205.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_035353795.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_040297625.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_041483595.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_045636185.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_045808605.1	9	9	coord_changed:Inferred->TIGER=1; coord_changed:TIGER->TIGER=1; identical=7
+GCA_049965735.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_964304905.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_964401675.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_965541695.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_001872125.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_013331265.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_013761085.1	2	2	coord_changed:TIGER->Islander,TIGER=1; coord_changed:TIGER->TIGER=1
+GCA_019058275.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_020029035.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027378055.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_028330445.1	10	10	identical=9; same_coord_changed:attributes_only=1
+GCA_029882185.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_029984935.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_038823455.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_038897615.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_040769265.1	2	2	coord_changed:TIGER->TIGER=1; same_coord_changed:attributes_only=1
+GCA_052325205.1	6	6	coord_changed:Inferred->TIGER=1; coord_changed:TIGER->TIGER=1; identical=4
+GCA_963645865.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_964534965.1	8	8	coord_changed:TIGER->TIGER=1; identical=7
+GCA_000979295.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_002508425.1	4	4	coord_changed:Inferred->TIGER=1; identical=3
+GCA_022678495.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_028330485.1	10	10	coord_changed:TIGER->TIGER=1; identical=9
+GCA_038821175.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_038883315.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_934746955.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_964304925.1	1	1	same_coord_changed:attributes_only=1
+GCA_964307145.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_002509265.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_014635105.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_018383855.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_018651665.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_027376295.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027378075.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_031626475.1	4	5	coord_changed:TIGER->TIGER=1; identical=3; only_new:Islander=1
+GCA_037334315.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_038873755.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_038874755.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_043729865.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_051195135.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_938023865.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_004332335.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_004765815.2	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_020029095.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027363155.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027373535.1	3	3	coord_changed:TIGER->TIGER=2; identical=1
+GCA_028102405.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_028330555.1	9	9	coord_changed:TIGER->TIGER=1; identical=8
+GCA_029776015.1	3	3	identical=2; same_coord_changed:supp+other_attributes=1
+GCA_029786595.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_030848585.1	7	7	coord_changed:TIGER->TIGER=1; identical=6
+GCA_039000425.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_041690945.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_045808725.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_963735185.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_963848985.1	10	11	coord_changed:TIGER->TIGER=1; identical=7; only_new:TIGER=1; same_coord_changed:attributes_only=2
+GCA_000190055.2	1	1	coord_changed:Inferred->TIGER=1
+GCA_001316225.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_020515625.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_021811435.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_027329895.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_027331845.1	2	3	identical=2; only_new:TIGER=1
+GCA_027376335.1	5	5	coord_changed:TIGER->TIGER=1; identical=3; same_coord_changed:attributes_only=1
+GCA_028867955.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_030855675.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_032248955.1	2	2	coord_changed:TIGER->TIGER=2
+GCA_035297365.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_035699165.1	3	3	identical=2; same_coord_changed:attributes_only=1
+GCA_037968115.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_038844065.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_045641265.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_048414995.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_049588035.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_963754455.1	5	5	identical=4; same_coord_changed:attributes_only=1
+GCA_964304955.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_000190075.2	1	1	coord_changed:Inferred->TIGER=1
+GCA_025517485.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_027380055.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_027382015.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_029259415.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_030250185.1	7	7	coord_changed:TIGER->TIGER=1; identical=6
+GCA_035527635.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_049698735.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_905339155.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_000190095.2	1	1	coord_changed:TIGER->TIGER=1
+GCA_006954465.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_011440255.1	8	8	coord_changed:TIGER->TIGER=1; identical=7
+GCA_021801765.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_027316365.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_027322405.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027368375.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_027376375.1	3	3	coord_changed:TIGER->TIGER=2; identical=1
+GCA_027380065.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_028330625.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_028719105.1	2	2	coord_changed:TIGER->TIGER=2
+GCA_036783865.1	12	12	coord_changed:TIGER->TIGER=1; identical=11
+GCA_052325715.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_964305545.1	5	5	coord_changed:Inferred->TIGER=1; identical=4
+GCA_000190115.2	1	1	coord_changed:Inferred->TIGER=1
+GCA_000447225.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_002790875.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_010747475.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_018396395.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027382045.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_028210825.1	7	7	coord_changed:TIGER->TIGER=2; identical=5
+GCA_030589315.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_034679905.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038833475.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038852315.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_902386115.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_958349965.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_964305555.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_964306665.1	2	2	identical=1; same_coord_changed:supp+other_attributes=1
+GCA_000190135.2	1	1	coord_changed:Inferred->TIGER=1
+GCA_002503205.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_003661125.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_008729005.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_013374505.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_014647115.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_019720955.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_029889805.1	4	4	coord_changed:TIGER->TIGER=2; identical=2
+GCA_036555705.1	8	8	coord_changed:TIGER->TIGER=1; identical=6; same_coord_changed:attributes_only=1
+GCA_036805525.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_041749295.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_045646205.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_050012795.1	6	6	coord_changed:TIGER->TIGER=2; identical=4
+GCA_902386135.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_902772665.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_945645595.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_964305025.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_964305565.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_000978935.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_000979735.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_002252805.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_021845385.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027366915.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027367795.1	3	3	identical=2; same_coord_changed:supp+other_attributes=1
+GCA_036480775.1	4	4	coord_changed:Inferred->TIGER=1; identical=3
+GCA_050748885.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_902762095.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_902798335.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_963748425.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_964306915.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_000190155.2	1	1	coord_changed:Inferred->TIGER=1
+GCA_009697445.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_025517565.1	7	7	coord_changed:TIGER->TIGER=1; identical=6
+GCA_027316435.1	2	2	coord_changed:Inferred->Inferred=1; identical=1
+GCA_027338395.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_027363265.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_029985215.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_038201105.1	11	11	coord_changed:TIGER->TIGER=1; identical=10
+GCA_050410975.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_900188065.1	5	5	coord_changed:TIGER->TIGER=2; identical=3
+GCA_903828975.1	4	4	coord_changed:Inferred->TIGER=1; coord_changed:TIGER->TIGER=1; identical=2
+GCA_964305045.1	6	6	coord_changed:Inferred->TIGER=1; identical=5
+GCA_964306695.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_000474235.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_002077075.2	1	1	coord_changed:TIGER->TIGER=1
+GCA_008729095.1	9	9	coord_changed:Inferred->Inferred=1; identical=8
+GCA_027316485.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027332165.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_030638165.1	7	7	coord_changed:Inferred->TIGER=1; identical=6
+GCA_037081695.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_049969855.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_052439115.1	8	8	coord_changed:TIGER->TIGER=1; identical=7
+GCA_964306125.1	8	8	coord_changed:TIGER->TIGER=1; identical=7
+GCA_002496565.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_016278385.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_021028995.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_027077085.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_033272645.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_036557905.1	5	5	coord_changed:Inferred->TIGER=1; identical=4
+GCA_041489255.1	3	3	identical=2; same_coord_changed:attributes_only=1
+GCA_042662525.1	7	7	coord_changed:TIGER->TIGER=1; identical=6
+GCA_900196725.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_964305595.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_964307255.1	9	9	coord_changed:Inferred->TIGER=1; coord_changed:TIGER->TIGER=1; identical=7
+GCA_965642175.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_000328285.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_002727125.1	10	10	coord_changed:TIGER->TIGER=1; identical=9
+GCA_003176995.1	10	10	coord_changed:Inferred->TIGER=1; identical=9
+GCA_003781945.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_016777225.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_016844465.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_017459665.1	2	2	coord_changed:TIGER->TIGER=2
+GCA_021029015.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_027366685.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_037481775.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_038829665.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_040875565.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_049787055.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_900109065.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_964305605.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_964347555.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_964464395.1	3	4	coord_changed:TIGER->TIGER=1; identical=2; only_new:TIGER=1
+GCA_000337315.1	6	6	identical=5; same_coord_changed:attributes_only=1
+GCA_000722915.1	4	4	coord_changed:Inferred->TIGER=1; identical=3
+GCA_001261915.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_003161875.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_018238745.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_036789585.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_042677845.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_046726815.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_051961195.1	3	3	coord_changed:Inferred->TIGER=2; identical=1
+GCA_900109425.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_963805035.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_964354625.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_002317795.1	8	8	coord_changed:TIGER->TIGER=1; identical=7
+GCA_009786585.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027369435.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_027375615.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027377435.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027379315.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_028211185.1	10	10	identical=9; same_coord_changed:attributes_only=1
+GCA_038895195.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038998575.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_049591335.1	7	7	coord_changed:Inferred->TIGER=1; identical=6
+GCA_049792975.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_963658125.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_964306165.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_964306805.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_964560735.1	5	6	coord_changed:TIGER->TIGER=3; identical=2; only_new:TIGER=1
+GCA_003162115.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_023623025.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_027372975.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_027375625.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_027376595.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_027382215.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_028867215.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_033391815.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038121805.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_046487855.1	4	4	coord_changed:Inferred->TIGER=1; coord_changed:TIGER->TIGER=1; identical=2
+GCA_900109695.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_949289775.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_963709405.1	2	3	identical=2; only_new:TIGER=1
+GCA_963741005.1	14	14	coord_changed:Inferred->TIGER=1; identical=13
+GCA_000337375.1	6	6	coord_changed:Inferred->TIGER=1; identical=5
+GCA_001402945.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_002495885.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_002506225.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_003141855.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_022839685.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_035636595.1	3	3	identical=2; same_coord_changed:attributes_only=1
+GCA_038875135.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_041478565.1	3	3	coord_changed:TIGER->TIGER=2; identical=1
+GCA_050180505.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_964307305.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_000334895.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_003665885.1	4	4	coord_changed:TIGER->TIGER=2; identical=2
+GCA_009889605.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_016779745.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_017472625.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_021845025.1	1	1	same_coord_changed:attributes_only=1
+GCA_027373815.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027381315.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_030287405.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_030629705.1	8	8	coord_changed:TIGER->TIGER=1; identical=7
+GCA_035423365.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_036478875.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_036677765.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_038877875.1	2	2	identical=1; same_coord_changed:supp+other_attributes=1
+GCA_041287825.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_046536705.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_046729135.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_052326145.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_963840085.1	15	15	coord_changed:TIGER->TIGER=2; identical=13
+GCA_964305665.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_000336615.1	7	7	identical=6; same_coord_changed:supp+other_attributes=1
+GCA_002498425.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_002499245.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_002504605.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_003382685.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_007655485.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_023381055.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_025699255.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_028211285.1	5	5	identical=4; same_coord_changed:attributes_only=1
+GCA_029863085.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_030607735.1	1	2	identical=1; only_new:TIGER=1
+GCA_034808065.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_036478905.1	3	3	coord_changed:Inferred->TIGER=1; coord_changed:TIGER->TIGER=1; identical=1
+GCA_037389275.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_045808185.1	4	4	coord_changed:Inferred->TIGER=2; coord_changed:TIGER->TIGER=1; identical=1
+GCA_050591185.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_937902655.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_000336715.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_000739575.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_003666015.1	8	8	coord_changed:TIGER->TIGER=1; identical=7
+GCA_004377185.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_022564385.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_024494655.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_027373135.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_030689705.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_039938555.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_041479575.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_042678065.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_045808285.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_046732115.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_050251175.1	11	11	coord_changed:TIGER->TIGER=1; identical=10
+GCA_964305245.1	5	5	coord_changed:Inferred->TIGER=1; identical=4
+GCA_964599615.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_965371265.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_002495065.1	4	4	coord_changed:Inferred->TIGER=1; identical=3
+GCA_002505485.1	4	4	coord_changed:TIGER->TIGER=2; identical=2
+GCA_016782145.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_027343465.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_027373055.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_028211295.1	6	6	identical=5; same_coord_changed:supp+other_attributes=1
+GCA_030539985.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_034091585.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_038891575.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_045130115.1	7	7	coord_changed:Inferred->TIGER=1; identical=6
+GCA_049515895.1	8	8	coord_changed:TIGER->TIGER=1; identical=7
+GCA_049593235.1	2	2	identical=1; same_coord_changed:supp+other_attributes=1
+GCA_902464765.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_964306885.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_000739595.1	10	10	coord_changed:TIGER->TIGER=1; identical=9
+GCA_002252835.1	14	14	coord_changed:TIGER->TIGER=2; identical=12
+GCA_003164295.1	6	6	identical=5; same_coord_changed:attributes_only=1
+GCA_009377575.1	12	12	coord_changed:TIGER->TIGER=3; identical=9
+GCA_009900715.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_022564515.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_029864335.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_033272905.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038881735.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_042663285.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_045221955.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_049691415.1	8	9	coord_changed:TIGER->TIGER=1; identical=7; only_new:Inferred=1
+GCA_964306305.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_000979765.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_027376795.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_027387175.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_033550185.1	7	7	coord_changed:TIGER->TIGER=2; identical=5
+GCA_038867515.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_041379825.1	6	6	coord_changed:TIGER->TIGER=1; identical=5
+GCA_902781205.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_937973875.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_000979815.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_003164755.1	7	7	coord_changed:TIGER->TIGER=4; identical=3
+GCA_003602035.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_005310945.1	8	8	coord_changed:Inferred->TIGER=1; identical=7
+GCA_017873775.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_022729395.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027315865.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_027333525.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_027368835.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_032335675.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_033271765.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_038878055.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_038880815.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_049660765.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_963763235.1	7	7	coord_changed:TIGER->TIGER=1; identical=6
+GCA_002502785.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_009834785.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_018824445.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_025059195.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_027386025.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_030610945.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_033271805.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_035410485.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_035447905.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_038822705.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_038850985.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_041639975.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_042657325.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_049642765.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_049663825.1	3	3	coord_changed:Inferred->TIGER=1; identical=2
+GCA_963748825.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_000337615.1	5	5	coord_changed:TIGER->TIGER=1; identical=4
+GCA_000979035.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_018813505.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_021799085.1	1	1	coord_changed:TIGER->TIGER=1
+GCA_023684405.1	3	3	coord_changed:TIGER->TIGER=1; identical=2
+GCA_027368885.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_029688865.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_033272985.1	1	1	coord_changed:Inferred->TIGER=1
+GCA_038888095.1	2	2	coord_changed:TIGER->TIGER=1; identical=1
+GCA_040903195.1	4	4	coord_changed:Inferred->TIGER=1; identical=3
+GCA_044867465.1	2	2	coord_changed:Inferred->TIGER=1; identical=1
+GCA_964306995.1	4	4	coord_changed:TIGER->TIGER=1; identical=3
+GCA_964307455.1	3	3	coord_changed:TIGER->TIGER=1; identical=2

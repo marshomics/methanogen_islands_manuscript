@@ -370,9 +370,13 @@ sub Foreign {
    $hskp += $hskpEnrich{$$prot{call}} if $hskpEnrich{$$prot{call}};
   }
  }
- $hypoth /= $cds;  $hypoth -= $stats{hypoth};
- $forn   /= $pfam; $forn   -= $stats{forn};
- $hskp   /= $pfam; $hskp   -= $stats{hskp};
+ # meth_islands patch 19: a span without a Pfam-annotated gene has no enrichment sum to average, and one without
+ # any gene no hypothetical fraction; upstream divided by zero here and Islander stopped for the whole genome.
+ # TandemTile scores such spans: its "not $ints2" test is applied to a hash reference and never skips a span
+ # between tandem candidates that holds no integrase gene. The sums stay 0, as in resolve3.pl's Foreign().
+ $hypoth /= $cds if $cds;   $hypoth -= $stats{hypoth};
+ $forn   /= $pfam if $pfam; $forn   -= $stats{forn};
+ $hskp   /= $pfam if $pfam; $hskp   -= $stats{hskp};
  return $hypoth, $forn, $hskp;
 }
 
