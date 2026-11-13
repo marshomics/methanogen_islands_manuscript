@@ -1,0 +1,53 @@
+meth_islands TIGER patch 23-island-finder-tandem-integrase-test.patch
+Findings: archaea_mge run (GTDB r232 archaea, 2026-11): 25 of the run's 7,283 Islander islands, in 24 genomes, hold no
+integrase gene; GCA_963809035.1 reached the division by zero of patch 19 the same way.
+
+island_finder.pl's TandemTile() cuts the candidate islands that end in fragments of one tRNA gene (a tandem array)
+into segments and scores every way of splitting the segments into a proximal and a distal part. A part that is too
+long, too short or without an integrase gene is meant to rule the split out:
+'next SEG if $size >= $maxSize or $size <= $minSize or not $ints2'. IntsWithin() returns a hash reference, and a
+reference is always true, so the third condition never held: a part without an integrase gene was scored (patch 19's
+division by zero when none of its genes has a Pfam call) and could be reported as an island of its own. The test
+now looks at the hash itself ('not %$ints2': an empty hash is false). A split with such a part is not considered;
+the span stays with the next segment that has an integrase gene, or is left out when none follows.
+
+Measured on copies of the run's Islander inputs (tools/islander_effect/, tests/calling/evidence/patch23_*.tsv): of
+2,395,606 contigs, 3,064 have two or more candidates (the others have no array to cut) and were run with the run's
+island_finder.pl, which reproduced the delivered result in all 3,063 contigs that have one, and with the patched
+script. The result changes on 26 contigs in 26 genomes: the 24 genomes with such islands, GCA_963809035.1 (which
+now gets 4 Islander islands) and one genome in which only per-contig serial numbers change, which islander.gff does
+not keep. Islander islands without an integrase gene go from 25 to 0 (23 are no longer reported, 2 are now part of
+a longer island). In the 24 genomes resolve3.pl's result changes as
+well: 7 'Inferred' islands that spanned a whole array are replaced by the array's Islander islands, 4 islands change
+one end by 1 bp, 26 keep their coordinates with other attributes, and 21 islands are new in all. island_finder2.pl has
+the same line; the pipeline does not run it and it is left unchanged.
+
+Applied by setup.sh (in file-name order, -p1, zero fuzz) to TIGER upstream commit
+566651ba6154468da4eff53514c570faca463b2d; the tracked TIGER/ tree is upstream plus all patches.
+
+--- a/bin/island_finder.pl
++++ b/bin/island_finder.pl
+@@ -284,7 +284,11 @@
+       my ($L, $R, $size) = ($pair[$j]{proximal}, $pair[$j]{distal}, abs($pair[$j]{proximal} - $pair[$j]{distal})); ($L, $R) = sort {$a <=> $b} $L, $R;
+       ($L, $R, $size) = ($R, $L, $stats{len} - $size) if $pair[$j]{origin} == 1;
+       my $ints2 = IntsWithin($L, $R, $pair[$j]{origin});
+-      next SEG if $size >= $maxSize or $size <= $minSize or not $ints2; # allow distal to be short, may elongate?
++      # meth_islands patch 23: IntsWithin returns a hash reference, which is always true, so upstream's 'not $ints2'
++      # never skipped a part without an integrase gene: a span between the ends of tandem candidates that holds no
++      # integrase was scored and reported as an island of its own. The test now looks at the hash itself (empty = false),
++      # so a split with such a part is not considered and the span stays with the next segment that has an integrase.
++      next SEG if $size >= $maxSize or $size <= $minSize or not %$ints2; # allow distal to be short, may elongate?
+       @{$pair[$j]}{qw/L R size ints delta_int foreign housekeep hypoth delta_GC dinuc overall/} = 
+        ($L, $R, $size, $ints2, Scores($ints2, $L, $R, $pair[$j]{origin}, $size));
+       $score += $pair[$j]{overall};  # !!!! Scores not additive !!!!
+@@ -372,8 +376,8 @@
+  }
+  # meth_islands patch 19: a span without a Pfam-annotated gene has no enrichment sum to average, and one without
+  # any gene no hypothetical fraction; upstream divided by zero here and Islander stopped for the whole genome.
+- # TandemTile scores such spans: its "not $ints2" test is applied to a hash reference and never skips a span
+- # between tandem candidates that holds no integrase gene. The sums stay 0, as in resolve3.pl's Foreign().
++ # Upstream's TandemTile scored such spans (spans between tandem candidates without an integrase gene; patch 23
++ # stops that). The sums stay 0, as in resolve3.pl's Foreign().
+  $hypoth /= $cds if $cds;   $hypoth -= $stats{hypoth};
+  $forn   /= $pfam if $pfam; $forn   -= $stats{forn};
+  $hskp   /= $pfam if $pfam; $hskp   -= $stats{hskp};

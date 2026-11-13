@@ -6,9 +6,9 @@
 #                                     Pfam-A, patch prokka's BioPerl check, verify tools and Perl scripts
 #   bash setup.sh --check             verify an existing installation only (no installs, no downloads)
 #   bash setup.sh --tiger-state DIR   print the state of the TIGER tree in DIR (last line):
-#                                     patched | release3 | release2 | release1 | baseline | pristine |
+#                                     patched | release4 | release3 | release2 | release1 | baseline | pristine |
 #                                     unknown (...) | absent
-#   bash setup.sh --patch-tiger DIR   bring a pristine, baseline, release1, release2 or release3 TIGER tree in DIR
+#   bash setup.sh --patch-tiger DIR   bring a pristine, baseline or release1..release4 TIGER tree in DIR
 #                                     to the patched state
 #   bash setup.sh --db-state DIR      'ok' when DIR/db has every upstream db/ file (sizes per DB_MANIFEST.tsv)
 #                                     and an HMMER3 Pfam-A.hmm, else the problems (last line)
@@ -23,6 +23,8 @@
 #   release2  upstream + patches 01-14 (the tracked tree of 7b9737f, before patch 15) -> patches 15.. are applied
 #   release3  upstream + patches 01-15 (the tracked tree of 979de01 to 3bb3b5e, the GTDB r232 archaea run)
 #             -> patches 19.. are applied (numbers 16-18 are pipeline patches outside TIGER)
+#   release4  upstream + patches 01-21 (the tracked tree of 5c04581 to 06a51ee) -> patches 23.. are applied
+#             (number 22 is a pipeline patch outside TIGER)
 #   patched   upstream + all patches (the tracked TIGER/ tree) -> nothing to do
 # Anything else is refused: a patch is never applied to an unrecognised tree. Idempotent.
 # Env (optional): ENV_NAME (tiger_islander), TIGER_DIR (<repo>/TIGER), PFAM_VER (25.0), TIGER_URL.
@@ -40,6 +42,7 @@ BASELINE_LAST="$(upstream_value baseline_last_patch)"
 RELEASE1_LAST="$(upstream_value release1_last_patch)"
 RELEASE2_LAST="$(upstream_value release2_last_patch)"
 RELEASE3_LAST="$(upstream_value release3_last_patch)"
+RELEASE4_LAST="$(upstream_value release4_last_patch)"
 PFAM_VER="${PFAM_VER:-$(upstream_value pfam_release)}"
 
 say() { printf '\n==> %s\n' "$*"; }
@@ -59,23 +62,25 @@ def blob(p):
     b = open(p, "rb").read()
     return hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
 have = {r[0]: blob(os.path.join(d, r[0])) for r in rows}
-for name, col in (("patched", 3), ("release3", 7), ("release2", 6), ("release1", 5), ("baseline", 2), ("pristine", 1)):
+for name, col in (("patched", 3), ("release4", 8), ("release3", 7), ("release2", 6), ("release1", 5), ("baseline", 2),
+                  ("pristine", 1)):
     if all(len(r) > col and have[r[0]] == r[col] for r in rows):
         print(name)
         sys.exit(0)
-diff = [r[0] for r in rows if have[r[0]] not in (r[1], r[2], r[3]) + tuple(r[5:8])]
+diff = [r[0] for r in rows if have[r[0]] not in (r[1], r[2], r[3]) + tuple(r[5:9])]
 mixed = [r[0] for r in rows if r[0] not in diff]
 print("unknown (%d file(s) match no known state: %s; %d match some state)"
       % (len(diff), ", ".join(diff[:6]) + (" ..." if len(diff) > 6 else ""), len(mixed)))
 PY
 }
 
-patch_tiger() {  # patch_tiger DIR : pristine/baseline/release1/release2/release3 -> patched, refuse anything else
+patch_tiger() {  # patch_tiger DIR : pristine/baseline/release1..release4 -> patched, refuse anything else
   local dir="$1" state first p n
   command -v patch >/dev/null 2>&1 || die "'patch' is not on PATH"
   state="$(tiger_state "$dir")"
   case "$state" in
     patched)  echo "    TIGER in $dir is already patched (upstream ${TIGER_COMMIT:0:7} + all patches)"; chmod_tiger "$dir"; return 0;;
+    release4) first=$((10#$RELEASE4_LAST + 1));;
     release3) first=$((10#$RELEASE3_LAST + 1));;
     release2) first=$((10#$RELEASE2_LAST + 1));;
     release1) first=$((10#$RELEASE1_LAST + 1));;

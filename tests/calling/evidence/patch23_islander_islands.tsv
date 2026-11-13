@@ -1,0 +1,103 @@
+gid	contig	start	end	length_bp	change	delivered_intList	new_intList
+GCA_000337455.1	AOIU01000033.1	27541	58373	30833	same coordinates, other attributes	Y-Int.5,	Y-Int.5,
+GCA_000337455.1	AOIU01000033.1	58374	199924	141551	same coordinates, other attributes	Y-Int.6,	Y-Int.6,
+GCA_000337455.1	AOIU01000033.1	199925	220063	20139	delivered only, no integrase		
+GCA_005435095.1	SGTY01000004.1	13721	68922	55202	delivered only, no integrase		
+GCA_005435095.1	SGTY01000004.1	68923	188854	119932	same coordinates, other attributes	Y-Int.10,Y-Int.11,	Y-Int.10,Y-Int.11,
+GCA_005435095.1	SGTY01000004.1	188855	197171	8317	same coordinates, other attributes	Y-Int.12,	Y-Int.12,
+GCA_039522565.1	BAAADQ010000001.1	122878	140339	17462	delivered only, no integrase		
+GCA_039522565.1	BAAADQ010000001.1	140340	222367	82028	same coordinates, other attributes	Y-Int.1,	Y-Int.1,
+GCA_039522565.1	BAAADQ010000001.1	222368	408481	186114	same coordinates, other attributes	Y-Int.2,	Y-Int.2,
+GCA_005954745.1	CP040678.1	135930	303495	167566	same coordinates	Y-Int.1,	Y-Int.1,
+GCA_005954745.1	CP040678.1	433078	570144	137067	same coordinates	Y-Int.2,	Y-Int.2,
+GCA_005954745.1	CP040678.1	1007614	1014099	6486	delivered only, no integrase		
+GCA_005954745.1	CP040678.1	1014100	1035531	21432	same coordinates, other attributes	Y-Int.3,	Y-Int.3,
+GCA_005954745.1	CP040678.1	1035532	1105227	69696	same coordinates, other attributes	Y-Int.4,Y-Int.5,	Y-Int.4,Y-Int.5,
+GCA_005954745.1	CP040678.1	1251484	1267363	15880	same coordinates, other attributes	Y-Int.6,	Y-Int.6,
+GCA_005954745.1	CP040678.1	2056027	2065564	9538	same coordinates, other attributes	Y-Int.8,	Y-Int.8,
+GCA_005954745.1	CP040678.1	2222506	2234342	11837	same coordinates, other attributes	Y-Int.9,	Y-Int.9,
+GCA_005954745.1	CP040678.1	2342318	2381766	39449	same coordinates, other attributes	Y-Int.10,	Y-Int.10,
+GCA_005954745.1	CP040678.1	2512366	2522768	10403	same coordinates, other attributes	Y-Int.11,	Y-Int.11,
+GCA_005954745.1	CP040678.1	3087974	3092954	4981	same coordinates, other attributes	Y-Int.12,	Y-Int.12,
+GCA_028866575.1	JAGWHU010000004.1	26858	33062	6205	same coordinates, other attributes	Y-Int.1,	Y-Int.1,
+GCA_028866575.1	JAGWHU010000004.1	33063	76042	42980	same coordinates, other attributes	Y-Int.2,	Y-Int.2,
+GCA_028866575.1	JAGWHU010000004.1	76043	112724	36682	delivered only, no integrase		
+GCA_005435175.1	SGUD01000008.1	17948	44066	26119	same coordinates, other attributes	Y-Int.13,	Y-Int.13,
+GCA_005435175.1	SGUD01000008.1	44067	51525	7459	same coordinates, other attributes	Y-Int.14,	Y-Int.14,
+GCA_005435175.1	SGUD01000008.1	51526	54248	2723	delivered only, no integrase (inside a new island)		
+GCA_005435175.1	SGUD01000008.1	51526	57513	5988	new only (covers 2 delivered island(s))		Y-Int.15,
+GCA_005435175.1	SGUD01000008.1	54249	57513	3265	delivered only, with integrase (inside a new island)	Y-Int.15,	
+GCA_003383015.2	CP137689.1	124412	293903	169492	same coordinates	Y-Int.1,Y-Int.2,Y-Int.3,	Y-Int.1,Y-Int.2,Y-Int.3,
+GCA_003383015.2	CP137689.1	293904	490616	196713	same coordinates, other attributes	Y-Int.4,	Y-Int.4,
+GCA_003383015.2	CP137689.1	2607813	2610567	2755	same coordinates, other attributes	Y-Int.7,	Y-Int.7,
+GCA_003383015.2	CP137689.1	2684719	2692317	7599	same coordinates, other attributes	Y-Int.8,	Y-Int.8,
+GCA_013342145.1	JABUQZ010000001.1	976494	994805	18312	same coordinates	Y-Int.1,Y-Int.2,	Y-Int.1,Y-Int.2,
+GCA_013342145.1	JABUQZ010000001.1	1007699	1059521	51823	same coordinates	Y-Int.3,	Y-Int.3,
+GCA_013342145.1	JABUQZ010000001.1	1825396	1870161	44766	delivered only, no integrase		
+GCA_013342145.1	JABUQZ010000001.1	1870162	1877085	6924	same coordinates, other attributes	Y-Int.5,	Y-Int.5,
+GCA_013342145.1	JABUQZ010000001.1	1877086	1940531	63446	same coordinates, other attributes	Y-Int.6,	Y-Int.6,
+GCA_013342145.1	JABUQZ010000001.1	2290930	2309579	18650	same coordinates, other attributes	Y-Int.7,	Y-Int.7,
+GCA_013342145.1	JABUQZ010000001.1	2362034	2410711	48678	same coordinates, other attributes	Y-Int.8,Y-Int.9,	Y-Int.8,Y-Int.9,
+GCA_013342145.1	JABUQZ010000001.1	2975248	3050700	75453	same coordinates, other attributes	Y-Int.10,	Y-Int.10,
+GCA_013761055.1	JACDUI010000002.1	408764	418307	9544	same coordinates, other attributes	Y-Int.2,Y-Int.3,	Y-Int.2,Y-Int.3,
+GCA_013761055.1	JACDUI010000002.1	418308	485762	67455	same coordinates, other attributes	Y-Int.4,	Y-Int.4,
+GCA_013761055.1	JACDUI010000002.1	485763	510716	24954	delivered only, no integrase		
+GCA_002009985.2	MTLX02000005.1	228973	281462	52490	same coordinates, other attributes	Y-Int.1,Y-Int.2,	Y-Int.1,Y-Int.2,
+GCA_002009985.2	MTLX02000005.1	281463	311354	29892	same coordinates, other attributes	Y-Int.3,	Y-Int.3,
+GCA_002009985.2	MTLX02000005.1	311355	346776	35422	delivered only, no integrase		
+GCA_963800555.1	CAWDBH010000008.1	17760	92393	74634	delivered only, no integrase		
+GCA_963800555.1	CAWDBH010000008.1	92394	100620	8227	same coordinates, other attributes	Y-Int.3,	Y-Int.3,
+GCA_963800555.1	CAWDBH010000008.1	100621	118654	18034	same coordinates, other attributes	Y-Int.4,	Y-Int.4,
+GCA_004765805.1	SBIU01000004.1	325074	327820	2747	delivered only, no integrase (inside a new island)		
+GCA_004765805.1	SBIU01000004.1	327791	340665	12875	new only (covers 1 delivered island(s))		Y-Int.10,Y-Int.11,
+GCA_004765805.1	SBIU01000004.1	340666	457238	116573	same coordinates, other attributes	Y-Int.12,	Y-Int.12,
+GCA_014635105.1	BMCI01000002.1	246874	374585	127712	same coordinates, other attributes	Y-Int.3,	Y-Int.3,
+GCA_014635105.1	BMCI01000002.1	374586	536930	162345	same coordinates, other attributes	Y-Int.4,	Y-Int.4,
+GCA_014635105.1	BMCI01000002.1	536931	653690	116760	delivered only, no integrase		
+GCA_036750675.1	DAINWA010000004.1	37078	43194	6117	same coordinates, other attributes	Y-Int.4,	Y-Int.4,
+GCA_036750675.1	DAINWA010000004.1	43195	45967	2773	same coordinates, other attributes	Y-Int.5,	Y-Int.5,
+GCA_036750675.1	DAINWA010000004.1	45968	152409	106442	delivered only, no integrase		
+GCA_003021785.1	PXQU01000013.1	117165	135139	17975	same coordinates, other attributes	Y-Int.1,	Y-Int.1,
+GCA_003021785.1	PXQU01000013.1	135140	230798	95659	same coordinates, other attributes	Y-Int.2,	Y-Int.2,
+GCA_003021785.1	PXQU01000013.1	230799	238011	7213	delivered only, no integrase		
+GCA_020886315.1	AP025226.1	174685	216568	41884	delivered only, no integrase		
+GCA_020886315.1	AP025226.1	216569	377741	161173	same coordinates, other attributes	Y-Int.2,	Y-Int.2,
+GCA_020886315.1	AP025226.1	377742	507475	129734	same coordinates, other attributes	Y-Int.3,Y-Int.4,	Y-Int.3,Y-Int.4,
+GCA_020886315.1	AP025226.1	553845	744412	190568	delivered only, no integrase		
+GCA_020886315.1	AP025226.1	3034188	48572	-2985615	same coordinates, other attributes	Y-Int.1,	Y-Int.1,
+GCA_002011035.2	MTLY02000003.1	229014	281503	52490	same coordinates, other attributes	Y-Int.2,Y-Int.3,	Y-Int.2,Y-Int.3,
+GCA_002011035.2	MTLY02000003.1	281504	311395	29892	same coordinates, other attributes	Y-Int.4,	Y-Int.4,
+GCA_002011035.2	MTLY02000003.1	311396	346817	35422	delivered only, no integrase		
+GCA_042662405.1	JBHSXP010000008.1	176463	362576	186114	same coordinates, other attributes	Y-Int.3,	Y-Int.3,
+GCA_042662405.1	JBHSXP010000008.1	362577	444604	82028	same coordinates, other attributes	Y-Int.4,	Y-Int.4,
+GCA_042662405.1	JBHSXP010000008.1	444605	462066	17462	delivered only, no integrase		
+GCA_052439115.1	JBQVRO010000009.1	745	17925	17181	delivered only, no integrase		
+GCA_052439115.1	JBQVRO010000009.1	17926	46328	28403	same coordinates, other attributes	Y-Int.8,	Y-Int.8,
+GCA_052439115.1	JBQVRO010000009.1	46329	81920	35592	same coordinates, other attributes	Y-Int.9,	Y-Int.9,
+GCA_001368915.1	CSTE01000001.1	483115	510128	27014	same coordinates, other attributes	Y-Int.1,	Y-Int.1,
+GCA_001368915.1	CSTE01000001.1	510129	522479	12351	same coordinates, other attributes	Y-Int.2,	Y-Int.2,
+GCA_001368915.1	CSTE01000001.1	522480	529514	7035	delivered only, no integrase		
+GCA_041379805.1	JBEDNW010000001.1	176455	362568	186114	same coordinates, other attributes	Y-Int.2,	Y-Int.2,
+GCA_041379805.1	JBEDNW010000001.1	362569	444596	82028	same coordinates, other attributes	Y-Int.3,Y-Int.4,	Y-Int.3,Y-Int.4,
+GCA_041379805.1	JBEDNW010000001.1	444597	462058	17462	delivered only, no integrase		
+GCA_011043775.1	JAAKXY010000003.1	55388	197131	141744	delivered only, no integrase		
+GCA_011043775.1	JAAKXY010000003.1	197132	234125	36994	same coordinates, other attributes	Y-Int.3,Y-Int.4,	Y-Int.3,Y-Int.4,
+GCA_011043775.1	JAAKXY010000003.1	234126	271456	37331	same coordinates, other attributes	Y-Int.5,Y-Int.6,	Y-Int.5,Y-Int.6,
+GCA_024218775.1	CP100404.1	323117	331576	8460	same coordinates	Y-Int.1,	Y-Int.1,
+GCA_024218775.1	CP100404.1	653301	668672	15372	same coordinates	Y-Int.2,	Y-Int.2,
+GCA_024218775.1	CP100404.1	1801610	1831331	29722	same coordinates	Y-Int.5,Y-Int.6,	Y-Int.5,Y-Int.6,
+GCA_024218775.1	CP100404.1	2357896	2365006	7111	same coordinates	Y-Int.7,	Y-Int.7,
+GCA_024218775.1	CP100404.1	2463312	2465537	2226	same coordinates	Y-Int.8,	Y-Int.8,
+GCA_024218775.1	CP100404.1	2843907	2861764	17858	same coordinates, other attributes	Y-Int.9,Y-Int.10,	Y-Int.9,Y-Int.10,
+GCA_024218775.1	CP100404.1	2861765	2879610	17846	same coordinates, other attributes	Y-Int.11,Y-Int.12,	Y-Int.11,Y-Int.12,
+GCA_024218775.1	CP100404.1	2879611	2924684	45074	delivered only, no integrase		
+GCA_963809035.1	CAWEHV010000002.1	611882	680285	68404	new only		Y-Int.2,
+GCA_963809035.1	CAWEHV010000002.1	1458409	1497165	38757	new only		Y-Int.3,
+GCA_963809035.1	CAWEHV010000002.1	1702814	1722570	19757	new only		Y-Int.4,
+GCA_963809035.1	CAWEHV010000002.1	1722571	1783603	61033	new only		Y-Int.5,
+GCA_009831575.1	WUUT01000006.1	14353	166118	151766	delivered only, no integrase		
+GCA_009831575.1	WUUT01000006.1	166119	175014	8896	same coordinates, other attributes	Y-Int.14,	Y-Int.14,
+GCA_009831575.1	WUUT01000006.1	175015	187684	12670	same coordinates, other attributes	Y-Int.15,	Y-Int.15,
+GCA_902381785.1	CABLRR010000001.1	483115	510128	27014	same coordinates, other attributes	Y-Int.1,	Y-Int.1,
+GCA_902381785.1	CABLRR010000001.1	510129	522479	12351	same coordinates, other attributes	Y-Int.2,	Y-Int.2,
+GCA_902381785.1	CABLRR010000001.1	522480	529514	7035	delivered only, no integrase		

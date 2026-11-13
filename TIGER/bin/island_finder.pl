@@ -284,7 +284,11 @@ sub TandemTile { # tile spans within tandem group, until too-long int-less break
       my ($L, $R, $size) = ($pair[$j]{proximal}, $pair[$j]{distal}, abs($pair[$j]{proximal} - $pair[$j]{distal})); ($L, $R) = sort {$a <=> $b} $L, $R;
       ($L, $R, $size) = ($R, $L, $stats{len} - $size) if $pair[$j]{origin} == 1;
       my $ints2 = IntsWithin($L, $R, $pair[$j]{origin});
-      next SEG if $size >= $maxSize or $size <= $minSize or not $ints2; # allow distal to be short, may elongate?
+      # meth_islands patch 23: IntsWithin returns a hash reference, which is always true, so upstream's 'not $ints2'
+      # never skipped a part without an integrase gene: a span between the ends of tandem candidates that holds no
+      # integrase was scored and reported as an island of its own. The test now looks at the hash itself (empty = false),
+      # so a split with such a part is not considered and the span stays with the next segment that has an integrase.
+      next SEG if $size >= $maxSize or $size <= $minSize or not %$ints2; # allow distal to be short, may elongate?
       @{$pair[$j]}{qw/L R size ints delta_int foreign housekeep hypoth delta_GC dinuc overall/} = 
        ($L, $R, $size, $ints2, Scores($ints2, $L, $R, $pair[$j]{origin}, $size));
       $score += $pair[$j]{overall};  # !!!! Scores not additive !!!!
@@ -372,8 +376,8 @@ sub Foreign {
  }
  # meth_islands patch 19: a span without a Pfam-annotated gene has no enrichment sum to average, and one without
  # any gene no hypothetical fraction; upstream divided by zero here and Islander stopped for the whole genome.
- # TandemTile scores such spans: its "not $ints2" test is applied to a hash reference and never skips a span
- # between tandem candidates that holds no integrase gene. The sums stay 0, as in resolve3.pl's Foreign().
+ # Upstream's TandemTile scored such spans (spans between tandem candidates without an integrase gene; patch 23
+ # stops that). The sums stay 0, as in resolve3.pl's Foreign().
  $hypoth /= $cds if $cds;   $hypoth -= $stats{hypoth};
  $forn   /= $pfam if $pfam; $forn   -= $stats{forn};
  $hskp   /= $pfam if $pfam; $hskp   -= $stats{hskp};

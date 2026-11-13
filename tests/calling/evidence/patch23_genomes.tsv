@@ -1,0 +1,27 @@
+gid	status_outcome	contigs	contigs_with_trna_hits	contigs_run	contigs_old_ne_delivered	contigs_new_ne_delivered	assembled_eq_delivered	islander_rows_delivered	islander_rows_new	resolve3_rows_base	resolve3_rows_new	resolve3_changed	note
+GCA_000337455.1	ok	50	21	3	0	1	1	5	4	5	5	1	
+GCA_001368915.1	ok	8	3	2	0	1	1	7	6	6	7	1	
+GCA_002009985.2	ok	9	2	1	0	1	1	3	2	2	2	1	
+GCA_002011035.2	ok	3	3	1	0	1	1	3	2	2	2	1	
+GCA_003021785.1	ok	16	10	3	0	1	1	7	6	4	5	1	
+GCA_003383015.2	ok	5	1	1	0	1	1	4	4	4	4	0	
+GCA_004765805.1	ok	17	7	3	0	1	1	5	5	5	6	1	
+GCA_005435095.1	ok	51	19	2	0	1	1	5	4	7	7	1	
+GCA_005435175.1	ok	113	29	1	0	1	1	6	5	6	6	1	
+GCA_005954745.1	ok	4	1	1	0	1	1	11	10	8	9	1	
+GCA_009831575.1	ok	10	8	5	0	1	1	9	8	10	10	1	
+GCA_011043775.1	ok	22	8	2	0	1	1	4	3	3	3	1	
+GCA_013342145.1	ok	3	1	1	0	1	1	8	7	7	7	1	
+GCA_013761055.1	ok	5	3	1	0	1	1	4	3	2	3	1	
+GCA_014635105.1	ok	21	8	3	0	1	1	5	4	5	5	1	
+GCA_020886315.1	ok	1	1	1	0	1	1	5	3	3	3	1	
+GCA_024218775.1	ok	3	1	1	0	1	1	8	7	8	9	1	
+GCA_028866575.1	ok	53	12	1	0	1	1	5	4	3	4	1	
+GCA_036750675.1	ok	53	12	2	0	1	1	4	3	3	3	1	
+GCA_039522565.1	ok	21	13	2	0	1	1	5	4	4	4	1	
+GCA_041379805.1	ok	32	13	4	0	1	1	6	5	5	5	1	
+GCA_042662405.1	ok	14	8	3	0	1	1	5	4	4	4	1	
+GCA_052439115.1	ok	71	12	4	0	1	1	7	6	8	10	1	
+GCA_902381785.1	ok	8	3	2	0	1	1	7	6	6	7	1	
+GCA_963800555.1	ok	22	12	2	0	1	1	5	4	4	4	1	
+GCA_963809035.1	failed	2	1	1	0	1	NA	0	4	NA	NA	NA	no delivered islander.gff or resolve3.gff: resolve3 not compared

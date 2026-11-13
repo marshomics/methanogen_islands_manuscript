@@ -78,7 +78,8 @@ def test_patch_series_reproduces_tracked_tree(tmp_path):
     rewrites, so a first install is covered), patches 01-12 the tracked tree of the release before the follow-up
     patches (release1, 7e7c0d2), patches 01-14 the tracked tree of 7b9737f (release2, before patch 15), patches
     01-15 the tracked tree of the GTDB r232 archaea run (release3, 979de01 to 3bb3b5e, before patches 19-21; the
-    numbers 16-18 are pipeline patches outside TIGER); re-applying everything gives the tracked tree."""
+    numbers 16-18 are pipeline patches outside TIGER), patches 01-21 the tracked tree of 5c04581 to 06a51ee
+    (release4, before patch 23; number 22 is a pipeline patch); re-applying everything gives the tracked tree."""
     up = {l.split("\t")[0]: l.rstrip("\n").split("\t")[1] for l in open(os.path.join(PDIR, "UPSTREAM.tsv"))}
     assert up["commit"] == UPSTREAM_COMMIT and up["resolve3_blob"] == RESOLVE3_BLOB
     names = [os.path.basename(p) for p in patches()]
@@ -92,9 +93,9 @@ def test_patch_series_reproduces_tracked_tree(tmp_path):
     for p in patches()[1:4]:
         apply(tree, p)
     assert tree_matches(tree, "baseline_blob") == []
-    rel1, rel2, rel3 = (int(up["release%d_last_patch" % i]) for i in (1, 2, 3))
-    assert (rel1, rel2, rel3) == (12, 14, 15) and max(int(os.path.basename(p)[:2]) for p in patches()) > rel3
-    assert [int(n[:2]) for n in names] == list(range(1, 16)) + [19, 20, 21]
+    rel1, rel2, rel3, rel4 = (int(up["release%d_last_patch" % i]) for i in (1, 2, 3, 4))
+    assert (rel1, rel2, rel3, rel4) == (12, 14, 15, 21) and max(int(os.path.basename(p)[:2]) for p in patches()) > rel4
+    assert [int(n[:2]) for n in names] == list(range(1, 16)) + [19, 20, 21, 23]
     for p in patches()[4:]:
         apply(tree, p)
         if int(os.path.basename(p)[:2]) == rel1:
@@ -103,6 +104,8 @@ def test_patch_series_reproduces_tracked_tree(tmp_path):
             assert tree_matches(tree, "release2_blob") == []
         if int(os.path.basename(p)[:2]) == rel3:
             assert tree_matches(tree, "release3_blob") == []
+        if int(os.path.basename(p)[:2]) == rel4:
+            assert tree_matches(tree, "release4_blob") == []
     assert tree_matches(tree, "patched_blob") == []
     # the tracked tree is the patched state
     assert tree_matches(os.path.join(REPO, "TIGER"), "patched_blob") == []
@@ -120,11 +123,13 @@ def setup_script(tmp):
 def test_setup_patches_pristine_and_baseline_trees(tmp_path):
     """CC-03, CC-04: setup.sh --patch-tiger brings a pristine upstream tree, a baseline (pre-fix setup.sh) tree and
     a release1 tree (patches 01-12, the release before the follow-up patches), a release2 tree (patches 01-14,
-    7b9737f) and a release3 tree (patches 01-15, the GTDB r232 archaea run) to the identical patched state, is
+    7b9737f), a release3 tree (patches 01-15, the GTDB r232 archaea run) and a release4 tree (patches 01-21,
+    06a51ee) to the identical patched state, is
     idempotent, and refuses an unrecognised tree without touching it."""
     setup = setup_script(tmp_path)
     env = dict(os.environ)
-    for name, down_to in (("pristine", 1), ("baseline", 5), ("release1", 13), ("release2", 15), ("release3", 16)):
+    for name, down_to in (("pristine", 1), ("baseline", 5), ("release1", 13), ("release2", 15), ("release3", 16),
+                          ("release4", 22)):
         tree = reconstruct(tmp_path / name, down_to)
         r = run(["bash", setup, "--tiger-state", tree], env)
         assert r.stdout.strip().splitlines()[-1] == name, r.stdout + r.stderr
@@ -444,14 +449,11 @@ def test_typing_size_rule_sums_coordinate_segments(tmp_path):
 FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 
 
-def test_island_finder_scores_spans_without_pfam_annotated_genes(tmp_path):
-    """Patch 19: island_finder.pl's Foreign() divided the foreign and housekeeping enrichment sums by the number of
-    Pfam-annotated genes in the span it scores. TandemTile() also scores the spans between the ends of tandem
-    candidates of one tRNA gene, and its 'no integrase' test (not $ints2, applied to a hash reference) never skips
-    one; a span whose genes all lack a Pfam call then gave 'Illegal division by zero' and islander.pl failed for
-    the whole genome (GCA_963809035.1 in the GTDB r232 archaea run: a 2.6-kb span with two hypothetical genes).
-    Such a span is now scored with sums of 0, as resolve3.pl's own Foreign() always did. Here four fragments of one
-    tRNA gene end four tandem candidates; the third segment holds two hypothetical genes and no integrase."""
+def island_finder_case(tmp_path, genes, hit_starts):
+    """Run island_finder.pl on a synthetic 20-kb contig c1 with one tRNA gene (1001..1076, + strand), the CDS rows
+    `genes` [(start, end, 'integrase' | 'integrase_no_pfam' | 'hypothetical')] and, besides the tRNA gene's hit on
+    itself, one blast hit of its 3' part (37 nt) starting at each of `hit_starts` (each is the far end of a
+    candidate island that starts in the tRNA gene). Returns (process, [(start, end, intList) per reported island])."""
     b = script_bin(tmp_path, ["island_finder.pl", "collectSeq.pl", "relAbun.pl"], {})
     db = os.path.join(str(tmp_path), "T", "db")
     for f in ("integrase_domain_pfams.txt", "housekeep_enrich.txt", "foreign_enrich.txt"):
@@ -462,31 +464,53 @@ def test_island_finder_scores_spans_without_pfam_annotated_genes(tmp_path):
     write_fasta(str(work / "in.fa"), [("c1", dna)])
     (work / "in.stats").write_text("\t".join(["c1", "20000", "Lin", "Scf", "5", "3", "0.4", "0.1", "0.1"] + ["1.0"] * 11))
     trna = ("ID=trna.1;aa=Arg;ac=CCG;a_site=37;j_site=66;seq=%s;cca=tcc;product=tRNA-Arg(CCG);questionable=;" % dna[1000:1076])
-    integrase = "ID=g_%05d;product=integrase;annot=Y-Int.1;pfam1=Phage_integrase;score1=140.2;"
-    hypothetical = "ID=g_%05d;product=hypothetical protein;"
-    gff = [("c1", "tRNAscan-SE2.0", "tRNA", "1001", "1076", "80.0", "+", ".", trna),
-           ("c1", "Prodigal", "CDS", "2000", "3000", ".", "+", "0", integrase % 1),      # segment 1: 1066..5027
-           ("c1", "Prodigal", "CDS", "6000", "7000", ".", "+", "0", integrase % 2),      # segment 2: 5027..9027
-           ("c1", "Prodigal", "CDS", "9500", "10000", ".", "+", "0", hypothetical % 3),  # segment 3: 9027..12027
-           ("c1", "Prodigal", "CDS", "10500", "11500", ".", "+", "0", hypothetical % 4),
-           ("c1", "Prodigal", "CDS", "13000", "14000", ".", "+", "0", integrase % 5)]    # segment 4: 12027..16027
+    attrs = {"integrase": "ID=g_%05d;product=integrase;annot=Y-Int.1;pfam1=Phage_integrase;score1=140.2;",
+             "integrase_no_pfam": "ID=g_%05d;product=hypothetical protein;annot=Y-Int.1;",
+             "hypothetical": "ID=g_%05d;product=hypothetical protein;"}
+    gff = [("c1", "tRNAscan-SE2.0", "tRNA", "1001", "1076", "80.0", "+", ".", trna)]
+    gff += [("c1", "Prodigal", "CDS", str(l), str(r), ".", "+", "0", attrs[kind] % (i + 1)) for i, (l, r, kind) in enumerate(genes)]
     (work / "in.gff").write_text("".join("\t".join(r) + "\n" for r in gff))
     (work / "in.domains.gff").write_text("".join(
-        "c1\tpfamA\tCDS\t%d\t%d\t140.2\t+\t.\tID=g_%05d_dom1;pfam=Phage_integrase;\n" % (l + 30, l + 900, i)
-        for i, l in ((1, 2000), (2, 6000), (5, 13000))))
-    # blast hits of the tRNA gene: itself, then its 3' part (37 nt) at the far ends of four tandem candidates
+        "c1\tpfamA\tCDS\t%d\t%d\t140.2\t+\t.\tID=g_%05d_dom1;pfam=Phage_integrase;\n" % (l + 30, r - 100, i + 1)
+        for i, (l, r, kind) in enumerate(genes) if kind == "integrase"))
     hits = ["trna.1\tc1\t100.000\t76\t0\t0\t1\t76\t1001\t1076\t1e-30\t140"]
-    hits += ["trna.1\tc1\t100.000\t37\t0\t0\t40\t76\t%d\t%d\t1e-10\t60.0" % (h, h + 36) for h in (5001, 9001, 12001, 16001)]
+    hits += ["trna.1\tc1\t100.000\t37\t0\t0\t40\t76\t%d\t%d\t1e-10\t60.0" % (h, h + 36) for h in hit_starts]
     (work / "in.trnablast").write_text("\n".join(hits) + "\n")
     r = run(["perl", os.path.join(b, "island_finder.pl"), "in", "genome", "-nickname", "TEST", "-verbose", "-criterion",
              "score"], dict(os.environ, PERL_HASH_SEED="0", PERL_PERTURB_KEYS="0"), cwd=str(work))
-    assert "4 got 9. Accepted after initial interval check" in r.stdout, r.stdout[-1500:] + r.stderr[-1500:]
+    out = str(work / "in.island.gff")
+    rows = [l.rstrip("\n").split("\t") for l in open(out) if l.count("\t") >= 8] if os.path.exists(out) else []
+    return r, [(x[3], x[4], re.search(r";intList=([^;]*)", x[8]).group(1)) for x in rows]
+
+
+def test_island_finder_scores_spans_without_pfam_annotated_genes(tmp_path):
+    """Patch 19: island_finder.pl's Foreign() divided the foreign and housekeeping enrichment sums by the number of
+    Pfam-annotated genes in the span it scores, and 'Illegal division by zero' stopped islander.pl for the whole
+    genome when there was none (GCA_963809035.1 in the GTDB r232 archaea run). Such a span is now scored with sums
+    of 0, as resolve3.pl's own Foreign() always did. The genome reached the division through a tandem span without
+    an integrase, which patch 23 no longer scores (next test); the case kept here is a candidate island whose genes,
+    the integrase included, have no Pfam call."""
+    r, rows = island_finder_case(tmp_path, [(3000, 4000, "integrase_no_pfam"), (5000, 6000, "hypothetical")], [9001])
     assert "division by zero" not in r.stdout + r.stderr, (r.stdout + r.stderr)[-600:]
     assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
-    rows = [l.rstrip("\n").split("\t") for l in open(str(work / "in.island.gff")) if l.count("\t") >= 8]
-    # the three segments with an integrase gene are reported; the third one is scored like every other span (it is
-    # reported too, as upstream reports such a span when one of its genes has a Pfam call -- not asserted here)
-    assert {("c1", "1066", "5026"), ("c1", "5027", "9026"), ("c1", "12027", "16026")} <= {(x[0], x[3], x[4]) for x in rows}, rows
+    assert "1 got 9. Accepted after initial interval check" in r.stdout
+    assert rows == [("1066", "9026", "Y-Int.1,")], rows
+
+
+def test_island_finder_reports_no_tandem_span_without_an_integrase(tmp_path):
+    """Patch 23: TandemTile() tests each part of a split of a tandem array with 'not $ints2', but IntsWithin()
+    returns a hash reference, which is always true, so a span between the ends of tandem candidates that holds no
+    integrase gene was scored and reported as an island of its own (25 Islander islands without an integrase in 24
+    genomes of the GTDB r232 archaea run; with only hypothetical genes in the span, the division by zero of patch
+    19). The test now looks at the content of the hash. Here four fragments of one tRNA gene end four tandem
+    candidates; the third segment (9027..12026) holds two hypothetical genes and no integrase: upstream reported
+    it alone, now it stays with the fourth segment and every reported island has an integrase."""
+    genes = [(2000, 3000, "integrase"), (6000, 7000, "integrase"), (9500, 10000, "hypothetical"),
+             (10500, 11500, "hypothetical"), (13000, 14000, "integrase")]
+    r, rows = island_finder_case(tmp_path, genes, [5001, 9001, 12001, 16001])
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    assert "4 got 9. Accepted after initial interval check" in r.stdout
+    assert rows == [("1066", "5026", "Y-Int.1,"), ("5027", "9026", "Y-Int.1,"), ("9027", "16026", "Y-Int.1,")], rows
 
 
 def resolve3_fixture(tmp, name):

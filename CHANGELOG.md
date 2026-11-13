@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-11-13 — TIGER patch 23: Islander reports no tandem span without an integrase
+
+- **Problem.** island_finder.pl's `TandemTile()` cuts the candidate islands that end in fragments of one tRNA gene (a
+  tandem array) into segments and scores every split into a proximal and a distal part. A part without an integrase
+  gene should rule the split out, but the test (`not $ints2`) is applied to the hash reference that `IntsWithin()`
+  returns, which is always true. Such a part was scored and could be reported as an island of its own: 25 of the 7,283
+  Islander islands of the GTDB r232 archaea run, in 24 genomes, hold no integrase gene, and GCA_963809035.1 reached
+  the division by zero of patch 19 this way.
+- **Change.** The test looks at the hash itself (`not %$ints2`). A split with an integrase-less part is not
+  considered; the span stays with the next segment that has an integrase gene, or is left out when none follows.
+  Patch 19's guard stays for a span whose genes all lack a Pfam call. island_finder2.pl has the same line; the
+  pipeline does not run it and it is unchanged. setup.sh recognises the tree of 5c04581 to 06a51ee as `release4`
+  (upstream + patches 01-21) and applies patch 23; `tools/tiger_manifest.py` writes the `release4_blob` column.
+- **Effect on finished runs.** The TIGER manifest changes, so `params.tsv` changes and a restart recomputes every
+  genome. Measured on the GTDB r232 archaea run without touching it (`tools/islander_effect/`): of 2,395,606 contigs,
+  3,064 have two or more island candidates (the others have no array to cut) and were run with the run's
+  island_finder.pl, which reproduced the delivered result in all 3,063 contigs that have one, and with the patched
+  script. The result changes on 26 contigs in 26 genomes: the 24 genomes with such islands, GCA_963809035.1 and one
+  genome in which only per-contig serial numbers change, which islander.gff does not keep. Islander islands without
+  an integrase gene go from 25 to 0 (23 are no longer reported, 2 are now part of a longer island). In the 24
+  genomes resolve3.pl's result changes too (patched resolve3.pl, the run's islander.gff against the new one): 7
+  `Inferred` islands that spanned a whole
+  array are replaced by the array's Islander islands, 4 islands change one end by 1 bp, 26 keep their coordinates
+  with other attributes, and 21 islands are new in all. All 11 replaced islands and 25 of the 26 others are final
+  islands of the run (island_calls.tsv). Tables: tests/calling/evidence/patch23_genomes.tsv,
+  patch23_islander_islands.tsv, patch23_resolve3_islands.tsv and patch23_reruns.tsv.
+  End-to-end reruns of the 26 genomes and of 6 unaffected genomes with tandem arrays all finished. GCA_963809035.1
+  gets 4 islands and no rerun genome has an Islander island without an integrase gene. The 6 controls and the
+  genome with changed serial numbers reproduce the delivered islesFinal.gff (apart from the absolute path in the
+  `db=` attribute). In the 24 genomes islesFinal.gff changes as the comparison predicts: 16 have other islands, 8 the
+  same islands with other attributes; 4 of the 24 also show an end change from patch 20. Typing results and the
+  MGE classification of the run were not recomputed.
+- **Tests.** `test_island_finder_reports_no_tandem_span_without_an_integrase` (synthetic tandem array; fails on
+  06a51ee, where the third segment is reported without an integrase).
+  `test_island_finder_scores_spans_without_pfam_annotated_genes` (patch 19) now uses a candidate whose genes, the
+  integrase included, have no Pfam call; it still fails on 3bb3b5e. The patch-series and setup tests cover `release4`.
+
 ## 2026-11-13 — Patch 22 (runner): GNU parallel's files stay out of the home directory
 
 - **Problem.** prokka, which TIGER's tater.pl runs in the islander, tiger and typing steps, calls GNU parallel, and GNU
