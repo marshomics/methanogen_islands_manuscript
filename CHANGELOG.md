@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-13 — Patch 22 (runner): GNU parallel's files stay out of the home directory
+
+- **Problem.** prokka, which TIGER's tater.pl runs in the islander, tiger and typing steps, calls GNU parallel, and GNU
+  parallel keeps per-host files (`tmp/sshlogin/<host>/linelen`, `setpgrp_func`) under `$HOME/.parallel` unless
+  `PARALLEL_HOME` is set. The pipeline never set it, so a run wrote outside its output directory, into a home directory
+  that on morty was at its file-count quota during the GTDB r232 archaea run (a file under `~/.parallel` changed
+  during that run).
+- **Change.** bin/run_one_genome.sh exports `PARALLEL_HOME` as a temporary directory of the genome under the output
+  base (`per_genome/.parallel.XXXXXX`), removed on exit like the staging directory; bin/finish_resolve_typing.sh does
+  the same for its run. A `PARALLEL_HOME` set by the caller is passed on and left in place. Results, `params.tsv` and
+  TIGER's code are unchanged by this patch.
+- **Tests.** `test_gnu_parallel_files_stay_out_of_home` (stub option `STUB_ENV_ISDIR`; fails with the runner of
+  3bb3b5e). On morty, the 22 validation genomes (1-slot SGE jobs, `PARALLEL_HOME` unset) wrote GNU parallel's files
+  to `per_genome/.parallel.*` and none to `~/.parallel`.
+
 ## 2026-11-13 — TIGER patches 19-21: Islander division by zero; resolve3.pl piece order and island IDs
 
 - **Problem (19).** island_finder.pl's `Foreign()` divides by the number of Pfam-annotated genes of the span it

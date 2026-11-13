@@ -23,6 +23,8 @@
 #                  -XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g): thread-pool caps for SGE memory limits
 #   PERL_HASH_SEED, PERL_PERTURB_KEYS (default 0 and 0): Perl hash seed and key-order perturbation of every step;
 #                  recorded in params.tsv (a changed value makes a restart re-run the genome)
+#   PARALLEL_HOME  directory for GNU parallel's own files (prokka calls GNU parallel); default: a temporary
+#                  directory OUTBASE/.parallel.XXXXXX, removed on exit, instead of $HOME/.parallel
 #
 # Layout of OUTBASE/<gid>/ (gid = file name minus .gz and the sequence extension, contract 2.3)
 #   genome.fa                staged, decompressed input (TIGER requires this name)
@@ -372,8 +374,23 @@ commit="${MI_PIPELINE_COMMIT:-}"
 rc_islander=NA; rc_tiger=NA; rc_resolve=NA; rc_typing=NA; n_islands=NA; outcome=failed; reason=""
 
 prep="$(mktemp -d "$OUTBASE/.prep.XXXXXX")" || { echo "run_one_genome.sh: cannot create a temporary directory in $OUTBASE" >&2; exit 1; }
-cleanup() { if [ -n "${prep:-}" ] && [ -d "$prep" ]; then rm -rf -- "$prep"; fi; }
+cleanup() {
+  if [ -n "${prep:-}" ] && [ -d "$prep" ]; then rm -rf -- "$prep"; fi
+  if [ -n "${par_tmp:-}" ] && [ -d "$par_tmp" ]; then rm -rf -- "$par_tmp"; fi
+}
 trap cleanup EXIT
+# GNU parallel's files (meth_islands patch 22): prokka, which TIGER's tater.pl runs in the islander, tiger and typing
+# steps, calls GNU parallel, and GNU parallel keeps per-host files under $HOME/.parallel unless PARALLEL_HOME names
+# another directory. That is a write outside OUTBASE, into a home directory that on morty was at its file-count quota
+# during the GTDB r232 archaea run (a file under ~/.parallel changed during that run). Default: a temporary directory
+# of this run under OUTBASE (.parallel.XXXXXX), removed on exit, so genomes that run at the same time share nothing.
+# A PARALLEL_HOME set by the caller wins and is left in place.
+par_tmp=""
+if [ -z "${PARALLEL_HOME:-}" ]; then
+  par_tmp="$(mktemp -d "$OUTBASE/.parallel.XXXXXX")" || { echo "run_one_genome.sh: cannot create a temporary directory in $OUTBASE" >&2; exit 1; }
+  PARALLEL_HOME="$par_tmp"
+fi
+export PARALLEL_HOME
 prepare "$fna" "$prep" 0; prep_rc=$?
 read_prep_env "$prep/prep.env"
 if [ "$prep_rc" -eq 2 ]; then   # configuration error: leave OUTBASE untouched

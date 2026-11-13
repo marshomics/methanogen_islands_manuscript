@@ -14,6 +14,14 @@ TIGER_BIN="${2:-}"
 [ -n "$TIGER_BIN" ] && export PATH="$TIGER_BIN:$PATH"
 command -v resolve3.pl >/dev/null 2>&1 || { echo "ERROR: resolve3.pl not on PATH — activate the env or pass TIGER/bin"; exit 1; }
 command -v typing.pl   >/dev/null 2>&1 || { echo "ERROR: typing.pl not on PATH";   exit 1; }
+# meth_islands patch 22: typing.pl runs prokka, which calls GNU parallel; keep GNU parallel's own files out of
+# $HOME/.parallel (see bin/run_one_genome.sh). A PARALLEL_HOME set by the caller wins and is left in place.
+if [ -z "${PARALLEL_HOME:-}" ]; then
+  PARALLEL_HOME="$(mktemp -d "$PG/.parallel.XXXXXX")" || { echo "ERROR: cannot create a temporary directory in $PG"; exit 1; }
+  mi_parallel_tmp="$PARALLEL_HOME"
+  trap 'rm -rf -- "$mi_parallel_tmp"' EXIT
+fi
+export PARALLEL_HOME
 
 done=0; made=0; empty=0; fail=0
 for wd in "$PG"/*/; do

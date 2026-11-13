@@ -198,6 +198,9 @@ Other environment variables: `run_pipeline.sh`, the per-genome runner and the cl
 `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1` and `MALLOC_ARENA_MAX=4` (the driver and runner also
 `JAVA_TOOL_OPTIONS=-XX:+UseSerialGC -XX:CICompilerCount=2 -Xmx1g`, for the JVM of prokka's minced) unless the
 caller already set them, so that thread pools sized by the node's cores fit an SGE per-slot `h_vmem` limit.
+The per-genome runner also sets `PARALLEL_HOME` to a temporary directory under the per-genome output base
+(`per_genome/.parallel.XXXXXX`, removed when the genome is done) unless the caller set it: prokka calls GNU
+parallel, which otherwise keeps per-host files in `$HOME/.parallel` (patch 22).
 `MI_ALLOW_SCRIPT_SKEW=1` is for testing only (it drops script options a script does not accept, see
 [Preflight](#preflight)).
 
@@ -943,7 +946,7 @@ idempotently; the preflight of every run checks the result):
 | 20 | `resolve3.pl` orders the two coordinates of every piece of a cross-contig TIGER call correctly: a numeric sort applied to the regex captures themselves could leave the second piece with start > end, so the call matched no span and its island was written with another end, as `Inferred`, without a sequence name, or not at all |
 | 21 | `resolve3.pl` writes every island under its own ID: the ID of a cross-contig island is rebuilt after the uniqueness bookkeeping and could repeat another island's; repeats are renamed with the rule of `bin/dedup_island_ids.py` |
 
-Patch numbers are shared with the pipeline's own patches: 16, 17 and 18 change the runner and the MGE stage
+Patch numbers are shared with the pipeline's own patches: 16, 17, 18 and 22 change the runner and the MGE stage
 (see [CHANGELOG.md](CHANGELOG.md)), not TIGER, so the TIGER series runs 01-15, 19-21.
 
 `setup.sh` also disables prokka's BioPerl version check (it aborts on three-part version strings), and the

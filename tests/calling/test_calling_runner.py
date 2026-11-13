@@ -396,6 +396,39 @@ def test_thread_pools_are_capped_for_sge_memory_limits(rig):
     assert seen and all(d == want for _, d in seen), seen
 
 
+def test_gnu_parallel_files_stay_out_of_home(rig):
+    """Patch 22: prokka (run by TIGER's tater.pl) calls GNU parallel, which keeps per-host files under
+    $HOME/.parallel unless PARALLEL_HOME is set; during the GTDB r232 archaea run a file there changed in a home
+    directory at its file-count quota. Every calling step now sees a PARALLEL_HOME that exists, is a temporary
+    directory of the run under OUTBASE and is removed on exit; nothing is written to HOME; and a PARALLEL_HOME set
+    by the caller is passed on unchanged and left in place."""
+    log = os.path.join(rig.tmp, "env_parallel.log")
+    home = os.path.join(rig.tmp, "home")
+    os.makedirs(home)
+    env = {k: v for k, v in rig.env.items() if k != "PARALLEL_HOME"}
+    env.update(HOME=home, STUB_ENV_LOG=log, STUB_ENV_KEYS="PARALLEL_HOME", STUB_ENV_ISDIR="PARALLEL_HOME")
+    r = run(["bash", rig.runner, rig.genome("G0075_i1.fna")], env, cwd=rig.tmp)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    seen = env_seen(log)
+    assert {"islander.pl", "tiger.pl", "resolve3.pl", "typing.pl"} <= {n for n, _ in seen}
+    dirs = {d["PARALLEL_HOME"] for _, d in seen}
+    assert len(dirs) == 1 and all(d["PARALLEL_HOME.isdir"] == "1" for _, d in seen), seen
+    used = dirs.pop()
+    outbase = os.path.realpath(rig.outbase)
+    assert os.path.isabs(used) and os.path.realpath(os.path.dirname(used)) == outbase, used
+    assert os.path.basename(used).startswith(".parallel.")
+    assert not os.path.exists(used) and os.listdir(rig.outbase) == ["G0075_i1"]
+    assert os.listdir(home) == []
+    os.remove(log)
+    own_dir = os.path.join(rig.tmp, "own_parallel")
+    os.makedirs(own_dir)
+    r = run(["bash", rig.runner, rig.genome("G0076_i1.fna")], dict(env, PARALLEL_HOME=own_dir), cwd=rig.tmp)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    seen = env_seen(log)
+    assert seen and all(d["PARALLEL_HOME"] == own_dir and d["PARALLEL_HOME.isdir"] == "1" for _, d in seen), seen
+    assert os.path.isdir(own_dir) and os.listdir(home) == []
+
+
 def test_duplicated_resolve3_ids_are_made_unique_before_typing(rig):
     """Patch 16: resolve3.pl rebuilds island IDs from TIGER's short name, so two non-overlapping TIGER calls named
     TIGER_1 and TIGER_1.2 both reach typing.pl as TIGER_1 (GCA_003151535.1, GTDB r232 archaea run at 979de01) and

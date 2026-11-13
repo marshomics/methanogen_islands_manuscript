@@ -15,7 +15,9 @@ sub stub_log {
   close $fh;
   if ($ENV{STUB_ENV_LOG}) {   # STUB_ENV_KEYS=A,B: append name TAB A=value TAB B=value ('<unset>' when absent)
     open my $eh, ">>", $ENV{STUB_ENV_LOG} or die "stub: cannot append to $ENV{STUB_ENV_LOG}: $!\n";
-    print $eh join("\t", $name, map { "$_=" . ($ENV{$_} // "<unset>") } split /,/, ($ENV{STUB_ENV_KEYS} // "")), "\n";
+    # STUB_ENV_ISDIR=A: also append A.isdir=1|0 (whether the value of A is an existing directory at call time)
+    my @isdir = map { "$_.isdir=" . ((defined $ENV{$_} && -d $ENV{$_}) ? 1 : 0) } split /,/, ($ENV{STUB_ENV_ISDIR} // "");
+    print $eh join("\t", $name, (map { "$_=" . ($ENV{$_} // "<unset>") } split /,/, ($ENV{STUB_ENV_KEYS} // "")), @isdir), "\n";
     close $eh;
   }
 }
