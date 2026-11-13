@@ -34,7 +34,7 @@ REBLAST=0; REBLAST_THREADS=1; PLOTS=1; PATTERN=""; TIGER_BIN="${TIGER_BIN:-$HERE
 COMPARE=""; CLUSTER=0; TREE=0; ANNOT=0; GROUP_COLS="species,location"; ALLOW_MISSING_META=0
 CLASSIFY_MGE=0; GENOMAD_DB="${GENOMAD_DB:-}"; CHECKV_DB="${CHECKVDB:-}"; VIRSORTER_DB="${VIRSORTER_DB:-}"
 CONJSCAN_PROFILES="${CONJSCAN_PROFILES:-}"
-RDA=0; RDA_ENV_COLS=""; BETADIV=0; PHYLO_TREE=""; CRISPR=0; EXTRA=0
+RDA=0; RDA_ENV_COLS=""; BETADIV=0; PHYLO_TREE=""; CRISPR=0; EXTRA=0; USE_CALLED=0
 DEFENSEFINDER=""; GFF_DIR=""; ASSEMBLY_INFO=""; TIGER_MODE="auto"; RESOLVE_LOGIC="lenient"
 DF_MODELS="${DEFENSEFINDER_MODELS:-}"; AMR_DB="${AMRFINDER_DB:-}"
 REPL_ARCOG=0; HMM_DB="${HMM_DB:-$HERE/hmms/hmm/arCOGs_combined.h3m}"; ARCOG_TABLE="${ARCOG_TABLE:-$HERE/hmms/arcog_replication.tsv}"
@@ -67,6 +67,12 @@ Calling:
   -m FILE      deprecated alias of --ref-meta (it no longer feeds --extra-analyses; use --gtdb-meta)
   --pattern P  file-name glob selecting the inputs (default: *.fna *.fa *.fasta *.fas, each optionally .gz)
   --tiger-bin DIR   TIGER/bin to use (default: $HERE/TIGER/bin)
+  --use-called-genomes
+               do not call: use OUTDIR/per_genome as it is and run only the steps after calling. No genome is
+               called, recomputed or compared with the current parameters, and no reference DB is built; every
+               input genome needs a done marker with outcome ok or no_islands (others are listed in
+               logs/failed.list and fail the calling step). For re-running the downstream steps on genomes called
+               elsewhere (a cluster run, or a pipeline version whose calls for these genomes are the same).
 
 Optional analyses:
   --reblast           island presence/absence across references (island_reblast.py)
@@ -160,6 +166,7 @@ while [ $# -gt 0 ]; do
     --extra-analyses) EXTRA=1; shift;;
     --pattern) need_arg "$@"; PATTERN="$2"; shift 2;;
     --tiger-bin) need_arg "$@"; TIGER_BIN="$2"; shift 2;;
+    --use-called-genomes) USE_CALLED=1; shift;;
     -h|--help) usage; exit 0;;
     *) usage_error "unknown option: $1";;
   esac
@@ -551,7 +558,9 @@ fi
 record_step preflight OK 0 "$NG genomes; versions in logs/versions.tsv" $((SECONDS - T_PRE))
 
 # ----------------------------------------------------------------- 1. reference database
-if [ -n "$REF_META" ]; then
+if [ "$USE_CALLED" = 1 ]; then   # patch 24: nothing is called, so no reference DB is needed
+  skip_step refdb "--use-called-genomes: per_genome is used as it is"
+elif [ -n "$REF_META" ]; then
   echo "==> per-species reference DBs (build_tiger_dbs.py)"
   run_step refdb python3 "$BIN/build_tiger_dbs.py" --metadata "$REF_META" --genome-list "$GENOME_LIST" \
     --outdir "$OUTDIR/tiger_dbs" --threads "$JOBS"
@@ -640,7 +649,26 @@ fi
 
 # ----------------------------------------------------------------- 2-3. Islander + TIGER per genome (parallel)
 NOK=0; NNO=0; NFAIL=0
-if step_ok refdb && ! [ "$(awk -F'\t' '$1=="refdb_coverage"{print $2}' "$STEPS_TSV")" = FAILED ]; then
+if [ "$USE_CALLED" = 1 ]; then
+  # patch 24 (--use-called-genomes): the genomes in per_genome are taken as they are. Their done markers decide the
+  # calling step; bin/run_one_genome.sh is not run, so no genome is recomputed and no params.tsv is compared.
+  echo "==> --use-called-genomes: using the $NG genomes in $OUTBASE as they are (none is called or recomputed)"
+  T0=$SECONDS
+  while IFS=$'\t' read -r input gid _rest; do
+    [ "$input" = input ] && continue
+    st="$OUTBASE/$gid/status.tsv"
+    oc="$( [ -f "$st" ] && awk -F'\t' '$1=="outcome"{print $2}' "$st" )"
+    if [ "$oc" = ok ]; then NOK=$((NOK + 1))
+    elif [ "$oc" = no_islands ]; then NNO=$((NNO + 1))
+    else
+      NFAIL=$((NFAIL + 1))
+      printf '%s\t%s\t%s\t%s\n' "$gid" "$input" "not called (--use-called-genomes; marker outcome '${oc:-none}')" "$OUTBASE/$gid/run.log" >> "$FAILED_LIST"
+    fi
+  done < "$CHECK_TSV"
+  msg="$NOK with islands, $NNO without islands, $NFAIL without a finished call (logs/failed.list); --use-called-genomes: none called or recomputed"
+  if [ "$NFAIL" -gt 0 ]; then record_step calling FAILED 1 "$msg" $((SECONDS - T0))
+  else record_step calling OK 0 "$msg" $((SECONDS - T0)); fi
+elif step_ok refdb && ! [ "$(awk -F'\t' '$1=="refdb_coverage"{print $2}' "$STEPS_TSV")" = FAILED ]; then
   echo "==> Islander + TIGER2 + resolve3 + typing on $NG genomes ($JOBS in parallel, leave-one-out)"
   export OUTBASE TAX CPU LEAVE_ONE_OUT=1 TIGER_MODE RESOLVE_LOGIC ASSEMBLY_INFO TIGER_BIN MI_PIPELINE_COMMIT \
          TIGER_DB GENOME_TO_DB

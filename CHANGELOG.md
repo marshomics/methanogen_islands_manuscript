@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-13 — Patch 24 (driver): `--use-called-genomes`
+
+- **Problem.** Every change of TIGER's code changes the TIGER manifest digest in each genome's `params.tsv`, so a
+  restart recomputes all genomes, also when the change was measured to alter few of them (patches 20 and 23: 596 of
+  the 21,233 genomes of the GTDB r232 archaea run, whose calling took 8,356 CPU-hours). The driver could not run the
+  steps after calling on a `per_genome/` directory without comparing every genome with the current parameters.
+- **Change.** `run_pipeline.sh --use-called-genomes` takes `OUTDIR/per_genome` as it is: `refdb` is `SKIPPED`, the
+  calling step is recorded from the done markers (a genome without outcome `ok` or `no_islands` is listed in
+  `logs/failed.list` and fails the step), `bin/run_one_genome.sh` is not run, and collect and the later steps run as
+  usual. The option does not check that the calls belong to the current pipeline version; that evidence is the
+  caller's (`tools/resolve3_effect/`, `tools/islander_effect/`). Without the option nothing changes; TIGER's code, its
+  manifest and `params.tsv` are unchanged by this patch.
+- **Tests.** `test_use_called_genomes_runs_the_downstream_steps_without_calling` (no genome called again with a
+  changed parameter, `params.tsv` untouched, unfinished genome reported; fails on d16eb48, where the option is unknown).
+
 ## 2026-11-13 — TIGER patch 23: Islander reports no tandem span without an integrase
 
 - **Problem.** island_finder.pl's `TandemTile()` cuts the candidate islands that end in fragments of one tRNA gene (a

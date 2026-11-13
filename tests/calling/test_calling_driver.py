@@ -115,6 +115,40 @@ def test_failed_list_is_reset_each_run(pipe):
     assert isl.count("G0001_i1") == 1 and isl.count("G0002_i1") == 2
 
 
+def test_use_called_genomes_runs_the_downstream_steps_without_calling(pipe):
+    """Patch 24: --use-called-genomes takes per_genome as it is. With parameters that would make the runner recompute
+    every genome (another resolve logic), no genome is called again and no params.tsv changes; refdb is SKIPPED,
+    calling is recorded from the done markers and collect runs. A genome without a finished call fails the calling
+    step and is listed in logs/failed.list, still without being called. Without the option the changed parameter
+    re-runs the genomes."""
+    r = pipe.run("--no-plots")
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    n_isl, n_collect = len(pipe.calls("islander.pl")), len(pipe.calls("collect_islands.py"))
+    par = lambda g: open(os.path.join(pipe.out, "per_genome", g, "params.tsv")).read()
+    before = {g: par(g) for g in ("G0001_i1", "G0002_i1")}
+    r = pipe.run("--no-plots", "--resolve-logic", "strict", "--use-called-genomes")
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    st = pipe.steps()
+    assert st["refdb"]["status"] == "SKIPPED" and "--use-called-genomes" in st["refdb"]["reason"]
+    assert st["calling"]["status"] == "OK" and "none called or recomputed" in st["calling"]["reason"]
+    assert st["calling"]["reason"].startswith("2 with islands, 0 without islands, 0 without a finished call")
+    assert st["collect"]["status"] == "OK" and len(pipe.calls("collect_islands.py")) == n_collect + 1
+    assert len(pipe.calls("islander.pl")) == n_isl and {g: par(g) for g in before} == before
+    pipe.genome("G0003_i1", seed=30)
+    r = pipe.run("--no-plots", "--use-called-genomes")
+    assert r.returncode == 1
+    st = pipe.steps()
+    assert st["calling"]["status"] == "FAILED" and "1 without a finished call" in st["calling"]["reason"]
+    failed = read_tsv(os.path.join(pipe.out, "logs", "failed.list"))
+    assert [f["gid"] for f in failed] == ["G0003_i1"] and "not called" in failed[0]["outcome"]
+    assert st["collect"]["status"] == "OK" and len(pipe.calls("islander.pl")) == n_isl
+    assert not os.path.exists(os.path.join(pipe.out, "per_genome", "G0003_i1"))
+    os.remove(os.path.join(pipe.indir, "G0003_i1.fna"))
+    r = pipe.run("--no-plots", "--resolve-logic", "strict")
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    assert len(pipe.calls("islander.pl")) == n_isl + 2 and pipe.steps()["refdb"]["status"] == "OK"
+
+
 def gtdb_meta(pipe, gids):
     rows = [("RS_" + g if g.startswith("GC") else g,
              "d__Archaea;p__Methanobacteriota;c__Methanobacteria;o__Methanobacteriales;f__Methanobacteriaceae;"

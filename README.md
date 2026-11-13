@@ -132,6 +132,7 @@ Calling:
 | `--ref-meta FILE` | GTDB metadata (or a GTDB-Tk summary): per-taxon reference databases built by `bin/build_tiger_dbs.py`; see [Reference database](#reference-database) | none: one combined database of all input genomes |
 | `-m FILE` | deprecated alias of `--ref-meta` (prints a warning); it no longer feeds `--extra-analyses`, use `--gtdb-meta` for that | none |
 | `--pattern GLOB` | file-name glob selecting the inputs in `-i` (one glob, matched case-sensitively) | `*.fna *.fa *.fasta *.fas`, each optionally `.gz` (matched case-insensitively) |
+| `--use-called-genomes` | do not call: use `OUTDIR/per_genome` as it is and run only the steps after calling. No genome is called, recomputed or compared with the current parameters and no reference database is built; every input genome needs a done marker with outcome `ok` or `no_islands` (others go to `logs/failed.list` and fail the calling step). See [Restarting a run](#restarting-a-run) | off |
 | `--tiger-bin DIR` | TIGER `bin/` directory to use. Tree state and database are verified only for the bundled `TIGER/bin`; another directory is recorded in `logs/versions.tsv`, with a warning when its `db/` differs from the pinned commit | `TIGER/bin` of the repository, or the `TIGER_BIN` environment variable |
 
 Aggregation, re-BLAST and figures:
@@ -289,6 +290,12 @@ tree, the path for another `--tiger-bin`). Otherwise the runner prints `[rerun]`
 differences, deletes the genome directory and recomputes the genome from scratch (TIGER skips any step whose
 product exists, so partial results are never reused). A genome that failed or was interrupted is always
 recomputed.
+
+`--use-called-genomes` turns the comparison off: the driver takes `per_genome/` as it is, records the calling step
+from the done markers (`refdb` is `SKIPPED`) and runs the steps after calling. Use it to repeat the downstream
+steps on genomes called elsewhere, for example after a pipeline change whose effect on the calls has been measured
+and only the affected genomes were called again (`tools/resolve3_effect/`, `tools/islander_effect/`). The run
+does not check that the calls belong to the current pipeline version; that is the caller's evidence to keep.
 
 The combined reference database is part of every genome's parameters: adding or changing an input genome
 rebuilds it and therefore re-runs every genome. With per-taxon databases (`--ref-meta`) only the genomes whose
