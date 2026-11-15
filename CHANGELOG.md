@@ -3,8 +3,8 @@
 ## 2026-11-13 — Patch 24 (driver): `--use-called-genomes`
 
 - **Problem.** Every change of TIGER's code changes the TIGER manifest digest in each genome's `params.tsv`, so a
-  restart recomputes all genomes, also when the change was measured to alter few of them (patches 20 and 23: 596 of
-  the 21,233 genomes of the GTDB r232 archaea run, whose calling took 8,356 CPU-hours). The driver could not run the
+  restart recomputes all genomes, also when the change was measured to alter few of them (patches 19, 20 and 23: 597 of
+  the 21,233 genomes of the GTDB r232 archaea run, whose calling took 6,726 CPU-hours by SGE accounting). The driver could not run the
   steps after calling on a `per_genome/` directory without comparing every genome with the current parameters.
 - **Change.** `run_pipeline.sh --use-called-genomes` takes `OUTDIR/per_genome` as it is: `refdb` is `SKIPPED`, the
   calling step is recorded from the done markers (a genome without outcome `ok` or `no_islands` is listed in
